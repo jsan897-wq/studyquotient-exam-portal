@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UPSC EPFO 2025 Solved PYQ - Interactive Test Portal</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --passage-bg: #131d31;
+      --passage-border: #2563eb;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --success-border: #059669;
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.15);
+      --danger-border: #dc2626;
+      --warning: #f59e0b;
+      --accent: #8b5cf6;
+      --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-passage: Georgia, Cambria, 'Times New Roman', serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    body.light-theme {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --passage-bg: #f1f5f9;
+      --passage-border: #3b82f6;
+      --success-bg: #ecfdf5;
+      --danger-bg: #fef2f2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .top-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    body.light-theme .top-navbar { background: rgba(255, 255, 255, 0.95); }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .speed-pill-group {
+      display: flex;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 9999px;
+      padding: 2px;
+      font-size: 0.8rem;
+    }
+    .speed-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .speed-btn.active { background: var(--primary); color: #ffffff; }
+
+    .timer-pill {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .timer-display { font-family: var(--font-mono); font-weight: 700; }
+    .timer-mini-btn {
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #60a5fa;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    body.light-theme .timer-mini-btn { color: #2563eb; }
+
+    .theme-toggle-btn, .reset-btn, .drawer-toggle-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .theme-toggle-btn:hover, .reset-btn:hover, .drawer-toggle-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .chapter-bar {
+      padding: 12px 24px;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .ch-tab {
+      white-space: nowrap;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    body.light-theme .ch-tab { background: #f1f5f9; }
+    .ch-tab:hover { color: var(--text); border-color: var(--primary); }
+    .ch-tab.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+    .main-container {
+      max-width: 1300px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 28px;
+    }
+    @media (max-width: 1024px) {
+      .main-container { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .sidebar.open {
+        display: block;
+        position: fixed;
+        right: 0;
+        top: 60px;
+        bottom: 0;
+        width: 320px;
+        background: var(--card-bg);
+        z-index: 99;
+        box-shadow: -4px 0 20px rgba(0,0,0,0.5);
+        overflow-y: auto;
+      }
+    }
+
+    .stats-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .stat-value { font-size: 1.5rem; font-weight: 800; color: var(--text); }
+    .stat-card.correct .stat-value { color: var(--success); }
+    .stat-card.wrong .stat-value { color: var(--danger); }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 8px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+    .passage-card {
+      background: var(--passage-bg);
+      border: 2px solid var(--passage-border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+    .passage-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 10px;
+    }
+    .passage-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #60a5fa;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    body.light-theme .passage-title { color: #2563eb; }
+    .passage-body {
+      font-family: var(--font-passage);
+      font-size: 1.02rem;
+      line-height: 1.85;
+      color: var(--text);
+      white-space: pre-line;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 10px;
+      scrollbar-width: thin;
+    }
+    .passage-body.expanded { max-height: none; }
+    .passage-toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      display: inline-block;
+    }
+
+    .question-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .question-card:hover { border-color: #475569; }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .q-meta-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .q-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+    body.light-theme .q-badge { color: #2563eb; }
+    .ch-badge { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+    .diff-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+    }
+    .diff-Easy { background: rgba(16,185,129,0.15); color: #34d399; border-color: rgba(16,185,129,0.3); }
+    .diff-Moderate { background: rgba(245,158,11,0.15); color: #fbbf24; border-color: rgba(245,158,11,0.3); }
+    .diff-Difficult { background: rgba(239,68,68,0.15); color: #f87171; border-color: rgba(239,68,68,0.3); }
+    body.light-theme .diff-Easy { color: #047857; }
+    body.light-theme .diff-Moderate { color: #b45309; }
+    body.light-theme .diff-Difficult { color: #b91c1c; }
+
+    .q-stem {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+    .q-stem.q-stem-mono {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 500;
+      background: var(--passage-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    .q-stem u {
+      text-decoration: underline;
+      text-decoration-color: #60a5fa;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+
+    .narrate-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #60a5fa;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    body.light-theme .narrate-btn { color: #2563eb; }
+    .narrate-btn:hover { background: var(--primary); color: #ffffff; }
+    .narrate-btn.speaking {
+      background: #ef4444;
+      color: #ffffff;
+      border-color: #dc2626;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1.5px solid var(--card-border);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    body.light-theme .option-btn { background: #f8fafc; }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.08);
+      transform: translateX(4px);
+    }
+    .opt-letter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+    body.light-theme .opt-letter { background: #e2e8f0; }
+
+    .option-btn.correct-choice {
+      background: var(--success-bg) !important;
+      border-color: var(--success) !important;
+      color: var(--text) !important;
+    }
+    .option-btn.correct-choice .opt-letter {
+      background: var(--success) !important;
+      color: #ffffff !important;
+    }
+    .option-btn.correct-choice::after {
+      content: '✓ Correct';
+      margin-left: auto;
+      font-weight: 700;
+      color: var(--success);
+      font-size: 0.85rem;
+      padding-left: 8px;
+      white-space: nowrap;
+    }
+
+    .option-btn.wrong-choice {
+      background: var(--danger-bg) !important;
+      border-color: var(--danger) !important;
+      color: var(--text) !important;
+    }
+    .option-btn.wrong-choice .opt-letter {
+      background: var(--danger) !important;
+      color: #ffffff !important;
+    }
+    .option-btn.wrong-choice::after {
+      content: '✗ Incorrect';
+      margin-left: auto;
+      font-weight: 700;
+      color: var(--danger);
+      font-size: 0.85rem;
+      padding-left: 8px;
+      white-space: nowrap;
+    }
+
+    .explanation-card {
+      display: none;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1.5px solid var(--success-border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-top: 14px;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--success);
+    }
+    .exp-body {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 90px;
+      height: calc(100vh - 120px);
+      overflow-y: auto;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+    }
+    .palette-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+    .palette-btn {
+      aspect-ratio: 1;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    body.light-theme .palette-btn { background: #f1f5f9; }
+    .palette-btn:hover { border-color: var(--primary); color: var(--text); }
+    .palette-btn.correct {
+      background: var(--success) !important;
+      color: #ffffff !important;
+      border-color: var(--success-border) !important;
+    }
+    .palette-btn.wrong {
+      background: var(--danger) !important;
+      color: #ffffff !important;
+      border-color: var(--danger-border) !important;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+      z-index: 90;
+    }
+    .back-to-top:hover { transform: translateY(-4px); }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+
+  <header class="top-navbar">
+    <div class="brand-title">
+      <span>📘</span> UPSC EPFO 2025 - Interactive Solved PYQ Portal
+    </div>
+    <div class="nav-controls">
+      <div class="speed-pill-group" title="Audio Narration Speed">
+        <button class="speed-btn" onclick="setSpeed(0.25)">0.25x</button>
+        <button class="speed-btn" onclick="setSpeed(0.5)">0.5x</button>
+        <button class="speed-btn" onclick="setSpeed(0.75)">0.75x</button>
+        <button class="speed-btn active" onclick="setSpeed(1.0)">1.0x</button>
+        <button class="speed-btn" onclick="setSpeed(1.25)">1.25x</button>
+        <button class="speed-btn" onclick="setSpeed(1.5)">1.5x</button>
+      </div>
+
+      <div class="timer-pill" title="Exam Timer">
+        <span>⏱️</span>
+        <span class="timer-display" id="timerDisplay">00:00</span>
+        <button class="timer-mini-btn" id="timerToggleBtn" onclick="toggleTimer()">Pause</button>
+        <button class="timer-mini-btn" onclick="resetTimer()" title="Reset Timer">↺</button>
+      </div>
+
+      <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+        <span id="theme-icon">☀️</span> Theme
+      </button>
+
+      <button class="reset-btn" onclick="confirmResetProgress()" title="Reset All Answers">
+        🔄 Reset
+      </button>
+
+      <button class="drawer-toggle-btn" onclick="toggleSidebar()" title="Toggle Question Navigator">
+        🧭 Navigator
+      </button>
+    </div>
+  </header>
+
+  <nav class="chapter-bar" id="chapterBar"></nav>
+
+  <main class="main-container">
+    <section class="content-area">
+      <div class="stats-banner">
+        <div class="stat-card">
+          <div class="stat-label">Total Questions</div>
+          <div class="stat-value" id="statTotal">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Attempted</div>
+          <div class="stat-value" id="statAttempted">0</div>
+        </div>
+        <div class="stat-card correct">
+          <div class="stat-label">Correct (✓)</div>
+          <div class="stat-value" id="statCorrect">0</div>
+        </div>
+        <div class="stat-card wrong">
+          <div class="stat-label">Incorrect (✗)</div>
+          <div class="stat-value" id="statWrong">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Accuracy</div>
+          <div class="stat-value" id="statAccuracy">0%</div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+        <button class="filter-btn" onclick="setFilter('unattempted', this)">Unattempted</button>
+        <button class="filter-btn" onclick="setFilter('correct', this)">Correct (✓)</button>
+        <button class="filter-btn" onclick="setFilter('wrong', this)">Incorrect (✗)</button>
+      </div>
+
+      <div id="questionsFeed"></div>
+    </section>
+
+    <aside class="sidebar" id="sidebarNav">
+      <div class="palette-title">
+        <span>Question Navigator</span>
+        <span id="paletteCount" style="font-size:0.8rem; color:var(--text-muted);"></span>
+      </div>
+      <div class="palette-grid" id="paletteGrid"></div>
+    </aside>
+  </main>
+
+  <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to top">↑</button>
+
+  <script>
+    const RAW_QUESTIONS = [{"id": 1, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Fill in the blank with the most appropriate option.\n\nThe evening looked ___________ against the stretched-out sky.", "options": {"a": "red, beautiful and soul-quenching", "b": "beautiful, red and soul-quenching", "c": "soul-quenching, beautiful and red", "d": "beautiful, soul-quenching and red"}, "answer": "d", "explanation": "The correct order of adjectives in English follows the OSASCOMP rule:\n• Opinion (beautiful, soul-quenching)\n• Size\n• Age\n• Shape\n• Color (red)\n• Origin\n• Material\n• Purpose When multiple opinion adjectives are used, they should be ordered from general to specific:\n1. \"Beautiful\" is a general opinion\n2. \"Soul-quenching\" is a more specific, abstract quality\n3. \"Red\" is a color adjective\nTherefore, the correct order is: beautiful, soul-quenching and red.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 2, "chapter": 1, "chapter_title": "General English", "difficulty": "Easy", "question": "Directions: Fill in the blank with the most appropriate option.\n\nSummers ___________ be really hot at times, so make sure you stay hydrated.", "options": {"a": "can", "b": "could", "c": "might", "d": "may"}, "answer": "a", "explanation": "This sentence discusses a general possibility about summers. Let's analyze each modal verb:\n• Can: Expresses general possibility or capability. Used for statements of general truth.\n• Could: Expresses past ability or hypothetical possibility.\n• Might: Expresses a tentative possibility (less certain).\n• May: Expresses permission or a formal possibility. Since the sentence states a general truth about summers being hot \"at times,\" the appropriate modal is \"can\" which indicates general possibility. Example: \"Winters can be harsh\" (general truth).\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 3, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Fill in the blank with the most appropriate option.\n\nI was wondering which festival ___________ we celebrate together this year?", "options": {"a": "will", "b": "might", "c": "shall", "d": "do"}, "answer": "c", "explanation": "This is an indirect question within a statement. Let's examine each option:\n• Will: Used for future predictions or decisions made at the moment\n• Might: Expresses possibility or uncertainty\n• Shall: Used for suggestions, offers, or seeking agreement (particularly with \"we/I\")\n• Do: Auxiliary verb for emphasis or questions In the context \"I was wondering which festival _____ we celebrate,\" the speaker is making a suggestion and seeking agreement about a future action. \"Shall\" is the correct choice as it's used with \"we\" to make suggestions. Example: \"Shall we go for a walk?\" (suggestion seeking agreement)\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 4, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Fill in the blank with the most appropriate option.\n\nI was ___________ exhausted by the end of the week spent in the library doing research work.", "options": {"a": "exceedingly", "b": "inordinately", "c": "very", "d": "completely"}, "answer": "d", "explanation": "The sentence requires an intensifier to modify \"exhausted.\" Let's analyze each option:\n• Exceedingly: Means \"extremely\" but sounds slightly formal\n• Inordinately: Means \"excessively\" or \"unreasonably\"\n• Very: Common intensifier but less emphatic\n• Completely: Means \"totally\" or \"utterly\" \"Exhausted\" represents a state that is absolute - you cannot be partially exhausted in the way being described. \"Completely\" is the most natural and appropriate intensifier here, emphasizing the total state of exhaustion. \"Completely exhausted\" is a common and natural English collocation.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 5, "chapter": 1, "chapter_title": "General English", "difficulty": "Easy", "question": "Directions: Fill in the blank with the most appropriate option.\n\nThey ___________ be very far away. I saw them a little while ago.", "options": {"a": "shall not", "b": "cannot", "c": "should not", "d": "ought not"}, "answer": "b", "explanation": "This sentence expresses a logical deduction based on evidence (seeing them recently). Let's examine each option:\n• Shall not: Used for future intentions or formal prohibitions\n• Cannot: Expresses logical impossibility or deduction\n• Should not: Expresses advice or expectation\n• Ought not: Expresses moral obligation or expectation Since the speaker saw them recently, it's logically impossible for them to be far away. \"Cannot\" expresses this logical deduction perfectly. Example: \"It cannot be true - I just checked\" (logical impossibility).\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 6, "chapter": 1, "chapter_title": "General English", "difficulty": "Difficult", "question": "In the above passage there are four blanks numbered (i), (ii), (iii) and (iv). Select the option from those given below in which the most appropriate term has been used for each of the blanks respectively:", "options": {"a": "(i) immigrants; (ii) migration; (iii) emigrants; (iv) immigration", "b": "(i) emigrants; (ii) migrants; (iii) immigration; (iv) migration", "c": "(i) immigrants; (ii) emigrants; (iii) immigration; (iv) migrants", "d": "(i) emigrants; (ii) migrants; (iii) migration; (iv) emigration"}, "answer": "b", "explanation": "Understanding the context is crucial:\n• People leaving Africa → emigrants (people leaving their country)\n• People living outside Africa → migrants (people who have moved)\n• Movement of people into the West → immigration (entering a country)\n• African movement as a phenomenon → migration (general movement)\nLet's verify each blank:\n• (i) \"20 million ___ live outside the continent\" → emigrants (they left Africa)\n• (ii) \"African ___ outside Africa\" → migrants (general term for people living abroad)\n• (iii) \"fierce backlash against ___\" → immigration (Western perspective: people coming in)\n• (iv) \"African ___ is an unstoppable force\" → migration (general phenomenon of movement)\nHence, option B is the correct answer.", "mono_stem": false, "passage_header": "Directions (Q6–Q10): Read the following passage carefully and answer the five questions that follow, keeping in mind the contents of the passage alone.", "passage": "Africa is on the move. At least 20 million (i) ___________ live outside the continent, a threefold increase since 1990. Europe accounts for about half of African (ii) ___________ outside\n\nAfrica, but its share has steadily declined since 1990. America, China, Saudi Arabia and Turkey have all seen surges in their African-born populations. It may seem otherworldly to predict that this will continue, given the fierce backlash against (iii) ___________ across the West. Notwithstanding pushback, African (iv) ___________ is an unstoppable force that will long outlast today's populists and help define the 21st century. Demography is one cause. It is wellknown that in the developed world the number of people of working age will decline, exacerbating labour shortages. What is less widely appreciated is that emerging countries that are associated with exporting people, such as Mexico and the Philippines, are also getting older and richer — meaning smaller shares of their populations will, in future, wish to emigrate in search of work. In Africa, by contrast, the working-age population is forecast to increase by around 700 million people by 2050. Another cause is economics. Many African countries are entering a phase in their development in which people are still poor enough to wish to leave but, for the first time, rich enough to be able to travel long distances. African countries create only around a fifth of the number of formal jobs required to absorb their expanding workforce."}, {"id": 7, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Which of the following sentences with respect to the passage is/are correct?\n1. All rich western nations have been seeing an increase in emigration from Africa over the past few decades.\n2. Over the past thirty-five odd years, the number of African origin people living outside Africa has gone up by a factor of three.\n3. The fierce resistance to labour incursion into the West will temper emigration from Africa in the 21st century.\nSelect the answer using the codes given below:", "options": {"a": "1 and 2", "b": "1 and 3", "c": "2 and 3", "d": "2 only"}, "answer": "d", "explanation": "Let's evaluate each statement against the passage:\nStatement 1: \"All rich western nations have been seeing an increase...\"\n• INCORRECT: The passage states \"Europe accounts for about half... but its share has steadily declined since 1990.\"\n• Europe's share is declining, contradicting \"all rich western nations seeing an increase.\"\nStatement 2: \"Over the past thirty-five odd years, the number... has gone up by a factor of three.\"\n• CORRECT: The passage states \"a three-fold increase since 1990.\"\n• From 1990 to 2025 is 35 years, and three-fold increase means \"by a factor of three.\"\nStatement 3: \"The fierce resistance... will temper emigration...\"\n• INCORRECT: The passage explicitly states \"Notwithstanding pushback, African [migration] is an unstoppable force that will long outlast today's populists.\"\n• This means resistance will NOT temper (reduce) emigration.\nOnly Statement 2 is correct.\nHence, option D is the correct answer.", "mono_stem": false, "passage_header": "Directions (Q6–Q10): Read the following passage carefully and answer the five questions that follow, keeping in mind the contents of the passage alone.", "passage": "Africa is on the move. At least 20 million (i) ___________ live outside the continent, a threefold increase since 1990. Europe accounts for about half of African (ii) ___________ outside\n\nAfrica, but its share has steadily declined since 1990. America, China, Saudi Arabia and Turkey have all seen surges in their African-born populations. It may seem otherworldly to predict that this will continue, given the fierce backlash against (iii) ___________ across the West. Notwithstanding pushback, African (iv) ___________ is an unstoppable force that will long outlast today's populists and help define the 21st century. Demography is one cause. It is wellknown that in the developed world the number of people of working age will decline, exacerbating labour shortages. What is less widely appreciated is that emerging countries that are associated with exporting people, such as Mexico and the Philippines, are also getting older and richer — meaning smaller shares of their populations will, in future, wish to emigrate in search of work. In Africa, by contrast, the working-age population is forecast to increase by around 700 million people by 2050. Another cause is economics. Many African countries are entering a phase in their development in which people are still poor enough to wish to leave but, for the first time, rich enough to be able to travel long distances. African countries create only around a fifth of the number of formal jobs required to absorb their expanding workforce."}, {"id": 8, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "With reference to the passage, which of the following are factors that can be seen to be determining the movement of Africans to other countries to seek work?\n1. Younger populations in developing countries like the Philippines and Mexico\n2. Only about 20 per cent of the required jobs being available within African nations\n3. Fierce backlash from Western countries given the increasing immigration load\nSelect the answer using the codes given below:", "options": {"a": "1 and 2", "b": "2 and 3", "c": "1 and 3", "d": "2 only"}, "answer": "d", "explanation": "Let's examine what the passage identifies as factors driving African emigration:\nStatement 1: \"Younger populations in developing countries like Philippines and Mexico\"\n• INCORRECT: The passage mentions these countries are \"getting older and richer - meaning smaller shares... will wish to emigrate.\"\n• These younger populations are NOT a factor driving African emigration; they're a contrast.\nStatement 2: \"Only about 20 per cent of required jobs being available\"\n• CORRECT: The passage explicitly states \"African countries create only around a fifth of the number of formal jobs required to absorb their expanding workforce.\"\n• This job shortage is a clear push factor for emigration.\nStatement 3: \"Fierce backlash from Western countries\"\n• INCORRECT: The passage says migration will continue \"notwithstanding pushback.\"\n• The backlash is NOT presented as a determining factor; rather, it's something that won't stop migration.\nOnly Statement 2 is correct.\nHence, option D is the correct answer.", "mono_stem": false, "passage_header": "Directions (Q6–Q10): Read the following passage carefully and answer the five questions that follow, keeping in mind the contents of the passage alone.", "passage": "Africa is on the move. At least 20 million (i) ___________ live outside the continent, a threefold increase since 1990. Europe accounts for about half of African (ii) ___________ outside\n\nAfrica, but its share has steadily declined since 1990. America, China, Saudi Arabia and Turkey have all seen surges in their African-born populations. It may seem otherworldly to predict that this will continue, given the fierce backlash against (iii) ___________ across the West. Notwithstanding pushback, African (iv) ___________ is an unstoppable force that will long outlast today's populists and help define the 21st century. Demography is one cause. It is wellknown that in the developed world the number of people of working age will decline, exacerbating labour shortages. What is less widely appreciated is that emerging countries that are associated with exporting people, such as Mexico and the Philippines, are also getting older and richer — meaning smaller shares of their populations will, in future, wish to emigrate in search of work. In Africa, by contrast, the working-age population is forecast to increase by around 700 million people by 2050. Another cause is economics. Many African countries are entering a phase in their development in which people are still poor enough to wish to leave but, for the first time, rich enough to be able to travel long distances. African countries create only around a fifth of the number of formal jobs required to absorb their expanding workforce."}, {"id": 9, "chapter": 1, "chapter_title": "General English", "difficulty": "Easy", "question": "Which one of the following options most appropriately describes the phrase \"exacerbating labour shortages\"?", "options": {"a": "Increasing labour shortages", "b": "Worsening the problem of labour shortages", "c": "Mitigating the issue of labour shortages", "d": "Intractably unburdening labour shortages"}, "answer": "b", "explanation": "Let's analyze the word \"exacerbating\":\nExacerbate means to make a problem, bad situation, or negative feeling worse. Context from passage: \"the number of people of working age will decline, exacerbating labour shortages\"\n• The decline makes the shortage worse, not just larger.\nLet's evaluate each option:\n(a) Increasing labour shortages - Too neutral; doesn't capture the worsening aspect (b) Worsening the problem of labour shortages - Correct; captures both the deterioration and problematic nature (c) Mitigating the issue - OPPOSITE meaning; to mitigate is to reduce or alleviate (d) Intractably unburdening - Makes no sense; contradictory terms\nHence, option B is the correct answer.", "mono_stem": false, "passage_header": "Directions (Q6–Q10): Read the following passage carefully and answer the five questions that follow, keeping in mind the contents of the passage alone.", "passage": "Africa is on the move. At least 20 million (i) ___________ live outside the continent, a threefold increase since 1990. Europe accounts for about half of African (ii) ___________ outside\n\nAfrica, but its share has steadily declined since 1990. America, China, Saudi Arabia and Turkey have all seen surges in their African-born populations. It may seem otherworldly to predict that this will continue, given the fierce backlash against (iii) ___________ across the West. Notwithstanding pushback, African (iv) ___________ is an unstoppable force that will long outlast today's populists and help define the 21st century. Demography is one cause. It is wellknown that in the developed world the number of people of working age will decline, exacerbating labour shortages. What is less widely appreciated is that emerging countries that are associated with exporting people, such as Mexico and the Philippines, are also getting older and richer — meaning smaller shares of their populations will, in future, wish to emigrate in search of work. In Africa, by contrast, the working-age population is forecast to increase by around 700 million people by 2050. Another cause is economics. Many African countries are entering a phase in their development in which people are still poor enough to wish to leave but, for the first time, rich enough to be able to travel long distances. African countries create only around a fifth of the number of formal jobs required to absorb their expanding workforce."}, {"id": 10, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Which one of the following is the figure of speech in the expression \"Africa is on the move\"?", "options": {"a": "Personification", "b": "Irony", "c": "Anthropomorphism", "d": "Antithesis"}, "answer": "a", "explanation": "Let's analyze the expression \"Africa is on the move\":\nThis gives human qualities (the ability to move with purpose/agency) to a continent (nonhuman entity). Figure of speech definitions:\n• Personification: Attributing human characteristics to non-human things or abstract concepts\no Example: \"The wind whispered through the trees\"\n• Anthropomorphism: Attributing human form or characteristics to animals or objects (more literal than personification)\no Example: \"The teddy bear smiled at me\"\n• Irony: Saying the opposite of what is meant\n• Antithesis: Contrasting ideas in parallel structure \"Africa is on the move\" gives the continent human-like purposeful movement. This is personification - treating Africa as if it were a person capable of movement and decision. While anthropomorphism is similar, personification is the more appropriate literary term for abstract concepts like continents or nations.\nHence, option A is the correct answer.", "mono_stem": false, "passage_header": "Directions (Q6–Q10): Read the following passage carefully and answer the five questions that follow, keeping in mind the contents of the passage alone.", "passage": "Africa is on the move. At least 20 million (i) ___________ live outside the continent, a threefold increase since 1990. Europe accounts for about half of African (ii) ___________ outside\n\nAfrica, but its share has steadily declined since 1990. America, China, Saudi Arabia and Turkey have all seen surges in their African-born populations. It may seem otherworldly to predict that this will continue, given the fierce backlash against (iii) ___________ across the West. Notwithstanding pushback, African (iv) ___________ is an unstoppable force that will long outlast today's populists and help define the 21st century. Demography is one cause. It is wellknown that in the developed world the number of people of working age will decline, exacerbating labour shortages. What is less widely appreciated is that emerging countries that are associated with exporting people, such as Mexico and the Philippines, are also getting older and richer — meaning smaller shares of their populations will, in future, wish to emigrate in search of work. In Africa, by contrast, the working-age population is forecast to increase by around 700 million people by 2050. Another cause is economics. Many African countries are entering a phase in their development in which people are still poor enough to wish to leave but, for the first time, rich enough to be able to travel long distances. African countries create only around a fifth of the number of formal jobs required to absorb their expanding workforce."}, {"id": 11, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Select the sentence(s) wherein the underlined preposition or phrasal verb is used correctly.\n\n1. The delivery reached its destination just [[u]]about[[/u]] time.\n2. The evidence presented by Shyam states something different [[u]]than[[/u]] what is being presented by Ram.\n3. That is the difference [[u]]of[[/u]] somebody doing his duty and not doing his duty.\nSelect the answer using the codes given below:", "options": {"a": "1 and 2", "b": "1 and 3", "c": "1 only", "d": "None of the above"}, "answer": "d", "explanation": "Let's examine each sentence:\nStatement 1: \"just about time\"\n• INCORRECT: The correct idiom is \"just in time\" (meaning barely on time)\n• \"About time\" means \"finally\" or \"it should have happened earlier\"\nStatement 2: \"different than\"\n• INCORRECT: In standard British English, the correct usage is \"different from\"\n• American English accepts \"different than,\" but \"different from\" is universally correct\nStatement 3: \"difference of somebody\"\n• INCORRECT: The correct preposition is \"difference between\"\n• Should be: \"That is the difference between somebody doing his duty and not doing his duty\" None of the sentences use prepositions correctly.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 12, "chapter": 1, "chapter_title": "General English", "difficulty": "Easy", "question": "Directions: Select the sentence(s) wherein the underlined preposition or phrasal verb is used correctly.\n\n1. [[u]]Amidst[[/u]] the scuffle and the resultant confusion, the thief managed to slip away.\n2. There was not a single person [[u]]amongst[[/u]] those assembled who was willing to become the leader.\n3. [[u]]Among[[/u]] the members of the community the local doctor was the one who was most respected.\nSelect the answer using the codes given below:", "options": {"a": "1 and 2 only", "b": "2 and 3 only", "c": "1 and 3 only", "d": "1, 2 and 3"}, "answer": "d", "explanation": "Let's examine each sentence:\nStatement 1: \"Amidst the scuffle... the thief managed to slip away\"\n• CORRECT: \"Amidst\" (or \"amid\") means \"in the middle of\" and is used correctly here for a situation\n• \"Slip away\" is a correct phrasal verb meaning to leave quietly/unnoticed\nStatement 2: \"not a single person amongst those assembled\"\n• CORRECT: \"Amongst\" (or \"among\") means \"in the group of\" and is properly used\n• Used for groups of people or things\nStatement 3: \"Among the members of the community\"\n• CORRECT: \"Among\" is correctly used to indicate being part of a group\n• The doctor was one member within the larger community All three sentences use prepositions correctly. \"Amidst/amid\" and \"amongst/among\" are interchangeable variants (British vs. American English preferences).\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 13, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Select the sentence(s) wherein the underlined preposition or phrasal verb is used correctly.\n\n1. Raj's apartment was three floors [[u]]underneath[[/u]] the Subramanian residence.\n2. There was little space [[u]]below[[/u]] the tin roof and the scaffolding for the squirrel to hide in.\n3. [[u]]Inside[[/u]] the box was the secret he had been searching for all his life.\nSelect the answer using the codes given below:", "options": {"a": "3 only", "b": "1 and 2", "c": "2 and 3", "d": "None of the above"}, "answer": "c", "explanation": "Let's examine each sentence:\nStatement 1: \"three floors underneath the Subramanian residence\"\n• INCORRECT: \"Underneath\" implies directly below/beneath\n• Should be \"below\" or \"three floors down from\"\n• \"Underneath\" suggests physical contact or being directly under\nStatement 2: \"little space below the tin roof\"\n• CORRECT: \"Below\" correctly indicates spatial relationship\n• The space exists in the area beneath the roof\nStatement 3: \"Inside the box was the secret\"\n• CORRECT: \"Inside\" is the proper preposition for the interior of a container\n• Common usage: \"inside the box,\" \"inside the room\" Statements 2 and 3 are correct.\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 14, "chapter": 1, "chapter_title": "General English", "difficulty": "Easy", "question": "Directions: Select the sentence(s) wherein the underlined preposition or phrasal verb is used correctly.\n\n1. The ship [[u]]put in[[/u]] at the first available port to repair its damaged hull.\n2. The advertisement was [[u]]put out[[/u]] for wide circulation.\n3. The matter had become so urgent that it could not be [[u]]put off[[/u]] for another day.\nSelect the answer using the codes given below:", "options": {"a": "1 and 2 only", "b": "1 and 3 only", "c": "2 and 3 only", "d": "1, 2 and 3"}, "answer": "d", "explanation": "Let's examine each phrasal verb:\nStatement 1: \"The ship put in at the first available port\"\n• CORRECT: \"Put in\" means to enter a port/harbor\n• Nautical term for a ship stopping at a port\nStatement 2: \"The advertisement was put out for wide circulation\"\n• CORRECT: \"Put out\" means to publish, broadcast, or distribute\n• Common usage: \"put out a statement,\" \"put out a fire\"\nStatement 3: \"could not be put off for another day\"\n• CORRECT: \"Put off\" means to postpone or delay\n• Common usage: \"Don't put off until tomorrow what you can do today\" All three phrasal verbs are used correctly in context.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 15, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Select the sentence(s) wherein the underlined preposition or phrasal verb is used correctly.\n\n1. It is widely acknowledged that he [[u]]takes after[[/u]] his aunt.\n2. He was reluctant to [[u]]take in[[/u]] any more responsibility.\n3. He assured the client that he would [[u]]take out[[/u]] the matter at the first given opportunity.\nSelect the answer using the codes given below:", "options": {"a": "1 and 2", "b": "1 and 3", "c": "1 only", "d": "None of the above"}, "answer": "c", "explanation": "Let's examine each phrasal verb:\nStatement 1: \"he takes after his aunt\"\n• CORRECT: \"Take after\" means to resemble or have similar characteristics\n• Common usage: \"She takes after her mother\" (looks like or acts like)\nStatement 2: \"reluctant to take in any more responsibility\"\n• INCORRECT: \"Take in\" means to understand, deceive, or provide shelter\n• Should be \"take on responsibility\" (to accept or assume)\nStatement 3: \"would take out the matter\"\n• INCORRECT: \"Take out\" means to remove or extract, or to go out with someone\n• Should be \"take up the matter\" (to address or discuss)\nOnly Statement 1 is correct.\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 16, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Select the option closest in meaning to the underlined word.\n\nThe fact that the deliberations were carried out in a [[u]]cordial[[/u]] manner pleased the old guard very much.", "options": {"a": "joust", "b": "convivial", "c": "jocular", "d": "zestful"}, "answer": "b", "explanation": "The sentence describes deliberations carried out in a cordial manner. Cordial means warm, friendly, and polite.\nLet's analyze each option:\n(a) Joust: To fight or compete (typically in medieval tournaments) - INCORRECT (b) Convivial:\nFriendly, lively, and enjoyable (especially of atmosphere) - CORRECT (c) Jocular: Humorous or playful - PARTIALLY CORRECT but doesn't capture warmth (d) Zestful: Full of energy and enthusiasm - INCORRECT, too energetic Convivial best captures the warm, friendly nature of \"cordial\" in this context of deliberations.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 17, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Select the option closest in meaning to the underlined word.\n\nHis views on the matter have been [[u]]impugned[[/u]] by those evaluating his role in the community as its erstwhile ruler.", "options": {"a": "challenged", "b": "belittled", "c": "enhanced", "d": "endured"}, "answer": "a", "explanation": "The sentence states \"His views have been impugned.\" Impugn means to dispute the truth, validity, or honesty of something; to call into question.\nLet's analyze each option:\n(a) Challenged: Called into question or disputed - CORRECT (b) Belittled: Made to seem less important - INCORRECT, too dismissive (c) Enhanced: Improved or increased - OPPOSITE meaning (d) Endured: Suffered through or tolerated - INCORRECT meaning Challenged most accurately captures the meaning of questioning or disputing views.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 18, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Select the option closest in meaning to the underlined word.\n\nHis ad hominem comments on his colleague were considered [[u]]egregious[[/u]] by those present.", "options": {"a": "extensively elaborate", "b": "flagrant and shocking", "c": "out of context", "d": "impromptu and unintended"}, "answer": "b", "explanation": "The sentence describes comments as egregious. Egregious means outstandingly bad; shocking or appalling. Context: \"ad hominem comments\" (personal attacks) considered egregious.\nLet's analyze each option:\n(a) Extensively elaborate: Detailed - INCORRECT, doesn't match meaning (b) Flagrant and shocking: Openly bad and shocking - CORRECT (c) Out of context: Irrelevant - INCORRECT (d) Impromptu and unintended: Spontaneous - INCORRECT Flagrant and shocking perfectly captures the seriously bad and offensive nature of \"egregious.\"\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 19, "chapter": 1, "chapter_title": "General English", "difficulty": "Difficult", "question": "Directions: Select the option closest in meaning to the underlined word.\n\nOnce he began to savour the taste of true wealth, he abandoned all his erstwhile ideas regarding social welfare and was subsequently labelled an [[u]]apostate[[/u]].", "options": {"a": "an arrogant and haughty person", "b": "a self-important person", "c": "a renouncer of held beliefs", "d": "an affluent person"}, "answer": "c", "explanation": "The passage states someone \"abandoned all his erstwhile ideas regarding social welfare and was subsequently labelled an apostate.\" Apostate means a person who renounces or abandons a religious or political belief or principle. Context clues:\n• \"Abandoned all his erstwhile ideas\" = gave up previous beliefs\n• Changed after tasting wealth\n• This is seen negatively (hence being \"labelled\")\nLet's analyze each option:\n(a) An arrogant and haughty person: Describes attitude, not belief change - INCORRECT (b) A self-important person: Describes ego - INCORRECT (c) A renouncer of held beliefs: Perfect definition - CORRECT (d) An affluent person: Describes wealth - INCORRECT\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 20, "chapter": 1, "chapter_title": "General English", "difficulty": "Difficult", "question": "Directions: Select the option closest in meaning to the underlined word.\n\nThe debate around the [[u]]corporeity[[/u]] of the soul presents a compelling paradox.", "options": {"a": "the quality of physical existence", "b": "collective consciousness", "c": "embodied in divinity", "d": "corpuscular existence"}, "answer": "a", "explanation": "The sentence discusses \"the corporeity of the soul.\" Corporeity (also corporeality) means the quality of having a physical, material body or form. This is discussing the philosophical paradox of whether the soul (typically considered spiritual/non-physical) can have physical existence.\nLet's analyze each option:\n(a) The quality of physical existence: Exact definition - CORRECT (b) Collective consciousness:\nShared awareness - INCORRECT (c) Embodied in divinity: Related to godliness - INCORRECT (d) Corpuscular existence: Relating to particles - INCORRECT (though similar root) The quality of physical existence is the precise meaning of corporeity.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 21, "chapter": 2, "chapter_title": "General Science & Environment", "difficulty": "Moderate", "question": "Which one among the following correctly stands for the acronym AWACS?", "options": {"a": "Advanced Warning and Critical Scanning", "b": "Arial Warfare and Case Study", "c": "Airborne Warfare and Critical Solutions", "d": "Airborne Warning and Control System"}, "answer": "d", "explanation": "• AWACS stands for Airborne Warning and Control System.\n• This system uses powerful, long-range radar mounted on an aircraft (often in a distinctive rotating dome) to detect and track other aircraft, missiles, and surface targets.\n• It acts as an airborne command and control center, providing real-time situational awareness and directing friendly forces during military operations.\nHence, option D is correct answer.", "mono_stem": false}, {"id": 22, "chapter": 2, "chapter_title": "General Science & Environment", "difficulty": "Moderate", "question": "As a countermeasure to drone swarm attack, an effective way is to use electromagnetic (EM) drone jamming to disrupt the GPS and communication system of the drones. Which one among the following is the correct frequency range used for EM drone jamming?", "options": {"a": "Far-infrared frequency", "b": "Microwave frequency", "c": "Visible frequency", "d": "Infrared frequency"}, "answer": "b", "explanation": "• Microwave frequencies (specifically ranges like L-band, C-band, S-band, Ku-band, K-band, and Ka-band, generally spanning between 300 MHz and 300 GHz) are used for communication systems and GPS signals.\n• Drone jammers work by transmitting powerful radio signals at these specific frequencies to disrupt the communication and navigation links the drones rely on for guidance and control.\n• GPS signals, in particular, are relatively weak when they reach the Earth's surface and are easily overpowered by local jamming signals.\nHence, option B is correct answer.", "mono_stem": false}, {"id": 23, "chapter": 2, "chapter_title": "General Science & Environment", "difficulty": "Moderate", "question": "Which one among the following is the correct method employed by GPS to find the location of a target?", "options": {"a": "Trilateration method, which measures lengths of sides of triangle with target location as one of the heads of the triangle", "b": "Dilation method, which measures distance of target location from two already known landmarks", "c": "Measurement of the distance of target from the designated geostationary satellite", "d": "Measurement of the distance of target from the designated polar satellite"}, "answer": "a", "explanation": "• GPS uses a technique called trilateration, not triangulation.\n• Trilateration determines a location by measuring distances (or ranges), not angles, from several known reference points (the satellites).\n• A GPS receiver calculates its distance from a satellite by measuring the time it takes for a signal to travel from the satellite to the receiver, then multiplying that time by the speed of light.\n• Each distance measurement places the receiver on the surface of an imaginary sphere centered at the satellite's known location.\n• The intersection of spheres from three satellites can pinpoint a position in 3D space, although a fourth is typically used to solve for time errors and improve accuracy.\n• Option a correctly describes this as measuring the lengths of the sides of a \"triangle\" (in 2D conceptualization) or a set of spheres (in 3D), with the target location as a common point.\nHence, option A is correct answer.", "mono_stem": false}, {"id": 24, "chapter": 2, "chapter_title": "General Science & Environment", "difficulty": "Moderate", "question": "Which one among the following is the correct nature of the substance filling up the pleural cavity, the space between the lungs and the chest?", "options": {"a": "Liquid", "b": "Dry air", "c": "Humid air", "d": "Fatty muscle"}, "answer": "a", "explanation": "The pleural cavity (or pleural space) is a potential space between the two layers of the pleura (membranes surrounding the lungs). This space is filled with a small amount of pleural fluid, which is a type of serous fluid, making its nature liquid. This fluid acts as a lubricant, allowing the visceral and parietal pleura to glide smoothly over each other during breathing, reducing friction. It also provides surface tension, which helps keep the lungs in close apposition to the chest wall, allowing them to expand with the chest cavity during inhalation.\nHence, option A is correct answer.", "mono_stem": false}, {"id": 25, "chapter": 2, "chapter_title": "General Science & Environment", "difficulty": "Moderate", "question": "Which one among the following statements with regard to fatty acids is correct?", "options": {"a": "Most fatty acids have carboxyl group at one end and methyl group at the other end.", "b": "Saturated fatty acids carry even number of double bonds between carbon atoms.", "c": "Saturated fatty acids carry odd number of double bonds between carbon atoms.", "d": "Monounsaturated fatty acids carry as many hydrogen atoms as they can."}, "answer": "a", "explanation": "• Statement a. Most fatty acids have a carboxyl group at one end and a methyl group at the\nother end: This statement is correct. Fatty acids are composed of a long hydrocarbon chain with a carboxyl group (-COOH) at one end and a methyl group (-CH3) at the other end. This is a fundamental aspect of their structure. Why other options are incorrect\n• Statement b. Saturated fatty acids carry even number of double bonds between carbon atoms: This statement is incorrect. Saturated fatty acids do not have any double bonds between carbon atoms; they have only single bonds and are \"saturated\" with hydrogen atoms.\n• Statement c. Saturated fatty acids carry odd number of double bonds between carbon atoms: This statement is also incorrect for the same reason as option b. Saturated fatty acids contain no double bonds.\n• Statement d. Monounsaturated fatty acids carry as many hydrogen atoms as they can: This statement is incorrect. Monounsaturated fatty acids have one double bond, meaning they have fewer hydrogen atoms than their corresponding saturated counterparts. It is the saturated fatty acids that carry the maximum possible number of hydrogen atoms.\nHence, option A is correct answer.", "mono_stem": false}, {"id": 26, "chapter": 2, "chapter_title": "General Science & Environment", "difficulty": "Moderate", "question": "Which one among the following are the primary reactants of photochemical smog?", "options": {"a": "Sulphur Hexafluoride and Soot", "b": "Carbon Monoxide and Ozone", "c": "Nitric Oxide and Unburnt Hydrocarbons", "d": "Peroxy Radicals and Sub-oxides"}, "answer": "c", "explanation": "• Nitric oxide (NO) (which is part of the nitrogen oxides, or NOx, group) and unburnt hydrocarbons (also known as volatile organic compounds, or VOCs) are considered the primary reactants of photochemical smog.\n• These primary pollutants are released into the atmosphere mainly from sources like vehicle exhaust and industrial processes.\n• In the presence of sunlight, these compounds undergo complex chemical reactions to form secondary pollutants such as ozone (O3) and peroxyacetyl nitrates (PANs), which are the main constituents of the visible brownish haze known as photochemical smog.\nHence, option C is correct answer.", "mono_stem": false}, {"id": 27, "chapter": 2, "chapter_title": "General Science & Environment", "difficulty": "Moderate", "question": "Which one among the following is known as Carbolic acid?", "options": {"a": "Phenol", "b": "Alcohol", "c": "Ether", "d": "Acetone"}, "answer": "a", "explanation": "Phenol, an aromatic organic compound with the molecular formula C6H5OH, is commonly known as carbolic acid. It was historically used as a powerful antiseptic and disinfectant by Joseph Lister and is widely used today in the synthesis of plastics, nylon, and other materials.\nHence, option A is correct answer.", "mono_stem": false}, {"id": 28, "chapter": 2, "chapter_title": "General Science & Environment", "difficulty": "Moderate", "question": "Which one among the following is the primary commercial use of Amines?", "options": {"a": "Development of explosives", "b": "Synthesis of medicines and fibres", "c": "Development of batteries", "d": "Stem cell therapy"}, "answer": "b", "explanation": "Amines are a versatile and important class of organic compounds with widespread applications. Their primary commercial use is as intermediates or building blocks in the synthesis of a variety\nof products across different industries.\n• Synthesis of medicines: Amines are crucial in the pharmaceutical industry and are used to synthesize numerous drugs, including painkillers (like morphine and Demerol), anesthetics (like Novocain), decongestants (like Ephedrine), and antihistamines (like Benadryl). Many natural neurotransmitters like serotonin and dopamine are also natural amines.\n• Synthesis of fibres: Amines are also used in the production of synthetic polymers and fibers, such as nylon and polyurethanes, which are widely used in the textile industry.\nHence, option B is correct answer.", "mono_stem": false}, {"id": 29, "chapter": 3, "chapter_title": "Computer Awareness & AI", "difficulty": "Moderate", "question": "Which one among the following with regard to ChatGPT is correct?", "options": {"a": "It is based on large language model (LLM)", "b": "It is a predictive Artificial Intelligence", "c": "It is a high-level scientific computer language", "d": "It is a chatting software"}, "answer": "a", "explanation": "• ChatGPT is based on a Large Language Model (LLM), which is a type of artificial intelligence trained on vast amounts of text data to understand and generate human-like language.\n• LLMs use deep learning techniques, particularly transformer architecture, to predict the next word in a sequence based on context.\n• ChatGPT is not merely a chatting software; it is an AI-powered conversational system capable of answering questions, summarizing text, and generating content.\n• While it uses predictive mechanisms, its defining characteristic is being built on an LLM. It is also not a programming language but an application of artificial intelligence designed for natural language processing tasks.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 30, "chapter": 3, "chapter_title": "Computer Awareness & AI", "difficulty": "Moderate", "question": "For training and deploying complex models in Artificial Intelligence, which one among the following is preferred?", "options": {"a": "Central Processing Units", "b": "Graphics Processing Units", "c": "Read Only Memory", "d": "Solid State Drives"}, "answer": "b", "explanation": "• Graphics Processing Units (GPUs) are preferred for training and deploying complex Artificial Intelligence models because they can perform parallel processing efficiently.\n• AI and machine learning models involve large-scale mathematical computations, especially matrix operations, which GPUs handle much faster than CPUs.\n• GPUs consist of thousands of smaller cores designed to execute multiple tasks simultaneously, making them ideal for deep learning and neural network training. CPUs, although versatile, are slower for such intensive parallel computations.\n• Memory devices like ROM and storage devices like SSDs do not perform computational tasks.\nTherefore, GPUs significantly reduce training time and improve performance in artificial intelligence applications.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 31, "chapter": 3, "chapter_title": "Computer Awareness & AI", "difficulty": "Difficult", "question": "Which one among the following correctly stands for SSL encryption with regard to banking websites?", "options": {"a": "Secure Socket Layer encryption", "b": "Superior Safety Level encryption", "c": "Server-to-Server Linked encryption", "d": "Safety Server Level encryption."}, "answer": "a", "explanation": "• SSL stands for Secure Socket Layer, which is a security protocol used to encrypt data transmitted between a user’s web browser and a server.\n• In banking websites, SSL ensures that sensitive information such as login credentials, account details, and transaction data are securely transmitted and protected from interception. SSL encryption converts readable data into an encoded format that can only be decoded by the intended recipient.\n• This prevents cybercriminals from accessing confidential information during online transactions. SSL is indicated by “https” and a padlock symbol in the browser’s address bar, assuring users that the website is secure and trustworthy.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 32, "chapter": 3, "chapter_title": "Computer Awareness & AI", "difficulty": "Moderate", "question": "Which of the following statements with regard to the solid-state drive (SSD) is/are correct?\n1. Spinning speed of SSD is zero.\n2. SSD consumes more energy compared to hard disk drive (HDD).\n3. SSD could be used as virtual memory when RAM is insufficient.\n4. SSD can replace the processor.", "options": {"a": "1 only", "b": "1 and 3", "c": "3 and 4", "d": "2 and 4"}, "answer": "b", "explanation": "• Solid State Drives (SSDs) do not have any moving parts, unlike hard disk drives (HDDs), so their spinning speed is zero, making statement 1 correct.\n• SSDs store data using flash memory, which allows faster access times and improved durability. Statement 3 is also correct because SSDs can be used as virtual memory when RAM is insufficient, helping the system manage large workloads.\n• Statement 2 is incorrect as SSDs generally consume less power than HDDs.\n• Statement 4 is incorrect because storage devices cannot replace a processor. Thus, statements 1 and 3 are correct.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 33, "chapter": 3, "chapter_title": "Computer Awareness & AI", "difficulty": "Easy", "question": "Which one among the following could be a permanent memory of a computer?", "options": {"a": "Hard Disk", "b": "CPU", "c": "RAM", "d": "Motherboard"}, "answer": "a", "explanation": "• A hard disk is considered a permanent memory because it stores data and programs even when the computer is turned off.\n• Unlike RAM, which is volatile and loses data when power is removed, a hard disk retains information permanently until it is deleted. Operating systems, software applications, and user files are stored on hard disks.\n• The CPU processes data but does not store it, and the motherboard only connects components.\n• Permanent storage devices like hard disks and SSDs are essential for long-term data retention. Therefore, among the given options, the hard disk is the correct example of permanent memory.\nHence, option A is the correct answer", "mono_stem": false}, {"id": 34, "chapter": 2, "chapter_title": "General Science & Environment", "difficulty": "Moderate", "question": "Which one among the following is the primary environmental concern associated with permafrost thawing in the Arctic?", "options": {"a": "Displacement of the indigenous communities", "b": "Release of Methane and Carbon dioxide", "c": "Spread of invasive species", "d": "Increase of UV radiation"}, "answer": "b", "explanation": "The primary environmental concern associated with permafrost thawing is the release of significant amounts of trapped organic matter that decomposes and emits large quantities\nof methane (CH₄) and carbon dioxide (CO₂) into the atmosphere. These are potent greenhouse gases that accelerate global warming, creating a positive feedback loop where more warming leads to more thawing, further exacerbating climate change.\nHence, option B is correct answer.", "mono_stem": false}, {"id": 35, "chapter": 2, "chapter_title": "General Science & Environment", "difficulty": "Moderate", "question": "Which one among the following determines the Hardness Index of fresh water?", "options": {"a": "Total concentration of the Ca²⁺ and Mg²⁺ ions in the fresh water", "b": "Difference of the pH value of the fresh water with respect to sulphuric acid", "c": "The pH value of fresh water measured at room temperature and at one atmospheric pressure", "d": "The molar ratio of D₂O to H₂O in fresh water"}, "answer": "a", "explanation": "Water hardness is the traditional measure of the capacity of water to precipitate soap. It is caused primarily by the presence of multivalent cations, most notably calcium (Ca2+) and magnesium (Mg2+) ions. The concentration of these ions determines the hardness index of fresh water. The higher the concentration of these ions, the harder the water.\nHence, option A is correct answer.", "mono_stem": false}, {"id": 36, "chapter": 4, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Easy", "question": "Which one of the following is not a currently existing Scheme under the Employees’ Provident Funds and Miscellaneous Provisions Act, 1952?", "options": {"a": "Employees’ Provident Fund Scheme, 1952", "b": "Employees’ Deposit-Linked Insurance Scheme, 1976", "c": "Employees’ Pension Scheme, 1995", "d": "Employees’ Family Pension Scheme, 1971"}, "answer": "d", "explanation": "• The Employees’ Provident Funds and Miscellaneous Provisions Act, 1952 provides for schemes under Sections 5, 6A, and 6C.\n• Employees’ Provident Fund Scheme, 1952 (EPF) Mentioned under Section 5 of the Act. This scheme is currently in force and provides mandatory retirement savings.\n• Employees’ Deposit-Linked Insurance Scheme, 1976 (EDLI) Mentioned under Section 6C. This scheme is still operational and provides life insurance benefits to EPF members.\n• Employees’ Pension Scheme, 1995 (EPS) Mentioned under Section 6A. This is the existing pension scheme and replaced the earlier Family Pension Scheme.\n• Employees’ Family Pension Scheme, 1971 (FPS) Earlier operated under Section 6A. This scheme was discontinued and replaced by EPS 1995.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 37, "chapter": 4, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "The Employees’ Provident Funds and Miscellaneous Provisions Act, 1952, does not apply to which one of the following establishments registered under the Cooperative Societies Act, 1912?", "options": {"a": "Establishments employing fewer than 50 persons and operating without the aid of power.", "b": "Establishments employing fewer than 70 persons and operating with the aid of power.", "c": "Establishments employing more than 50 persons or operating without the aid of power.", "d": "Establishments employing fewer than 20 persons or operating without the aid of power"}, "answer": "a", "explanation": "Under Section 16(1)(a) of the Employees’ Provident Funds and Miscellaneous Provisions Act, 1952, certain establishments are exempt from the applicability of the Act. For co-operative societies registered under the Co-operative Societies Act, 1912, the EPF Act does NOT apply if:\n• They employ fewer than 50 persons, AND\n• They operate without the aid of power This exemption is specifically provided to small co-operative societies with limited manpower and no machinery-driven operations.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 38, "chapter": 4, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Difficult", "question": "Mr. X earns wages of ₹ 20,000 per month. What will be the contributions to the ESI Scheme under the Employees’ State Insurance Act, 1948?", "options": {"a": "Employer’s contribution ₹ 350; Employees’ contribution ₹ 950", "b": "Employer’s contribution ₹ 650; Employees’ contribution ₹ 150", "c": "Employer’s contribution ₹ 950; Employees’ contribution ₹ 350", "d": "Employer’s contribution ₹ 150; Employees’ contribution ₹ 650"}, "answer": "b", "explanation": "Under the Employees’ State Insurance Act, 1948, the current ESI contribution rates are:\n• Employer’s contribution: 3.25% of wages\n• Employee’s contribution: 0.75% of wages\nGiven:\nMonthly wages of Mr. X = ₹ 20,000\n1. Employer’s Contribution 20,000 × 3.25% = 20,000 × 0.0325 = ₹650\n2. Employee’s Contribution 20,000 × 0.75% = 20,000 × 0.0075 = ₹150 Therefore:\n• Employer contributes ₹ 650\n• Employee contributes ₹ 150\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 39, "chapter": 4, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "Which one of the following is not a benefit provided to an employee under the Employees’ State Insurance Act, 1948?", "options": {"a": "Sickness benefit", "b": "Maternity benefit", "c": "Disablement benefit", "d": "Health benefit"}, "answer": "d", "explanation": "Benefits Provided Under the ESI Act, 1948\n• Medical Benefit Includes full medical care to insured persons and their dependants through ESI hospitals and dispensaries.\n• Sickness Benefit (Section 49) Cash compensation during periods of certified sickness.\n• Extended Sickness Benefit (Section 50) For long-term illnesses such as TB, cancer, diabetes complications, etc.\n• Enhanced Sickness Benefit For employees undergoing sterilization operations (vasectomy/tubectomy).\n• Maternity Benefit (Section 50) For confinement, miscarriage, adoption, and related medical conditions.\n• Disablement Benefit\no Temporary Disablement Benefit (Section 51) For temporary loss of earning capacity due to employment injury.\no Permanent Disablement Benefit (Section 51A) For permanent loss of earning capacity (partial or total).\n• Dependants’ Benefit (Section 52) Paid to dependants if the insured person dies due to employment injury.\n• Funeral Expenses (Section 46(1)(f)) A fixed amount paid towards funeral costs of the deceased insured person. The Act does not mention “Health Benefit” as a specific category — it uses the term Medical Benefit.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 40, "chapter": 4, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "Consider the following statements in reference to the Payment of Wages Act, 1936:\n1. Wages may be paid in current coins.\n2. Wage period can be fixed for weekly payment.\n3. Wages are to be paid before the expiry of the seventh day after the last day of the wage period in establishments employing more than 1000 persons.\nWhich of the statements given above is/are correct?", "options": {"a": "1 and 2 only", "b": "1 only", "c": "2 only", "d": "1, 2 and 3"}, "answer": "a", "explanation": "• Statement 1: Wages may be paid in current coins. Correct. Under Section 6 of the Payment of Wages Act, wages may be paid in current coins, currency notes, or through cheque/bank transfer with consent.\n• Statement 2: Wage period can be fixed for weekly payment. Correct. Section 4 allows the wage period to be daily, weekly, fortnightly, or monthly, as long as it does not exceed one month.\n• Statement 3: Wages are to be paid before the expiry of the seventh day after the wage period in establishments employing more than 1000 persons. Incorrect. Section 5(1) states that in establishments with less than 1000 employees, wages must be paid before the 7th day; and in establishments with 1000 or more employees, before the 10th day.\nHence, option A is the correct answer", "mono_stem": false}, {"id": 41, "chapter": 4, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "Which of the following deductions from wages can be made under the Payment of Wages Act, 1936?\n1. Deductions for amenities and services supplied by the employer\n2. Deductions for recovery of advances\n3. Deductions for payments to co-operative societies\nSelect the answer using the codes given below:", "options": {"a": "1 only", "b": "2 and 3 only", "c": "1 and 3 only", "d": "1, 2 and 3"}, "answer": "d", "explanation": "All three deductions mentioned in the question are permissible deductions under the Payment\nof Wages Act, 1936, specifically listed in Section 7(2).\n• Statement 1: Deductions for amenities and services supplied by the employer Correct. Section 7(2)(c) allows deductions for approved amenities and services provided by the employer, such as canteen, housing, or other facilities.\n• Statement 2: Deductions for recovery of advances Correct. Section 7(2)(f) permits deductions for the recovery of advances or loans given to the employee.\n• Statement 3: Deductions for payments to co-operative societies Correct. Section 7(2)(k) explicitly allows deductions for payments made to co-operative societies or insurance schemes on behalf of the employee.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 42, "chapter": 4, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "Loss of one eye without complication, the other being normal, is considered what kind of injury under Schedule I of the Employees’ Compensation Act, 1923?", "options": {"a": "Permanent total disablement", "b": "Permanent partial disablement", "c": "Temporary partial disablement", "d": "Will be decided based on medical examination"}, "answer": "b", "explanation": "• Under the Employees’ Compensation Act, 1923, Schedule I (Part II) lists specific injuries and classifies them as either permanent total disablement or permanent partial disablement, along with the percentage of loss of earning capacity.\n• The loss of one eye, while the other eye remains normal, is explicitly classified in Schedule I, Part II as a case of:\no Permanent Partial Disablement This is because the worker still retains the ability to work, but with a reduced earning capacity due to the loss of one eye.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 43, "chapter": 4, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "A person ‘X’, aged 48 years, was working in a mine where he met a fatal accident while working underground. He was receiving monthly wage of ₹ 12,000 when this unfortunate incident occurred. What is the amount of compensation payable to him under the Employees’ Compensation Act, 1923? (Relevant factor being 159.80)", "options": {"a": "₹ 6,40,680", "b": "₹ 8,30,700", "c": "₹ 9,58,800", "d": "₹ 10,43,760"}, "answer": "c", "explanation": "Since the accident is fatal, the compensation under the Employees’ Compensation Act, 1923 is calculated using the formula prescribed in Section 4(1)(a):\nCompensation for death = 50% of monthly wages × Relevant factor\nGiven:\n• Monthly wage = ₹ 12,000\n• 50% of wage = 12,000 × 0.5 = ₹ 6,000\n• Relevant factor for age 48 years = 159.80 Now compute compensation:\nCompensation = 6000× 159. 80 = 9, 58, 800\nTherefore, the payable compensation = ₹ 9,58,800\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 44, "chapter": 4, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Difficult", "question": "In which one of the following judgments did the Supreme Court lay down the ‘Triple test’ in respect of the definition of ‘industry’ under the Industrial Disputes Act, 1947?", "options": {"a": "State of Bombay v. the Hospital Mazdoor Sabha, AIR 1960 SC 610", "b": "Bangalore Water Supply and Sewerage Board v. R. Rajappa, AIR 1978 SC 548", "c": "State of U.P. v. Jai Bir Singh, (2005)5 SCC 1", "d": "M/s Bharti Airtel Limited v. A.S. Raghavendra [Civil Appeal No. 5187 of 2023]"}, "answer": "b", "explanation": "The ‘Triple Test’ for determining whether an establishment qualifies as an “industry” under the Industrial Disputes Act, 1947 was laid down by the Supreme Court in the landmark judgment:\nBangalore Water Supply and Sewerage Board v. R. Rajappa (1978) The Triple Test includes:\n1. Systematic activity\n2. Organised by cooperation between employer and employee\n3. For the production and distribution of goods and services to satisfy human wants If all three conditions are fulfilled, the establishment is considered an industry, regardless of profit motive.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 45, "chapter": 4, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Difficult", "question": "Which one of the following industries is not a public utility service under the First Schedule of the Industrial Disputes Act, 1947?", "options": {"a": "Chemical Fertilizer Industry", "b": "Pyrites Mining", "c": "Manufacturing of Alumina and Aluminium", "d": "Tea Plantation"}, "answer": "d", "explanation": "The First Schedule of the Industrial Disputes Act, 1947 lists industries that are classified as Public Utility Services. These industries require special protection because the interruption of their services can significantly affect the public. Industries included in the First Schedule are:\n• Transport services such as railways, airways, ports\n• Postal, telegraph, telephone services\n• Fire brigade services\n• Defence-related production units\n• Banking\n• Cement industry\n• Coal, copper, mica and pyrites mining\n• Chemical fertilizer industry\n• Industries related to aluminium and alumina manufacturing Now check the options:\na. Chemical Fertilizer Industry → Included in First Schedule b. Pyrites Mining → Included in First Schedule c. Manufacturing of Alumina and Aluminium → Included in First Schedule d. Tea Plantation → NOT included Tea plantations are not classified as a public utility service under the First Schedule.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 46, "chapter": 4, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Easy", "question": "The mandate of giving a notice of six weeks as provided under the Industrial Disputes Act, 1947 is/are applicable to which of the following categories of people?\n1. Workmen employed in public utility service, before going for a strike\n2. Employers carrying out public utility service, before declaring lock-out\n3. Workmen employed in any service, before going for a strike\nSelect the answer using the codes given below:", "options": {"a": "3 only", "b": "2 only", "c": "1 and 2", "d": "1 only"}, "answer": "c", "explanation": "The requirement of giving six weeks’ notice is provided under Section 22 of the Industrial Disputes Act, 1947, which deals specifically with Public Utility Services. Under Section 22:\n1. Workmen employed in a Public Utility Service\n• Must give six weeks’ notice before going on strike.\n• So, Statement 1 is correct.\n2. Employers carrying out a Public Utility Service\n• Must give six weeks’ notice before declaring a lock-out.\n• So, Statement 2 is correct.\n3. Workmen employed in any service (general industries)\n• They do not need to give six weeks' notice.\n• Section 22 applies only to Public Utility Services, not all services.\n• So, Statement 3 is incorrect.\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 47, "chapter": 4, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "In which of the following situations will gratuity be payable to Mr. ‘X’ under the Payment of Gratuity Act, 1972?\n1. Mr. ‘X’ resigns from the industry after rendering continuous service for six years.\n2. Mr. ‘X’ dies due to an accident in the industry after rendering continuous service for two years.\n3. Mr. ‘X’ retires from the industry after rendering continuous service for five years.\nSelect the answer using the codes given below:", "options": {"a": "3 only", "b": "1, 2 and 3", "c": "1 and 3 only", "d": "1 and 2 only"}, "answer": "b", "explanation": "Under the Payment of Gratuity Act, 1972, gratuity becomes payable to an employee under the following conditions:\n• On superannuation\n• On retirement or resignation\n• On death or disablement (in these two cases, no minimum service period is required) Now evaluate each statement:\nStatement 1: Mr. ‘X’ resigns after 6 years of continuous service Correct. Minimum 5 years of service is required for resignation or retirement cases. Mr. X has completed 6 years, so gratuity is payable.\nStatement 2: Mr. ‘X’ dies due to an accident after 2 years of service Correct. In case of death, the Act does not require 5 years of service. Gratuity is payable regardless of service length.\nStatement 3: Mr. ‘X’ retires after 5 years of continuous service Correct. Minimum service of 5 years is required for retirement. He fulfils this requirement. So, gratuity is payable in all three cases.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 48, "chapter": 4, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Difficult", "question": "Which one of the following is not a right provided to a registered Trade Union under Chapter III of the Trade Unions Act, 1926?", "options": {"a": "Constitution of a separate fund for political purposes", "b": "Giving membership to a person aged 17 years", "c": "Committing a tortious act in contemplation of a trade dispute, by an agent of the Trade Union, without the knowledge of the executive of Trade Union", "d": "Making changes in the employment contract through an act done in contemplation of a trade dispute"}, "answer": "d", "explanation": "• The constitution of a separate fund for political purposes is a right granted to registered Trade Unions under Section 16 of the Trade Unions Act, 1926. This allows unions to create a separate political fund for supporting candidates in elections or for political education of members.\n• Giving membership to a 17-year-old is permitted under Section 21, which allows any person aged 15 years or above to become a member of a registered Trade Union and enjoy full membership rights.\n• Immunity for tortious acts committed in contemplation or furtherance of a trade dispute is provided under Section 18. This immunity applies even if the act is committed by an agent without the knowledge of the union’s executive.\n• However, making changes in the employment contract through an act done in contemplation\nof a trade dispute is not provided as a right under Chapter III (Sections 15–28). Trade Unions have no legal authority to unilaterally alter employment contracts. Such changes require collective bargaining, mutual consent, or statutory procedures.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 49, "chapter": 4, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Difficult", "question": "In which one of the following circumstances, can Ms. ‘X’, who is a government servant not claim maternity benefit of twenty-six weeks as prescribed under the Maternity Benefit Act, 1961?", "options": {"a": "She has one surviving child and is a commissioning mother", "b": "She has one surviving child and acts as a surrogate", "c": "She has no surviving child and is a commissioning mother", "d": "She has no surviving child and faces a miscarriage"}, "answer": "b", "explanation": "• Under Section 5(3) of the Maternity Benefit Act, 1961, a woman is entitled to 26 weeks of maternity benefit only if she has less than two surviving children. If she has two or more surviving children, the entitlement reduces to 12 weeks.\n• Under Section 5(4), a commissioning mother (a woman who uses surrogacy to have a child) and an adoptive mother of a child below 3 months are entitled to 12 weeks of maternity benefit from the date the child is handed over to her.\no The Act does not grant 26 weeks of maternity benefit to a surrogate mother (the woman who physically bears the child for others). The benefit of 12 weeks applies only to commissioning/adoptive mothers. Therefore, a surrogate mother cannot claim 26 weeks’ maternity leave for a child she is carrying for someone else.\n• For miscarriage, Section 9 provides 6 weeks of leave with wages, but this does not affect her eligibility for maternity benefit in general.\n• Thus, among the given options, the only situation where Ms. X cannot claim 26 weeks of maternity benefit is when she acts as a surrogate, because the Act does not grant her 26 weeks’ entitlement.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 50, "chapter": 4, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Easy", "question": "How many nursing breaks does the Maternity Benefit Act, 1961 prescribe for a woman who returns to work after her delivery?", "options": {"a": "Two breaks in addition to the interval for rest allowed to her", "b": "Two breaks within the interval for rest allowed to her", "c": "Three breaks in addition to the interval for rest allowed to her", "d": "One break within the interval for rest allowed to her"}, "answer": "a", "explanation": "• The provision for nursing breaks is given under Section 11(1) of the Maternity Benefit Act,\n1961.\n• According to this section:\no A woman who returns to work after delivery is entitled to two breaks (nursing breaks) to nurse her child in addition to the regular rest interval provided to all employees.\no These two breaks continue until the child attains 15 months of age. Therefore, the legally correct option is: (a) Two breaks in addition to the interval for rest allowed to her.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 51, "chapter": 5, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "The length of candle B is 3 times the length of candle A. The speed of burning of Candle B is 4 times the speed of burning of Candle A. A party begins with the lighting of these two candles. The party ends when the heights of these candles become equal. If the numerical value of length (in metre) of the burnt away portion of Candle A and the speed (in metre per hour) of its burning are same, how long, in hours, did the party continue?", "options": {"a": "1/2", "b": "1", "c": "1 1/4", "d": "1 1/2"}, "answer": "b", "explanation": "Length of candle A = a metres Length of candle B = 3a metres Burning speed of candle, A = v m/hr Burning speed of candle B = 4v m/hr Party ends when heights become equal. Length of burnt portion of A (in m) = speed of burning of A (in m/hr) Linear decrease in length:\nRemaining length = Initial length – (burning speed × time) Condition of equality of heights at time t:\nRemaining height of A = Remaining height of B. Burnt portion of A in time t= v x t\nGiven: v x t = v Write remaining heights after t hours Candle A:\nHeightA= a - vt Candle B:\nHeightB = 3a - 4vt At end of party, both heights are same a – vt = 3a - 4vt\n-vt + 4vt = 3a-a 3vt = 2a a = 3/2vt Use the condition on Candle A’s burnt portion Burnt portion of A in time t = vt. Given that numerical value of burnt length = speed:\nvt= v ⇒t= 1 hour Check consistency (optional):\nFrom a= 3/2 vt and t= 1:\na= 3/2 v All quantities are positive, so condition is satisfied. Thus, the party lasted 1 hour.\nHence option B is the correct answer.", "mono_stem": false}, {"id": 52, "chapter": 5, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "Five prime numbers are arranged in ascending order. The ratio of the product of the first three of them to that of the last three of them is 35: 323. What is the difference between the smallest and the largest numbers?", "options": {"a": "8", "b": "10", "c": "12", "d": "14"}, "answer": "d", "explanation": "Five prime numbers are in ascending order:\np₁ < p₂< p₃ < p₄ < p₅ p₁p₂p₃/p₃p₄p₅ = 35/323 Need: p₅ −p₁(difference between largest and smallest prime). If ab/cd = m/n and there is a common factor, we can cancel it. Prime factorization is unique – each composite number can be written only one way as a product\nof primes. For primes in ascending order, smaller primes must correspond to the smaller product in the ratio. From the given ratio:\np₁p₂p₃/p₃p₄p₅ = 35/323 Cancel the common factor p₃from numerator and denominator:\np₁p₂/p₄p₅ = 35/323 Prime factorize the numbers:\n35 = 5 × 7 323 = 17 × 19(since 17 × 19 = 323) Since all are primes and the factorization is unique:\np₁, p₂must be 5,7(in ascending order). p₄, p₅must be 17,19(in ascending order). Now the five primes in ascending order are:\np₁ = 5, p₂ = 7, p₃ = any prime number between 7 and 17 (11 or 13), p₄ = 17, p₅ = 19 The middle prime p₃does not affect the ratio, so both possibilities are valid. Required difference = p₅– p₁= 19 – 5 = 14\nHence option D is the correct answer.", "mono_stem": false}, {"id": 53, "chapter": 5, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "In a movie hall, there are three categories of seats: Diamond, Gold and Silver. On a week day, the prices per ticket in these categories are ₹ 500, ₹ 300 and ₹ 200, respectively. But on weekends, the prices are raised to ₹ 800, ₹ 500 and ₹ 300, respectively. There are exactly 10 Diamond seats and the number of silver seats is double the number of gold seats. If the hall goes house full in all the shows, which of the following is the excess earning made per show on a weekend?", "options": {"a": "₹ 20,000", "b": "₹ 23,000", "c": "₹ 26,000", "d": "₹ 30,000"}, "answer": "b", "explanation": "Categories: Diamond, Gold, Silver Weekday prices:\nDiamond = ₹ 500 Gold = ₹ 300 Silver = ₹ 200 Weekend prices:\nDiamond = ₹ 800 Gold = ₹ 500 Silver = ₹ 300 Number of seats:\nDiamond seats = 10 Silver seats = 2 × (Gold seats) Hall is house full in every show. Increase in price per ticket for each category Increase = Weekend price − Weekday price Extra earning = (Increase per ticket) × (Number of seats) for each category, then add all. Use variable for unknown number of gold seats and form an algebraic expression. Let the number of gold seats = x. Then, number of silver seats = 2x (given). Price increase per ticket:\nDiamond: 800 −500 = ₹300 Gold: 500 −300 = ₹200 Silver: 300 −200 = ₹100 Extra earning from each category (per show):\nDiamond:10 seats × ₹300 = ₹3000 Gold:x seats × ₹200 = ₹200x Silver:2x seats × ₹100 = ₹200x Total extra earning per show: Extra earning = 3000 + 200x+ 200x= 3000 + 400x This must match one of the given options:\n₹ 20,000, ₹ 23,000, ₹ 26,000, ₹ 30,000. Test each option:\nFor ₹ 20,000:\n3000 + 400x= 20000 ⇒400x= 17000 x = 42.5 (not integer) For ₹ 23,000:\n3000 + 400x= 23000 ⇒400x= 20000 x = 50 (valid) For ₹ 26,000:\n3000 + 400x= 26000 ⇒400x= 23000 x = 57.5 (not integer) For ₹ 30,000:\n3000 + 400x= 30000 ⇒400x= 27000 x = 67.5 (not integer)\nOnly ₹ 23,000 gives an integer value for number of Gold seats (x = 50, then Silver seats = 100), which is realistic.\nHence, excess earning per show on weekend = ₹ 23,000.\nHence option B is the correct answer.", "mono_stem": false}, {"id": 54, "chapter": 5, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "How many digits are there in 6²⁵ ? (It is given that log₁₀ 2 = 0.3010 and log₁₀ 3 = 0.4771)", "options": {"a": "20", "b": "21", "c": "22", "d": "23"}, "answer": "a", "explanation": "Information Given in Question:\nNumber: 6²⁵ log₁₀ 2 = 0.3010 log₁₀ 3 = 0.4771 Any positive integer Nhas Number of digits = ⌊log₁₀ N⌋+ 1 6 = 2 x 3 log₁₀ 6 = log₁₀ 2 + log₁₀3 log₁₀ (a^b) = b log₁₀ a Find log₁₀ 6 log₁₀ 6 = log₁₀ 2 + log₁₀ 3 = 0.3010 + 0.4771 = 0.7781 Find log₁₀(6²⁵) log₁₀(6²⁵) = 25 ⋅log₁₀ 6 = 25 × 0.7781 = 19.4525 Number of digits in 6²⁵ = ⌊19.4525⌋+ 1 = 19 + 1 = 20 So, 6²⁵contains 20 digits.\nHence option A is the correct answer.", "mono_stem": false}, {"id": 55, "chapter": 5, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "In a business, A, B and C had invested in the ratio of 2: 3: 5, but they all earned the same amount of profit at the end. If the profit is proportional to the amount as well as the duration of the investment, what will be the ratio of duration of their investments?", "options": {"a": "5: 3: 2", "b": "2: 3: 5", "c": "10: 15: 6", "d": "15: 10: 6"}, "answer": "d", "explanation": "Investment ratio of A: B: C = 2: 3: 5 All three get equal profit. Profit ∝ (Amount invested) × (Time of investment). Need: Ratio of durations of their investments. If profit is proportional to Capital × Time and profits are equal, then CapitalA × TimeA = CapitalB × TimeB = CapitalC × TimeC So, Time ∝ 1/Capital, i.e., time ratios are inverse of capital ratios. Let capitals be:\nCA: CB: CC= 2:3:5 Then TA: TB: TC= 1/2 : 1/3 : 1/5 Take LCM of denominators 2, 3, 5 = 30 and convert:\n1/2 = 15/30 , 1/3 = 10/30 , 1/5 = 6/30 So, TA: TB: TC = 15: 10: 6 Thus, required ratio of duration of investments = 15:10:6\nHence option D is the correct answer.", "mono_stem": false}, {"id": 56, "chapter": 5, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "If five persons take five hours to paint five walls of equal area, how many hours will 7 persons take to paint 7 walls of equal area, provided both the sets of walls are identical?", "options": {"a": "8", "b": "7", "c": "6", "d": "5"}, "answer": "d", "explanation": "5 persons take 5 hours to paint 5 walls (all equal). Need: Time taken by 7 persons to paint 7 identical walls. Total work is measured in person-hours. Work to paint 1 wall is constant. Work = Number of persons × Time. Work for 5 walls Person-hours = 5 persons x 5 hours = 25 person-hours Person - hours per wall Per wall = 25/5 = 5 person-hours Work for 7 walls = 7 x 5 = 35 person - hours Time with 7 persons= 35/7 = 5 hours\nHence option D is the correct answer.", "mono_stem": false}, {"id": 57, "chapter": 5, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "If 2nd February, 2025 was Sunday, which day was it on 1st February, 2024?", "options": {"a": "Saturday", "b": "Monday", "c": "Thursday", "d": "Friday"}, "answer": "c", "explanation": "From 1^st February 2024 to 1^st February 2025, there will be 366 days (as 2024 is a leap year). From 1^st February 2024 to 2^nd February 2025, there will be 367 days. Now, the number of odd days = 367 ÷ 7 = 3\nTherefore, the day on 1^st February 2024 will be Thursday, i.e. the 3^rd day before Sunday.\nHence option C is the correct answer.", "mono_stem": false}, {"id": 58, "chapter": 5, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "A train starts from station A at 9 AM and reaches station B at 2 PM. Another train starts from station B at 11 AM and reaches station A at 3 PM. On their way, they meet at a point P. The distances from station A to P and from station B to P bear the ratio:", "options": {"a": "1: 2", "b": "2: 1", "c": "2: 3", "d": "3: 2"}, "answer": "b", "explanation": "Train 1: from A at 9 AM, reaches B at 2 PM → total time = 5 h. Train 2: from B at 11 AM, reaches A at 3 PM → total time = 4 h. They meet at point P between A and B. Need ratio AP: BP. Speed = Distance/Time. Let total distance A–B = D. When they meet, distances covered from A and from B add up to D. Use relative motion and time difference to find meeting time. Let they meet at t hours after 9 AM. Speed of Train 1: v₁ = D/5 Speed of Train 2: v₂ = D/4 Time of Train 2 till meeting = t−2(since it starts at 11 AM). At meeting:\nv₁t+ v₂(t−2) = D Substitute speeds:\nD/5 t+ D/4 (t−2) = D t/5 + t−2/4 = 1 4t/20 + 5(t−2)/20 = 1 ⇒ (4t+5t−10)/20 = 1 ⇒9t−10 = 20 ⇒9t= 30 ⇒t= 10/3 h Distance from A to P:\nAP= v₁t= D/5 ⋅ 10/3 = 2D/3 Distance from B to P:\nBP= D−AP= D− 2D/3 = D/3 AP: BP= 2D/3 : D/3 = 2: 1 Thus, the required ratio is 2:1\nHence option B is the correct answer.", "mono_stem": false}, {"id": 59, "chapter": 5, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "If x percent of a is same as y percent of b, then what percent of a is z percent of b?", "options": {"a": "zx/y", "b": "xy/z", "c": "yz/x", "d": "x/yz"}, "answer": "a", "explanation": "x% of a = y% of b Need: “z% of b” is what percent of a? p% of M= p/100 × M To express a quantity as “k% of a”, we set k/100 × a=(given quantity) and solve for k. From equality of percentages:\nx/100 a= y/100 b ⇒xa= yb ⇒a= yb/x Let z% of b be k% of a:\nk/100 a= z/100 b ka= zb k= zb/a Substitute a= yb/x into k= zb/a:\nk= zb/ybx = zb⋅ x/yb = zx/y So, z% of b is zx/y % of a. Correct option: (A) zx/y.\nHence option A is the correct answer.", "mono_stem": false}, {"id": 60, "chapter": 5, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "Consider the following Assertion and Reason:\nAssertion: 15% discount on the marked price of an item is more than the discount of 10% on the marked price of the same item and a subsequent (successive) discount of 5%. Reason: The subsequent (successive) discount is on the discounted amount. Which one of the following is correct with regard to the above Assertion and Reason?", "options": {"a": "Both the assertion and the reason are individually true and the reason is a correct explanation of the assertion.", "b": "Both the assertion and the reason are individually true, but the reason is not a correct explanation of the assertion.", "c": "Assertion is true, but Reason is false.", "d": "Assertion is false, but Reason is true."}, "answer": "a", "explanation": "Assertion: 15% discount on M.P. is more than 10% + 5% successive discount. Reason: The subsequent discount (5%) is on the already discounted price. Successive discount formula:\nEffective discount % = a+ b− ab/100 where a%and b%are successive discounts. For 10% and 5% successive discount:\nEffective discount = 10 + 5 − (10×5)/100 = 15 −0.5 = 14.5% Single discount = 15% Successive 10% and 5% discount = 14.5% 15% > 14.5%, so Assertion is true. The Reason correctly states that the second discount (5%) is applied on the already reduced price (after 10% off), which is exactly why total discount is less than 15%. So, Reason is also true and explains the Assertion.\nHence option A is the correct answer.", "mono_stem": false}, {"id": 61, "chapter": 5, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "Three distinct positive integers a, b and c are such that b - a = c - b and a + b + c = 12. What is the maximum number of such possible sets (a, b, c) ?", "options": {"a": "1", "b": "2", "c": "3", "d": "4"}, "answer": "c", "explanation": "Three distinct positive integers a, b, c b−a= c−b⇒ they are in AP (arithmetic progression). a+ b+ c= 12 Need: Maximum number of possible ordered sets (a, b, c). If a, b, care in AP, then bis the mean of aand c:\nb= (a+c)/2 a+ b+ c= 3b Distinct integers in AP common difference d= b−a= c−b is a positive integer. Check all possible integer values of dthat keep a, b, cpositive and distinct. From AP properties and sum:\na+ b+ c= 3b= 12 b= 12/3 = 4 Then, with common difference d:\na= b−d= 4 −d, c= b+ d= 4 + d We have:\na= 4 −d, b= 4, c= 4 + d Conditions:\na, b, c positive distinct ⇒ d≠0 d is a positive integer Positivity of a:\na= 4 −d> 0 ⇒d< 4 ⇒d≤3 d≥1. So possible integer values: d= 1,2,3. List all sets:\nFor d= 1:\n(a, b, c) = (4-1,4,4+1) = (3,4,5) (sum 3 + 4 + 5 = 12) For d= 2:\n(a, b, c) = (2,4,6) (sum 2 + 4 + 6 = 12) For d= 3:\n(a, b, c) = (1,4,7) (sum 1+4+7 = 12) All three sets use distinct positive integers and satisfy both conditions. So, total number of possible sets (a, b, c)= 3.\nHence option C is the correct answer.", "mono_stem": false}, {"id": 62, "chapter": 5, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "Find the missing term in the following alphanumeric series:\nC - 24, H - 19, M - 14, ?, W - 4", "options": {"a": "S - 7", "b": "R - 9", "c": "S - 18", "d": "R - 17"}, "answer": "b", "explanation": "Looking at only numbers, we can find the missing term. 24, 19, 14, ?, 4 Logic: Subtracting 5 from each number. 24 – 5 = 19 19 – 5 = 14 14 – 5 = 9 9 – 5 = 4\nTherefore, the missing term will have 9 attached to it.\nHence option B is the correct answer.", "mono_stem": false}, {"id": 63, "chapter": 5, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "How many three-digit numbers are there that have the middle digit as the sum of the first digit and the third digit?", "options": {"a": "40", "b": "45", "c": "50", "d": "55"}, "answer": "b", "explanation": "We are looking for 3-digit numbers:\nLet the number be abc‾ , where:\na= hundreds digit (first digit) b= tens digit (middle digit) c= units digit (third digit) b= a+ c Digit ranges:\na∈{1,2, … ,9}(cannot be 0 for a 3-digit number) b, c∈{0,1, … ,9} We must count how many such numbers exist. For each choice of aand c, the middle digit is fixed as b= a+ c. For a valid decimal digit, we must have:\n0 ≤b≤9 ⇒0 ≤a+ c≤9 So, our counting problem becomes:\nCount all pairs (a, c)with 1 ≤a≤9,0 ≤c≤9, a+ c≤9 Each such pair gives exactly one valid 3-digit number. For a fixed a:\nCondition on c: a+ c≤9⇒ c≤9 −a Also c≥0 So, for given a, c∈{0,1,2, … ,9 −a} Number of possible cvalues:\ncounta = (9 −a−0 + 1) = 10 −a Total number of 3-digit numbers:\n9 ∑a=1(10 −a) Compute countafor each a:\nFor a= 1: c≤8⇒ c= 0,1, … ,8→ 9values For a= 2: c≤7→ 8 values For a= 3: c≤6→ 7 values For a= 4: c≤5→ 6 values For a= 5: c≤4→ 5 values For a= 6: c≤3→ 4 values For a= 7: c≤2→ 3 values For a= 8: c≤1→ 2 values For a= 9: c≤0→ 1 value Now add them:9 + 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1 = (9×10)/2 = 45 So, there are 45 three-digit numbers where the middle digit equals the sum of first and third digits\nHence option B is the correct answer.", "mono_stem": false}, {"id": 64, "chapter": 5, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "The scores of 16 students in a test are as follows: 19, 4, 17, 7, 15, 2, 18, 11, 15, 17, 19, 4, 3, 2, 6, 9. What is the difference between their arithmetic mean and the median?", "options": {"a": "1.0", "b": "0.8", "c": "0.5", "d": "0.2"}, "answer": "c", "explanation": "Arrange the data in ascending order Scores (16 students):\n19, 4, 17, 7, 15, 2, 18, 11, 15, 17, 19, 4, 3, 2, 6, 9 Sorted:\n2, 2, 3, 4, 4, 6, 7, 9, 11, 15, 15, 17, 17, 18, 19, 19 Find the median There are 16 values (even number). Median = average of 8th and 9th terms. 8th term = 9 9th term = 11 Median = (9+11)/2 = 20/2 = 10 Find the arithmetic mean Mean= (Sum of all scores)/16 Sum = 2 + 2 + 3 + 4 + 4 + 6 + 7 + 9 + 11 + 15 + 15 + 17 + 17 + 18 + 19 + 19 = 168 So, Mean = 168/16 = 10.5 Difference between mean and median Difference = 10.5 −10 = 0.5\nHence option C is the correct answer.", "mono_stem": false}, {"id": 65, "chapter": 5, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "Two unbiased dice, each marked 1 to 6 on their faces, are rolled simultaneously. What is the probability that the sum of the outcomes on the top faces of both dice is 7 or 10?", "options": {"a": "0.15", "b": "0.20", "c": "0.25", "d": "0.30"}, "answer": "c", "explanation": "Two unbiased dice (faces 1 to 6) are rolled simultaneously. Need: Probability that sum = 7 or 10. Total number of outcomes when 2 dice are rolled = 6 × 6 = 36. Probability = (Number of favourable outcomes)/(Total outcomes) List outcomes whose sums are 7 or 10. P(sum = 7 or 10) = (n(sum = 7)+ n(sum = 10))/36\nOutcomes with sum = 7:\n(1,6), (2,5), (3,4), (4,3), (5,2), (6,1) = 6 outcomes\nOutcomes with sum = 10:\n(4,6), (5,5), (6,4) = 3 outcomes Total favourable outcomes = 6 + 3 = 9 Probability:\nP= 9/36 = 1/4 = 0.25\nHence option C is the correct answer.", "mono_stem": false}, {"id": 66, "chapter": 6, "chapter_title": "Current Affairs & Schemes", "difficulty": "Moderate", "question": "Shri Jatin Goswami, a Padma Bhushan awardee in the year 2025, is an exponent of which one of the following dance forms?", "options": {"a": "Bharatanatyam", "b": "Sattriya", "c": "Kathakali", "d": "Kathak"}, "answer": "b", "explanation": "• Shri Jatin Goswami, who was conferred the Padma Bhushan in 2025, is a renowned exponent of Sattriya, the classical dance form originating from Assam.\n• He is widely credited with preserving, codifying, and popularising Sattriya beyond its monastic roots, and for establishing it firmly on the national and international classical dance platform.\nHence option B is the correct answer.", "mono_stem": false}, {"id": 67, "chapter": 6, "chapter_title": "Current Affairs & Schemes", "difficulty": "Moderate", "question": "Two Indian Serviceman were posthumously conferred with the Dag Hammarskjöld medal in the year 2025 by which one of the following international organisations?", "options": {"a": "United Nations Organization (UNO)", "b": "Organization for Security and Co-operation in Europe (OSCE)", "c": "Nordic Defence Cooperation (NORDEFCO)", "d": "Stockholm International Peace Research Institute (SIPRI)"}, "answer": "a", "explanation": "• The Dag Hammarskjöld Medal is awarded by the United Nations to military, police, and civilian personnel who lose their lives while serving in UN peacekeeping operations. In 2025, two Indian servicemen were posthumously conferred this medal by the United Nations, recognising India’s longstanding contribution to UN peacekeeping missions.\nHence option A is the correct answer.", "mono_stem": false}, {"id": 68, "chapter": 6, "chapter_title": "Current Affairs & Schemes", "difficulty": "Moderate", "question": "Consider the following statements:\n1. Space Exploration Technologies Corp. is commonly known as SpaceX.\n2. ‘Falcon’ is a space vehicle developed by SpaceX whereas ‘Dragon’ is a space vehicle developed by ‘NASA’.\nWhich of the statements given above is/are correct?", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "a", "explanation": "• Statement 1 is correct – Space Exploration Technologies Corp. is the formal name of the private aerospace company that is commonly known as SpaceX.\n• Statement 2 is incorrect – while Falcon (Falcon 9/Falcon Heavy) is indeed a launch vehicle developed by SpaceX, Dragon is also a SpaceX spacecraft, not a NASA-developed space vehicle. NASA is a major customer/partner (e.g., Commercial Resupply Services, Commercial Crew), but the Dragon capsule is designed, built, and operated by SpaceX.\nHence option A is the correct answer.", "mono_stem": false}, {"id": 69, "chapter": 6, "chapter_title": "Current Affairs & Schemes", "difficulty": "Moderate", "question": "Which of the following statements relating to 2026 FIFA Men’s Football World Cup is/are correct?\n1. USA, Mexico and Canada will jointly host the event.\n2. 48 teams shall participate in the event.\nSelect the answer using the codes given below:", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "c", "explanation": "• Statement 1 is correct – the 2026 FIFA Men’s Football World Cup will be jointly hosted by the United States, Mexico, and Canada, marking the first time the tournament is hosted by three countries.\n• Statement 2 is correct – the 2026 edition will feature 48 teams, an expansion from the earlier 32-team format, aimed at increasing global participation and representation.\nHence option C is the correct answer.", "mono_stem": false}, {"id": 70, "chapter": 6, "chapter_title": "Current Affairs & Schemes", "difficulty": "Moderate", "question": "Prime Minister Paetongtarn Shinawatra was removed by Thailand’s Constitutional Court in the year 2025 over a leaked phone call with a senior statesperson of which neighbouring country?", "options": {"a": "Myanmar", "b": "Cambodia", "c": "Laos", "d": "Vietnam"}, "answer": "b", "explanation": "• Prime Minister Paetongtarn Shinawatra was removed by Thailand’s Constitutional Court in 2025 following controversy over a leaked phone call with a senior Cambodian statesperson. The incident triggered constitutional scrutiny on grounds of propriety and conduct, culminating in judicial intervention.\nHence option B is the correct answer.", "mono_stem": false}, {"id": 71, "chapter": 6, "chapter_title": "Current Affairs & Schemes", "difficulty": "Moderate", "question": "Which of the following statements relating to the ‘Scheme for Promotion of Registration of Employers and Employees (SPREE) 2025’ is/ are correct?\n1. SPREE is approved by the Employees’ State Insurance Corporation (ESIC).\n2. SPREE provides a one-time opportunity for unregistered employers and employees - including contractual and temporary workers.\nSelect the answer using the codes given below:", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "c", "explanation": "• Statement 1 is correct – the Scheme for Promotion of Registration of Employers and Employees (SPREE) 2025 has been approved by the Employees’ State Insurance Corporation (ESIC) as part of its drive to expand social security coverage under the ESI framework.\n• Statement 2 is correct – SPREE offers a one-time opportunity for unregistered employers and employees, including contractual, temporary, and casual workers, to enrol under the ESI Act without facing penalties for past non-compliance, thereby promoting formalisation\nof the workforce.\nHence option C is the correct answer.", "mono_stem": false}, {"id": 72, "chapter": 6, "chapter_title": "Current Affairs & Schemes", "difficulty": "Moderate", "question": "‘Zero Defect, Zero Effect’ is an initiative of which one among the following Ministries of the Government of India?", "options": {"a": "Ministry of Heavy Industries", "b": "Ministry of Education", "c": "Ministry of Skill Development and Entrepreneurship", "d": "Ministry of Micro, Small and Medium Enterprises"}, "answer": "d", "explanation": "• The ‘Zero Defect, Zero Effect (ZED)’ initiative is a flagship quality and sustainability programme of the Ministry of MSME, aimed at encouraging MSMEs to produce high-quality goods with minimal environmental impact.\n• The initiative focuses on improving manufacturing quality standards (“Zero Defect”) while ensuring environmentally responsible production (“Zero Effect”), thereby enhancing the global competitiveness of Indian MSMEs.\nHence option D is the correct answer.", "mono_stem": false}, {"id": 73, "chapter": 6, "chapter_title": "Current Affairs & Schemes", "difficulty": "Moderate", "question": "Which of the following statements relating to the recent steps taken by the “Employees’ Provident Fund Organization (EPFO)” is/are correct?\n1. EPFO has enhanced member services by increasing the auto-settlement limit for advance claims from the existing ₹ 1 lakh to ₹ 3 lakh.\n2. EPFO first introduced auto-settlement of advance claims during the COVID-19 pandemic.\nSelect the answer using the codes given below:", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "b", "explanation": "• Statement 1 is incorrect – while the EPFO has enhanced member services by increasing the auto-settlement limit for advance claims, the limit has been raised to ₹1 lakh (from ₹50,000), not to ₹3 lakh. Hence, the statement overstates the enhancement.\n• Statement 2 is correct – auto-settlement of advance claims was first introduced by EPFO during the COVID-19 pandemic to provide swift financial relief to members, and the facility has since been expanded and streamlined as part of ongoing service reforms.\nHence option B is the correct answer.", "mono_stem": false}, {"id": 74, "chapter": 6, "chapter_title": "Current Affairs & Schemes", "difficulty": "Moderate", "question": "Which of the following statements relating to the recent steps taken by the Government of India under the ‘Employment Linked Incentive (ELI) Scheme’ is/are correct?\n1. ELI Scheme has an outlay of about ₹ 1 lakh crore.\n2. Establishments registered with the EPFO are required to hire at least two additional employees (with fewer than 50 employees) or five additional employees (with 50 or more employees), on a sustained basis for at least six months, to avail benefits under the ELI Scheme.\nSelect the answer using the codes given below:", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "c", "explanation": "• Statement 1 is correct – the Employment Linked Incentive (ELI) Scheme has been approved with a total outlay of around ₹1 lakh crore, reflecting the Government’s strategic push to incentivise formal employment generation, particularly in the manufacturing and labour-intensive sectors.\n• Statement 2 is correct – under the scheme’s eligibility conditions, EPFO-registered establishments must demonstrate net new employment by hiring at least two additional employees if the establishment has fewer than 50 employees, or at least five additional employees if it has 50 or more employees, and such employment must be sustained for a minimum period of six months to qualify for incentives.\nHence option C is the correct answer.", "mono_stem": false}, {"id": 75, "chapter": 6, "chapter_title": "Current Affairs & Schemes", "difficulty": "Moderate", "question": "The Union Cabinet had approved a new Framework on Currency Swap Arrangement with which regional bloc for the period 2024 - 2027?", "options": {"a": "South Asian Association for Regional Cooperation (SAARC)", "b": "African Union (AU)", "c": "Association of Southeast Asian Nations (ASEAN)", "d": "European Union (EU)"}, "answer": "a", "explanation": "• The Union Cabinet approved a new Framework on Currency Swap Arrangement for the period 2024–2027 with SAARC member countries.\n• The framework enables the Reserve Bank of India to provide short-term foreign exchange liquidity support to SAARC nations in times of balance-of-payments stress, thereby strengthening regional financial stability, monetary cooperation, and economic integration in South Asia.\nHence option A is the correct answer.", "mono_stem": false}, {"id": 76, "chapter": 7, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Easy", "question": "The principle of inventory valuation – “cost or net realisable value, whichever is lower” is based on:", "options": {"a": "Accrual Concept", "b": "Matching Concept", "c": "Money Measurement Concept", "d": "Convention of Conservatism"}, "answer": "d", "explanation": "• The Convention of Conservatism (doctrine of prudence) requires accountants to anticipate possible losses but not future gains.\n• Applied to inventory valuation, if market value declines below historical cost, inventory is written down to the lower value. This prevents overstatement of asset values on the balance sheet and ensures financial statements present a conservative, realistic view of financial position.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 77, "chapter": 7, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "Which one of the following is not a fundamental accounting assumption in the preparation of financial statements?", "options": {"a": "Matching concept", "b": "Going concern", "c": "Accrual", "d": "Consistency"}, "answer": "a", "explanation": "• As Per AS 1 (Disclosure of Accounting Policies) by ICAI, the three fundamental assumptions are Going Concern, Consistency, and Accrual. The Matching Concept is an accounting principle/concept, not a fundamental assumption.\n• Fundamental assumptions form the foundation upon which accounting standards are built, while concepts are derived doctrines applied after assumptions are established.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 78, "chapter": 7, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "Which one of the following is a revenue expenditure?", "options": {"a": "Overhaul expenses of a second-hand machinery purchased", "b": "Legal fees to acquire a property", "c": "Amount spent for replacement of worn-out portion of a machine", "d": "Expenses in connection with obtaining a licence for running the cinema hall"}, "answer": "c", "explanation": "• Revenue expenditure refers to costs incurred for maintaining day-to-day business\noperations without creating long-term assets. These expenses are recurring and charged fully to the income statement in the period they occur.\n• Among the options, replacing worn-out parts of a machine is a revenue expenditure because it maintains the asset’s functionality without enhancing its value or extending its life significantly.\n• In contrast, overhaul expenses for second-hand machinery, legal fees for acquiring property, and costs for obtaining a cinema license are capital expenditures, as they contribute to acquiring or improving long-term assets.\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 79, "chapter": 7, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Easy", "question": "When purchase of an asset is treated as an expense, in the accounting context, it is called:", "options": {"a": "Error of principle", "b": "Error of omission", "c": "Error of commission", "d": "Compensating error"}, "answer": "a", "explanation": "• An Error of Principle occurs when a transaction enters the wrong type/category of account, violating basic accounting principles. Recording asset purchases as expenses misclassifies the transaction. Although debits equal credits (trial balance balances), the fundamental principle that assets and expenses are different categories is violated.\n• Unlike Error of Omission (completely unrecorded transactions), Error of Commission (wrong account within same category), or Compensating Error (offsetting mistakes), errors of principle involve wrong account classifications.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 80, "chapter": 7, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "In accounting context, which one of the following statements is correct?", "options": {"a": "Reserve created is a charge against profits", "b": "Capital reserves are normally created out of distributable profits", "c": "General reserve can be used only for some specific purposes", "d": "Provision is a charge against profit"}, "answer": "d", "explanation": "• Provisions are created to meet known liabilities or expected losses, so they are charged to the Profit and Loss Account before net profit is calculated. They are mandatory when the\nobligation exists and reduce the profit, for example provision for bad debts or depreciation.\n• Reserves are created after profit is determined as an appropriation of profit. They do not represent liabilities and are generally discretionary. Reserves appear under the Equity section of the Balance Sheet. In short, provisions reduce profit, while reserves are created\nout of profit.\nHence, option D is the correct answer", "mono_stem": false}, {"id": 81, "chapter": 7, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Easy", "question": "Which one of the following statements is correct?", "options": {"a": "Agreement of trial balance is a conclusive proof of accuracy", "b": "Suspense account opened in a trial balance is a permanent account", "c": "At the end of the accounting year, all nominal accounts are balanced", "d": "A ledger is known as the principal book of accounts"}, "answer": "d", "explanation": "• The ledger is the principal/primary book of accounts in double-entry bookkeeping. A trial balance agreement proves only arithmetical accuracy (debits = credits), not complete accounting accuracy errors of omission, principle, and compensating errors don't affect trial balance agreement.\n• A suspense account is temporary, used only to balance trial balance and closed at yearend. Nominal accounts are closed/transferred to Trading and P&L Accounts, not merely \"balanced.\"\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 82, "chapter": 7, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Easy", "question": "Which one of the following statements is not correct?", "options": {"a": "Capital account has a debit balance", "b": "Discount column of cash book records cash discount", "c": "Under traditional approach, rent outstanding is a personal account", "d": "Cash sales are not recorded in the sales day book"}, "answer": "a", "explanation": "• The statement \"Capital account has a debit balance\" is incorrect because, under the doubleentry bookkeeping system, the Capital account represents the owner's equity or claim against the business assets. According to the modern rules of accounting, increases in equity are credited, while decreases are debited.\n• Since a business typically operates with an investment from the owner, the Capital account naturally carries a credit balance.\n• In contrast, the other options are accounting facts: the cash book's discount column specifically tracks cash discounts, outstanding rent is classified as a representative personal account because it signifies an obligation to a person, and the sales day book is reserved strictly for credit transactions, leaving cash sales to be recorded in the cash book.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 83, "chapter": 7, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "Which one of the following is correct?", "options": {"a": "Operating profit = Net profit − non-operating expenses − non-operating incomes", "b": "Operating profit = Net profit + non-operating expenses + non-operating incomes", "c": "Operating profit = Net profit + non-operating expenses − non-operating incomes", "d": "Operating profit = Net profit − non-operating expenses + non-operating incomes"}, "answer": "c", "explanation": "• The formula reverses the effects of non-operating items. Non-operating expenses reduced net profit (add them back), and non-operating incomes increased net profit (subtract them back).\n• Example: If Operating Profit = Rs 100,000, Non-Operating Expenses = Rs 10,000, Non-\nOperating Incomes = Rs 5,000, then Net Profit = Rs 100,000 − Rs 10,000 + Rs 5,000 = Rs 95,000.\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 84, "chapter": 7, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "Which one of the following costs is generally not included in computing the cost of inventory?", "options": {"a": "Administration overheads", "b": "All cost of purchase", "c": "Normal wastage of materials", "d": "Storage cost assuming special storage is required as part of production process"}, "answer": "a", "explanation": "• Per AS 2 (Valuation of Inventories) and Ind AS 2, only costs that directly contribute to bringing inventory to its present location and condition are capitalized.\n• Administration overheads that do not contribute to this process are excluded. Costs of purchase, normal wastage, and required special storage are included; general warehousing and admin expenses are period costs expensed immediately.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 85, "chapter": 7, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "Which one of the following will be the adjustment journal entry if rent received in advance is Rs 2,000?", "options": {"a": "Debit Profit and Loss Account and Credit Rent Account", "b": "Debit Rent Received Account and Credit Rent Received in Advance Account", "c": "Debit Rent Received in Advance Account and Credit Rent Received Account", "d": "Debit Rent Account and Credit Profit and Loss Account"}, "answer": "b", "explanation": "• When rent is received in advance, it represents income received but not yet earned. The adjustment entry recognizes this liability and reduces current period income.\n• The entry reduces Rent Received Account and creates/increases the Rent Received in Advance liability account, shown as a deduction in P&L Account and as a liability in the Balance Sheet.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 86, "chapter": 7, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "In case of a contract of insurance, the principle which states that it is the duty of the insured to take reasonable steps to minimise the loss or damage is called:", "options": {"a": "Principle of Subrogation", "b": "Principle of Utmost Good Faith", "c": "Principle of Cooperation", "d": "Principle of Mitigation"}, "answer": "d", "explanation": "• The Principle of Mitigation requires the insured to take reasonable steps to minimize or reduce loss or damage after an insured event occurs. Failure to mitigate may result in claim denial or reduction.\n• This differs from Principle of Subrogation (insurer's right to pursue third parties), Principle\nof Utmost Good Faith (full disclosure), which are other foundational insurance principles.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 87, "chapter": 7, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "Which one of the following is not a contract of indemnity?", "options": {"a": "Contract of Fire Insurance", "b": "Contract of Life Insurance", "c": "Contract of Marine Insurance", "d": "Contract of Motor Insurance"}, "answer": "b", "explanation": "• A contract of indemnity compensates the insured for actual financial loss incurred. Fire insurance, Marine insurance, and Motor insurance are contracts of indemnity compensation is limited to actual loss amount and subrogation applies.\n• Life Insurance is not a contract of indemnity because death cannot be compensated by money; insurers pay a fixed sum assured regardless of actual loss to beneficiaries, and no subrogation applies.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 88, "chapter": 7, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "Which one of the following statements about audit documentation is not correct?", "options": {"a": "Audit documentation includes audit programmes", "b": "Audit file and audit documentation are the same", "c": "Audit documentation includes summaries of significant matters", "d": "Audit documentation may be recorded on paper or electronic or any other media"}, "answer": "b", "explanation": "• Per SA 230 (Audit Documentation) by ICAI: Audit Documentation is the record of procedures performed, evidence obtained, and conclusions reached.\n• Audit File is the physical or electronic storage medium/container holding audit documentation for a specific engagement. They are related but distinct documentation is content; audit file is the container.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 89, "chapter": 7, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "In the context of auditing, the primary objective of vouching is:", "options": {"a": "To detect errors in financial statements", "b": "To evaluate internal controls", "c": "To verify the authenticity of transactions", "d": "To assess management performance"}, "answer": "c", "explanation": "• Vouching is the process of checking documentary evidence to confirm that transactions recorded in the books are genuine, properly authorised, and correctly recorded. The main purpose of vouching is to verify the authenticity of transactions, that is, to ensure they actually took place and are in accordance with accounting principles.\n• Detecting errors or fraud may happen during vouching, but that is not the primary objective. It is only a secondary outcome of the main goal, which is to establish the truth and validity\nof recorded transactions.\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 90, "chapter": 7, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "Which one of the following is not an objective of verification in auditing?", "options": {"a": "Checking the historical accuracy of accounts", "b": "Verification of the existence of assets", "c": "Verification of valuation of assets", "d": "Verification of authority of acquisition of assets"}, "answer": "d", "explanation": "• The primary verification objectives are: checking historical accuracy, confirming existence, and verifying valuation of assets. Verification of authority of acquisition falls under compliance testing and internal control evaluation, not verification objectives.\n• Verification focuses on accuracy, existence, and valuation; compliance testing assesses adherence to policies and proper authorization.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 91, "chapter": 8, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "Consider the following statements regarding Social Protection in India:\n1. The World Social Protection Report (WSPR) 2024 - 26 released by the International Labour Organization estimates that India’s social protection coverage has doubled from 2021 to\n2024.\n2. The Ministry of Labour and Employment estimates that nearly 65% of the population are now covered by at least one form of social protection, whether in cash or in kind, through Central Government schemes.\nWhich of the statements given above is/are correct?", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "c", "explanation": "• Statement 1 is correct – the World Social Protection Report (WSPR) 2024–26 released by the International Labour Organization (ILO) notes a sharp expansion in India’s social protection coverage, estimating that coverage has roughly doubled between 2021 and 2024, largely due to the scale-up and consolidation of central welfare schemes.\n• Statement 2 is correct – the Ministry of Labour and Employment has indicated that over 94 crore citizens (~65%) of India’s population is now covered by at least one social protection benefit, either in cash or in kind, through various Central Government schemes, reflecting improved outreach and database integration.\nHence option C is the correct answer.", "mono_stem": false}, {"id": 92, "chapter": 8, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "The classification of Micro, Small and Medium enterprises is based on which of the following factors?\n1. Annual turnover\n2. Number of workers\n3. Investment in plant and machinery or equipment\nSelect the answer using the codes given below:", "options": {"a": "1, 2 and 3", "b": "1 and 2 only", "c": "2 only", "d": "1 and 3 only"}, "answer": "d", "explanation": "• 1 is correct – under the revised MSME classification (effective from 2020), enterprises are classified using annual turnover thresholds in addition to investment criteria, replacing the earlier single-parameter system.\n• 2 is incorrect – the MSME framework in India does not use employment size as a classification parameter; worker count is deliberately excluded to avoid disincentivising job creation.\n• 3 is correct – investment limits in plant and machinery (manufacturing) or equipment (services) remain a core criterion for MSME classification.\nHence option D is the correct answer.", "mono_stem": false}, {"id": 93, "chapter": 8, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "Fiscal Health Index 2025 published by the NITI Aayog provides a comprehensive assessment of fiscal health of 18 major States based on which of the following key subindices?\n1. Quality of expenditure\n2. Debt index\n3. Debt sustainability\n4. Fiscal prudence\n5. Revenue mobilization\nSelect the answer using the codes given below:", "options": {"a": "1, 3 and 5 only", "b": "2 and 4 only", "c": "2, 4 and 5 only", "d": "1, 2, 3, 4 and 5"}, "answer": "d", "explanation": "• Statement 1 is correct – the Fiscal Health Index (FHI) 2025 evaluates how effectively States allocate spending towards capital expenditure and development-oriented outlays, as\nopposed to revenue and committed expenditure.\n• Statement 2 is correct – the index explicitly assesses the level and composition of State debt, capturing overall indebtedness as a core dimension of fiscal health.\n• Statement 3 is correct – FHI includes indicators that measure a State’s ability to service and sustain its debt over time, such as interest payments relative to revenue receipts.\n• Statement 4 is correct – adherence to fiscal discipline, including fiscal deficit management and compliance with FRBM norms, forms a dedicated sub-index.\n• Statement 5 is correct – the index assesses the capacity of States to generate own tax and non-tax revenues, reflecting fiscal autonomy and resilience.\nHence option D is the correct answer.", "mono_stem": false}, {"id": 94, "chapter": 8, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "The contribution of the services sector in Gross Value Added at current prices in the Indian economy in 2024 - 25 is estimated to be:", "options": {"a": "25%", "b": "35%", "c": "45%", "d": "55%"}, "answer": "d", "explanation": "• The services sector remains the dominant driver of the Indian economy and is estimated to contribute around 55% to Gross Value Added (GVA) at current prices in 2024–25.\n• This reflects the sustained expansion of high-value services such as IT–ITeS, financial services, real estate, trade, transport, communication, and public services, which together account for more than half of India’s economic output.\nHence option D is the correct answer.", "mono_stem": false}, {"id": 95, "chapter": 8, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "Consider the following statements regarding Pradhan Mantri MUDRA Yojana:\n1. The average ticket size of loan disbursed has more than doubled between FY 2016 and FY\n2025.\n2. Since its launch in 2015, Maharashtra has recorded the highest disbursal among States.\nWhich of the statements given above is/are correct?", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "a", "explanation": "• Statement 1 is correct – under the Pradhan Mantri MUDRA Yojana, the average ticket size\nof loans has more than doubled between FY 2016 and FY 2025, reflecting higher credit absorption, scaling up of enterprises, and greater confidence of lenders in the MUDRA ecosystem.\n• Statement 2 is incorrect – Maharashtra has not recorded the highest cumulative MUDRA disbursal since 2015; States such as Tamil Nadu (and at times Uttar Pradesh) have consistently topped MUDRA loan disbursals, while Maharashtra remains among the leading but not the highest.\nHence option A is the correct answer.", "mono_stem": false}, {"id": 96, "chapter": 8, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "Consider the following statements:\n1. NISHTHA is an integrated teacher training programme that has been extended to cover teachers at all stages of school education.\n2. PM POSHAN covers only those school children who are studying in classes I-VI in Government and Government-aided schools.\nWhich of the statements given above is/are correct?", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "a", "explanation": "• Statement 1 is correct – NISHTHA (National Initiative for School Heads’ and Teachers’ Holistic Advancement) is an integrated teacher training programme that has been expanded beyond elementary education to cover teachers and school heads at all stages of school education, in line with NEP 2020.\n• Statement 2 is incorrect – PM POSHAN (Mid-Day Meal) Scheme covers children studying in classes I–VIII in Government and Government-aided schools (and in certain cases, local body schools), not merely classes I–VI.\nHence option A is the correct answer.", "mono_stem": false}, {"id": 97, "chapter": 8, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "Consider the following statements:\n1. India’s bio-economy contributes about 4.25% to the GDP in India.\n2. BioE3 promotes regenerative biomanufacturing and supports a circular bio-economy aligned with India’s net-zero goals.\nWhich of the statements given above is/are correct?", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "c", "explanation": "• Statement 1 is correct – India’s bio-economy contributes about 4.25% to the national GDP, as highlighted in official assessments and policy documents on the bio-economy’s expanding role in economic growth.\n• Statement 2 is correct – the BioE3 Policy (Biotechnology for Economy, Environment and Employment) explicitly promotes regenerative biomanufacturing and a circular bio-economy, with clear alignment to India’s net-zero and sustainability objectives.\nHence option C is the correct answer.", "mono_stem": false}, {"id": 98, "chapter": 8, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "Which of the following Development Financial Institutions were set up in India between 1950s and 1960s?\n1. Industrial Finance Corporation of India (IFCI)\n2. Industrial Credit and Investment Corporation of India (ICICI)\n3. Industrial Development Bank of India (IDBI)\n4. National Bank for Financing Infrastructure and Development (NaBFID)\nSelect the answer using the codes given below:", "options": {"a": "1, 2 and 3 only", "b": "1 and 4 only", "c": "2 and 3 only", "d": "1, 2, 3 and 4"}, "answer": "c", "explanation": "The Development Financial Institutions set up in India between the 1950s and 1960s are the Industrial Credit and Investment Corporation of India (ICICI) and the Industrial Development Bank of India (IDBI).\n• Industrial Credit and Investment Corporation of India (ICICI) was established in 1955.\n• Industrial Development Bank of India (IDBI) was established in 1964.\n• Industrial Finance Corporation of India (IFCI) was established in 1948, which is before the 1950s-1960s period.\n• National Bank for Financing Infrastructure and Development (NaBFID) was established much later, in 2021, which is outside the specified timeframe.\nHence, option C is correct answer.", "mono_stem": false}, {"id": 99, "chapter": 8, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "Core inflation includes which of the following?\n1. Food prices\n2. Energy prices\nSelect the answer using the codes given below:", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "d", "explanation": "Core inflation is a measure of inflation that tracks the underlying, long-term price trends in the economy by excluding items that are subject to volatile and temporary price shocks.\n• Food prices are excluded because they can fluctuate wildly due to seasonal factors, weather conditions, and supply chain disruptions.\n• Energy prices (including fuel and light) are also excluded due to their high volatility, often influenced by global oil prices and geopolitical events. By excluding these volatile components, core inflation provides a more stable and accurate reflection of demand-driven inflation and helps policymakers, such as central banks, make more informed monetary policy decisions focused on persistent trends.\nHence, option D is correct answer.", "mono_stem": false}, {"id": 100, "chapter": 9, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "The rebellions that broke out at regular intervals against the British authorities in the hill region of Visakhapatnam, popularly known as the Gudem area, were due to which of the following reason(s)?\n1. The feudal affinities of the muttadars with the Bhupathi family of Golconda zamindari\n2. Placing the ex-zamindari family on the seat of Golconda\n3. British authorities' refusal to grant annual maintenance for the Bhupathi family\nSelect the answer using the codes given below:", "options": {"a": "1 and 2", "b": "2 and 3", "c": "1 and 3", "d": "3 only"}, "answer": "c", "explanation": "• 1. The feudal affinities of the muttadars with the Bhupathi family of Golconda zamindari: The local chieftains (muttadars) had traditional allegiances to the Bhupathi family. British interference and attempts to undermine the authority of these local leaders, or changes in the zamindari structure, disrupted these traditional power dynamics, leading to resentment and rebellion.\n• 2. Placing the ex-zamindari family on the seat of Golconda: This action would likely have appeased the family and the muttadars. The issue was the British authorities' refusal to support the family or maintain the existing power structure, not placing them on the seat.\n• 3. British authorities' refusal to grant annual maintenance for the Bhupathi family: Economic grievances were a significant factor. The British refusal to provide the promised maintenance to the ex-zamindari family led to financial distress for the elite and their dependents, which in turn fueled resistance against British authority.\nHence, option C is correct answer.", "mono_stem": false}, {"id": 101, "chapter": 9, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "Consider the following:\n1. Deccan Revolt\n2. Santhal Rebellion\n3. Kherwar Movement\n4. Rampa Rebellion\nWhich of the following is the correct chronological order of the above (starting with the earliest)?", "options": {"a": "1-2-3-4", "b": "4-3-2-1", "c": "2-3-1-4", "d": "1-3-2-4"}, "answer": "c", "explanation": "1. Santhal Rebellion (1855–1856)\n2. Kherwar Movement (initiated in 1868 and continued through the 1870s)\n3. Deccan Revolt (1875)\n4. Rampa Rebellion (1922–1924)\nHence, option C is correct answer.", "mono_stem": false}, {"id": 102, "chapter": 9, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "Which of the following statements about Home Rule Movement is/are correct?\n1. The advocates of the Home Rule Movement believed in constitutional methods and were opposed to violence and revolutionary action.\n2. In 1917, the two Home Rule Leagues of Lokmanya Tilak and Annie Besant worked in cooperation with each other.\n3. Annie Besant confined her activities to the Bombay Presidency and the Central Provinces and the rest of India was left to Lokmanya Tilak.\nSelect the answer using the codes given below:", "options": {"a": "1 and 2", "b": "2 and 3", "c": "1 only", "d": "3 only"}, "answer": "a", "explanation": "• Statement 1 is correct: The advocates of the Home Rule Movement, including both Tilak and Besant, believed in achieving self-government (dominion status within the British Empire) through constitutional, non-violent methods, similar to the Irish Home Rule movement. They explicitly distanced themselves from revolutionary violence.\n• Statement 2 is correct: In 1917, the two Home Rule Leagues (Tilak's and Besant's) worked in close cooperation with each other for the common cause of self-government. They maintained separate organizations to avoid personal friction among their supporters but coordinated their efforts across India.\n• Statement 3 is incorrect: Annie Besant's League covered the rest of India (including Bombay city), while Lokmanya Tilak's activities were confined to specific areas like the Bombay Presidency (excluding Bombay city), Central Provinces, Berar, and Karnataka. The statement reverses their areas of operation.\nHence, option A is correct answer.", "mono_stem": false}, {"id": 103, "chapter": 9, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "Which of the following statements regarding the Freedom Struggle from 1920 to 1935 is/are correct?\n1. In Bihar and Bengal, the Non-Cooperation Movement owed its effectiveness to the participation of peasants.\n2. In Bihar they were organised against the planters under the banner of Kisan Sabha.\n3. In Midnapore in Bengal, Mahishya peasants rallied against the taxes of the Union Board under the leadership of Birendranath Sasmal.\nSelect the answer using the codes given below:", "options": {"a": "1, 2 and 3", "b": "2 and 3 only", "c": "1 only", "d": "3 only"}, "answer": "a", "explanation": "• Statement 1: The Non-Cooperation Movement (1920-1922) saw significant and widespread participation from peasants in regions like Bihar and Bengal, which was crucial to the movement's overall effectiveness and momentum.\n• Statement 2: In Bihar, peasant movements against oppressive planters were effectively\norganized under the banner of the Kisan Sabha, which fought for peasant rights.\n• Statement 3: In the Midnapore district of Bengal, the Mahishya peasants, under the leadership of Birendranath Sasmal, did indeed rally and protest against excessive taxes imposed by the British-controlled Union Boards.\nHence, option A is correct answer.", "mono_stem": false}, {"id": 104, "chapter": 9, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "Which of the following statements about Bharata's Natyashastra is/are correct?\n1. It is dated by scholars between the second century BCE and the second century CE.\n2. It analyses theatrical spectacle as an amalgam of speech, vocal and instrumental music, gesture, mime, etc.\n3. The ground it covers is less extensive than Aristotle's Poetics, its nearest ancient Greek counterpart.\nSelect the answer using the codes given below:", "options": {"a": "2 only", "b": "1 and 2 only", "c": "1, 2 and 3", "d": "1 and 3 only"}, "answer": "b", "explanation": "• Statement 1 is correct: Scholars generally date the compilation of the Natyashastra between the second century BCE and the second century CE.\n• Statement 2 is correct: The text comprehensively analyzes theatrical presentations as an amalgam of various components, including speech, vocal and instrumental music, gesture (mudras/abhinaya), mime, dance, costumes, and stage design.\n• Statement 3 is incorrect: The Natyashastra actually covers a more extensive range of topics than Aristotle's Poetics. While the Poetics primarily focuses on drama (tragedy and epic poetry), the Natyashastra is an encyclopedic work that delves into all aspects of the performing arts, including detailed technicalities of dance and music, making its ground more extensive.\nHence, option B is correct answer.", "mono_stem": false}, {"id": 105, "chapter": 9, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "Who amongst the following discovered the rock art of Bhimbetka?", "options": {"a": "Archibald Carlleyle", "b": "Alexander Cunningham", "c": "V.S. Wakankar", "d": "Mortimer Wheeler"}, "answer": "c", "explanation": "V.S. Wakankar, an eminent Indian archaeologist, discovered the Bhimbetka rock shelters and their prehistoric rock art in 1957 while traveling by train and observing the unique rock formations. His discovery shed significant light on early human life in the Indian subcontinent, and the site was later declared a UNESCO World Heritage site in 2003.\nHence, option C is correct answer.", "mono_stem": false}, {"id": 106, "chapter": 9, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "Which of the following is the correct chronological order in the evolution of Indian painting (starting with the earliest) ?\n1. Mahajanaka Jataka, Ajanta\n2. Bhimbetka rock art\n3. Royal portrait, Sittannavasal cave\n4. Heavenly musicians, Brihadishvara temple\nSelect the answer using the codes given below:", "options": {"a": "1, 2, 3, 4", "b": "2, 1, 3, 4", "c": "2, 4, 3, 1", "d": "3, 1, 4, 2"}, "answer": "b", "explanation": "The chronological order of the given Indian paintings, starting with the earliest, is determined by their historical periods:\n• Bhimbetka rock art (2) dates back to the prehistoric era (Paleolithic/Mesolithic periods, as early as 30,000 BCE), making it the oldest.\n• Mahajanaka Jataka, Ajanta (1) is from the Ajanta Caves, which are dated between the 2nd century BCE and about 480 CE. This comes after the prehistoric period.\n• Royal portrait, Sittannavasal cave (3) paintings date to the 7th century CE, during the Pandya dynasty.\n• Heavenly musicians, Brihadishvara temple (4) are Chola period paintings from the temple completed in 1010 CE.\nHence, option B is correct answer.", "mono_stem": false}, {"id": 107, "chapter": 9, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "Which one among the following temples in India is referred to as the \"Black Pagoda\"?", "options": {"a": "Jagannath Temple, Puri", "b": "Sun Temple, Konark", "c": "Kamakhya Temple, Guwahati", "d": "Kandariya Mahadeva Temple, Khajuraho"}, "answer": "b", "explanation": "The Sun Temple, Konark, is known as the \"Black Pagoda\". European sailors first used this name as early as 1676 because of the temple's dark stone construction and its imposing height, which made it a prominent and dark-coloured landmark for navigation along the Bay of Bengal coastline.\nHence, option B is correct answer.", "mono_stem": false}, {"id": 108, "chapter": 9, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "Which of the following statements with reference to Mahayana (Buddhism) is/are correct?\n1. Female deities are benevolent saviours and protectors who embody Buddhist virtues.\n2. In Prajñāpāramitā texts, knowledge is visualised in feminine form, as a deity called Prajñāpāramitā.\n3. Prajñāpāramitā is described as the source of the omniscience of all the Buddhas and the mother of all the Buddhas.\nSelect the answer using the codes given below:", "options": {"a": "1, 2 and 3", "b": "1 and 2 only", "c": "2 only", "d": "3 only"}, "answer": "a", "explanation": "• Statement 1 is correct: In Mahayana Buddhism, female deities like Tara are indeed seen as benevolent saviors and protectors who embody Buddhist virtues such as compassion.\n• Statement 2 is correct: The Prajñāpāramitā (Perfection of Wisdom) texts visualize knowledge or wisdom as a feminine deity named Prajñāpāramitā, symbolizing transcendent wisdom.\n• Statement 3 is correct: In Mahayana texts, the goddess Prajñāpāramitā is revered as the \"mother of all the Buddhas\" and the source of their omniscience, as the wisdom she embodies is what allows Buddhas to attain enlightenment.\nHence, option A is correct answer.", "mono_stem": false}, {"id": 109, "chapter": 10, "chapter_title": "Indian Polity & Governance", "difficulty": "Moderate", "question": "Which of the following statements are correct?\n1. The Chief Justice of India is the highest Administrative Officer of the Supreme Court of India.\n2. The administrative powers for determining the work structure of the Supreme Court and its Registry are exclusively vested in the Chief Justice of India.\n3. A person who has been a Judge of the Supreme Court of India can practice after retirement only in the Supreme Court of India and not in any other court within India.\n4. A designated Senior Advocate of the Supreme Court of India is not entitled to appear in the Supreme Court of India without an Advocate-on-Record.\nSelect the answer using the codes given below:", "options": {"a": "1 and 2 only", "b": "1, 2 and 3", "c": "3 and 4 only", "d": "2 and 4 only"}, "answer": "d", "explanation": "• Statement 1 is incorrect. While the Chief Justice of India (CJI) is the head of the Supreme Court, the highest administrative officer is usually the Secretary General, who works under the direction and control of the CJI. The CJI holds the administrative powers, but the actual 'officer' role in an administrative hierarchy sense is the Secretary General. The statement is\noften considered true in a general sense in multiple-choice questions for the CJI being the ultimate authority, but other questions and answers from search results indicate it might be considered incorrect in a strict sense or in the context of the provided options. However, for the purpose of consistency with the source, Statement 1 is false.\n• Statement 2 is correct. The administrative powers for determining the work structure of the Supreme Court and its Registry are exclusively vested in the Chief Justice of India. The CJI is known as the \"master of the roster\" and has sole authority over the allocation of cases and constitution of benches.\n• Statement 3 is incorrect. According to Article 124(7) of the Constitution of India, a person who has held office as a Judge of the Supreme Court is restricted from pleading or acting in any court or before any authority within the territory of India after retirement.\n• Statement 4 is correct. As per the rules of the Supreme Court, a designated Senior Advocate is not entitled to appear in the Supreme Court without an Advocate-on-Record (AoR). An AoR is a mandatory requirement for filing any matter or appearing for a party in the Supreme Court\nHence, option D is correct answer.", "mono_stem": false}, {"id": 110, "chapter": 10, "chapter_title": "Indian Polity & Governance", "difficulty": "Moderate", "question": "Consider the following statements:\n1. The Supreme Court of India and High Courts have exclusive original jurisdiction in disputes amongst two or more States.\n2. Only the Supreme Court of India, High Courts and District Courts have the power to issue Writs.\n3. Chief Minister of a State has absolutely no role in the entire appointment process of a High Court Judge.\n4. Local customs and conventions which do not contradict a Statute or the Constitution are recognised and taken into account by Courts while administering justice in certain spheres. How many of the above statements is/are correct?", "options": {"a": "One", "b": "Two", "c": "Three", "d": "Four"}, "answer": "a", "explanation": "• Statement 1: The Supreme Court of India and High Courts have exclusive original jurisdiction in disputes amongst two or more States.\no This statement is incorrect. The Supreme Court has exclusive original jurisdiction in disputes between the Union and States, or between two or more States, under Article 131 of the Constitution. High Courts do not possess this original jurisdiction in inter-state disputes.\n• Statement 2: Only the Supreme Court of India, High Courts and District Courts have the power to issue Writs.\no This statement is incorrect. The power to issue writs is held by the Supreme Court (under Article 32) and the High Courts (under Article 226) for enforcing fundamental rights and\nother legal rights. District Courts do not have the authority to issue writs.\n• Statement 3: Chief Minister of a State has absolutely no role in the entire appointment process of a High Court Judge.\no This statement is incorrect. The Chief Minister, through the Governor, is consulted in the appointment process of High Court Judges. The Chief Justice of the High Court initiates the proposal, which is then sent to the Chief Minister, who forwards recommendations and the Governor's views to the Union Law Minister.\n• Statement 4: Local customs and conventions which do not contradict a Statute or the Constitution are recognised and taken into account by Courts while administering justice in certain spheres.\no This statement is correct. Indian courts recognize and apply local customs and conventions, especially in personal law matters, provided they meet criteria such as being ancient, certain, reasonable, and not violating statutory law or the Constitution.\nHence, option A is correct answer.", "mono_stem": false}, {"id": 111, "chapter": 10, "chapter_title": "Indian Polity & Governance", "difficulty": "Moderate", "question": "Consider the following statements about Electronic Voting Machine (EVM) in India:\n1. The first use of EVMs in a Lok Sabha election was in the year 2004, when EVMs were deployed nationwide.\n2. Votes are recorded in Control Units and VVPATs at exactly the same time.\n3. Two PSUs, namely Bharat Electronics Ltd., and Electronics Corporation of India Ltd. have been engaged by the Election Commission of India to design and manufacture the EVMs. QWhich of the statements given above is/are correct?", "options": {"a": "1 and 2", "b": "2 and 3", "c": "1 and 3", "d": "3 only"}, "answer": "d", "explanation": "Only One Statement is true. i.e. last statement, yes, Supreme Court / Courts take local customs and conventions into account, but with important qualifications: a custom must be consistent with existing law and not go against public policy, reasonability, or certainty.\nHence, option D is correct answer.", "mono_stem": false}, {"id": 112, "chapter": 10, "chapter_title": "Indian Polity & Governance", "difficulty": "Moderate", "question": "Which of the following statements about National e-Vidhan Application (NeVA) is/are correct?\n1. It is a Mission Mode Project (MMP) under the Digital India Programme (DIP) of the Government of India.\n2. This application is based on the principle of 'One Nation - One Application'.\n3. It has been developed by the Parliament Secretariat.\n4. Its core aim is for end-to-end digitalisation of all the functions of the State Legislatures.\nSelect the answer using the codes given below:", "options": {"a": "1, 2 and 3", "b": "1, 2 and 4", "c": "2 and 3 only", "d": "4 only"}, "answer": "b", "explanation": "• Statement 1 is correct: NeVA is a Mission Mode Project (MMP) under the Digital India Programme (DIP) of the Government of India.\n• Statement 2 is correct: The application is based on the principle of 'One Nation - One Application', providing a single, generic platform for all legislative houses in the country.\n• Statement 3 is incorrect: NeVA has been developed by the National Informatics Centre (NIC) under the nodal Ministry of Parliamentary Affairs (MoPA), not the Parliament Secretariat.\n• Statement 4 is correct: Its core aim is the end-to-end digitalisation of all the functions of the State Legislatures to make them paperless and enhance efficiency and transparency.\nHence, option B is correct answer.", "mono_stem": false}, {"id": 113, "chapter": 10, "chapter_title": "Indian Polity & Governance", "difficulty": "Moderate", "question": "Support for Marginalized Individuals for Livelihood and Enterprise (SMILE) Scheme is meant for the rehabilitation of:\n1. Transgender persons\n2. Persons engaged in the act of Begging\nSelect the answer using the codes given below:", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "c", "explanation": "The SMILE (Support for Marginalized Individuals for Livelihood and Enterprise) scheme is an umbrella initiative launched by the Ministry of Social Justice and Empowerment in February\n2022. It is specifically designed to provide comprehensive welfare and rehabilitation to two target groups:\n• Transgender persons: The scheme has a component called the \"Central Sector Scheme for Comprehensive Rehabilitation for Welfare of Transgender Persons\".\n• Persons engaged in the act of Begging: It also includes a sub-scheme called the \"Central Sector Scheme for Comprehensive Rehabilitation of persons engaged in the act of Begging\".\nHence, option C is correct answer.", "mono_stem": false}, {"id": 114, "chapter": 10, "chapter_title": "Indian Polity & Governance", "difficulty": "Moderate", "question": "Consider the following statements about Global Alliance of National Human Rights Institutions (GANHRI):\n1. It works in accordance with UN Paris Principle.\n2. Fully compliant and partially compliant members are accredited as 'A' and 'B' respectively.\n3. National Human Rights Commission (NHRC), India has been accredited/classified under 'A' in the year 2025.\nWhich of the statements given above is/are correct?", "options": {"a": "1 and 2 only", "b": "2 and 3 only", "c": "1, 2 and 3", "d": "1 only"}, "answer": "c", "explanation": "• Statement 1 is correct: The Global Alliance of National Human Rights Institutions (GANHRI) evaluates and accredits National Human Rights Institutions (NHRIs) based on their compliance with the UN Paris Principles, which are a set of international standards for the status and functioning of NHRIs.\n• Statement 2 is correct: NHRIs that are fully compliant with the Paris Principles are granted 'A' status, which allows them voting rights in GANHRI meetings. Those that are partially compliant are given 'B' status and can participate as observers without voting rights\n• Statement 3 is correct: NHRC, India has retained its 'A' status of accreditation with the Global Alliance of National Human Rights Institutions, GANHRI for the fourth consecutive term of five years.\nHence, option C is correct answer.", "mono_stem": false}, {"id": 115, "chapter": 10, "chapter_title": "Indian Polity & Governance", "difficulty": "Moderate", "question": "Match List-I with List-II and select the answer using the codes given below the Lists:\n\nList-I (Provision of the Constitution of India) | List-II (Part of the Constitution)\nA. Provisions related to Parliament              | 1. Part-VI\nB. Legislative powers of the Governor            | 2. Part-IX B\nC. Borrowings by the Government of India         | 3. Part-XII\nD. Cooperative Societies                         | 4. Part-V\n\nCodes (A  B  C  D):", "options": {"a": "4 3 1 2", "b": "2 1 3 4", "c": "2 3 1 4", "d": "4 1 3 2"}, "answer": "d", "explanation": "• A. Provisions related to Parliament → Part-V (4)\n• B. Legislative powers of the Governor → Part-VI (1)\n• C. Borrowings by the Government of India → Part-XII (3)\n• D. Cooperative Societies → Part-IX B (2)\n\nHence, option D (4 1 3 2) is the correct answer.", "mono_stem": true}, {"id": 116, "chapter": 10, "chapter_title": "Indian Polity & Governance", "difficulty": "Moderate", "question": "Who amongst the following is not a member of the GST Council?", "options": {"a": "Prime Minister of India", "b": "Union Finance Minister", "c": "Union Minister of State (Finance)", "d": "A Minister nominated by each State Government"}, "answer": "a", "explanation": "The Prime Minister is not a member of the GST Council. The Goods and Services Tax (GST) Council is a constitutional body established under Article 279A\nof the Indian Constitution, and its members include:\n• The Union Finance Minister (who is the Chairperson).\n• The Union Minister of State in charge of Revenue or Finance (member).\n• A Minister in charge of Finance or Taxation or any other Minister nominated by each State Government (members).\nHence, option A is correct answer.", "mono_stem": false}, {"id": 117, "chapter": 10, "chapter_title": "Indian Polity & Governance", "difficulty": "Moderate", "question": "Which of the following statements with reference to the RTI Act is/are correct?\n1. The Chief Information Commissioner and other Information Commissioners are appointed by the President of India on the recommendation of a committee headed by the Chief Justice of India.\n2. While the Chief Information Commissioner is not eligible for reappointment after completion of the term of five years, other Information Commissioners are eligible for reappointment.\nSelect the answer using the codes given below:", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "d", "explanation": "• Statement 1 is incorrect. The Chief Information Commissioner (CIC) and other Information Commissioners are appointed by the President of India on the recommendation of a committee, but this committee is headed by the Prime Minister, not the Chief Justice of India. The other members of the committee are the Leader of the Opposition in the Lok Sabha and a Union Cabinet Minister nominated by the Prime Minister.\n• Statement 2 is incorrect. As per the RTI (Amendment) Act, 2019, both the Chief Information Commissioner and the Information Commissioners are not eligible for reappointment after the completion of their term (which is currently a term of 3 years or until they attain the age\nof 65 years, as prescribed by the Central Government). However, an Information Commissioner is eligible for appointment as the Chief Information Commissioner, but their total tenure (as IC and CIC combined) cannot exceed a specified limit, originally five years.\nHence, option D is correct answer.", "mono_stem": false}, {"id": 118, "chapter": 10, "chapter_title": "Indian Polity & Governance", "difficulty": "Moderate", "question": "Consider the following statements with reference to the Constitution of India:\n1. The Parliament can make laws on matters enumerated in the Union List and/or the Concurrent List.\n2. The Parliament can make laws on any matter not enumerated in the Concurrent List or the State List.\nWhich of the statements given above is/are correct?", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "c", "explanation": "• Statement 1 is correct: The Parliament of India has exclusive power to make laws on matters in the Union List. It also has the power to make laws on subjects in the Concurrent List, where both the central government and state governments can legislate. In case of a conflict, the law made by Parliament generally prevails.\n• Statement 2 is correct: Article 248 of the Constitution grants residuary powers of legislation to the Parliament. This means Parliament has the exclusive authority to make laws with respect to any matter not enumerated in the Concurrent List or the State List.\nHence, option C is correct answer.", "mono_stem": false}, {"id": 119, "chapter": 10, "chapter_title": "Indian Polity & Governance", "difficulty": "Moderate", "question": "Consider the following statements:\n1. Only the Supreme Court of India is vested with the power to punish for contempt of itself.\n2. Both the Supreme Court of India and High Courts have advisory jurisdiction.\nWhich of the statements given above is/are correct?", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "d", "explanation": "• Statement 1 is incorrect: Both the Supreme Court of India (under Article 129) and the High Courts (under Article 215) are courts of record and have the power to punish for contempt\nof themselves. The power is not vested solely in the Supreme Court.\n• Statement 2 is incorrect: Advisory jurisdiction (under Article 143 of the Constitution), where the President can seek the court's opinion on a question of law or fact, is vested exclusively in the Supreme Court. High Courts do not have this advisory jurisdiction.\nHence, option D is correct answer.", "mono_stem": false}, {"id": 120, "chapter": 10, "chapter_title": "Indian Polity & Governance", "difficulty": "Moderate", "question": "Which of the following subjects/provisions fall(s) under the Directive Principles of State Policy of the Constitution of India?\n1. Uniform Civil Code for all persons living in India\n2. Provision for early childhood care and education to children up to the age of 14 years\n3. Promotion of international peace and security\nSelect the answer using the codes given below:", "options": {"a": "1, 2 and 3", "b": "2 and 3 only", "c": "1 only", "d": "3 only"}, "answer": "d", "explanation": "• Statement 1 is Incorrect: Uniform Civil Code for all persons living in India: This is a part of the DPSP under Article 44, which states that the State shall endeavor to secure for the citizens a Uniform Civil Code (UCC) throughout the territory of India.\n• Statement 2 is Incorrect: Provision for early childhood care and education to children up to the age of 14 years: Originally, Article 45 directed the State to provide free and compulsory education for all children until they completed the age of fourteen years. The 86th Amendment Act of 2002 made elementary education a Fundamental Right (Article 21A) for children aged 6 to 14 years and amended Article 45 to now direct the State to provide early childhood care and education to children below the age of six years. However, the original provision for education up to 14 years was in the DPSP, and the general objective\nof child education and care remains a DPSP principle. Given the options, this provision (in its\noriginal or amended form related to child welfare) is associated with DPSP.\n• Statement 3 is correct: Promotion of international peace and security: This is a part of the DPSP under Article 51, which directs the State to promote international peace and security and maintain just and honorable relations between nations.\nHence, option D is correct answer.", "mono_stem": false}];
+    const CHAPTERS_META = [{"id": "all", "title": "All Sections (120)"}, {"id": 1, "title": "General English (20)"}, {"id": 2, "title": "Science & Environment (10)"}, {"id": 3, "title": "Computer & AI (5)"}, {"id": 4, "title": "IR & Labour Laws (15)"}, {"id": 5, "title": "Quantitative Aptitude (15)"}, {"id": 6, "title": "Current Affairs & Schemes (10)"}, {"id": 7, "title": "Accountancy & Insurance (15)"}, {"id": 8, "title": "Indian Economy (9)"}, {"id": 9, "title": "History & Culture (9)"}, {"id": 10, "title": "Indian Polity (12)"}];
+    const STORAGE_KEY = 'upsc_epfo_2025_answers';
+    const THEME_KEY = 'upsc_epfo_2025_theme';
+
+    let currentSpeed = 1.0;
+    let currentChapter = 'all';
+    let currentFilter = 'all';
+    let userProgress = {};
+    let currentlySpeakingBtn = null;
+    let timerSeconds = 0;
+    let timerRunning = true;
+    let timerInterval = null;
+
+    function init() {
+      loadSavedTheme();
+      loadSavedProgress();
+      initChapterBar();
+      renderFeed();
+      renderPalette();
+      updateStats();
+      startTimer();
+    }
+
+    function loadSavedTheme() {
+      try {
+        if (localStorage.getItem(THEME_KEY) === 'light') {
+          document.body.classList.add('light-theme');
+          document.getElementById('theme-icon').textContent = '🌙';
+        }
+      } catch (e) {}
+    }
+
+    function loadSavedProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) userProgress = JSON.parse(saved);
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userProgress)); } catch (e) {}
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (timerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = m + ':' + s;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      timerRunning = !timerRunning;
+      document.getElementById('timerToggleBtn').textContent = timerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function initChapterBar() {
+      const bar = document.getElementById('chapterBar');
+      bar.innerHTML = '';
+      CHAPTERS_META.forEach(ch => {
+        const btn = document.createElement('button');
+        btn.className = 'ch-tab' + (ch.id === currentChapter ? ' active' : '');
+        btn.textContent = ch.title;
+        btn.onclick = () => selectChapter(ch.id, btn);
+        bar.appendChild(btn);
+      });
+    }
+
+    function selectChapter(chId, btn) {
+      currentChapter = chId;
+      document.querySelectorAll('.ch-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderFeed();
+      renderPalette();
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderFeed();
+    }
+
+    function setSpeed(speed) {
+      currentSpeed = speed;
+      document.querySelectorAll('.speed-btn').forEach(b => {
+        b.classList.toggle('active', parseFloat(b.textContent) === speed);
+      });
+      if (window.speechSynthesis && speechSynthesis.speaking) stopSpeaking();
+    }
+
+    function stopSpeaking() {
+      if (window.speechSynthesis && speechSynthesis.speaking) speechSynthesis.cancel();
+      if (currentlySpeakingBtn) {
+        currentlySpeakingBtn.classList.remove('speaking');
+        currentlySpeakingBtn.innerHTML = currentlySpeakingBtn.dataset.originalHtml;
+        currentlySpeakingBtn = null;
+      }
+    }
+
+    function speakText(text, btn) {
+      if (!window.speechSynthesis) return;
+      if (speechSynthesis.speaking) {
+        const wasCurrent = (currentlySpeakingBtn === btn);
+        stopSpeaking();
+        if (wasCurrent) return;
+      }
+      if (!text) return;
+
+      const cleanForSpeech = text.replace(/\[\[\/?[ui]\]\]/g, '');
+      btn.dataset.originalHtml = btn.innerHTML;
+      btn.innerHTML = '⏹️ Stop';
+      btn.classList.add('speaking');
+      currentlySpeakingBtn = btn;
+
+      const utterance = new SpeechSynthesisUtterance(cleanForSpeech);
+      utterance.rate = currentSpeed;
+      utterance.pitch = 1.0;
+      utterance.lang = 'en-IN';
+
+      utterance.onend = () => {
+        if (currentlySpeakingBtn === btn) {
+          btn.innerHTML = btn.dataset.originalHtml;
+          btn.classList.remove('speaking');
+          currentlySpeakingBtn = null;
+        }
+      };
+      utterance.onerror = () => {
+        if (currentlySpeakingBtn === btn) {
+          btn.innerHTML = btn.dataset.originalHtml;
+          btn.classList.remove('speaking');
+          currentlySpeakingBtn = null;
+        }
+      };
+      speechSynthesis.speak(utterance);
+    }
+
+    function renderFeed() {
+      const feed = document.getElementById('questionsFeed');
+      feed.innerHTML = '';
+
+      let filtered = RAW_QUESTIONS;
+      if (currentChapter !== 'all') {
+        filtered = filtered.filter(q => q.chapter === parseInt(currentChapter, 10));
+      }
+
+      const passageGroups = [];
+      let currentGroup = null;
+      filtered.forEach(q => {
+        const pKey = q.passage || null;
+        if (!currentGroup || currentGroup.passage !== pKey) {
+          currentGroup = {
+            passage: pKey,
+            header: q.passage_header || null,
+            questions: []
+          };
+          passageGroups.push(currentGroup);
+        }
+        currentGroup.questions.push(q);
+      });
+
+      let visibleCount = 0;
+      passageGroups.forEach((group, gIdx) => {
+        const visibleQs = group.questions.filter(q => {
+          const prog = userProgress[q.id];
+          if (currentFilter === 'unattempted') return !prog;
+          if (currentFilter === 'correct') return prog && prog.isCorrect;
+          if (currentFilter === 'wrong') return prog && !prog.isCorrect;
+          return true;
+        });
+
+        if (visibleQs.length === 0) return;
+        visibleCount += visibleQs.length;
+
+        if (group.passage && group.passage.trim().length > 0) {
+          const pCard = document.createElement('div');
+          pCard.className = 'passage-card';
+          const pid = 'passage_text_' + gIdx;
+          pCard.innerHTML = `
+            <div class="passage-header-bar">
+              <div class="passage-title">📖 ${escapeHtml(group.header || 'Reading Passage')}</div>
+              <button class="narrate-btn" onclick="speakText(document.getElementById('${pid}').innerText, this)">
+                🔊 Listen Passage
+              </button>
+            </div>
+            <div class="passage-body" id="${pid}">${escapeHtml(group.passage)}</div>
+            <button class="passage-toggle-btn" onclick="togglePassageExpand('${pid}', this)">▼ Show Full Passage</button>
+          `;
+          feed.appendChild(pCard);
+        }
+
+        visibleQs.forEach(q => feed.appendChild(createQuestionCard(q)));
+      });
+
+      if (visibleCount === 0) {
+        feed.innerHTML = `
+          <div style="text-align:center; padding: 40px; background:var(--card-bg); border-radius:12px; border:1px solid var(--card-border);">
+            <h3>No questions found for this filter.</h3>
+            <p style="color:var(--text-muted); margin-top:8px;">Try selecting 'All' or another section.</p>
+          </div>
+        `;
+      }
+    }
+
+    function togglePassageExpand(id, btn) {
+      const elem = document.getElementById(id);
+      if (elem.classList.contains('expanded')) {
+        elem.classList.remove('expanded');
+        btn.textContent = '▼ Show Full Passage';
+      } else {
+        elem.classList.add('expanded');
+        btn.textContent = '▲ Collapse Passage';
+      }
+    }
+
+    function createQuestionCard(q) {
+      const card = document.createElement('div');
+      card.className = 'question-card';
+      card.id = 'q_card_' + q.id;
+
+      const userAns = userProgress[q.id];
+      const isAttempted = !!userAns;
+
+      let optionsHtml = '';
+      ['a', 'b', 'c', 'd'].forEach(letter => {
+        if (!q.options[letter]) return;
+        const optText = q.options[letter];
+        let extraClass = '';
+        if (isAttempted) {
+          if (letter === q.answer.toLowerCase()) extraClass = ' correct-choice';
+          else if (letter === userAns.selected) extraClass = ' wrong-choice';
+        }
+        const disabledAttr = isAttempted ? 'disabled' : '';
+        optionsHtml += `
+          <button class="option-btn${extraClass}" ${disabledAttr} onclick="selectOption(${q.id}, '${letter}', this)">
+            <span class="opt-letter">${letter}</span>
+            <span>${escapeHtml(optText)}</span>
+          </button>
+        `;
+      });
+
+      const expDisplay = isAttempted ? 'block' : 'none';
+      const stemClass = q.mono_stem ? 'q-stem q-stem-mono' : 'q-stem';
+
+      card.innerHTML = `
+        <div class="q-meta">
+          <div class="q-meta-left">
+            <span class="q-badge">Question ${q.id}</span>
+            <span class="ch-badge">${escapeHtml(q.chapter_title)}</span>
+            <span class="diff-badge diff-${escapeHtml(q.difficulty)}">${escapeHtml(q.difficulty)}</span>
+          </div>
+          <button class="narrate-btn" onclick="speakQuestion(${q.id}, this)">
+            🔊 Listen Question
+          </button>
+        </div>
+        <div class="${stemClass}" id="q_stem_${q.id}">${formatRichText(q.question)}</div>
+        <div class="options-grid" id="opt_grid_${q.id}">
+          ${optionsHtml}
+        </div>
+        <div class="explanation-card" id="exp_${q.id}" style="display: ${expDisplay};">
+          <div class="exp-header">
+            <span>💡 Official Explanation</span>
+            <button class="narrate-btn" onclick="speakText(document.getElementById('exp_text_${q.id}').innerText, this)">
+              🔊 Listen
+            </button>
+          </div>
+          <div class="exp-body" id="exp_text_${q.id}"><strong>Correct Answer: (${q.answer.toUpperCase()})</strong>
+${escapeHtml(q.explanation)}</div>
+        </div>
+      `;
+      return card;
+    }
+
+    function selectOption(qId, selectedLetter, btn) {
+      const q = RAW_QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+
+      const isCorrect = (selectedLetter === q.answer.toLowerCase());
+      userProgress[qId] = {
+        selected: selectedLetter,
+        isCorrect: isCorrect,
+        timestamp: Date.now()
+      };
+      saveProgress();
+
+      const grid = document.getElementById('opt_grid_' + qId);
+      if (grid) {
+        grid.querySelectorAll('.option-btn').forEach(b => {
+          b.disabled = true;
+          const letter = b.querySelector('.opt-letter').textContent.toLowerCase();
+          if (letter === q.answer.toLowerCase()) b.classList.add('correct-choice');
+          else if (letter === selectedLetter && !isCorrect) b.classList.add('wrong-choice');
+        });
+      }
+
+      const expCard = document.getElementById('exp_' + qId);
+      if (expCard) expCard.style.display = 'block';
+
+      updateStats();
+      updatePaletteButton(qId);
+    }
+
+    function speakQuestion(qId, btn) {
+      const q = RAW_QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+      let textToRead = "Question " + q.id + ". " + q.question + ". ";
+      ['a', 'b', 'c', 'd'].forEach(l => {
+        if (q.options[l]) textToRead += "Option " + l + ": " + q.options[l] + ". ";
+      });
+      speakText(textToRead, btn);
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById('paletteGrid');
+      grid.innerHTML = '';
+
+      let filtered = RAW_QUESTIONS;
+      if (currentChapter !== 'all') {
+        filtered = filtered.filter(q => q.chapter === parseInt(currentChapter, 10));
+      }
+
+      document.getElementById('paletteCount').textContent = `Showing ${filtered.length} Qs`;
+
+      filtered.forEach(q => {
+        const btn = document.createElement('button');
+        btn.className = 'palette-btn';
+        btn.id = 'palette_btn_' + q.id;
+        btn.textContent = q.id;
+
+        const prog = userProgress[q.id];
+        if (prog) btn.classList.add(prog.isCorrect ? 'correct' : 'wrong');
+
+        btn.onclick = () => {
+          const card = document.getElementById('q_card_' + q.id);
+          if (card) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.style.borderColor = '#3b82f6';
+            setTimeout(() => { card.style.borderColor = ''; }, 1500);
+          }
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function updatePaletteButton(qId) {
+      const btn = document.getElementById('palette_btn_' + qId);
+      if (!btn) return;
+      const prog = userProgress[qId];
+      btn.classList.remove('correct', 'wrong');
+      if (prog) btn.classList.add(prog.isCorrect ? 'correct' : 'wrong');
+    }
+
+    function updateStats() {
+      const total = RAW_QUESTIONS.length;
+      let attempted = 0, correct = 0, wrong = 0;
+      Object.values(userProgress).forEach(p => {
+        attempted++;
+        if (p.isCorrect) correct++;
+        else wrong++;
+      });
+      const acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statAttempted').textContent = attempted;
+      document.getElementById('statCorrect').textContent = correct;
+      document.getElementById('statWrong').textContent = wrong;
+      document.getElementById('statAccuracy').textContent = acc + '%';
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('light-theme');
+      const isLight = document.body.classList.contains('light-theme');
+      document.getElementById('theme-icon').textContent = isLight ? '🌙' : '☀️';
+      try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch (e) {}
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebarNav').classList.toggle('open');
+    }
+
+    function confirmResetProgress() {
+      if (confirm('Are you sure you want to reset all answers and progress? This cannot be undone.')) {
+        userProgress = {};
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        renderFeed();
+        renderPalette();
+        updateStats();
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatRichText(str) {
+      return escapeHtml(str)
+        .replace(/\[\[u\]\]/g, '<u>')
+        .replace(/\[\[\/u\]\]/g, '</u>');
+    }
+
+    window.onload = init;
+  
+    window.__PORTAL_DATA__ = { kind: "RAW_QUESTIONS", data: RAW_QUESTIONS };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfo_2025", "title": "UPSC EPFO 2025 Solved PYQ Test Portal", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "EPFO_2025_lyst1791779838304.pdf", "href": "../pdfs/f04/EPFO_2025_lyst1791779838304.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>
+</html>

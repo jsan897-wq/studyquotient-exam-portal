@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accountancy Chapter 16 Accounting Standard for Revenue Recognition</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Accountancy Chapter 16 Accounting Standard for Revenue Recognition</h1>
+          <p>30 EPFO Questions • 30 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Accountancy Chapter 16 Accounting Standard for Revenue Recognition", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements are correct as per AS\n9?\n1. Revenue recognition refers to the process of\ndetermining the point of time at which revenue is to be\nrecognized and the amount at which it is to be measured\nin the financial statements.\n2. Revenue should be recognized only when it is\nreasonably certain that the ultimate collection will be made\nand the amount of revenue can be measured reliably.\n3. Revenue should be recognized strictly on cash basis,\ni.e., only when cash is received, irrespective of whether\nthe goods are sold or services are rendered.", "options": {"A": "only 3", "B": "2 and 3", "C": "1 and 2", "D": "1 and 3"}, "correctAnswer": "C", "explanation": "1 and 2\nStatement 1 is correct because AS 9 defines revenue\nrecognition as the process of determining both the timing\nand measurement of revenue. It ensures that income is\nrecorded in the appropriate accounting period. Statement\n2 is also correct since AS 9 emphasizes that revenue\nshould be recognized only when there is reasonable\ncertainty regarding the collection of consideration and the\namount can be measured reliably. This prevents\noverstatement of income. Statement 3 is incorrect\nbecause AS 9 follows the accrual system of accounting,\nnot the cash basis. Revenue is recognized when it is\nearned, not merely when cash is received.\nTherefore, the correct statements are 1 and 2.", "page": 1}, {"id": 2, "qnum": 2, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements are correct in respect of\na business which produces goods to be held as inventory,\nready for sale ?\n1. Sales income should not be recognized until a buyer is\nfound and the price is agreed on.\n2. Sales income should not be recognized if the buyer is in\nanother country and receipt of the amount depends on\nwhether the buyer receives exchange clearance from the\ngovernment.\n3. Sales income should be recognized only when\nproceeds are received.\n4. Whether the sale is recognized at the point of sale,\ndelivery or invoicing depends on what its practice has\nbeen in the past.", "options": {"A": "1,2 and 3", "B": "1,2 and 4", "C": "Only 1", "D": "2 and 3"}, "correctAnswer": "B", "explanation": "1,2 and 4\nSales income should not be recognized until a buyer is\nfound and the price is agreed on. Hence, Statement 1 is\ncorrect. Sales income should not be recognized if the\nbuyer is in another country and receipt of the amount\ndepends on whether the buyer receives exchange\nclearance from the government. Hence, Statement 2 is\ncorrect. Sales income should be recognized only when\nproceeds are received. Hence, Statement 3 is incorrect.\nWhether the sale is recognized at the point of sale,\ndelivery or invoicing depends on what its practice has\nbeen in the past. Hence, Statement 4 is correct.", "page": 1}, {"id": 3, "qnum": 3, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "To comply with the matching principle, the cost of labor\nservices of an employee who participates in the\nmanufacturing of a product should be matched with the\nrevenue generated from that product. Accordingly, such\ncost is first treated as part of ______, then carried as\n______ and finally charged to the income statement in the\nperiod in which the ______.", "options": {"A": "Expense; Liability; work is performed", "B": "Inventory; Asset; product is sold", "C": "Asset; Expense; employee is paid", "D": "Cost; Revenue; production is completed"}, "correctAnswer": "B", "explanation": "Inventory; Asset; product is sold\nUnder the matching principle, costs should be recognized\nin the same period as the revenues they help to generate.\nDirect labor cost incurred in manufacturing is not\nimmediately treated as an expense. Instead, it is first\nincluded in the cost of inventory, which is classified as an\nasset. This inventory remains on the balance sheet until\nthe goods are sold. Once the product is sold, the related\ncost is transferred to the income statement as cost of\ngoods sold, thereby matching it with the revenue earned.\nThus, labor cost is initially treated as inventory, then as an\nasset, and finally recognized as an expense in the period\nwhen the product is sold.\nChapter 16 | Accounting Standard for Revenue Recognition", "page": 1}, {"id": 4, "qnum": 4, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company provides fertilization, insect control, and\ndisease control services for a variety of trees, plants, and\nshrubs on a contract basis. For Rs 50 per month, the\ncompany will visit the subscriber's premises and apply\nappropriate mixtures. If the subscriber has any problems\nbetween the regularly scheduled application dates, the\ncompany's personnel will promptly make additional\nservice calls to correct the situation. Some subscribers\nelect to pay for an entire year because the company offers\nan annual price of Rs 540 if paid in advance. For a\nsubscriber who pays the annual fee in advance, the\ncompany should recognize the related revenue ______.", "options": {"A": "When the cash is collected", "B": "Evenly over the year as the services are performed", "C": "At the end of the contract year after all of the services have been performed", "D": "At the end of the fiscal year"}, "correctAnswer": "B", "explanation": "Evenly over the year as the\nservices are performed\nRevenues should be recognized when realized or\nrealizable and earned\nThe most common time at which these two conditions are\nmet is when goods are delivered or services are rendered.\nIn the situation presented, the performance of the service\n(monthly spraying) is so significant to creating a sufficient\nprobability of a flow of future economic benefits that it\nshould be the triggering event for revenue recognition.\nIn simple words, revenues are only recognized in\naccounting when the spraying service is actually provided.", "page": 2}, {"id": 5, "qnum": 5, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is/are incorrect\nwith respect to revenue recognition as per AS 9?\n1. Revenue is defined as the gross inflow of cash,\nreceivables or other consideration arising in the course of\nordinary activities of an enterprise, and it is measured at\nthe amount of consideration receivable.\n2. Ordinary activities of an enterprise include transactions\nsuch as sale of goods, rendering of services, and earning\nincome from the use of enterprise resources by others.\n3. In cases where an enterprise acts as an agent and\nearns commission, the entire gross inflow collected from\ncustomers should be treated as revenue of the enterprise.", "options": {"A": "Only 1", "B": "Only 2", "C": "only 3", "D": "1 and 2"}, "correctAnswer": "C", "explanation": "only 3\nStatement 1 is correct because AS 9 defines revenue as\nthe gross inflow of economic benefits arising from ordinary\nactivities, including cash or receivables. Statement 2 is\nalso correct as ordinary activities typically include sale of\ngoods, rendering of services, and earning income such as\ninterest, royalties, or dividends. Statement 3 is incorrect\nbecause when an enterprise acts as an agent, it does not\nrecognize the gross inflow as revenue. Instead, only the\ncommission or fee earned is treated as revenue. The\ngross amount collected on behalf of the principal is not the\nenterprise's income.", "page": 2}, {"id": 6, "qnum": 6, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following:\nSituation\nCondition\n1. Right of return exists\na. Future returns can be\nreliably estimated\n2. Revenue recognition at\ntime of sale\nb. Significant risks and\nrewards are transferred\n3. Uncertainty of returns is\nhigh\nc. Revenue recognition is\npostponed\nd. Revenue is not\nrecognized", "options": {"A": "1-a; 2-b; 3-c; 4-d", "B": "1-b; 2-a; 3-d; 4-c", "C": "1-a; 2-c; 3-b; 4-d D. 1-d; 2-b; 3-a; 4-c 4. Seller retains risks and rewards"}, "correctAnswer": "A", "explanation": "1-a; 2-b; 3-c; 4-d\nWhen a right of return exists, revenue can be recognized\nat the time of sale only if future returns can be reliably\nestimated, hence 1 matches with a. Revenue recognition\ngenerally requires transfer of significant risks and rewards,\nso 2 matches with b. If there is high uncertainty regarding\nreturns, revenue recognition is postponed until uncertainty\nis resolved, so 3 matches with c. If the seller retains\nsignificant risks and rewards, revenue should not be\nrecognized, so 4 matches with d.\nChapter 16 | Accounting Standard for Revenue Recognition", "page": 2}, {"id": 7, "qnum": 7, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Revenues of an entity are usually measured by the\nexchange values of the assets or liabilities involved.\nRecognition of revenue does not occur until ______.", "options": {"A": "The revenue is realisable only", "B": "The revenue is realisable or earned", "C": "Products or services are exchanged for cash or claims to cash", "D": "The entity has substantially accomplished what it agreed to do"}, "correctAnswer": "B", "explanation": "The revenue is realisable or earned\nAccording to the realization concept revenues should be\nrecognized when they are realized or realizable or earned.\nRevenues are realized when products, merchandise, or\nother assets are exchanged for cash or claims to cash.\nRevenues are realizable when related assets received or\nheld are readily convertible to known amounts of cash or\nclaims to cash. Revenues are earned when the entity has\nsubstantially accomplished what it must do to be entitled\nto the benefits represented by the revenues.\nHence, Option B is the correct answer. All other options\nare incorrect.", "page": 3}, {"id": 8, "qnum": 8, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "C Ltd. is engaged in providing airline passenger services.\nDuring the financial year, the company receives advance\npayments from customers at the time of booking and ticket\nissuance. However, the actual service obligation of\ntransporting passengers is fulfilled only when the flight\ntakes place. In several instances, tickets were booked and\nissued in March, but the flights were scheduled in April of\nthe next financial year. Considering the principles of\nrevenue recognition under AS 9, identify the correct point\nat which revenue from airline tickets should be\nrecognized.", "options": {"A": "Passenger reservations are booked", "B": "Passenger reservations are confirmed", "C": "Tickets are issued", "D": "Related flights occur"}, "correctAnswer": "D", "explanation": "Related flights occur\nAs per the revenue recognition principle under AS 9,\nrevenue from services is recognized when the service is\nperformed. In the case of airlines, the performance\nobligation is satisfied only when the passenger is actually\ntransported. Booking, confirmation, or ticket issuance only\ncreate an obligation but do not complete the service.\nTherefore, revenue should be recognized when the\nrelated flights occur.", "page": 3}, {"id": 9, "qnum": 9, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "It is usual for a retail shop to recognise revenue when\n______.", "options": {"A": "The customer pays for the goods sold", "B": "The goods have been delivered to the customers' premises", "C": "The customer becomes legally obliged to pay for the goods", "D": "Both A or C"}, "correctAnswer": "D", "explanation": "Both A or C\nThis depends on the nature of the product. For small items\nsuch as food and drink it is usual to recognize revenue\nwhen the customer pays at the check out which would\nmake option A the correct choice. For larger items such as\nbeds and furniture, it is usual to pay a deposit which is\nevidence of a legally binding contract which in case here\nmakes option C the correct choice.\nHence, Option D is the correct answer. All other options\nare incorrect.", "page": 3}, {"id": 10, "qnum": 10, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "On February 1, Year 1, a computer software firm agrees\nto program a software package. Twelve payments of RS\n10,000 on the first of each month are to be made, with the\nfirst payment March 1, Year 1. The software is accepted\nby the client June 1, Year 2. How much Year 1 revenue\nshould be recognized? (Assume year as calendar year)", "options": {"A": "Rs 0", "B": "Rs 1,00,000", "C": "Rs 1,10,000", "D": "Rs 1,20,000"}, "correctAnswer": "A", "explanation": "Rs 0\nRevenues should be recognized when realized or\nrealizable and earned. Because the software firm has not\nsubstantially fulfilled its obligation, the earning process\nhas not been substantially completed in Year 1.\nAccordingly, a liability should be recognized because the\nentity has a current obligation arising from a past event\nthat will require an outflow of economic benefits, that is, to\ndeliver the software or to refund the customer's money.\nThus, a liability for Rs 100,000 and revenue of Rs 0\nshould be recognized for Year 1.\nHence, Option A is the correct answer. All other options\nare incorrect.\nChapter 16 | Accounting Standard for Revenue Recognition", "page": 3}, {"id": 11, "qnum": 11, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following aspects are not dealt by AS 9?", "options": {"A": "Revenue arising from construction contracts", "B": "Revenue arising from Hire-Purchase, Lease agreements.", "C": "Revenue arising from government grants and other similar subsidies.", "D": "Revenue from insurance comparties arising from insurance contracts."}, "correctAnswer": "A", "explanation": "Revenue arising from construction\ncontracts\nAccounting Standard 9 Revenue Recognition deals with\nrecognition of revenue from sale of goods, rendering of\nservices, and use of enterprise resources such as interest,\nroyalties, and dividends. However, it specifically excludes\ncertain areas where separate accounting standards or\nspecial considerations apply. The following are not\ncovered under AS 9:\nConstruction contracts, which are governed by AS 7\nHire purchase and lease agreements, which are governed\nby AS 19\nGovernment grants, which are covered under AS 12\nInsurance contracts, which have their own regulatory\nframework\nHence, option A is correct answer.\nSource note: Source marks A, although its explanation\nlists all four options as exclusions from AS 9.", "page": 4}, {"id": 12, "qnum": 12, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is/are correct?", "options": {"A": "In case of Installation, revenue should be recognized when inspected and accepted by the buyer.", "B": "In case of Inspection, revenue should be recognized when goods are installed at the buyers place to his satisfaction.", "C": "In the case of warranty sales, sales should be recognized immediately but the provision should be made to cover unexpired warranty.", "D": "In case of consignment sales, revenue should be recognized only when the goods are sent to consignee."}, "correctAnswer": "C", "explanation": "In the case of Installation, revenue should be recognized\nwhen goods are installed at the buyers place to his\nsatisfaction. Hence, Option A is incorrect. In the case of\nInspection, revenue should be recognized when inspected\nand accepted by the buyer. Hence, Option B is incorrect.\nIn the case of warranty sales, sales should be recognized\nimmediately but the provision should be made to cover\nunexpired warranty based on past data. Hence, Option C\nis the correct answer. In the case of consignment sales,\nrevenue should be recognized only when the goods are\nsold to third party. Hence, Option D is incorrect.", "page": 4}, {"id": 13, "qnum": 13, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Rahul manufactures surgical gloves. Upon receiving an\norder from a hospital for supplying them with their\nrequirements for three years ending on 31st March 2022,\nshe raised an invoice for Rs 15,000 and has accounted for\nit by crediting Sales account and debiting Receivables\naccount. For preparing the financial statements in respect\nof the year ended 31st March 2020 the adjusting entries\nrequired are:", "options": {"A": "Debit Sales account and credit Cash account with Rs 10,000", "B": "Debit Receivables account and credit Deferred Income account with Rs 10,000", "C": "Debit Sales account and credit Deferred income account with Rs 10,000", "D": "Debit Sales Account and credit Receivables account with Rs 10,000"}, "correctAnswer": "D", "explanation": "The critical event, in this case, is the delivery and\nacceptance by the hospital of surgical gloves that meet\ntheir specification. This means that the sales for the\ncurrent year should by Rs 5,000. Option A is incorrect as\nthere is no indication that the hospital has paid the whole\namount of Rs 15,000. Option B is incorrect since it is\nagain debiting receivables account which already has\nextra assets of Rs 10000. Deferred Income does not apply\nhere. Hence, Option C is incorrect. Debit the Sales\nAccount which is correct. However, the Receivables\naccount currently shows an asset of Rs 15,000 but only\nRs 5,000 has been supplied and should be reported as a\ncurrent asset. Hence, it should have been credited\nReceivables account.\nTherefore, Option D is the correct answer. All other\noptions are incorrect.\nChapter 16 | Accounting Standard for Revenue Recognition", "page": 4}, {"id": 14, "qnum": 14, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is/are correct?", "options": {"A": "In the case of retail guaranteed sales, revenue is recognized but the provision for return is made based on past experience.", "B": "In the case of cash on delivery sales, revenue is recognized when order is placed.", "C": "In the case of subscription plans, revenue is not recognized.", "D": "In the case of installment sales, full installment is considered as for revenue recognition."}, "correctAnswer": "A", "explanation": "In the case of retail guaranteed sales, revenue is\nrecognized but the provision for return is made based on\npast experience. Hence, Option A is the correct answer. In\nthe case of cash on delivery sales, revenue is recognized\nwhen cash is received. Hence, Option B is incorrect. In the\ncase of subscriptions for publications, revenue is\nrecognized. Hence, Option C is incorrect. If the items\ndelivered vary in value from period to period, then revenue\nshould be recognized on the basis of sales value of items\ndelivered. If the items delivered do not vary in value from\nperiod to period. Revenue should be recognized on\nstraight-line basis over time. In the case of installment\nsales, the revenue of sale price excluding interest is\nrecognized on the date of sale. Interest is recognized\nproportionately to the unpaid balance as and when it is\nreceived. Hence, Option D is incorrect.", "page": 5}, {"id": 15, "qnum": 15, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "DEF is the consignee for 1,000 units of product X for ABC\nCompany. ABC should recognize the revenue from these\n1,000 units when ______.", "options": {"A": "The agreement between DEF and ABC is signed", "B": "ABC ships the goods to DEF", "C": "DEF receives the goods from ABC", "D": "DEF sells the goods and informs ABC of the sale"}, "correctAnswer": "D", "explanation": "DEF sells the goods and informs\nABC of the sale\nUnder a consignment arrangement, the consignor ships\ngoods to the consignee, who acts as sales agent for the\nconsignor. The goods are in the physical possession of\nthe consignee but remain the property of the consignor\nand are included in the consignor's inventory. Revenue\nand the related cost of goods sold from consigned goods\nare recognized by the consignor only when the\nmerchandise is sold and delivered to the final customer.\nAccordingly, recognition occurs when notification is\nreceived that the consignee has sold the goods. In, simple\nwords, in case of consignment sales revenue should be\nrecognized only when the goods are sold to third party.\nHence, Option D is the correct answer. All other options\nare incorrect.\nAdditional Information: Example of consignor and\nconsignee: You (consignor) send goods to eBay\n(consignee), which sells them to a third party.", "page": 5}, {"id": 16, "qnum": 16, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is/are incorrect?", "options": {"A": "In the case of special order, revenue is recognized when goods are manufactured and ready to be delivered.", "B": "In the case of sale/repurchase agreement, revenue is recognized at the delivery.", "C": "There are 2 methods of Revenue from Services.", "D": "In case of installation fees, revenue is recognized when installation has been completed and accepted by the clients."}, "correctAnswer": "B", "explanation": "In the case of special order, revenue is recognized when\ngoods are manufactured and ready to be delivered.\nHence, Option A is a correct statement. In the case of\nsale/repurchase agreement, revenue will not be\nrecognized. As, this is not sale of goods. This is a\nseparate type of agreement. Hence, Option B is incorrect\nand is the correct answer. There are two methods of\nRevenue from Services. Hence, Option C is a correct\nstatement. Proportionate Completion Method. This\nmethod recognizes revenue in line with the degree of\ncompletion of services under a contract. Completed\nService Contract Method. This method recognizes\nrevenue only when the rendering of services under a\ncontract is completed or substantially completed. In case\nof installation fees, revenue is recognized when\ninstallation has been completed and accepted by the\nclients.\nHence, Option D is a correct statement.\nChapter 16 | Accounting Standard for Revenue Recognition", "page": 5}, {"id": 17, "qnum": 17, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following:\nParticulars\nCode\n1. Sale of goods involving\ntransfer of significant risks\nand rewards\na. Not a basis for revenue\nrecognition\n2. Receipt of advance from\ncustomers before delivery\nb. Revenue recognized at\nthe point of sale\n3. Completion of production\nbut goods not yet sold\nc. Does not lead to\nrevenue recognition\nd. Mere accounting event,\nnot linked to earning\nprocess", "options": {"A": "1-b; 2-c; 3-c; 4-d", "B": "1-b; 2-a; 3-c; 4-d", "C": "1-a; 2-c; 3-b; 4-d D. 1-b; 2-c; 3-a; 4-d 4. Preparation of financial statements at period end"}, "correctAnswer": "A", "explanation": "1-b; 2-c; 3-c; 4-d\nRevenue from sale of goods is recognized when\nsignificant risks and rewards are transferred to the buyer,\nwhich corresponds to the point of sale, hence 1 matches\nwith b.\nPreparation of financial statements is only a reporting\nactivity and not connected to earning revenue, thus 4\nmatches with d.\nCompletion of production alone does not result in revenue\nsince no sale has occurred, so 3 also matches with c.\nAdvance received from customers represents a liability\nand does not satisfy revenue recognition conditions,\ntherefore 2 matches with c.", "page": 6}, {"id": 18, "qnum": 18, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A construction company has signed Rs 10,00,000 in new\ncontracts. During the current year, 10% of the required\nwork for these contracts was performed. Historically, the\ncontroller has recognized revenue when the contract work\nwas completed using the completed contract method. This\nyear, the company's auditors are requiring the new\ncontracts to be recognized under the percentage of\ncompletion method. The change in revenue recognition\nmethods will result in a revenue change of ______.", "options": {"A": "Rs 0", "B": "Rs (9,00,000)", "C": "Rs 1,00,000", "D": "Rs 10,00,000"}, "correctAnswer": "C", "explanation": "Rs 1,00,000\nWhen the outcome of a transaction involving the rendering\nof services (e.g., a construction project) cannot be\nestimated reliably, revenue must be recognized only to the\nextent of the expenses recognized that are recoverable. If\nit is probable that the entity will recover the transaction\ncosts incurred, revenue is recognized only to the extent of\nthose costs that are expected to be recoverable. Thus, Rs\n10% of the Rs 10,00,000 contract, should be recognized\nas revenue compared with Rs 0 of revenue recognized\nunder the completed contract method, since the contract\nis not fully completed.\nHence, Option C is the correct answer. All other options\nare incorrect.", "page": 6}, {"id": 19, "qnum": 19, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following:\nSituation\nCode\n1. Advertising agency\ncommission recognition\na. When service is\nactually performed\n(advertisement released)\n2. Insurance agency\ncommission recognition\nb. When policy becomes\neffective (risk\ncommences)\nc. When loan is\nsanctioned and accepted\nby customer", "options": {"A": "1-a; 2-b; 3-c", "B": "1-b; 2-a; 3-c", "C": "1-a; 2-c; 3-b", "D": "1-c; 2-b; 3-a 3. Financial service commission (loan processing)"}, "correctAnswer": "A", "explanation": "1-a; 2-b; 3-c\nIn case of advertising agencies, commission is recognized\nwhen the advertisement is released, as the service is\nperformed at that point, not when the contract is signed.\nFor insurance agencies, commission is recognized when\nthe policy becomes effective, since risk coverage starts\nfrom that date. For financial services like loan processing,\ncommission is recognized when the loan is sanctioned\nand accepted, as the service obligation is completed at\nthat stage.", "page": 6}, {"id": 20, "qnum": 20, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A department store sells gift certificates that may be\nredeemed for merchandise. Each certificate expires 3\nyears after issuance. The revenue from the gift certificates\nshould be recognized ______.", "options": {"A": "Evenly over 3 years from the date of issuance", "B": "In the period the certificates are sold", "C": "In the period the certificates are expired", "D": "In the period the certificates are redeemed or in the period they expire if they are allowed to lapse."}, "correctAnswer": "D", "explanation": "Revenues should be recognized when realized or\nrealizable and earned.\nThese criteria are met when the certificates are redeemed\nor expire.\nHence, Option D is the correct answer. All other options\nare incorrect.\nChapter 16 | Accounting Standard for Revenue Recognition", "page": 6}, {"id": 21, "qnum": 21, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "______ is recognized on a time proportion basis taking\ninto account the amount outstanding and the rate\napplicable.", "options": {"A": "Royalties", "B": "Dividend", "C": "Interest", "D": "Share"}, "correctAnswer": "C", "explanation": "Interest\nRevenue arising from the use by others of enterprise\nresources yielding interest, royalties, and dividends should\nonly be recognized when no significant uncertainty as to\nmeasurability or collectability exists. These revenues are\nrecognised on the following bases:\n(i) Interest: on a time proportion basis taking into account\nthe amount outstanding and the rate applicable.\n(ii) Royalties: on an accrual basis in accordance with the\nterms of the relevant agreement.\n(iii) Dividends from shares: when the owner's right to\nreceive payment investments is established.\nHence, Option C is the correct answer. All other options\nare incorrect.", "page": 7}, {"id": 22, "qnum": 22, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements is/are incorrect?\n1. In the case of admission fee, revenue is recognized\nwhen admission takes place.\n2. In the case of tuition fee, revenue is recognized over\nthe period.\n3. In the case of event fee, revenue is recognized when\nthe event takes place.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "None of the above"}, "correctAnswer": "D", "explanation": "None of the above\nIn the case of admission fee, revenue is recognized when\nadmission takes place. Hence, Statement 1 is correct.\nIn the case of tuition fee, revenue is recognized over the\nperiod. Hence, Statement 2 is correct.\nIn the case of event fee, revenue is recognized when the\nevent takes place. Hence, Statement 3 is correct. All\nstatements are correct. Therefore, Option D is the correct\nanswer.", "page": 7}, {"id": 23, "qnum": 23, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements is/are correct?\n1. In the case of entrance fees, revenue is not recognized.\n2. In the case of membership fees, revenue is recognized\nover a period of time on some rational basis.\n3. Dividends from investments in shares are not\nrecognized in the statement of profit and loss until a right\nto receive payment is established.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "B", "explanation": "2 and 3\nIn the case of entrance fees, revenue is recognized over a\nperiod of time on some rational basis. Hence, Statement 1\nis incorrect. In the case of membership fees, revenue is\nrecognized over a period of time on some rational basis.\nHence, Statement 2 is correct. Dividends from\ninvestments in shares are not recognized in the statement\nof profit and loss until a right to receive payment is\nestablished. Hence, Statement 3 is correct.\nTherefore, Option B is the correct answer.\nAdditional Information: Revenue recognition from these\nentrance and membership fees will depend on the nature\nof the services being provided. The entrance fee received\nis generally capitalized. If the membership fee permits\nonly membership and all other services or products are\npaid for separately, or if there is a separate annual\nsubscription, the fee should be recognized when received.\nIf the membership fee entitles the member to services or\npublications to be provided during the year, it should be\nrecognized on a systematic and rational basis having\nregard to the timing and nature of all services.", "page": 7}, {"id": 24, "qnum": 24, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "An export-oriented company engaged in international\ntrade receives benefits from a government scheme that\nallows credit against duties paid on imported inputs.\nThese credits can be used for future imports or may be\ntransferred as per policy guidelines. The scheme is\nspecifically designed to promote exports by reducing the\ncost burden of duties. Based on the above, identify the\nscheme referred to in the blank: ______ is an export\nincentive scheme.", "options": {"A": "Entitlement Pass Book Scheme.", "B": "Duty Entitlement Pass Book Scheme. C. Duty Pass Book Scheme. D. Pass Book Scheme."}, "correctAnswer": "B", "explanation": "Duty Entitlement Pass Book\nScheme.\nThe Duty Entitlement Pass Book Scheme is a recognized\nexport incentive scheme under which exporters are\ngranted duty credit based on the value of exports. This\nhelps neutralize the incidence of customs duty on inputs\nused in export products, thereby encouraging exports.\nOther options are either incomplete or incorrect names of\nthe scheme.\nChapter 16 | Accounting Standard for Revenue Recognition", "page": 7}, {"id": 25, "qnum": 25, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following situations and identify the correct\nmatch:\n1. The company recognizes revenue when significant\nrisks and rewards are transferred to the buyer.\n2. The company receives advance from customers before\ndelivering goods.\n3. The company completes production but goods remain\nunsold at year end.\n4. The company recognizes revenue only when cash is\nreceived from customers.", "options": {"A": "Correct, Incorrect, Incorrect, Incorrect", "B": "Correct, Correct, Incorrect, Incorrect", "C": "Incorrect, Correct, Correct, Incorrect", "D": "Correct, Incorrect, Correct, Incorrect"}, "correctAnswer": "A", "explanation": "Correct, Incorrect, Incorrect,\nIncorrect\nRevenue should be recognized when risks and rewards\nare transferred, so statement 1 is correct. Advance from\ncustomers does not result in revenue recognition, so\nstatement 2 is incorrect. Production completion without\nsale does not create revenue, so statement 3 is incorrect.\nCash basis recognition is not followed under accrual\naccounting, so statement 4 is incorrect.\nHence, Option A is the correct answer.\nAdditional Information:\nInd AS 102: Share-Based Payment.\nInd AS 110: Consolidated Financial Statements.\nInd AS 113: Fair Value Management.", "page": 8}, {"id": 26, "qnum": 26, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following situations and identify the correct\nmatch:\n1. Lease contracts entered into with customers\n2. Insurance contracts issued by an entity\n3. Contracts involving financial instruments such as\nderivatives\n4. Contracts for sale of goods to customers in the ordinary\ncourse of business", "options": {"A": "Excluded, Excluded, Excluded, Included", "B": "Included, Excluded, Excluded, Included", "C": "Excluded, Included, Excluded, Included", "D": "Excluded, Excluded, Included, Included"}, "correctAnswer": "A", "explanation": "Excluded, Excluded, Excluded,\nIncluded\nInd AS 115 does not apply to lease contracts as they are\ngoverned by Ind AS 116. Insurance contracts are\nexcluded as they fall under Ind AS 104 / Ind AS 117.\nFinancial instrument contracts are covered under Ind AS\n109 and related standards, hence excluded. Only\ncontracts for sale of goods or services to customers in the\nordinary course of business are covered under Ind AS\n115, so statement 4 is included.", "page": 8}, {"id": 27, "qnum": 27, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A trader sells computer hardware with a warranty that he\nis responsible for any repair within a year of sale. He may\nrecognise the sales income at the point of sale because\n______.", "options": {"A": "It is unlikely that repairs will become necessary within the first year", "B": "There is a possibility of not undertaking the repairs blaming the customer for wrong usage", "C": "That is usually the practice among such traders", "D": "From experience the trader can quantify the cost of such repairs and account for it separately"}, "correctAnswer": "D", "explanation": "Income may be recognized as there is a history of the rate\nof occurrence of claims. Income would be recognised and\na provision created for possible claims. In simple words,\nSales should be recognized immediately but the provision\nshould be made to cover unexpired warranty based on\npast data.\nHence, Option D is the correct answer. All other options\nare incorrect.", "page": 8}, {"id": 28, "qnum": 28, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "ABC operates a catering service that specializes in\nbusiness luncheons for large corporations. ABC requires\ncustomers to place their orders 2 weeks in advance of the\nscheduled events. ABC bills its customers on the 10th day\nof the month following the date of service and requires\nthat payment be made within 30 days of the billing date.\nConceptually, ABC should recognize revenue from its\ncatering services at the date when ______.", "options": {"A": "Customer places an order", "B": "Luncheon is served C. Billing is mailed D. Customer payment is received"}, "correctAnswer": "B", "explanation": "Luncheon is served\nRevenues should be recognized when realized or\nrealizable and earned. The most common time at which\nthese two conditions are met is when goods are delivered\nor services are rendered. So, revenue will be recognized\nwhen the luncheon is served.\nHence, Option B is the correct answer. All other options\nare incorrect.\nChapter 16 | Accounting Standard for Revenue Recognition", "page": 8}, {"id": 29, "qnum": 29, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "When interest, royalties and dividends from foreign\ncountries require exchange permission and uncertainty in\nremittance is anticipated, revenue recognition may need\nto be ______.", "options": {"A": "preponed", "B": "postponed", "C": "cancelled", "D": "Both A and C"}, "correctAnswer": "B", "explanation": "postponed\nAs per AS 9, When interest, royalties and dividends from\nforeign countries require exchange permission and\nuncertainty in remittance is anticipated, revenue\nrecognition may need to be postponed.\nHence, Option B is the correct answer. All other options\nare incorrect.", "page": 9}, {"id": 30, "qnum": 30, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A manufacturing entity sells goods to customers on both\ncash and credit terms. In some cases, goods are delivered\nin March but payment is received in April. The\nmanagement is evaluating when revenue should be\nrecorded in the books so that financial statements reflect\ntrue performance for the period. Based on the concept of\nrevenue recognition, identify what aspect is primarily\nfocused on: Revenue recognition is mainly concerned with\nthe ______ of recognition of revenue in the statement of\nprofit and loss of an enterprise.", "options": {"A": "timing", "B": "duration", "C": "uncertainities", "D": "Both B and C"}, "correctAnswer": "A", "explanation": "timing\nRevenue recognition focuses on determining the correct\npoint at which revenue should be recorded in the financial\nstatements. It ensures that revenue is recognized in the\nappropriate accounting period, irrespective of when cash\nis received. Therefore, the main concern is the timing of\nrecognition.", "page": 9}];
+    const STORE_KEY = 'visionias_state_accountancy_chapter_16_accounting_standard_for_revenue_recognition_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_102_accountancy_chapter_16_accounting_standard", "title": "Accountancy Chapter 16 Accounting Standard for Revenue Recognition", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Accountancy_Chapter_16_Accounting_Standard_for_Revenue_Recognition.pdf", "href": "../pdfs/f42/Accountancy_Chapter_16_Accounting_Standard_for_Revenue_Recognition.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

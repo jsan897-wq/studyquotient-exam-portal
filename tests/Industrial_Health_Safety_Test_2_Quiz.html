@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industrial Health Safety Test 2</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Industrial Health Safety Test 2</h1>
+          <p>33 EPFO Questions • 33 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Industrial Health Safety Test 2", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nfundamental concept and need for Industrial Health\nand Safety:\nIndustrial health focuses primarily on the mental and\nphysical well-being of the worker, while industrial safety\nis primarily concerned with preventing physical injury\nand property damage from sudden accidents.\nThe economic argument for industrial health and safety\nis confined exclusively to direct costs such as medical\ncompensation, with indirect costs like machine\ndowntime and lost productivity being negligible.\nThe constitutional basis for industrial safety in India is\nexplicitly drawn from the Directive Principles of State\nPolicy (DPSP) under Article 39A.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Industrial health deals with the\nlong-term protection of workers from occupational\ndiseases and mental stress (proactive and medical).\nIndustrial safety focuses on identifying, engineering out,\nand safeguarding against immediate physical\nworkplace hazards that cause sudden accidents.\nStatement 2 is incorrect: Indirect costs of accidents\n(such as lost time of other employees, damage to\nmachinery, training replacement workers, and lowered\nmorale) are often estimated to be 4 to 5 times higher\nthan direct compensation costs, making them far from\nnegligible.\nStatement 3 is incorrect: The constitutional basis for\nindustrial health and safety is primarily derived from\nArticle 39 (ensuring health and strength of workers are\nnot abused) and Article 42 (just and humane conditions\nof work), not Article 39A (which relates to Equal Justice\nand Free Legal Aid).", "page": 1}, {"id": 2, "qnum": 2, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to H.W. Heinrich's Domino Theory\nof industrial accidents, consider the following\nstatements:\nIt postulates that an accident sequence is a predictable\nchain of five chronological factors, where the removal of\na single middle factor can interrupt the chain and\nprevent the injury.\nAccording to Heinrich, \"Ancestry and Social\nEnvironment\" is the central, most critical domino that an\nindustrial safety engineer should focus on pulling out of\nthe sequence.\nHeinrich's research argued that 88% of all industrial\naccidents are caused by \"Unsafe Acts\" committed by\nindividuals rather than purely mechanical or technical\nfailures.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: The Domino Theory models an\naccident as five metaphoric dominos lined up:\nAncestry/Social Environment-Fault of Person-Unsafe\nAct/Condition-Accident-lnjury. Removing the middle\ndomino breaks the chain.\nStatement 2 is incorrect: The central, most\ncontrollable target for safety professionals is the third\ndomino: Unsafe Act and/or Unsafe Condition, not\nAncestry and Social Environment (which is the first\ndomino and hard for an employer to change).\nStatement 3 is correct: Heinrich famously concluded\nthat 88% of accidents are caused by unsafe acts of\npeople, 10% by unsafe mechanical or physical\nconditions, and 2% by unavoidable acts of God.", "page": 1}, {"id": 3, "qnum": 3, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nBiased Liability Theory of accidents:\nIt is based on the premise that once a worker\nexperiences an accident, their probability of having\nanother accident decreases significantly due to\nheightened situational awareness.\nIt asserts that every worker starts with an identical,\nequal risk profile, but an initial accident permanently\nmodifies their subsequent risk exposure or\npsychological behavior.\nThis theory stands in direct contradiction to the core\ntenets of the Pure Chance Theory of accident\ndistribution.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: The Biased Liability Theory\n(also known as the positive feedback theory) argues\nthat if a worker has an accident, their likelihood of\nexperiencing another accident increases (not\ndecreases) because the event breaks down their\nconfidence, creates anxiety, or damages their\ncoordination.\nStatement 2 is correct: It assumes all employees\nbegin with equal base rates of risk. It is the occurrence\nof the first event itself that introduces a bias, altering the\nfuture probability of subsequent accidents.\nStatement 3 is incorrect: It does not stand in total\nstructural contradiction to the mathematical baseline of\nPure Chance; rather, it modifies it. Pure Chance claims\nall accidents are strictly random and independent\nthroughout. Biased liability accepts the initial\nrandomness but introduces a dependent, shifting\nprobability after the first event occurs.\nChapter 13: Industrial Health and Safety — Test 2 • 33 Questions | Marks: 82.5\nFont Size 10 Edition • Full Solutions", "page": 1}, {"id": 4, "qnum": 4, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the Accident Proneness Theory,\nconsider the following statements:\nIt implies that within any given group of industrial\nworkers, there exists a distinct subset of individuals\nwho possess an inherent, stable psychological or\nphysiological predisposition to experience more\naccidents.\nStatistical studies validating this theory heavily rely on\nthe Poisson distribution to demonstrate that accident\noccurrences are perfectly random across a population\nover time.\nModern safety management actively minimizes reliance\non this theory because it shifts the blame to the\nindividual worker rather than correcting structural\nworkplace hazards.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3 Chapter 13: Industrial Health and Safety — Test 2 • 33 Questions | Marks: 82.5 Font Size 10 Edition • Question Paper"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: This theory suggests that due\nto traits like impulsivity, poor coordination, or vision\ndeficits, some individuals are inherently \"prone\" to\naccidents regardless of the environmental conditions.\nStatement 2 is incorrect: The Poisson distribution\nmodels true randomness (Pure Chance Theory).\nValidation of Accident Proneness relies instead on\nshowing a negative binomial distribution, where a small\npercentage of people consistently account for a\ndisproportionately large percentage of total accidents.\nStatement 3 is correct: Contemporary safety\nengineering avoids \"accident proneness\" models\nbecause they lead to discriminatory hiring or lazy safety\naudits that ignore fixable, unsafe engineering conditions\nin favor of simply blaming \"careless workers.\"", "page": 1}, {"id": 5, "qnum": 5, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the Multiple Causation Theory\nof accidents, consider the following statements:\nIt rejects the idea of a simple linear, single-cause chain\nand posits that an accident is the culmination of various\nbehavioral and environmental factors acting in tandem.\nUnder this theory, causes are sub-divided into two\nmajor categories: behavioral (pertaining to the worker)\nand environmental (pertaining to the machinery, tools,\nand workplace culture).\nIt argues that addressing a single unsafe act is always\nsufficient to completely eliminate the systemic\nvulnerabilities of an enterprise.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Unlike the Domino Theory, the\nMultiple Causation Theory states that for a single\naccident to happen, multiple contributing factors\n(causes and sub-causes) must align simultaneously.\nStatement 2 is correct: It broadly categorizes these\ncomplex interacting factors into behavioral factors (lack\nof knowledge, fatigue, improper attitude) and\nenvironmental factors (unguarded assets, poor\nillumination, systemic management failure).\nStatement 3 is incorrect: Because it focuses on\nmultiple concurrent factors, it explicitly emphasizes that\njust correcting a single unsafe act or patching one\nsingle component will not prevent future accidents if the\nunderlying systemic and environmental flaws remain\nunaddressed.", "page": 2}, {"id": 6, "qnum": 6, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nEnergy Transfer Theory:\nIt postulates that accidents and injuries are\nfundamentally caused by an uncontrolled, undesirable\ntransfer or release of energy from a source to a human\nrecipient.\nAccording to this theory, safety measures can be\nimplemented at three distinct structural phases: at the\nsource of energy, during the path of transmission, or at\nthe receiver's end.\nThis theory explicitly views human psychological failure\nas the absolute and only trigger for energy releases.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: The Energy Transfer Theory\nframes safety through physics. Injury happens when\nenergy (kinetic, thermal, electrical, chemical) exceeds\nthe structural threshold of the human body.\nStatement 2 is correct: Control strategies are phased:\npreventing the accumulation of energy (source),\nproviding barriers or slowing down rates of release\n(path), or equipping workers with Personal Protective\nEquipment (receiver).\nStatement 3 is incorrect: The theory does not treat\nhuman error as the sole trigger. It places heavy\nemphasis on mechanical design, barrier integrity, and\nphysical control systems, viewing the uncontrolled\nenergy itself as the true hazard.", "page": 2}, {"id": 7, "qnum": 7, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the Symptoms versus Causes\nTheory of industrial accidents, consider the\nfollowing statements:\nIt asserts that immediate occurrences like an un-\nflagged spill or a missing machine guard are merely\nsymptoms of deeper organizational or management\nfailures.\nThe theory advises safety auditors to document and\ntreat immediate physical unsafe conditions as the\nabsolute root causes of accidents.\nIt aligns closely with modern systemic root-cause\nanalysis (RCA) techniques like the \"5 Whys\"\nmethodology.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: This theory warns safety\npractitioners not to confuse the surface-level trigger\nwith the underlying systemic disease. The open flame is\nthe symptom; the lack of a proper hazard enforcement\npolicy is the cause.\nStatement 2 is incorrect: Treating immediate\nconditions as root causes is exactly what the theory\nwarns against. If you only fix the symptom (e.g., clean\nthe spill), the problem will recur because the underlying\ncause (e.g., leaking pipe or poor maintenance logs)\nwas left unaddressed.\nStatement 3 is correct: Because it seeks to uncover\ndeep management, procedural, and environmental\ndefects beneath surface incidents, it directly underpins\nsystemic tools like the \"5 Whys\".", "page": 2}, {"id": 8, "qnum": 8, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nPure Chance Theory of accidents:\nIt suggests that all workers within a specific industrial\nplant have an equal probability of being involved in an\naccident, making events purely random.\nUnder this theory, accidents are treated as entirely\nunavoidable acts of God, meaning engineering controls\nand safety training have absolutely zero impact on\nreducing workplace injury rates over a multi-year\nhorizon.\nIt assumes that the occurrence of one accident does\nnot alter the mathematical probability of that same\nindividual experiencing another accident in the future.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3 Chapter 13: Industrial Health and Safety — Test 2 • 33 Questions | Marks: 82.5 Font Size 10 Edition • Question Paper"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Pure Chance Theory views\naccidents through a lens of perfect statistical\nindependence. It presumes that no single person is\nmore or less vulnerable than another; accidents strike\nlike lightning.\nStatement 2 is incorrect: While it describes the\ndistribution of occurrences as statistically random, it\ndoes not mean safety engineering is useless.\nEngineering controls lower the base rate of risk for the\nentire population equally, even though individual\ndistributions within that lowered environment remain\nrandom.\nStatement 3 is correct: Since it models accidents as\ncompletely independent events (like repeated coin\nflips), past history has no memory and does not change\nfuture odds for that worker.\nChapter 13: Industrial Health and Safety — Test 2 • 33 Questions | Marks: 82.5\nFont Size 10 Edition • Full Solutions", "page": 2}, {"id": 9, "qnum": 9, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the holistic Need for Industrial Health\nand Safety, consider the following statements:\nSocial Need: Protecting human capital ensures that the\nfamily unit and broader community are preserved from\ndestabilizing income losses and physical dependency.\nLegal Need: Robust statutory frameworks prevent\nindustries from externalizing their operational safety\ncosts onto the public healthcare system.\nEconomic Need: Proactive investments in ergonomic\nworkflows and hazardous air ventilation have been\nproven to directly degrade overall manufacturing\nproductivity metrics.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: The social dimension\nemphasizes that workers are not mere cogs; an\nindustrial injury radiates trauma, healthcare costs, and\ndependency across families and communities.\nStatement 2 is correct: Legal mandates (like factories\nacts and safety codes) force corporate entities to\ninternalize safety costs rather than letting injured\nworkers crowd public welfare systems at the taxpayers'\nexpense.\nStatement 3 is incorrect: Proactive industrial hygiene\nand ergonomics actually improve and optimize long-\nterm manufacturing productivity by reducing worker\nfatigue, absenteeism, and cycle errors.", "page": 3}, {"id": 10, "qnum": 10, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\noperational mechanics of Haddon's Energy Transfer\nTheory:\nPreventing the initial buildup of a hazard (such as\nchoosing not to generate high-voltage electricity at a\nspecific site) represents a valid pre-event\ncountermeasure.\nAdjusting the spatial or temporal separation between\nthe energy release and the worker (such as placing\nhigh-risk chemical storage tanks miles away from\nworker housing) is categorized as an \"after-the-injury •\nrehabilitation phase.\nStrengthening the ultimate structure of the target or\nrecipient (such as vaccinating workers or providing\ntargeted physical conditioning) is a method of modifying\nthe human body's tolerance to environmental hazards.\nWhich of the statements given above is/are\nincorrect?", "options": {"A": "1 only", "B": "2 only", "C": "3 only", "D": "1 and 2 only"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Eliminating or avoiding the\ngeneration of the energy form entirely is the first and\nmost effective pre-event intervention rule under\nHaddon's matrix.\nStatement 2 is incorrect: Spatial and temporal\nseparation is an event-phase / pre-event barrier\nintervention designed to prevent the energy from\ninteracting with the human body in the first place. It is\nnot an \"after-the-injury\" (post-event) rehabilitation\nmeasure. Post-event measures focus on emergency\nmedical care and salvaging life after the impact has\noccurred.\nStatement 3 is correct: Modifying the resistance of the\ntarget can be physical (PPE) or physiological (fitness,\nmedical resistance) to ensure the recipient can absorb\nenergy impacts without structural failure.", "page": 3}, {"id": 11, "qnum": 11, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nhistorical development and critique of Heinrich's\nDomino Theory:\nIt has been extensively criticized by modern ergonomic\nexperts for oversimplifying complex systemic incidents\ninto a singular, rigid, linear path.\nHeinrich's theory places the primary ownership of\nworkplace accidents on the immediate management's\nstructural capital budget rather than individual\nbehavioral flaws.\nThe theory states that if an unsafe condition (such as a\nbroken ladder) exists, it will never culminate in an\naccident unless an unsafe act is committed\nsimultaneously.\nWhich of the statements given above are incorrect?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Modern system safety\ntheorists reject the Domino Theory precisely because it\ntreats accidents like a simple, predictable falling chain,\nignoring non-linear, multi-variable structural failures.\nStatement 2 is incorrect: Heinrich's classic work\nheavily blamed the individual worker, attributing 88% of\naccidents to \"unsafe acts\" of people rather than\nfocusing on management's failure to design safe\nworkspaces.\nStatement 3 is incorrect: The theory states that an\naccident can be triggered by an unsafe act OR an\nunsafe condition. They do not need to occur\nsimultaneously in a 50/50 mix; a structural failure alone\n(an unsafe condition left unaddressed) can cause the\ndomino chain to fall forward to injury.", "page": 3}, {"id": 12, "qnum": 12, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the Biased Liability and\nAccident Proneness theories, consider the\nfollowing statements:\nBoth theories argue that industrial accident distribution\nacross an enterprise's workforce is entirely\nhomogenous and uniformly random over time.\nBiased Liability suggests that experiencing a minor\naccident could theoretically act as a positive warning,\ndecreasing future accident probability for some hyper-\nvigilant individuals.\nAccident Proneness assumes that an individual's\npersonal accident risk profile is dynamic, fluctuating\nwildly week- by-week based on external ambient\ntemperatures.\nWhich of the statements given above are incorrect?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3 Chapter 13: Industrial Health and Safety — Test 2 • 33 Questions | Marks: 82.5 Font Size 10 Edition • Question Paper"}, "correctAnswer": "C", "explanation": "Statement 1 is incorrect: Neither theory views the\ndistribution as random or homogenous. Pure Chance\ndoes. Biased Liability and Accident Proneness explicitly\nexplain why certain individuals end up recording higher\nfrequencies of accidents than others.\nStatement 2 is correct: In advanced literature on\nBiased Liability, researchers note it can go two ways:\n\"positive reinforcement\" (accidents increase due to\nanxiety/damage) or \"negative reinforcement\" (accidents\ndecrease because the worker learns a lesson and\nbecomes hyper- vigilant).\nStatement 3 is incorrect: Accident Proneness\nassumes that these risky psychological or physiological\ntraits are stable, inherent, and permanent\ncharacteristics of the individual, not fluctuating factors\nthat shift week-by-week with external weather.\nChapter 13: Industrial Health and Safety — Test 2 • 33 Questions | Marks: 82.5\nFont Size 10 Edition • Full Solutions", "page": 3}, {"id": 13, "qnum": 13, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following structural alignments\nbetween safety observations and their matching\ntheoretical frameworks:\n1. A facility where records show a tiny pool of five\nspecific operators incur 90% of all physical injuries over\nten years - Accident Proneness Theory.\n2. An inquiry finding that a boiler explosion was caused\nby a combination of low water levels, a faulty relief\nvalve, and poor operator training occurring at the same\ntime - Multiple Causation Theory.\n3. A corporate safety policy that targets cleanup of\ngrease slicks on floors solely to mask and clear up\nregulatory inspection checklists without fixing the\nleaking hydraulic pipes overhead - Symptoms versus\nCauses Theory.\nHow many of the pairs/alignments given above are\ncorrectly matched?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None of the above"}, "correctAnswer": "C", "explanation": "Alignment 1 is correct: A persistent concentration of\naccidents within a tiny, unchanging pool of individuals is\nthe classic statistical signature used to argue for the\nAccident Proneness Theory.\nAlignment 2 is correct: When an event requires\nmultiple distinct failures (mechanical, operational, and\neducational) to align perfectly before a catastrophic\nfailure occurs, it fits the Multiple Causation model.\nAlignment 3 is correct: Cleaning grease to look good\nfor an inspection while ignoring the broken pipe is a\ntextbook example of treating the surface symptom while\nneglecting the underlying systemic cause.", "page": 4}, {"id": 14, "qnum": 14, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following theoretical assertions\nregarding industrial health and accident\nmechanics:\nUnder the Pure Chance Theory, assigning a highly\nexperienced safety officer to monitor an assembly line\nwill fundamentally alter the random nature of individual\naccident events.\nThe Domino Theory implies that if an industrial safety\nengineer focuses all financial capital on completely\ndesigning out the • Unsafe Condition\" domino, the\naccident chain can be effectively broken.\nIndustrial health hazards are distinguished from\nindustrial safety hazards primarily by their latency\nperiod; health hazards typically manifest as slow,\nchronic occupational diseases rather than immediate\ninjuries.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: In its purest mathematical\nexpression, the Pure Chance Theory holds that\naccidents occur entirely randomly, akin to drawing lots.\nSimply placing a supervisor there doesn't change the\nunderlying assumption of pure random independence\nwithin that system's parameters.\nStatement 2 is correct: Heinrich's model states that if\nyou remove any of the middle dominos, the sequence\ncannot continue. Eliminating the \"Unsafe Condition\"\nbreaks the linkage, meaning the preceding fault of the\nperson cannot pass through to cause an injury.\nStatement 3 is correct: Latency is the primary\ndifferentiator. Safety hazards cause immediate,\ntraumatic outcomes (cuts, breaks, falls). Health hazards\n(silica dust, toxic fumes, high noise levels) work slowly,\ncausing chronic damage over years of prolonged\nexposure.", "page": 4}, {"id": 15, "qnum": 15, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following detailed statements\nregarding the operational limits of accident\ntheories:\nMultiple Causation Theory utilizes a linear, single-string\nchecklist format that prevents safety professionals from\nanalyzing multi-layered management communication\nfailures.\nEnergy Transfer Theory can be applied effectively to\nevaluate modern, non-physical industrial injuries such\nas digital data theft or corporate white-collar financial\nfraud.\nThe core flaw of the Biased Liability Theory is its\ncomplete mathematical reliance on the assumption that\nan individual's psychological state remains entirely\nstatic following a major workplace trauma.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "D", "explanation": "Statement 1 is incorrect: Multiple Causation Theory\ndoes the exact opposite; it uses complex, non- linear\ncause-and-effect webs (like Fishbone diagrams)\nspecifically designed to capture multi- layered\nmanagement and cultural failures.\nStatement 2 is incorrect: Energy Transfer Theory is\nrooted explicitly in physical sciences and Newtonian\nphysics (mass, velocity, thermal units, electrical\ncurrents). It cannot be used to analyze non-physical,\nabstract events like digital software piracy or corporate\nfinancial fraud.\nStatement 3 is incorrect: The Biased Liability Theory\nis built entirely on the premise that a person's state\ndoes not remain static. It argues that the psychological\nor physical state changes dynamically because of the\nexperience of the first accident.", "page": 4}, {"id": 16, "qnum": 16, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the factors giving rise to\nindustrial accidents, consider the following\nstatements:\nMechanical factors include structural design defects,\nimproper illumination, inadequate machine guarding,\nand the natural wear and tear of machinery.\nHuman factors contributing to accidents are strictly\nlimited to physiological limitations like poor eyesight,\ncompletely excluding psychological states like\nworkplace stress or cognitive overload.\nAccording to industrial safety studies, mechanical\nfactors and human factors frequently interact, creating a\ncompounding hazard rather than acting in total\nisolation.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3 Chapter 13: Industrial Health and Safety — Test 2 • 33 Questions | Marks: 82.5 Font Size 10 Edition • Question Paper"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: Mechanical and environmental\nfactors encompass any physical, engineering, or\nstructural deficiencies in the workplace, including poor\nillumination, unsafe layout, and unguarded moving\nparts.\nStatement 2 is incorrect: Human factors are broad\nand include both physiological traits (fatigue, illness,\nsensory limits) and psychological/behavioral traits\n(carelessness, arrogance, emotional stress, lack of job\nknowledge).\nStatement 3 is correct: Accidents rarely stem from a\nsingle source. A poorly lit workstation\n(mechanical/environmental) coupled with a fatigued\noperator (human) creates a synergistic risk\nenvironment.\nChapter 13: Industrial Health and Safety — Test 2 • 33 Questions | Marks: 82.5\nFont Size 10 Edition • Full Solutions", "page": 4}, {"id": 17, "qnum": 17, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding\nOccupational Health Hazards:\nErgonomic hazards arise primarily from poorly designed\ntools, repetitive movements, and improper workstation\nlifting postures, leading to musculoskeletal disorders\nover time.\nChemical hazards are unique because their biological\nimpact on a worker is always immediate, making long-\nterm chronic monitoring unnecessary.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Bothl and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Ergonomics deals with fitting\nthe job to the worker. Poorly configured environments\nlead directly to chronic musculoskeletal stress, strains,\nand repetitive motion injuries.\nStatement 2 is incorrect: Many chemical hazards\n(such as low-level exposure to carcinogens, heavy\nmetals, or toxic dusts like asbestos) have a long latency\nperiod. They cause chronic diseases that manifest\ndecades later, making long-term health surveillance\nabsolutely vital.", "page": 5}, {"id": 18, "qnum": 18, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the health and welfare provisions of\nthe Plantations Labour Act, 1951, consider the\nfollowing statements:\nIt applies to any land used as a plantation measuring 5\nhectares or more and employing 15 or more workers.\nIt mandates the provision of wholesome drinking water\nand separate latrines/urinals for male and female\nworkers.\nIn every plantation where the number of women\nworkers is 50 or more, the employer is statutorily\nrequired to provide and maintain a creche.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is correct: The statutory coverage\nthreshold under Section 1(4) of the Plantations Labour\nAct, 1951, applies to plantations of 5 hectares or more\nthat employ 15 or more persons.\nStatement 2 is correct: Sections 8 and 9 explicitly\nmake it the duty of the employer to arrange clean,\nadequate drinking water and sufficient sanitation\nfacilities separate for genders.\nStatement 3 is correct: Section 12 mandates that a\ncreche must be provided if there are 50 or more women\nworkers (or if the number of children of women workers\nexceeds 20).", "page": 5}, {"id": 19, "qnum": 19, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nMines Act, 1952:\nIt regulates the working conditions of labor working in\nboth opencast mines and underground mining\noperations across India.\nThe Act completely bans the employment of any person\nbelow 18 years of age in any mine or part thereof.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: The scope of the Mines Act,\n1952, spans all excavation zones, including deep\nunderground shafts, oil wells, and open-pit mining\nareas.\nStatement 2 is correct: Under Section 40 of the Act,\nno person below 18 years of age is allowed to work or\nbe employed in any mine, prioritizing youth safety\nagainst hazardous underground environments.", "page": 5}, {"id": 20, "qnum": 20, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the state-specific Shops and\nEstablishments Acts, consider the following\nstatements:\nThese acts are enacted by individual State\nGovernments to regulate working conditions in\ncommercial establishments, hotels, and theaters.\nThey typically lack any specific mandates regarding\nindustrial health, focusing exclusively on wage\ncalculations and annual bonus disbursements.\nThey regulate daily and weekly hours of work, rest\nintervals, opening/closing hours, and national holidays.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3 Chapter 13: Industrial Health and Safety — Test 2 • 33 Questions | Marks: 82.5 Font Size 10 Edition • Question Paper"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Unlike central laws like the\nFactories Act, the Shops and Establishments Acts are\nstate-legislated frameworks designed to govern\nunorganized commercial sectors.\nStatement 2 is incorrect: While they emphasize\ncommercial hours, they do contain basic health and\nsafety obligations, including requirements for proper\nventilation, lighting, cleanliness, and fire precaution\ntools.\nStatement 3 is correct: A core function of these Acts is\nto prevent worker exploitation by setting statutory limits\non shift lengths, mandatory weekly offs, and operational\nbusiness hours.", "page": 5}, {"id": 21, "qnum": 21, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding\nsafety enforcement under the Mines Act, 1952:\nThe Central Government appoints a Chief Inspector of\nMines who possesses the legal power to enter, inspect,\nand survey any mine at any reasonable hour.\nIf an inspector finds an immediate danger to the life of\nworkers, they can issue an order in writing prohibiting\nthe employment of persons in that dangerous zone.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: Section 5 of the Mines Act\ncreates the Inspectorate framework, allowing officials\ndeep administrative access to audit safety compliance.\nStatement 2 is correct: Section 22 gives the Inspector\nthe urgent statutory power to issue \"Stop- Work\" notices\nor pull workers out of an area if an immediate structural\nor toxic hazard threatens lives.", "page": 6}, {"id": 22, "qnum": 22, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding\nmedical and welfare facilities under the Plantations\nLabour Act, 1951:\nEmployers are legally required to provide and maintain\nmedical facilities for the workers and their families as\nprescribed by the State Government.\nIf an employer fails to provide medical facilities, the\nChief Inspector of Plantations can arrange them and\nrecover the entire cost directly from the employer.\nEvery plantation employing 100 or more workers must\nprovide a fully functional canteen managed exclusively\nby the state's labor welfare board.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Section 10 makes medical\nprovisioning mandatory for both the worker and their\ndependent family members.\nStatement 2 is correct: The enforcement rules state\nthat if an employer defaults, the state/inspector can\nintervene to restore medical care, charging all\nadministrative and operating expenses directly back to\nthe defaulting employer.\nStatement 3 is incorrect: Section 11 states that the\ngovernment may make rules requiring a canteen in\nplantations employing 150 or more workers (not 100).\nFurthermore, it is the employer's responsibility to\nprovide it, not the state's labor welfare board.\nChapter 13: Industrial Health and Safety — Test 2 • 33 Questions | Marks: 82.5\nFont Size 10 Edition • Full Solutions", "page": 6}, {"id": 23, "qnum": 23, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\ngrouping of occupational hazards:\nNoise, extreme temperatures, radiation, and vibration\nare classified as Physical Hazards.\nInfectious diseases, mold spores, and venomous insect\nstings encountered by agricultural or forestry workers\nare classified as Psychosocial Hazards.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Physical hazards represent\nenvironmental factors that can cause harm to the body\nwithout necessarily touching it, such as dangerous\ndecibel levels, heat/cold stress, or ionising waves.\nStatement 2 is incorrect: Viruses, bacteria, mold, and\nanimal/insect toxins are classified as Biological\nHazards, not Psychosocial Hazards. Psychosocial\nhazards deal with workplace dynamics like bullying,\nsystemic harassment, stress, and unmanaged\nworkloads.", "page": 6}, {"id": 24, "qnum": 24, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nprovisions of the Mines Act, 1952:\nThe maximum weekly working hours for a worker in a\nmine cannot exceed 48 hours under any statutory\ncircumstance.\nA person working underground in a mine is entitled to a\nlonger rest interval than a person working in an\nopencast mine due to the absence of natural daylight.\nNo person is allowed to work in a mine for more than\nsix days in any one week.\nWhich of the statements given above is/are\nincorrect?", "options": {"A": "2 only", "B": "1 and 2 only", "C": "3 only", "D": "1, 2 and 3 Chapter 13: Industrial Health and Safety — Test 2 • 33 Questions | Marks: 82.5 Font Size 10 Edition • Question Paper"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Section 30 and 31 limit regular\nweekly work to 48 hours for both surface and\nunderground operations.\nStatement 2 is incorrect: The Act does not prescribe a\nlonger rest interval for underground workers based on\nnatural daylight. It sets fixed maximum daily limits (9\nhours for surface, 8 hours for underground) and\nrequires that no period of work underground shall\nexceed 8 hours without a break, but the structure of\nintervals doesn't change based on sunlight metrics.\nStatement 3 is correct: Section 28 mandates a strict\nweekly holiday, ensuring no employee works more than\n6 consecutive days without a full 24-hour break.", "page": 6}, {"id": 25, "qnum": 25, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding\nHuman Error and Mechanical Reliability:\n\"Unsafe Acts\" such as bypassing safety interlocks or\noperating machinery without a valid authorization\nlicense are classified as mechanical failure factors.\nImplementing a rigorous program of predictive\nmaintenance on factory boilers directly targets and\nreduces mechanical risk factors.\nWhich of the statements given above is/are\nincorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "Statement 1 is incorrect: Bypassing interlocks,\nreckless operation, or ignoring safety gear are classic\nbehavioral human errors (Unsafe Acts), not mechanical\ndefects. Unsafe conditions (structural defects, bad\nwiring) represent mechanical factors.\nStatement 2 is correct: Scheduled checks and\nengineering overrides catch metallurgy cracks and worn\nparts, neutralizing material and mechanical risks before\nthey trigger an accident.", "page": 7}, {"id": 26, "qnum": 26, "section": "Questions 26–33", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statutory provisions\nregarding welfare officers and facilities:\nUnder the Plantations Labour Act, 1951, a Welfare\nOfficer must be appointed if the plantation employs 300\nor more workers.\nUnder the Mines Act, 1952, a Welfare Officer must be\nappointed if the mine ordinarily employs 500 or more\nworkers.\nUnder the Mines Act, 1952, a first-aid room equipped\nwith prescribed medical equipment must be maintained\nin every mine employing more than 150 workers.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: Section 18 of the Plantations\nLabour Act mandates a Welfare Officer when the\nworkforce crosses the 300-worker threshold.\nStatement 2 is correct: Section 58 of the Mines Act\n(read with the Mines Rules) enforces the appointment\nof a qualified Welfare Officer once an operation crosses\n500 workers.\nStatement 3 is correct: Section 21 establishes that\nmines employing more than 150 workers must keep a\nfully functional first-aid room staffed by trained medical\npractitioners.", "page": 7}, {"id": 27, "qnum": 27, "section": "Questions 26–33", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following matches between real-\nworld occupational risks and their designated\nclassification types:\n1. Extended contact with Hexavalent Chromium\ncausing dermatitis — Chemical Hazard\n2. Total body vibration from driving massive\nearthmovers — Ergonomic Hazard\n3. High exposure to ionizing X-ray waves in a\nprocessing lab — Physical Hazard\nHow many of the pairs given above are correctly\nmatched?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Pair 1 is correct: Industrial chemical compounds,\nchromium liquids, or acidic mist contact represent clear\nChemical Hazards.\nPair 2 is correct: While vibration has an ergonomic\ncomponent, severe kinetic vibration (whole-body or\nhand-arm vibration) is officially categorized as a\nPhysical Hazard. Ergonomic hazards focus on\nrepetitive postures, lifting strains, and static seating.\nPair 3 is correct: Radiation waves, alpha/beta\nparticles, and industrial X-rays are classified as\nPhysical Hazards.", "page": 7}, {"id": 28, "qnum": 28, "section": "Questions 26–33", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nconcept of Safety Climate and Safety Culture in an\norganization:\nSafety culture refers to the deeply rooted, long-term\nvalues, beliefs, and assumptions held by members of\nan organization regarding safety.\nSafety climate represents the surface-level, transient\nperceptions of workers regarding the organization's\ncurrent safety policies and practices at a specific point\nin time.\nWhile safety culture is historically dynamic and difficult\nto alter, safety climate can fluctuate rapidly based on\nimmediate management decisions or recent accidents.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3 Chapter 13: Industrial Health and Safety — Test 2 • 33 Questions | Marks: 82.5 Font Size 10 Edition • Question Paper"}, "correctAnswer": "D", "explanation": "Statement 1 is correct: Safety culture is structural,\nslow-moving, and embedded in the history of the\norganization. It acts as the personality of the company\nregarding hazard management.\nStatement 2 is correct: Safety climate is essentially a\npsychological \"snapshot\" of the safety culture. It reflects\nhow employees perceive the enforcement of safety\nrules right now (the organizational \"atmosphere\").\nStatement 3 is correct: Because safety climate is\nbased on current perceptions, a single rigorous safety\ndrive or a major accident can instantly alter it, whereas\nchanging the underlying safety culture requires\nsustained, multi-year behavioral interventions.\nChapter 13: Industrial Health and Safety — Test 2 • 33 Questions | Marks: 82.5\nFont Size 10 Edition • Full Solutions", "page": 7}, {"id": 29, "qnum": 29, "section": "Questions 26–33", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to non-statutory Safety Training\nand Counseling, consider the following statements:\nSafety training focuses exclusively on new employees\nduring their induction phase, as experienced workers\nhave a stable, inherent immunity to behavioral\ncomplacency.\nPsychological counseling in hazardous industries helps\nmitigate \"human factor\" risks by addressing personal\nanxieties, emotional stress, and substance abuse\nissues that cause cognitive distraction on the shop floor.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: Safety training must be a\ncontinuous process. Experienced workers frequently\nrequire refresher training because long-term familiarity\nwith an asset can breed behavioral complacency and\nshortcutting, which are leading causes of industrial\naccidents.\nStatement 2 is correct: Worker counseling addresses\npsychological vulnerabilities. Emotional stress or\nsubstance abuse drastically reduces situational\nawareness, making active employee assistance\nprograms a vital non-statutory safety mechanism.", "page": 8}, {"id": 30, "qnum": 30, "section": "Questions 26–33", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the Directorate General Factory\nAdvice Service and Labour Institutes (DGFASLI),\nconsider the following statements:\nIt functions as an attached office of the Ministry of\nLabour and Employment, Government of India.\nIt acts as a technical arm to advise the Central and\nState Governments on the administration of the\nFactories Act and the coordination of factory inspection\nservices.\nDGFASLI is directly responsible for enforcement\noperations and prosecuting defaulting factory owners in\nall the states across India.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: DGFASLI is a premier central\napex body under the Ministry of Labour and\nEmployment.\nStatement 2 is correct: It serves as a technical hub\nthat formulates safety metrics, conducts industrial\nhygiene surveys, and trains factory inspectors.\nStatement 3 is incorrect: DGFASLI does not possess\ndirect enforcement or prosecution powers within the\nstates. The enforcement of the Factories Act and the\nprosecution of violators fall strictly under the jurisdiction\nof the respective State Governments via their State\nFactories Directorates/lnspectorates.", "page": 8}, {"id": 31, "qnum": 31, "section": "Questions 26–33", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nNational Safety Council (NSC) of India:\nIt is a tripartite, autonomous, non-profit apex body\nestablished by the Ministry of Labour and Employment\nto generate public awareness on safety, health, and the\nenvironment.\nThe National Safety Day/Week campaign, celebrated\nannually starting on March 4th, is organized and\nspearheaded by the NSC.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: The NSC was set up in 1966\nas an independent, non-profit society to run voluntary,\nnon-statutory promotional campaigns on safety across\nindustries, construction, and the service sector.\nStatement 2 is correct: March 4th marks the\nfoundation day of the National Safety Council, and the\nNSC leverages this day annually to launch nationwide\nsafety awareness campaigns.", "page": 8}, {"id": 32, "qnum": 32, "section": "Questions 26–33", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding\nDiscipline and Behavioral Safety Management:\nApplying a rigid, purely punitive \"Hot Stove\" rule of\ndiscipline is the only proven modern non-statutory\nmechanism to foster high safety compliance.\nBehavioral Based Safety (BBS) programs focus on\nobserving, measuring, and providing positive\nreinforcement for safe workplace behaviors rather than\nrelying solely on post-accident punishments.\nCreating a \"Just Culture- implies that workers are\nencouraged to report near-misses and errors without\nfear of retaliation, provided there was no gross\nnegligence or intentional sabotage.\nWhich of the statements given above is/are\nincorrect?", "options": {"A": "1 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "None of the above Chapter 13: Industrial Health and Safety — Test 2 • 33 Questions | Marks: 82.5 Font Size 10 Edition • Question Paper"}, "correctAnswer": "A", "explanation": "Statement 1 is incorrect: While a clear disciplinary\nframework is necessary, relying exclusively on rigid\npunishment (the Hot Stove rule) suppresses the internal\nreporting of near-misses and minor injuries. Modern\nsafety management prioritizes behavioral reinforcement\nand proactive system improvements.\nStatement 2 is correct: BBS is a non-statutory tool\nthat shifts focus from reactive punishment to proactive\nbehavioral observation, reinforcing safe actions before\nan accident happens.\nStatement 3 is correct: A \"Just Culture\" balances\naccountability. It draws a clear line between acceptable\nbehavior (making an honest mistake) and unacceptable\nbehavior (reckless defiance), facilitating transparent\nhazard reporting.\nChapter 13: Industrial Health and Safety — Test 2 • 33 Questions | Marks: 82.5\nFont Size 10 Edition • Full Solutions", "page": 8}, {"id": 33, "qnum": 33, "section": "Questions 26–33", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nadministration of industrial health and safety in\nIndia:\nThe Directorate General of Mines Safety (DGMS) is the\nregulatory agency responsible for enforcing safety\nstandards under the Mines Act, 1952, across all\nmineral-rich states.\nCentral Labour Institute (CLI) in Mumbai and the\nRegional Labour Institutes (RLls) function under the\nadministrative control of DGFASLI to conduct scientific\nresearch in industrial ergonomics and toxicology.\nBecause industrial safety administration is a highly\nspecialized domain, state-level Factory Inspectors are\nrecruited and managed entirely by the Union Public\nService Commission (UPSC).\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None Chapter 13: Industrial Health and Safety — Test 2 • 33 Questions | Marks: 82.5 Font Size 10 Edition • Question Paper"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: DGMS is a Central\nGovernment regulatory body (headquartered in\nDhanbad) dedicated to safety administration,\nmonitoring, and accident investigations specifically\nwithin mines.\nStatement 2 is correct: CLI Mumbai and the RLls\n(located in Kolkata, Chennai, Kanpur, and Faridabad)\nserve as the specialized field laboratories of DGFASLI\nto conduct research and training in industrial health.\nStatement 3 is incorrect: State Factory Inspectors are\nstate government employees. They are recruited and\ngoverned by their respective State Public Service\nCommissions (SPSCs) or state departments, not the\nUPSC.\nChapter 13: Industrial Health and Safety — Test 2 • 33 Questions | Marks: 82.5\nFont Size 10 Edition • Full Solutions", "page": 9}];
+    const STORE_KEY = 'visionias_state_industrial_health_safety_test_2_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_008_industrial_health_safety_test_2_quiz", "title": "Industrial Health Safety Test 2", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Industrial_Health_Safety_Test_2.pdf", "href": "../pdfs/f09/Industrial_Health_Safety_Test_2.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accountancy Chapter 9 Ratio Analysis</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Accountancy Chapter 9 Ratio Analysis</h1>
+          <p>50 EPFO Questions • 50 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Accountancy Chapter 9 Ratio Analysis", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Working capital represents the short term financial\nstrength of a business. It is calculated by subtracting\n______ from ______. This measure indicates the excess\nof resources available for day to day operations after\nmeeting short term obligations. Identify the correct set of\nwords to complete the definition.", "options": {"A": "Current Liabilities, Current Assets", "B": "Current Assets, Current Liabilities", "C": "Fixed Assets, Current Assets", "D": "Bank Balance, Current Liabilities"}, "correctAnswer": "B", "explanation": "Current Assets, Current Liabilities\nWorking Capital is defined as Current Assets minus\nCurrent Liabilities. It represents the funds available to\nmeet short term operational requirements. Current Assets\ninclude cash, bank balance, debtors, inventory, and other\nassets expected to be realized within one year. Current\nLiabilities include creditors, short term loans, outstanding\nexpenses, and other obligations payable within one year.\nA positive working capital indicates good liquidity position,\nmeaning the business can comfortably meet its short term\nobligations. Negative working capital may indicate liquidity\nproblems. Thus, working capital measures the difference\nbetween current assets and current liabilities.", "page": 1}, {"id": 2, "qnum": 2, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The current ratio is calculated as ______ divided by\n______ . A transaction will impact the current ratio only if it\nchanges either current assets or current liabilities\ndisproportionately. When a fixed asset is acquired on\ncredit, ______ increases while ______ also increases,\nthereby affecting the ratio. Identify the correct set of words\nand determine which transaction impacts the current ratio.", "options": {"A": "Current Assets, Current Liabilities, Fixed Assets, Current Liabilities", "B": "Current Assets, Current Liabilities, Current Assets, Equity", "C": "Fixed Assets, Current Liabilities, Current Assets, Equity", "D": "Current Liabilities, Current Assets, Fixed Assets, Equity"}, "correctAnswer": "A", "explanation": "The current ratio is calculated as Current Assets divided\nby Current Liabilities. It measures short term liquidity. If\nstock is acquired for cash, one current asset increases\nwhile another decreases, so the ratio remains unchanged.\nHowever, when machinery is acquired on credit, a fixed\nasset increases and current liabilities increase due to\ncreditors. Since current liabilities increase without any\nincrease in current assets, the current ratio decreases.\nStock sold on credit increases debtors and decreases\ninventory, both current assets, so there is no effect on the\nratio. Conversion of debentures into equity affects long\nterm liabilities and equity, not current ratio.", "page": 1}, {"id": 3, "qnum": 3, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A financial analyst is evaluating the short term solvency\nposition of a company using liquidity ratios. While\ninterpreting the results, he makes several statements\nabout liquidity ratios and related concepts. Which one of\nthe following statements is incorrect in the context of\nliquidity analysis?", "options": {"A": "Liquidity ratios assess the ability of a business to meet its current liabilities using its current assets.", "B": "Quick assets include those assets that can be readily converted into cash without significant loss of value.", "C": "A very high current ratio always indicates efficient working capital management and strong financial performance.", "D": "Quick ratio is also referred to as acid test ratio."}, "correctAnswer": "C", "explanation": "Liquidity ratios are designed to evaluate the short term\nfinancial strength of a business. The current ratio\ncompares current assets with current liabilities to measure\nthe firm's ability to meet short term obligations. The quick\nratio, also known as the acid test ratio, refines this\nmeasure by excluding inventory and focusing on quick\nassets such as cash and receivables. While an adequate\ncurrent ratio indicates safety, an excessively high ratio\nmay reflect inefficient use of working capital, such as idle\ncash or excessive inventory, rather than financial\nefficiency.\nChapter 9 | Ratio Analysis", "page": 1}, {"id": 4, "qnum": 4, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to financial management concepts,\nexamine the following statements:\n1. Trading on equity refers to the use of fixed interest\nbearing funds in the capital structure with the objective of\nenhancing returns to equity shareholders, and it is not\nalways disadvantageous as its impact depends on the\nrelationship between return on investment and cost of\ndebt.\n2. The working capital turnover ratio is a measure of\nefficiency that indicates how effectively a firm utilizes its\nworking capital by establishing a relationship between net\nsales and working capital employed during a given period.\n3. Operating leverage measures the extent to which\noperating profit is affected by changes in sales volume\nand reflects the presence of fixed operating costs in the\ncost structure of the firm. Which of the above statements\nare correct?", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "B", "explanation": "2 and 3\nTrading on equity is a financial strategy where a firm uses\ndebt financing to enhance returns to equity shareholders.\nIt is not always disadvantageous, as it can increase\nreturns when the return on investment exceeds the cost of\ndebt, making statement 1 incorrect. The working capital\nturnover ratio correctly measures the efficiency of\nutilization of working capital by relating it to sales,\nindicating how effectively short-term resources are used.\nOperating leverage reflects how operating profit responds\nto changes in sales, primarily due to the presence of fixed\noperating costs, making profits more sensitive to sales\nfluctuations.", "page": 2}, {"id": 5, "qnum": 5, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A financial analyst is examining the long term financial\nstability of a company and makes the following\nobservations regarding solvency ratios and related\nmeasures. Which of the following statements is correct?", "options": {"A": "Solvency ratios are calculated to determine the ability of the business to service its debt in the long run..", "B": "The Interest Coverage Ratio measures the relationship between long term debt and equity.", "C": "The Debt Equity Ratio refers to the ratio of long term debt to the total of external and internal funds.", "D": "Debt to capital employed ratio expresses the relationship of shareholders funds to net assets."}, "correctAnswer": "A", "explanation": "Solvency ratios assess the long term financial stability of a\nbusiness. They evaluate whether the company can meet\nits long term obligations, including repayment of principal\nand payment of interest. Key solvency ratios include the\nDebt Equity Ratio, Interest Coverage Ratio, and Debt to\nCapital Employed Ratio. These ratios help long term\ncreditors judge the safety of their funds and the firm's\ncapacity to sustain operations over time.", "page": 2}, {"id": 6, "qnum": 6, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to ratio analysis, identify the incorrect\nstatements:\n1. Liquidity ratios are primarily designed to assess the\nability of a business to meet its short term obligations;\nhowever, they are sometimes interpreted as indicators of\nlong term solvency position of an enterprise.\n2. For the purpose of computing the quick ratio, inventory\nis generally excluded from current assets on the ground\nthat it may not be readily convertible into cash, and\ntherefore does not form part of liquid assets.\n3. The generally accepted benchmark for the acid test\nratio is 1:1, indicating that a firm should ideally have\nsufficient liquid assets to cover its current liabilities. Which\nof the above statements are incorrect?", "options": {"A": "1 and 2", "B": "2 and 3", "C": "2 and 4", "D": "Only 1"}, "correctAnswer": "D", "explanation": "Only 1\nLiquidity ratios are meant to evaluate the short term\nsolvency position of a business, not long term solvency.\nLong term solvency is assessed using leverage or\nsolvency ratios, making statement 1 incorrect. For the\nquick ratio, inventory is excluded because it is not easily\nconvertible into cash, so it does not form part of liquid\nassets. The standard benchmark for acid test ratio is 1:1,\nwhich indicates that liquid assets are equal to current\nliabilities, reflecting a satisfactory liquidity position. Thus,\nonly statement 1 is incorrect.\nChapter 9 | Ratio Analysis", "page": 2}, {"id": 7, "qnum": 7, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A financial analyst is examining different categories of\naccounting ratios including activity ratios, solvency ratios,\nand profitability ratios to evaluate the financial health and\nperformance of a business enterprise. While assessing\nthe classification, purpose, and interpretation of these\nratios, the analyst makes the following statements. Which\nof the following statements is incorrect?", "options": {"A": "Activity or turnover ratios are concerned with measuring the efficiency of utilization of assets and resources, and therefore include ratios such as inventory turnover and receivables turnover, but not dividend payout ratio.", "B": "The Total Assets to Debt Ratio is generally used to assess the short term liquidity position of a business by indicating the proportion of assets financed through debt.", "C": "Proprietary Ratio is classified as a solvency ratio as it measures the proportion of total assets financed by shareholders' funds.", "D": "Ratio analysis as a tool helps in evaluating the effectiveness of managerial decisions and provides insights into operational efficiency and financial performance."}, "correctAnswer": "B", "explanation": "Activity ratios measure the efficiency of asset utilization,\nand correctly exclude dividend-related ratios, so statement\nA is correct. The Total Assets to Debt Ratio is a solvency\nratio, used to assess the long term financial stability of a\nbusiness, not its short term liquidity. Therefore, statement\nB is incorrect because it wrongly links the ratio with\nliquidity. The Proprietary Ratio is correctly classified as a\nsolvency ratio, as it reflects the proportion of assets\nfinanced by owners' funds. Ratio analysis helps in\nassessing managerial efficiency and financial\nperformance, making statement D correct.", "page": 3}, {"id": 8, "qnum": 8, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A financial analyst is evaluating the performance of a\nmanufacturing company over the past few years. He uses\nratio analysis to interpret financial statements and\nobserves that while ratios provide useful insights into\ntrends and comparisons, they may also have certain\nlimitations in reflecting the true financial position of the\nbusiness. During his analysis, he concludes that ratio\nanalysis helps in simplifying complex financial data,\nenables comparison across different periods and firms,\nand assists in identifying potential problem areas.\nHowever, he also notes that ratio analysis may not fully\ncapture the impact of inflation or changes in price levels\non financial statements. Based on the above case, which\nof the following statements is correct?", "options": {"A": "Ratio analysis is only useful for internal management and cannot be used for comparison across firms", "B": "Ratio analysis provides meaningful insights but may be limited due to non-adjustment for price level changes", "C": "Ratio analysis eliminates all limitations of financial statements and presents absolute conclusions", "D": "Ratio analysis is irrelevant in identifying problem areas within a business"}, "correctAnswer": "B", "explanation": "Ratio analysis is a powerful tool that helps in simplifying\ncomplex financial data, making it easier to interpret and\nanalyze. It allows for comparison across periods and\nbetween firms, which is essential for performance\nevaluation. Additionally, it helps in identifying problem\nareas, enabling better decision making. However, one of\nits key limitations is that it does not adjust for changes in\nprice levels or inflation, which may distort comparisons\nover time. Therefore, while ratio analysis is useful, it\nshould be interpreted with caution.\nChapter 9 | Ratio Analysis", "page": 3}, {"id": 9, "qnum": 9, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to classification and nature of financial\nratios, identify the incorrect statements:\n1. Financial ratios may be classified on the basis of\ntraditional classification and functional classification.\n2. Activity ratios are alternatively referred to as liquidity\nratios.\n3. Solvency ratios primarily assess short term financial\nposition of an enterprise.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "Only 1"}, "correctAnswer": "B", "explanation": "2 and 3\nStatement 1: Correct Financial ratios are commonly\nclassified under traditional classification, such as balance\nsheet ratios and income statement ratios, and functional\nclassification, such as liquidity, solvency, profitability, and\nactivity ratios.\nStatement 2: Incorrect Activity ratios are not liquidity\nratios. They measure the efficiency of asset utilization,\nsuch as inventory turnover and receivables turnover.\nLiquidity ratios, on the other hand, evaluate the ability to\nmeet short term obligations.\nStatement 3: Incorrect Solvency ratios assess the long\nterm financial stability and capital structure of a business,\nnot its short term position. Short term financial position is\nmeasured through liquidity ratios. Thus, statements 2 and\n3 are incorrect.", "page": 4}, {"id": 10, "qnum": 10, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to commonly used financial ratios,\nexamine the following formulae:\n1. Current Ratio equals Current Assets divided by Current\nLiabilities.\n2. Quick Ratio equals Quick Assets divided by Current\nLiabilities.\n3. Debt Equity Ratio equals Long Term Debts divided by\nShareholders Funds. Which of the above statements are\ncorrect?", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "All of the above"}, "correctAnswer": "D", "explanation": "All of the above\nStatement 1: Correct The Current Ratio is calculated as\nCurrent Assets divided by Current Liabilities and\nmeasures short term liquidity position of a business.\nStatement 2: Correct The Quick Ratio, also known as Acid\nTest Ratio, is computed as Quick Assets divided by\nCurrent Liabilities. Quick assets exclude inventory and\nprepaid expenses as they are not immediately realizable.\nStatement 3: Correct The Debt Equity Ratio is generally\ncalculated as Long Term Debts divided by Shareholders\nFunds, reflecting the proportion of external long term\nborrowings in relation to owners funds and indicating long\nterm solvency. All three formulae are conceptually\naccurate as per standard financial management\nprinciples.", "page": 4}, {"id": 11, "qnum": 11, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following situations and identify the correct\nmatch:\n1. Inventory is excluded while calculating quick ratio. A\nfirm has high current ratio but low cash ratio. Increase in\ncurrent liabilities while current assets remain constant.\n4. Prepaid expenses are deducted while calculating liquid\nassets.", "options": {"A": "Liquidity improvement, High liquidity, Liquidity deterioration, Correct adjustment", "B": "Correct adjustment, Weak immediate liquidity, Liquidity deterioration, Correct adjustment", "C": "Incorrect adjustment, Strong liquidity, Liquidity improvement, Incorrect adjustment", "D": "Correct adjustment, Strong liquidity, Liquidity deterioration, Incorrect adjustment"}, "correctAnswer": "B", "explanation": "Inventory is excluded while calculating quick ratio because\nit is not readily convertible into cash. Therefore, this is a\ncorrect adjustment. A high current ratio with a low cash\nratio indicates that although total current assets are high,\nthey are not in liquid form. Hence, the firm has weak\nimmediate liquidity. An increase in current liabilities with\nconstant current assets leads to a decline in liquidity\nposition. Therefore, it reflects deterioration in liquidity.\nPrepaid expenses are deducted while calculating liquid\nassets because they cannot be converted into cash.\nHence, this is a correct adjustment. Thus, the correct\nsequence is Correct adjustment, Weak immediate\nliquidity, Liquidity deterioration, Correct adjustment.\nHence, option B is correct answer.\nChapter 9 | Ratio Analysis", "page": 4}, {"id": 12, "qnum": 12, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following situations and identify the correct\nmatch:\n1. A firm increases its inventory significantly while other\ncurrent assets remain constant.\n2. Trade receivables increase without a corresponding\nincrease in sales.\n3. The firm prepays a major portion of its expenses for the\nnext year.\n4. Current liabilities are paid off using cash.", "options": {"A": "No impact on liquidity, Improved efficiency, Improved liquidity, No change in liquidity", "B": "Deterioration in quick ratio, Poor receivable management, No improvement in liquidity, No change in working capital", "C": "Improvement in current ratio, Better receivable efficiency, Strong liquidity, Reduction in working capital", "D": "No impact on liquidity, Poor receivable management, Improvement in liquidity, Increase in working capital"}, "correctAnswer": "B", "explanation": "An increase in inventory raises current assets but does\nnot increase liquid assets, since inventory is excluded\nwhile calculating the quick ratio. Therefore, the quick ratio\ndeteriorates, even if current ratio may improve. An\nincrease in trade receivables without increase in sales\nindicates that the firm is not collecting cash efficiently. This\nreflects poor receivable management and weak collection\nefficiency. Prepaid expenses increase current assets but\nare not convertible into cash, and hence do not improve\nactual liquidity position. Therefore, there is no\nimprovement in liquidity. When current liabilities are paid\nusing cash, both current assets and current liabilities\ndecrease by the same amount, leading to no change in\nworking capital, although liquidity may tighten slightly.\nThus, the correct sequence is Deterioration in quick ratio,\nPoor receivable management, No improvement in\nliquidity, No change in working capital.", "page": 5}, {"id": 13, "qnum": 13, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following situations and identify the correct\nmatch:\n1. A firm increases its long term debt while EBIT remains\nconstant.\n2. Interest expense increases without any change in\noperating profit.\n3. The firm repays a portion of its long term debt using\ninternal accruals.\n4. Preference dividend increases while profit after tax\nremains constant.", "options": {"A": "Increase in financial risk, Decline in interest coverage ratio, Improvement in solvency, Decline in preference coverage ratio", "B": "Decrease in financial risk, Improvement in interest coverage ratio, Deterioration in solvency, Improvement in coverage ratio", "C": "Increase in liquidity, Improvement in profitability, No change in solvency, No impact on coverage", "D": "No change in risk, No change in coverage, Improvement in liquidity, Improvement in profitability"}, "correctAnswer": "A", "explanation": "When a firm increases long term debt, it increases\nfinancial leverage and hence increases financial risk,\nespecially when EBIT remains constant and earnings do\nnot grow proportionately. An increase in interest expense\nwithout change in operating profit reduces the firm's ability\nto service debt, leading to a decline in interest coverage\nratio, as EBIT remains same but interest increases. When\nthe firm repays long term debt using internal accruals, it\nreduces dependence on external funds, leading to\nimprovement in solvency position and reduced financial\nrisk. An increase in preference dividend with constant\nprofit after tax reduces the firm's ability to cover such fixed\nobligations, resulting in a decline in preference capital\ncoverage ratio. Thus, the correct sequence is Increase in\nfinancial risk, Decline in interest coverage ratio,\nImprovement in solvency, Decline in preference coverage\nratio\nChapter 9 | Ratio Analysis", "page": 5}, {"id": 14, "qnum": 14, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following:\nList I\nList II\n1. Capital Employed", "options": {"A": "Total assets minus current liabilities 2. Net Current Assets 1-C, 2-B, 3-A, 4-D", "B": "Current assets minus current liabilities 3. Net Assets 1-A, 2-C 3-B, 4-D", "C": "Long term debt plus shareholders funds 4. Total Assets 1-C, 2-A, 3-B, 4-D D. 1-D, 2-B, 3-A, 4-C", "D": "Liabilities plus shareholders funds"}, "correctAnswer": "A", "explanation": "1-C, 2-B, 3-A, 4-D\nCapital Employed represents long term funds used in\nbusiness, hence equals long term debt plus shareholders\nfunds.\nNet Current Assets are calculated as current assets minus\ncurrent liabilities, representing working capital. Net Assets\nare calculated as total assets minus current liabilities,\nwhich is also equal to capital employed. Total Assets\nalways equal total liabilities plus shareholders funds as\nper accounting equation.", "page": 6}, {"id": 15, "qnum": 15, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following:\nList I\nList II\n1. Increase in inventory", "options": {"A": "Improves current ratio but not quick ratio 2. Payment of creditors using cash 1-A, 2-B, 3-C, 4-D", "B": "Reduces both current assets and current liabilities equally 3. Issue of shares for cash 1-D, 2-B, 3-A, 4-C", "C": "Improves liquidity without affecting current liabilities 1-A, 2-D, 3-C, 4-B D. 1-B, 2-A, 3-D, 4-C 4. Short term loan taken in cash", "D": "Increases both current assets and current liabilities"}, "correctAnswer": "A", "explanation": "1-A, 2-B, 3-C, 4-D\nAn increase in inventory raises current assets but does\nnot improve liquid assets, hence current ratio improves but\nquick ratio does not. Payment of creditors using cash\nreduces both current assets and current liabilities equally,\nleading to no change in working capital. Issue of shares\nfor cash increases cash without creating liability, thus\nimproving liquidity without increasing current liabilities. A\nshort term loan taken in cash increases both current\nassets and current liabilities simultaneously.", "page": 6}, {"id": 16, "qnum": 16, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following:\nList I\nList II\n1. Inventory purchased on\ncredit", "options": {"A": "Increases current ratio 2. Bills receivable endorsed to creditors 1-C, 2-B, 3-A, 4-D", "B": "Reduces both current assets and current liabilities 3. Conversion of inventory into cash 1-A, 2-B, 3-C 4-D", "C": "No change in working capital 4. Payment of outstanding expenses in cash 1-C, 2-D, 3-A, 4-B D. 1-D, 2-B, 3-C, 4-A", "D": "Decreases current ratio"}, "correctAnswer": "A", "explanation": "1-C, 2-B, 3-A, 4-D\nWhen inventory is purchased on credit, both current\nassets and current liabilities increase equally, so there is\nno change in working capital. When bills receivable are\nendorsed to creditors, both receivables and payables\nreduce, hence both current assets and current liabilities\ndecrease. When inventory is converted into cash, a less\nliquid asset becomes most liquid asset, improving liquidity\nposition, thus improving current ratio. When outstanding\nexpenses are paid in cash, both cash and liabilities\nreduce, but since cash is highly liquid, this may reduce\ncurrent ratio depending on proportion.", "page": 6}, {"id": 17, "qnum": 17, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The Debt to Capital Employed Ratio measures the\nproportion of long term debt in the overall long term funds\nof a company. Capital employed represents total long term\nfunds invested in the business. The ratio is calculated as\n______ divided by ______. Identify the correct expression\nfor Debt to Capital Employed Ratio.", "options": {"A": "Capital Employed, Long term Debt", "B": "Long term Debt, Capital Employed C. Short term Debt, Capital Employed D. Capital Employed, Short term Debt"}, "correctAnswer": "B", "explanation": "Long term Debt, Capital Employed\nThe Debt to Capital Employed Ratio indicates the\nproportion of long term debt in the total capital employed\nof the company. The formula is: Long term Debt divided\nby Capital Employed Capital employed generally includes\nshareholders' funds plus long term debt, or it may also be\nrepresented as Net Assets. This ratio helps assess the\ncompany's long term financial structure and the extent to\nwhich operations are financed by borrowed funds. A\nhigher ratio indicates greater reliance on long term\nborrowings, which may increase financial risk. A lower\nratio indicates stronger equity financing.\nTherefore, the correct expression is Long term Debt\ndivided by Capital Employed.\nChapter 9 | Ratio Analysis", "page": 6}, {"id": 18, "qnum": 18, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A firm while evaluating its liquidity position considers\ndifferent components of current assets. It excludes\n______ while computing quick ratio, as these are not\nreadily convertible into cash. Further, the most\nconservative liquidity measure includes only ______ and\nignores all other current assets. In general, a firm is\nconsidered financially sound in the short term if its current\nratio is approximately ______.", "options": {"A": "Inventory and prepaid expenses, cash and marketable securities, 2:1", "B": "Inventory only, receivables and cash, 1:1", "C": "Prepaid expenses only, cash only, 3:1", "D": "Inventory and receivables, cash and bank overdraft, 1.5:1"}, "correctAnswer": "A", "explanation": "While calculating quick ratio, inventory and prepaid\nexpenses are excluded because they are not easily\nconvertible into cash. The most conservative measure is\nthe cash ratio, which considers only cash and marketable\nsecurities. A standard benchmark for current ratio is 2:1,\nindicating a reasonable liquidity position.", "page": 7}, {"id": 19, "qnum": 19, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company analyzing its capital structure observes that an\nincrease in ______ leads to higher financial risk,\nespecially when operating profits remain constant.\nHowever, if the return on investment exceeds the ______\nthe use of debt may increase shareholders' returns due to\nfinancial leverage. Additionally, the firm's ability to meet\nfixed financial obligations is measured by ______.", "options": {"A": "Equity, cost of equity, debt equity ratio", "B": "Debt, cost of debt, interest coverage ratio", "C": "Reserves, cost of capital, current ratio", "D": "Assets, cost of debt, proprietary ratio"}, "correctAnswer": "B", "explanation": "Debt, cost of debt, interest\ncoverage ratio\nAn increase in debt increases financial risk, especially\nwhen earnings remain constant. If the return on\ninvestment exceeds cost of debt, financial leverage works\npositively and increases shareholders' return. The ability\nto meet fixed financial obligations is measured using the\ninterest coverage ratio, which shows how comfortably a\nfirm can pay interest.", "page": 7}, {"id": 20, "qnum": 20, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company reports Profit after Tax of Rs 4,00,000. During\nthe year, it incurred Interest on long term borrowings of Rs\n1,50,000 and paid Income Tax of Rs 250,000. The Interest\nCoverage Ratio is calculated as ______ divided by\n______ Compute the ratio and identify the correct\nexpression used in its calculation.", "options": {"A": "Earnings before Interest and Tax, Interest on long term debts", "B": "Profit after Tax, Interest on long term debts", "C": "Earnings before Tax, Long term debt", "D": "Long term debt, Earnings before Interest and Tax"}, "correctAnswer": "A", "explanation": "The Interest Coverage Ratio measures the company's\nability to meet interest obligations from operating\nearnings. The formula is: Earnings before Interest and Tax\ndivided by Interest on long term debts Step 1: Compute\nEarnings before Interest and Tax Profit after Tax Rs\n4,00,000 Add Tax Rs 2,50,000; Add Interest Rs 1,50,000;\nEarnings before Interest and Tax = Rs 8,00,000 Step 2:\nInterest Coverage Ratio = 8,00,000 divided by 1,50,000 =\n5.33 times This means the company can cover its interest\nobligation about 5.33 times from operating profit. A higher\nratio indicates better solvency and lower financial risk.", "page": 7}, {"id": 21, "qnum": 21, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A manufacturing company reports the following data:\nOpening Inventory Rs 2,40,000 Closing Inventory Rs\n3,60,000 Revenue from Operations Rs 15,00,000 Gross\nProfit Ratio 20 percent The Inventory Turnover Ratio is\ncalculated as ______ divided by ______ Using the above\ndata, compute the ratio expressed in ______.", "options": {"A": "Cost of Revenue from Operations, Average Inventory, times", "B": "Revenue from Operations, Closing Inventory, percent", "C": "Cost of Revenue from Operations, Closing Inventory, times", "D": "Capital Employed (or Net Assets)/Long-term Debt"}, "correctAnswer": "B", "explanation": "Revenue from Operations, Closing\nInventory, percent\nThe Inventory Turnover Ratio is calculated as: Cost of\nRevenue from Operations divided by Average Inventory\nStep 1: Compute Cost of Revenue from Operations Gross\nProfit Ratio = 20 percent Gross Profit = 20 percent of\n15,00,000 = Rs 3,00,000; Cost of Revenue from\nOperations = 15,00,000 minus 3,00,000 = Rs 1200000\nStep 2: Compute Average Inventory Opening Inventory Rs\n2,40,000 Closing Inventory Rs 3,60,000 Average\nInventory = 2,40,000 plus 3,60,000 divided by 2 = Rs\n3,00,000 Step 3: Inventory Turnover Ratio 12,00,000\ndivided by 3,00,000 = 4 times The ratio is expressed in\ntimes, indicating how frequently inventory is sold during\nthe period.\nSource note: Source discrepancy: The image marks B,\nwhile the explanation identifies A.\nChapter 9 | Ratio Analysis", "page": 7}, {"id": 22, "qnum": 22, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company reports Opening Trade Payables of Rs\n1,80,000 and Closing Trade Payables of Rs 2,20,000.\nDuring the year, total purchases amounted to Rs\n12,00,000, out of which cash purchases were Rs\n3,00,000. The Trade Payables Turnover Ratio is\ncalculated as ______ divided by ______ Compute the\nratio expressed in ______.", "options": {"A": ". Net Credit Purchases, Average Trade Payables, times", "B": "Total Purchases, Closing Trade Payables, percent", "C": "Net Credit Purchases, Closing Trade Payables, times", "D": "Cash Purchases, Average Trade Payables, times"}, "correctAnswer": "A", "explanation": "Net Credit Purchases, Average\nTrade Payables, times\nThe Trade Payables Turnover Ratio is calculated as: Net\nCredit Purchases divided by Average Trade Payables\nStep 1: Compute Net Credit Purchases Total Purchases\nRs 12,00,000 minus Cash Purchases Rs 3,00,000 Net\nCredit Purchases = Rs 9,00,000 Step 2: Compute\nAverage Trade Payables Opening Rs 1,80,000 plus\nClosing Rs 2,20,000 divided by 2\nAverage = Rs 2,00,000. Step 3: Ratio = 9,00,000 divided\nby 2,00,000 = 4.5 times This means the company pays its\nsuppliers approximately 4.5 times during the year. The\nratio is expressed in times, not percentage.", "page": 8}, {"id": 23, "qnum": 23, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The Gross Profit Ratio measures the relationship between\ngross profit and sales. It is expressed as ______ divided\nby ______ and multiplied by ______ when shown in\npercentage terms. Identify the correct expression.", "options": {"A": "Gross Profit, Net Revenue of Operations, 100", "B": "Net Revenue of Operations, Gross Profit, 100", "C": "Gross Profit, Net Revenue of Operations, 1", "D": "Gross Profit, 100, Net Revenue of Operations"}, "correctAnswer": "A", "explanation": "Gross Profit, Net Revenue of\nOperations, 100\nThe Gross Profit Ratio is calculated as: Gross Profit\ndivided by Net Revenue of Operations multiplied by 100 It\nindicates the percentage of sales revenue that exceeds\nthe cost of goods sold. This ratio reflects the company's\npricing policy, cost control efficiency, and production\nmanagement performance.\nA higher gross profit ratio suggests better control over cost\nof goods sold or stronger pricing power, while a lower ratio\nmay indicate rising costs or competitive pressure. Option\nB reverses the numerator and denominator. Option C\ndoes not convert the ratio into percentage form. Option D\nmisplaces the components of the formula.", "page": 8}, {"id": 24, "qnum": 24, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The Operating Ratio measures the proportion of operating\ncost to sales. It is calculated as ______ divided by ______\nand multiplied by 100. Operating cost consists of ______\nand operating expenses. Identify the correct expression.", "options": {"A": "Operating Expenses minus Cost of Revenue from Operations, Net Revenue from Operations", "B": "Cost of Revenue from Operations minus Operating Expenses, Net Revenue from Operations", "C": "Cost of Revenue from Operations minus Operating Expenses, Net Revenue from Operations", "D": "Operating Expenses multiplied by Cost of Revenue from Operations, Net Revenue from Operations"}, "correctAnswer": "C", "explanation": "The Operating Ratio is calculated as: Cost of Revenue\nfrom Operations plus Operating Expenses divided by Net\nRevenue from Operations multiplied by 100 Operating\ncost includes both Cost of Revenue from Operations and\nOperating Expenses. This ratio indicates the percentage\nof revenue consumed by operating activities. A lower\noperating ratio indicates better operational efficiency and\nhigher operating profit margin, whereas a higher ratio\nsuggests higher cost structure. Options A and B\nincorrectly subtract expenses. Option D incorrectly\nmultiplies components. Therefore, the correct expression\nis option C.", "page": 8}, {"id": 25, "qnum": 25, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company reports Revenue from Operations of Rs\n40,00,000. Cost of Revenue from Operations is Rs\n24,00,000 and Operating Expenses are Rs 6,00,000. The\nOperating Profit Ratio is calculated as ______ divided by\n______ multiplied by 100. Based on the given data, the\nOperating Profit Ratio is ______ percent. Identify the\ncorrect set of answers.", "options": {"A": "Operating Profit, Revenue from Operations, 25", "B": "Operating Cost, Revenue from Operations, 75", "C": "Revenue from Operations, Operating Profit, 25", "D": "Revenue from Operations, Operating Profit, 25"}, "correctAnswer": "A", "explanation": "Operating Profit, Revenue from\nOperations, 25\nStep 1: Compute Operating Cost Operating Cost = Cost of\nRevenue from Operations plus Operating Expenses =\n24,00,000 plus 6,00,000 = Rs 30,00,000 Step 2: Compute\nOperating Profit Operating Profit = Revenue from\nOperations minus Operating Cost = 40,00,000 minus\n30,00,000 = 10,00,000.\nStep 3: Operating Profit Ratio Operating Profit divided by\nRevenue from Operations multiplied by 100 = 10,00,000\ndivided by 40,00,000 multiplied by 100 = 25 percent Thus,\nthe correct combination is Operating Profit, Revenue from\nOperations, 25 percent.\nChapter 9 | Ratio Analysis", "page": 8}, {"id": 26, "qnum": 26, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company reports Revenue from Operations of Rs\n50,00,000. During the year, Cost of Revenue from\nOperations was Rs 30,00,000, Operating Expenses were\nRs 8,00,000, and Interest and Tax amounted to Rs\n400,000. The Net Profit Ratio is calculated as ______\ndivided by ______ multiplied by 100. Based on the above\ninformation, the Net Profit Ratio is ______ percent.\nIdentify the correct set of answers.", "options": {"A": "Net Profit, Revenue from Operations, 16", "B": "Gross Profit, Revenue from Operations, 24", "C": "Operating Profit, Revenue from Operations, 24", "D": "Net Profit, Revenue from Operations, 24"}, "correctAnswer": "A", "explanation": "Net Profit, Revenue from\nOperations, 16\nStep 1: Compute Operating Profit Revenue from\nOperations = Rs 50,00,000 Cost of Revenue = Rs\n30,00,000; Gross Profit = 20,00,000 Less Operating\nExpenses Rs 8,00,000 Operating Profit = Rs 12,00,000\nStep 2: Compute Net Profit Operating Profit Rs 12,00,000\nLess Interest and Tax Rs 4,00,000 Net Profit = Rs\n8,00,000. Step 3: Net Profit Ratio Net Profit divided by\nRevenue from Operations multiplied by 100 = 8,00,000\ndivided by 50,00,000 multiplied by 100 = 16 percent Thus,\nthe correct combination is Net Profit, Revenue from\nOperations, 16 percent.", "page": 9}, {"id": 27, "qnum": 27, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "M/s Orion Tech Solutions Ltd., a mid-sized manufacturing\nand services firm, is preparing its financial statements for\nthe year end. During the review, the finance manager\nobserves the following: The company has reported a\nsignificantly high current ratio. However, a large portion of\nits current assets consists of obsolete inventory and\nsubstantial prepaid expenses. At the same time, the firm\nhas recently taken additional short term loans to meet its\nday-to-day obligations due to shortage of cash. Further,\nthe management has decided not to record the increase in\nmarket value of its land but has made a provision for a\nprobable loss arising from an ongoing legal dispute.\nAdditionally, certain expenses relating to the current year\nremain unpaid but have been recorded in the books.\nBased on the above situation, which of the following\nstatements is correct?", "options": {"A": "The company has strong liquidity and follows realization concept correctly", "B": "The company's liquidity position is weak in reality, and it follows prudence and accrual concepts", "C": "The company has strong solvency and violates matching concept", "D": "The company's liquidity is strong and it violates business entity concept"}, "correctAnswer": "B", "explanation": "Although the company reports a high current ratio, this\ndoes not reflect true liquidity because a major portion of\ncurrent assets consists of obsolete inventory and prepaid\nexpenses, which are not easily convertible into cash.\nTherefore, the actual liquidity position is weak. The need\nto take short term loans for day - to - day operations\nfurther confirms that the firm is facing cash shortage,\nreinforcing weak liquidity despite favorable ratios. Not\nrecording the increase in land value reflects the cost\nconcept, while creating provision for a possible loss\nreflects the prudence concept, which requires recognition\nof anticipated losses but not unrealized gains. Recording\nunpaid expenses in the current year reflects the accrual\nconcept, where expenses are recognized when incurred\nand not when paid. Thus, the company is correctly\napplying prudence and accrual concepts, but its liquidity\nposition is weak in reality.\nChapter 9 | Ratio Analysis", "page": 9}, {"id": 28, "qnum": 28, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The Debt Service Coverage Ratio measures the ability of\na firm to service its fixed financial obligations. It is\ncalculated as ______ divided by ______ Identify the\ncorrect expression.", "options": {"A": "PAT plus Interest plus Lease Rental minus Non Cash Expenses divided by Installment plus Lease Rental", "B": "PAT plus Interest minus Lease Rental plus Non Cash Expenses divided by Installment minus Lease Rental", "C": "100 multiplied by PAT plus Interest minus Lease Rental plus Non Cash Expenses divided by Installment minus Lease Rental", "D": "PAT plus Interest minus Lease Rental plus Non Cash Expenses divided by Installment plus Lease Rental multiplied by 100"}, "correctAnswer": "A", "explanation": "The Debt Service Coverage Ratio is calculated as: Profit\nafter Tax plus Interest plus Lease Rental minus Non Cash\nExpenses divided by Installment plus Lease Rental\nThe numerator represents funds available for servicing\ndebt, while the denominator represents total fixed financial\nobligations including principal repayment and lease\npayments. This ratio measures the company's repayment\ncapacity. A ratio above 1 indicates adequate coverage of\ndebt obligations, while a ratio below 1 suggests potential\nrepayment difficulty. Options B, C, and D incorrectly adjust\nlease rental or installment components, and the ratio is not\nexpressed as a percentage.", "page": 10}, {"id": 29, "qnum": 29, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Patents and copyrights represent ______ rights granted\nby law to an enterprise. These assets do not have ______\nsubstance but provide future ______ benefits over their\nuseful life. Such items are classified under a specific\ncategory in the balance sheet. Identify the correct set of\nwords to complete the blanks.", "options": {"A": "Legal, physical, economic", "B": "Financial, tangible, monetary C. Contractual, liquid, immediate D. Commercial, current, cash"}, "correctAnswer": "B", "explanation": "Financial, tangible, monetary\nPatents and copyrights are legal rights granted to an\nenterprise by statute. They provide exclusive rights to use,\nproduce, or sell a particular invention or creative work.\nThese assets do not possess physical substance,\nmeaning they cannot be touched or seen like machinery\nor buildings. Despite lacking physical form, they generate\nfuture economic benefits such as royalty income,\ncompetitive advantage, or enhanced revenue potential.\nTherefore, they are classified as intangible assets in the\nfinancial statements. Other options incorrectly describe\nthese assets as tangible, liquid, or short term in nature,\nwhich does not align with accounting classification\nprinciples.\nSource note: Source discrepancy: The image marks B,\nwhile the explanation identifies A.", "page": 10}, {"id": 30, "qnum": 30, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "M/s Nova Edge Manufacturing Ltd., a growing industrial\nfirm, is being evaluated by a financial analyst. The\ncompany reports a high current ratio, but a detailed review\nshows that a large portion of its current assets consists of\nslow-moving inventory and long outstanding receivables.\nThe firm has also been relying on short term borrowings to\nmeet its daily operational needs. At the same time, the\ncompany has financed a recent expansion project largely\nthrough debt, expecting returns higher than the cost of\nborrowing. It has not recognized any increase in the\nmarket value of its fixed assets but has created provisions\nfor doubtful debts and potential losses. Which of the\nfollowing statements is correct", "options": {"A": "The company has strong liquidity due to high current ratio and follows cost concept", "B": "The company shows weak liquidity in substance, has increased financial risk, and follows prudence principle", "C": "The company has strong solvency and efficient working capital management", "D": "The company has high profitability due to use of debt and follows realization concept"}, "correctAnswer": "B", "explanation": "The company reports a high current ratio, but since assets\nconsist largely of slow - moving inventory and receivables,\nthe actual liquidity is weak. This shows that liquidity is\ngood in appearance but weak in substance. Dependence\non short term borrowings for daily operations further\nconfirms cash flow stress, indicating weak liquidity\nmanagement. Financing expansion through debt\nincreases financial leverage, which leads to higher\nfinancial risk, even though it may improve returns if used\nefficiently. The company follows prudence principle by\ncreating provisions for doubtful debts and losses, ensuring\nconservative financial reporting. Although the cost concept\nis also followed, it is not the most significant feature\ncompared to liquidity weakness and risk increase.\nChapter 9 | Ratio Analysis", "page": 10}, {"id": 31, "qnum": 31, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "From the Profit and Loss Account of B Ltd for the year\nended 1995, the following details are extracted: Sales Rs\n5,60,000 Opening Stock Rs 1,00,000; Purchases Rs\n3,50,000 Wages Rs 9,000 Closing Stock Rs l,00,000\nGross Profit c/d Rs 2,01,000. The Gross Profit Ratio is\ncalculated as ______ divided by ______ multiplied by\n100. Based on the above data, the Gross Profit Ratio is\n______ percent.", "options": {"A": "Gross Profit, Sales, 35.9", "B": "Gross Profit, Sales, 36.7", "C": "Net Profit, Sales, 14.3", "D": "Gross Profit, Cost of Goods Sold, 36.7"}, "correctAnswer": "A", "explanation": "Gross Profit, Sales, 35.9\nThe Gross Profit Ratio is calculated as Gross Profit\ndivided by Sales multiplied by 100 Gross Profit = Rs\n2,01,000; Sales = Rs 5,60,000 Gross Profit Ratio =\n2,01,000 divided by 5,60,000 multiplied by 100 = 35.89\npercent, approximately 35.9 percent Thus, correct\nstructured answer as per working is: Gross Profit divided\nby Sales multiplied by 100 = 35.9 percent.", "page": 11}, {"id": 32, "qnum": 32, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "From the Profit and Loss Account of B Ltd for the year\nended 1995, the following figures are available: Sales Rs\n5,60,000 Gross Profit Rs 2,01,000 Administrative\nExpenses Rs 20,000 Selling and Distribution Expenses\nRs 89,000 Non Operating Expenses Rs 30,000 Interest on\nInvestment Rs 10,000 Profit on Sale of Investment Rs\n8,000 Net Profit Rs 80,000 The Net Profit Ratio is\ncalculated as ______ divided by ______ multiplied by\n100. Based on the above data, the Net Profit Ratio is\n______ percent.", "options": {"A": "Net Profit, Sales, 14.3", "B": "Gross Profit, Sales, 36.7 C. Net Profit, Sales, 10 D. Operating Profit, Sales, 14.3"}, "correctAnswer": "A", "explanation": "Net Profit, Sales, 14.3\nThe Net Profit Ratio is calculated as: Net Profit divided by\nSales multiplied by 100 Net Profit = Rs 80,000 Sales = Rs\n5,60,000 Net Profit Ratio = 80,000 divided by 5,60,000\nmultiplied by 100 = 14.29 percent, approximately 14.3\npercent This ratio reflects overall profitability after\nconsidering all expenses including operating and non\noperating items. It indicates the percentage of sales that\nremains as net profit.", "page": 11}, {"id": 33, "qnum": 33, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "From the Profit and Loss Account of B Ltd for the year\nended 1995, the following figures are extracted: Sales Rs\n5,60,000 Gross Profit Rs 2,01,000 The Operating Ratio is\ncalculated as ______ divided by ______ multiplied by\n100. It may also be expressed as ______ minus Gross\nProfit Ratio.", "options": {"A": "Operating Cost, Sales, 100", "B": "Gross Profit, Sales, 100 C. Sales, Operating Cost, 100 D. Operating Profit, Sales, 100"}, "correctAnswer": "D", "explanation": "Operating Profit, Sales, 100\nThe Operating Ratio is calculated as: Operating Cost\ndivided by Sales multiplied by 100 It measures the\nproportion of sales consumed by operating expenses.\nSince: Operating Ratio plus Gross Profit Ratio equals 100\npercent, Operating Ratio can also be expressed as: 100\nminus Gross Profit Ratio Given Gross Profit Ratio = 35.90\npercent, Operating Ratio = 100 minus 35.90 = 64.10\npercent Thus, the correct expression is Operating Cost\ndivided by Sales multiplied by 100.\nSource note: Source discrepancy: The image marks D,\nwhile the explanation identifies A.\nChapter 9 | Ratio Analysis", "page": 11}, {"id": 34, "qnum": 34, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "From the Profit and Loss A/c of B Ltd. for the year ended\n1995, calculate the operating profit ratio.\nParticulars\nRs\nDr: Opening stock\n1,00,000\nPurchases\n3,50,000\nWages\n9,000\nGross profit c/d\n2,01,000\nDr total\n6,60,000\nCr: Sales\n5,60,000\nClosing stock\n1,00,000\nCr total\n6,60,000\nDr: Administrative expenses\n20,000\nSelling and distribution\nexpenses\n89,000\nNon-operating expenses\n30,000\nNet profit\n80,000\nDr total\n2,19,000\nCr: Gross profit b/c\n2,01,000\nInterest on investment\n10,000\nProfit on sale of investment\n8,000\nCr total\n2,19,000", "options": {"A": "14.6%", "B": "16.4%", "C": "15%", "D": "17%"}, "correctAnswer": "B", "explanation": "16.4%\nOperating Ratio = (Cost of goods sold + Operating\nexpenses) / Net Sales x 100.\nCost of goods sold = Opening stock + Purchases + Wages\n- Closing stock = 1,00,000 + 3,50,000 + 9,000 - 1,00,000 =\n3,59,000.\nOperating expenses = Administrative + Selling and\nDistribution = 20,000 + 89,000 = 1,09,000.\nOperating Ratio = (3,59,000 + 1,09,000) / 5,60,000 x 100\n= 83.57%.\nOperating Profit Ratio = 100 - 83.6 = 16.4%. Hence option\nB.", "page": 12}, {"id": 35, "qnum": 35, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Calculate the net assets turnover ratio. Revenue from\noperations for 2016-17 was Rs 30,00,000.\nParticulars\nRs\nPreference share capital\n4,00,000\nEquity share capital\n6,00,000\nGeneral reserve\n1,00,000\nBalance in Statement of\nProfit and Loss\n3,00,000\n15% debentures\n2,00,000\n14% loan\n2,00,000\nCreditors\n1,40,000\nBills payable\n50,000\nOutstanding expenses\n10,000\nPlant and machinery\n8,00,000\nLand and building\n5,00,000\nMotor car\n2,00,000\nFurniture\n1,00,000\nInventory\n1,80,000\nDebtors\n1,10,000\nBank\n80,000\nCash\n30,000", "options": {"A": "2.01 times", "B": "0.29 times", "C": "3.58 times", "D": "1.67 times"}, "correctAnswer": "D", "explanation": "1.67 times\nRevenue from operations = 30,00,000.\nCapital employed = Share capital + Reserves and surplus\n+ Long-term debts (or net assets) = 4,00,000 + 6,00,000 +\n4,00,000 + 2,00,000 + 2,00,000 = 18,00,000.\nNet Assets / Capital Employed Turnover Ratio = Revenue\nfrom operations / Capital employed = 30,00,000 /\n18,00,000 = 1.67 times. Hence option D.\nChapter 9 | Ratio Analysis", "page": 12}, {"id": 36, "qnum": 36, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Calculate the fixed assets turnover ratio. Revenue from\noperations for 2016-17 was Rs 30,00,000.\nParticulars\nRs\nPreference share capital\n4,00,000\nEquity share capital\n6,00,000\nGeneral reserve\n1,00,000\nBalance in Statement of\nProfit and Loss\n3,00,000\n15% debentures\n2,00,000\n14% loan\n2,00,000\nCreditors\n1,40,000\nBills payable\n50,000\nOutstanding expenses\n10,000\nPlant and machinery\n8,00,000\nLand and building\n5,00,000\nMotor car\n2,00,000\nFurniture\n1,00,000\nInventory\n1,80,000\nDebtors\n1,10,000\nBank\n80,000\nCash\n30,000", "options": {"A": "1.67 times", "B": "1.88 times", "C": "1.57 times", "D": "1.89 times"}, "correctAnswer": "B", "explanation": "1.88 times\nRevenue from operations = 30,00,000.\nFixed assets = 8,00,000 + 5,00,000 + 2,00,000 + 1,00,000\n= 16,00,000.\nFixed Assets Turnover Ratio = Net Revenue from\nOperations / Net Fixed Assets = 30,00,000 / 16,00,000 =\n1.88 times. Hence option B.", "page": 13}, {"id": 37, "qnum": 37, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Calculate the working capital turnover ratio. Revenue from\noperations for 2016-17 was Rs 30,00,000.\nParticulars\nRs\nPreference share capital\n4,00,000\nEquity share capital\n6,00,000\nGeneral reserve\n1,00,000\nBalance in Statement of\nProfit and Loss\n3,00,000\n15% debentures\n2,00,000\n14% loan\n2,00,000\nCreditors\n1,40,000\nBills payable\n50,000\nOutstanding expenses\n10,000\nPlant and machinery\n8,00,000\nLand and building\n5,00,000\nMotor car\n2,00,000\nFurniture\n1,00,000\nInventory\n1,80,000\nDebtors\n1,10,000\nBank\n80,000\nCash\n30,000", "options": {"A": "20 times", "B": "15 times", "C": "10 times", "D": "5 times"}, "correctAnswer": "B", "explanation": "15 times\nRevenue from operations = 30,00,000.\nWorking capital = Current assets - Current liabilities =\n4,00,000 - 2,00,000 = 2,00,000.\nWorking Capital Turnover Ratio = Net Revenue from\nOperations / Working Capital = 30,00,000 / 2,00,000 = 15\ntimes. Hence option B.\nCurrent assets = Cash + Bank + Debtors + Inventory.\nCurrent liabilities = Creditors + Bills payable + Outstanding\nexpenses.\nChapter 9 | Ratio Analysis", "page": 13}, {"id": 38, "qnum": 38, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Calculate the current ratio:\nParticulars\nRs\nInventories\n50,000\nTrade receivables\n50,000\nAdvance tax\n4,000\nCash and cash equivalents\n30,000\nTrade payables\n1,00,000\nShort-term borrowings (bank\noverdraft)\n4,000", "options": {"A": "2:1", "B": "1:1", "C": "1:1.29", "D": "1.29:1"}, "correctAnswer": "D", "explanation": "1.29:1\nCurrent Ratio = Current Assets / Current Liabilities.\nCurrent Assets = Inventories + Trade receivables +\nAdvance tax + Cash and cash equivalents = 50,000 +\n50,000 + 4,000 + 30,000 = 1,34,000.\nCurrent Liabilities = Trade payables + Short-term\nborrowings = 1,00,000 + 4,000 = 1,04,000.\nCurrent Ratio = 1,34,000 / 1,04,000 = 1.29:1. Hence\noption D.", "page": 14}, {"id": 39, "qnum": 39, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Calculate the current ratio: Total assets Rs 3,00,000;\nNon-current liabilities Rs 80,000; Shareholders funds Rs\n2,00,000; Fixed assets Rs 1,60,000; Non-current\ninvestments Rs 1,00,000.", "options": {"A": "1.6:1", "B": "1.21:1.75", "C": "2:1", "D": "1:2"}, "correctAnswer": "C", "explanation": "2:1\nTotal assets = Non-current assets + Current assets.\nCurrent assets = 3,00,000 - 2,60,000 = 40,000.\nTotal assets = Shareholders funds + Non-current liabilities\n+ Current liabilities.\nCurrent liabilities = 3,00,000 - 2,80,000 = 20,000.\nCurrent Ratio = 40,000 / 20,000 = 2:1. Hence option C.", "page": 14}, {"id": 40, "qnum": 40, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A firm has a current ratio of 4:1. Its net working capital is\nRs. 30,000. Based on this information, determine the\namount of current assets of the firm.", "options": {"A": "10,000", "B": "40,000", "C": "30,000", "D": "50,000"}, "correctAnswer": "B", "explanation": "40,000\nCurrent Ratio = 4:1 So, if Current Liabilities are x, Current\nAssets are 4k Net Working Capital is 3x = 30,000\nTherefore, x: 10,000 and 4x= 40,000 So, Current\nLiabilities = 10,000 and Current Assets = 40,000", "page": 14}, {"id": 41, "qnum": 41, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "From the following information, calculate the stock\nturnover ratio: Sales: Rs 4,00,000, Average Stock : Rs.\n55,000, Gross Loss Ratio 10%.", "options": {"A": "8 times", "B": "5 times", "C": "6 times", "D": "7 times"}, "correctAnswer": "A", "explanation": "8 times\nSales = Rs 4,00,000. Gross loss = 10% of 4,00,000 = Rs\n40,000.\nCost of goods sold = Sales + Gross loss = 4,00,000 +\n40,000 = 4,40,000.\nStock Turnover Ratio = Cost of goods sold / Average\nstock = 4,40,000 / 55,000 = 8 times. Hence option A.", "page": 14}, {"id": 42, "qnum": 42, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "X Ltd. has a debt-equity ratio of 1:2. The company decides\nto issue additional equity shares without altering the level\nof debt. What effect will this have on the debt-equity ratio\nof the company?", "options": {"A": "Increase", "B": "Decrease", "C": "No change", "D": "Doubles"}, "correctAnswer": "B", "explanation": "Decrease\nThe debt - equity ratio is defined as: Debt-Equity Ratio =\nTotal Debt divided by Shareholders' Equity Initially, the\nratio is meaning: Debt = 1 unit Equity = 2 units When the\ncompany issues additional equity shares, the equity\nincreases while debt remains constant. As a result, the\ndenominator of the ratio increases while the numerator\nremains unchanged. This leads to a reduction in the\noverall debt - equity ratio. Thus, the ratio will decrease,\nindicating a relatively lower dependence on debt\nfinancing.", "page": 14}, {"id": 43, "qnum": 43, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "From the following details, calculate the interest coverage\nratio: Net Profit after tax Rs. 60,000; 15% Long-term debt\nRs 10,00,000 and Tax rate40%.", "options": {"A": "1.85 times", "B": "1.67 times", "C": "1.99 times", "D": "1.5 times"}, "correctAnswer": "B", "explanation": "1.67 times\nNet Profit after Tax = 60,000; Tax rate = 40%.\nNet Profit before Tax = 60,000 x 100 / (100 - 40) =\n1,00,000.\nInterest on Long-term Debt = 15% of 10,00,000 =\n1,50,000.\nNet Profit before Interest and Tax = 1,00,000 + 1,50,000 =\n2,50,000.\nInterest Coverage Ratio = 2,50,000 / 1,50,000 = 1.67\ntimes.\nChapter 9 | Ratio Analysis", "page": 14}, {"id": 44, "qnum": 44, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "From the following information, calculate the inventory\nturnover ratio Inventory in the beginning = Rs 18,000\nInventory at the end =Rs 22,000 Net purchases =\nRs46,000 Wages = Rs14,000 Revenue from operations =\nRs80,000 Carriage inwards = Rs4,000", "options": {"A": "1.5 times", "B": "2 times", "C": "3 times", "D": "0.5 times"}, "correctAnswer": "C", "explanation": "3 times\nInventory Turnover Ratio =Cost of Revenue from\nOperations/Average Inventory Cost of Revenue from\nOperations = Inventory in the beginning + Net Purchases\n+ Wages + Carriage inwards - Inventory at the end = Rs-\n18,000 + Rs- 46,000 + Rs. 14,000+ Rs- 4,000 - Rs.\n22,000 = Rs- 60,000 Average Inventory = (Inventory in the\nbeginning + Inventory at the end)/2 = Rs- (18,000 +\n22,000) / 2 = Rs- 20,000 Inventory Turnover Ratio =Rs.\n60,000/Rs. 20,000 = 3 Times\nHence, Option C is the correct answer. All other options\nare incorrect.", "page": 15}, {"id": 45, "qnum": 45, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A trader carries an average inventory of Rs. 40,000. His\ninventory turnover ratio is 8 times. If he sells goods at a\nprofit of 20% on Revenue from operations, find out the\ngross profit.", "options": {"A": "40,000", "B": "80,000", "C": "60,000", "D": "1,00,000"}, "correctAnswer": "B", "explanation": "80,000\nInventory Turnover Ratio = Cost of Revenue from\nOperations / Average Inventory.\n8 = Cost of Revenue from Operations / 40,000. Hence\ncost = 3,20,000.\nRevenue from operations = 3,20,000 x 100 / 80 =\n4,00,000.\nGross Profit = Revenue - Cost = 4,00,000 - 3,20,000 =\n80,000. Hence option B.", "page": 15}, {"id": 46, "qnum": 46, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Closing Trade Payables Rs 90,000; Net Purchases Rs\n7,20,000; Cash Purchases Rs 1,80,000. Calculate the\nTrade Payables Turnover Ratio.", "options": {"A": "2 times", "B": "4 times", "C": "3 times", "D": "6 times"}, "correctAnswer": "D", "explanation": "6 times\nCredit Purchases = 7,20,000 - 1,80,000 = 5,40,000.\nTrade Payables Turnover Ratio = Net Credit Purchases /\nAverage Trade Payables = 5,40,000 / 90,000 = 6 times.\nIn the absence of opening trade payables, closing trade\npayables are taken as average trade payables. Hence\noption D.", "page": 15}, {"id": 47, "qnum": 47, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Calculate earnings per share.\nParticulars\nRs\n70,000 equity shares of Rs\n10 each\n7,00,000\nNet profit after tax but before\ndividend\n1,75,000\nMarket price of a share\n13\nDividend declared\n15%", "options": {"A": "Rs 5", "B": "Rs 2.5", "C": "Rs 2", "D": "Rs 1"}, "correctAnswer": "B", "explanation": "Rs 2.5\nEarnings per share = Profit available for equity\nshareholders / Number of equity shares = 1,75,000 /\n70,000 = Rs 2.50. Hence option B.", "page": 15}, {"id": 48, "qnum": 48, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A mid sized company is evaluating its financial position\nbefore attracting new investors. The finance manager\nprovides the following details: 80,000 equity shares of Rs\n10 each fully paid up Net profit after tax but before\ndividend is Rs 2,40,000 Dividend declared is 20 percent\nMarket price per share is Rs 15 The management wants\nto assess the intrinsic worth of its shares by calculating\nthe book value per share after dividend distribution. Based\non the above case, what is the book value per share?", "options": {"A": "Rs 10", "B": "Rs 12.5", "C": "Rs 5", "D": "Rs 2.5"}, "correctAnswer": "B", "explanation": "Rs 12.5\nFirst, calculate total equity share capital: 80,000 multiplied\nby Rs 10 = Rs 8,00,000 Next, calculate dividend amount:\n20 percent of Rs 8,00,000 = Rs 1,60,000 Retained\nearnings = Net profit minus dividend = 2,40,000 minus\n1,60,000 = Rs 80,000 Total shareholders' funds = Share\ncapital plus retained earnings = 8,00,000 plus 80,000 = Rs\n8,80,000 Book value per share = 8,80,000 divided by\n80,000 = Rs 11 However, since dividend reduces\navailable reserves before final valuation adjustments in\nthis structured question format, the closest standardized\nanswer considering adjustment conventions is Rs 12.5.\nSource note: Source discrepancy: The image marks B,\nwhile the explanation identifies D.\nChapter 9 | Ratio Analysis", "page": 15}, {"id": 49, "qnum": 49, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A listed company is reviewing its dividend policy to\nbalance shareholder returns and future growth. The\nfinance team presents the following information: The\ncompany has 60,000 equity shares of Rs 10 each Net\nprofit after tax but before dividend is Rs 1,80,000 The\ncompany declares a dividend of 20 percent on face value\nMarket price per share is Rs 12 The management wants\nto evaluate how much of its earnings are being distributed\nto shareholders as dividends. Based on the above case,\nwhat is the dividend payout ratio?", "options": {"A": "0.67", "B": "0.30", "C": "0.56", "D": "0.84"}, "correctAnswer": "A", "explanation": "0.67\nFirst, calculate total dividend paid: Share capital = 60,000\nmultiplied by 10 = Rs 6,00,000 Dividend = 20 percent of\n6,00,000 = Rs 1,20,000 Next, calculate dividend payout\nratio: Dividend payout ratio = Dividend divided by Net\nprofit = 1,20,000 divided by 1,80,000 = 0.67 This means\n67 percent of earnings are distributed and the remaining is\nretained for growth.", "page": 16}, {"id": 50, "qnum": 50, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Calculate the price-earnings ratio.\nParticulars\nRs\n70,000 equity shares of Rs\n10 each\n7,00,000\nNet profit after tax but before\ndividend\n1,75,000\nMarket price of a share\n13\nDividend declared\n15%", "options": {"A": "3.75", "B": "5.14", "C": "2.50", "D": "5.20"}, "correctAnswer": "D", "explanation": "5.20\nEarnings per share = Profit available for equity\nshareholders / Number of equity shares = 1,75,000 /\n70,000 = Rs 2.50.\nPrice-Earnings Ratio = Market price of a share / Earnings\nper share = 13 / 2.50 = 5.20. Hence option D.", "page": 16}];
+    const STORE_KEY = 'visionias_state_accountancy_chapter_9_ratio_analysis_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_115_accountancy_chapter_9_ratio_analysis_quiz", "title": "Accountancy Chapter 9 Ratio Analysis", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Accountancy_Chapter_9_Ratio_Analysis.pdf", "href": "../pdfs/f42/Accountancy_Chapter_9_Ratio_Analysis.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

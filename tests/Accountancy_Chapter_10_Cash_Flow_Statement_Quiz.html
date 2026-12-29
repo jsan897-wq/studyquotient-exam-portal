@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accountancy Chapter 10 Cash Flow Statement</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Accountancy Chapter 10 Cash Flow Statement</h1>
+          <p>30 EPFO Questions • 30 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Accountancy Chapter 10 Cash Flow Statement", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company reports a profit of Rs 50,000 during a financial\nyear, primarily from credit sales. However, it struggles to\nmeet its day to day expenses due to lack of cash. In this\ncontext, the Cash Flow Statement is essential as it helps\nassess the ______ of the company and provides clarity on\nits ______, which may not be reflected in the Income\nStatement prepared on ______ basis.", "options": {"A": "Profitability; Revenue position; Cash", "B": "Liquidity; Actual cash position; Accrual", "C": "Solvency; Net worth; Historical", "D": "Efficiency; Working capital; Cash"}, "correctAnswer": "B", "explanation": "Liquidity; Actual cash position;\nAccrual\nThe Cash Flow Statement is a crucial financial statement\nthat highlights the actual movement of cash within a\nbusiness. A company may report profits due to credit\nsales, but this does not ensure availability of cash for\nmeeting day to day expenses. This creates a gap between\nprofitability and liquidity. Liquidity refers to the ability of a\ncompany to meet its short term obligations, which is\nessential for smooth operations. The Income Statement is\nprepared on an accrual basis, meaning revenues and\nexpenses are recorded when they are earned or incurred,\nnot when cash is actually received or paid. Hence, it may\nnot reflect the real cash situation. The Cash Flow\nStatement helps in understanding the actual cash position\nby showing inflows and outflows of cash, thereby bridging\nthe gap between accounting profits and real cash\navailability.", "page": 1}, {"id": 2, "qnum": 2, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the Cash\nFlow Statement:\n1. Cash flow information is useful in assessing the ability\nof an enterprise to generate cash and cash equivalents\nand enables users to evaluate future cash flows.\n2. The Cash Flow Statement enhances comparability of\noperating performance among different enterprises by\neliminating the effects of different accounting treatments.\n3. The Cash Flow Statement does not assist in balancing\ncash inflows and outflows and is therefore of limited use in\nmanaging liquidity. Which of the statements given above\nis/are correct?", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "A", "explanation": "1 and 2\nThe Cash Flow Statement provides crucial information\nabout the cash generating ability of an enterprise, helping\nusers assess both current liquidity and future cash flow\nprospects. Statement 1 is correct as it highlights the role\nof cash flow information in evaluating the firm's ability to\ngenerate cash and cash equivalents. Statement 2 is also\ncorrect because the Cash Flow Statement improves\ncomparability between enterprises by focusing on actual\ncash flows, thereby reducing the impact of different\naccounting policies and accrual treatments used in\nfinancial statements. However, Statement 3 is incorrect. In\nreality, the Cash Flow Statement plays a significant role in\nmanaging liquidity by helping firms monitor and balance\ntheir cash inflows and outflows effectively. It allows\nmanagement to identify surplus or deficit situations and\ntake corrective actions. Therefore, it is a vital tool for\nliquidity management, not a limited one.\nChapter 10 | Cash Flow Statement", "page": 1}, {"id": 3, "qnum": 3, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The Cash Flow Statement provides information about\nsources and uses of cash, thereby facilitating ______ and\nenabling efficient ______ within the enterprise. However,\nit cannot be treated as a substitute for the ______ since it\ndoes not reflect accrual based profits.", "options": {"A": "Financial planning; Cash management; Balance Sheet", "B": "Financial planning; Cash management; Statement of Profit and Loss", "C": "Investment analysis; Working capital management; Balance Sheet", "D": "Cost control; Fund allocation; Statement of Changes in Equity"}, "correctAnswer": "B", "explanation": "The Cash Flow Statement is an important financial\nstatement that highlights the movement of cash and cash\nequivalents in an enterprise. It plays a key role in financial\nplanning by helping management assess future cash\nrequirements and availability. Additionally, it supports\nefficient cash management by identifying whether the firm\nhas surplus cash for investment or faces a deficit requiring\nexternal funding. However, the Cash Flow Statement\nfocuses only on actual cash flows and does not consider\naccrual based accounting principles. Therefore, it cannot\nreplace the Statement of Profit and Loss, which measures\nprofitability by including non cash items such as\ndepreciation and accrued revenues or expenses. The\ndistinction is important because a company may be\nprofitable but still face liquidity issues. Thus, both\nstatements serve different but complementary purposes in\nfinancial analysis.", "page": 2}, {"id": 4, "qnum": 4, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding classification\nof activities in a Cash Flow Statement:\n1. Operating activities include acquisition and disposal of\nlong term assets and other investments not included in\ncash equivalents.\n2. Investing activities represent the principal revenue\nproducing activities of the enterprise and exclude\noperating and financing activities. Financing activities\nresult in changes in the size and composition of the\nowner's capital and borrowings of the enterprise. Which of\nthe statements given above is/are incorrect?", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "A", "explanation": "1 and 2\nThe Cash Flow Statement classifies cash flows into\noperating, investing, and financing activities based on\ntheir nature. Operating activities are the principal revenue\nproducing activities of the enterprise and include\ntransactions affecting profit or loss, such as sales,\nexpenses, and wages. Therefore, Statement 1 is incorrect\nbecause acquisition and disposal of long term assets fall\nunder investing activities, not operating activities.\nStatement 2 is also incorrect because it wrongly defines\ninvesting activities as revenue producing, whereas these\nare related to purchase and sale of long term assets and\ninvestments. Statement 3 is correct as financing activities\ninvolve transactions that change the capital structure and\nborrowings of the enterprise, such as issuing shares or\nrepaying loans. Thus, only Statements 1 and 2 are\nincorrect.\nChapter 10 | Cash Flow Statement", "page": 2}, {"id": 5, "qnum": 5, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following items with their treatment under the\nIndirect Method of Cash Flow from Operating Activities:\nItem\nClassification / Treatment", "options": {"A": "Depreciation a. Added to net profit A-a, B-b, C-c, D-d", "B": "Increase in current assets b. Deducted from operating profit A-b, B-a, C-c, D-d", "C": "Increase in current liabilities c. Added to operating profit d. Deducted from net profit A-a, B-c, C-b, D-d D. A-d, B-b, C-a, D-c", "D": "Profit on sale of fixed assets"}, "correctAnswer": "A", "explanation": "A-a, B-b, C-c, D-d\nUnder the indirect method, cash flow from operating\nactivities is calculated by adjusting net profit for non cash\nand non operating items and changes in working capital.\nDepreciation is a non cash expense, so it is added back to\nnet profit. An increase in current assets such as inventory\nor receivables indicates that cash has been used, hence it\nis deducted. Conversely, an increase in current liabilities\nsuch as payables indicates that expenses have been\nincurred without immediate cash outflow, so it is added.\nProfit on sale of fixed assets is a non operating income\nalready included in net profit, so it is deducted to avoid\ndouble counting. These adjustments ensure that only\nactual cash generated from core operations is reflected.\nThis method converts accrual based profit into actual cash\nflow.", "page": 3}, {"id": 6, "qnum": 6, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statement is/are correct?\n1. Principle revenue-producing activities mean business\nactivities being carried by the enterprise to earn profit.\n2. A single transaction does not include cash flow under\ntwo different activities.\n3. An inflow or outflow between the components of Cash\nand Cash Equivalents is not considered while preparing\nthe cash flow statement.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "C", "explanation": "1 and 3\nPrinciple revenue-producing activities mean business\nactivities being carried by the enterprise to earn profit.\nHence, Statement 1 is correct. For Example, For a\ncomputer manufacturing company, manufacturing and\nselling of computers is its principal revenue-producing\nactivity. For a trading company, the purchase and sale of\ngoods are its principal revenue-producing activity. For a\nfinance company, giving and taking loans, purchase and\nsale of securities (on own behalf) is its principal revenue-\nproducing activity. A single transaction may include cash\nflow under two different activities, for instance, if\nmachinery is purchased under a loan, each installment will\ninclude interest and a part of the principal. Amount paid for\ninterest is a Financing Activity whereas the amount paid\nfor principal is an Investing Activity. Hence, Statement 2 is\nincorrect. An inflow or outflow between components of\nCash and Cash Equivalents is not considered while\npreparing the Cash Flow Statement. Hence, Statement 3\nis correct. For example, cash deposited into a bank or\ncash withdrawn from the bank are not cash flow. It is not a\npart of Cash Flow Statement but is the management of\ncash.\nChapter 10 | Cash Flow Statement", "page": 3}, {"id": 7, "qnum": 7, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following cash inflows with their correct\nclassification under Investing Activities as per AS-3:\nItem\nClassification / Treatment", "options": {"A": "Sale of machinery a. Receipt from disposal of fixed assets A-a, B-b, C-c, D-d", "B": "Loan repayment by third party b. Recovery of advances or loans given A-b, B-a, C-c, D-d", "C": "Dividend received from investments c. Return on financial investments A-a, B-c, C-b, D-d D. A-d, B-b, C-c, D-a", "D": "Interest received on loans d. Income from lending activities"}, "correctAnswer": "A", "explanation": "A-a, B-b, C-c, D-d\nAs per AS-3, investing activities include transactions\nrelated to the acquisition and disposal of long term assets\nand investments. Cash inflows arise when these assets or\ninvestments generate returns or are liquidated. The sale of\nmachinery represents disposal of a fixed asset, hence it is\nclassified as an investing inflow. Similarly, loan repayment\nby third parties is the recovery of advances given, which is\nalso an investing activity. Dividend received from\ninvestments reflects returns earned on financial\ninvestments, and interest received on loans represents\nincome from lending activities. Both are categorized as\ninvesting cash inflows. These transactions indicate how\neffectively a company's investments are generating cash.\nCorrect classification is important to distinguish these\nflows from operating and financing activities, ensuring\naccurate financial analysis and reporting.", "page": 4}, {"id": 8, "qnum": 8, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following transactions and identify their\ncorrect classification:\n1. Purchase of machinery by a company\n2. Cash receipts from sale of goods\n3. Dividend paid to shareholders\n4. Interest received on loans given to third parties", "options": {"A": "Investing, Operating, Financing, Investing", "B": "Operating, Investing, Financing, Operating", "C": "Investing, Financing, Operating, Investing", "D": "Operating, Operating, Financing, Investing"}, "correctAnswer": "A", "explanation": "Investing, Operating, Financing,\nInvesting\nCash Flow Statement classifies transactions into\noperating, investing, and financing activities. Purchase of\nmachinery is related to acquisition of long term assets,\nhence it is an investing activity. Cash receipts from sale of\ngoods arise from core business operations and are\ntherefore classified as operating activities. Dividend paid\nto shareholders represents distribution of profits and is\nassociated with changes in capital structure, making it a\nfinancing activity. Interest received on loans given is\nconsidered an investing activity, as it represents return on\ninvestments or advances made by the enterprise. Correct\nclassification is important for understanding how cash is\ngenerated and utilized across different business functions.\nIt helps in evaluating liquidity, financial strategy, and\noperational efficiency of the company.\nChapter 10 | Cash Flow Statement", "page": 4}, {"id": 9, "qnum": 9, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "ABC Ltd. reported a net profit of Rs 80,000 for the year.\nHowever, the accountant noted the following additional\ninformation: Depreciation charged during the year: Rs\n10,000 Increase in Trade Receivables: Rs 15,000\nIncrease in Trade Payables: Rs 5,000 Profit on sale of\nmachinery: Rs 8,000 The management is concerned that\ndespite reporting profits, the company is facing cash\nshortage issues. Based on the above information, which of\nthe following statements is most appropriate?", "options": {"A": "The company has strong liquidity as profit is high and non cash expenses increase cash flow.", "B": "The company's cash from operating activities is higher than net profit due to increase in receivables.", "C": "The company may face liquidity issues because increase in receivables reduces actual cash inflow.", "D": "Profit on sale of machinery increases operating cash flow significantly."}, "correctAnswer": "C", "explanation": "This case highlights the difference between accounting\nprofit and actual cash flow. Although ABC Ltd. has\nreported a profit of Rs 80,000, its liquidity position\ndepends on cash flow from operating activities. Increase\nin trade receivables means that a portion of sales has not\nbeen realized in cash, thereby reducing actual cash inflow\nand creating liquidity issues. Depreciation is a non cash\nexpense and is added back while calculating cash flow,\nbut it does not generate cash. Increase in trade payables\nactually improves cash flow as payments are delayed.\nFurther, profit on sale of machinery is a non operating\nincome and is deducted while calculating operating cash\nflow. Thus, despite profitability, the company may face\nliquidity issues due to working capital changes, especially\nreceivables. This explains the mismatch between profit\nand cash position.", "page": 5}, {"id": 10, "qnum": 10, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "XYZ Ltd. sold a piece of land during the financial year and\nearned a capital gain on the transaction. The company\npaid capital gains tax on this sale. While preparing the\nCash Flow Statement, the accountant was unsure about\nthe correct classification of this tax payment. Additionally,\nthe company also paid income tax on its operating profits\nand distributed dividends to shareholders during the year.\nBased on AS-3, how should the payment of capital gains\ntax be classified in the Cash Flow Statement?", "options": {"A": "Operating Activity, as all taxes are classified under operating activities", "B": "Investing Activity, as it is directly related to sale of a fixed asset", "C": "Financing Activity, as it relates to distribution of profit", "D": "General Activity, as it does not fall under specific categories"}, "correctAnswer": "B", "explanation": "As per AS-3, cash flows arising from taxes on income are\ngenerally classified under operating activities. However,\nan important exception exists when such taxes can be\nspecifically identified with investing or financing activities.\nIn this case, the capital gains tax arises from the sale of\nland, which is a fixed asset and falls under investing\nactivities.\nTherefore, the related tax payment should also be\nclassified under investing activities. This ensures proper\nmatching of cash flows with the underlying transaction. In\ncontrast, tax on operating profits is classified under\noperating activities, and dividend related taxes fall under\nfinancing activities. Proper classification improves clarity\nand accuracy of the Cash Flow Statement and helps users\nunderstand the true nature of cash movements.\nChapter 10 | Cash Flow Statement", "page": 5}, {"id": 11, "qnum": 11, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "PQR Ltd. is preparing its Cash Flow Statement for the\nyear. The accountant is reviewing various items to\ndetermine whether they qualify as cash and cash\nequivalents. The following items are identified: Short term\nbank deposits with maturity of 2 months Marketable\nsecurities that can be quickly converted into cash Current\ninvestments held for trading purposes Inventories held for\nsale in the normal course of business While most items\nare being considered for inclusion, one item is clearly not\neligible to be classified as cash and cash equivalents.\nWhich of the following items should be excluded?", "options": {"A": "Inventories", "B": "Current Investments", "C": "Short-Term Deposits D. Marketable Securities."}, "correctAnswer": "A", "explanation": "Inventories\nCash and cash equivalents include highly liquid, short\nterm investments that are readily convertible into known\namounts of cash and are subject to insignificant risk of\nchanges in value. Examples include short term bank\ndeposits, treasury bills, and marketable securities with\nshort maturity periods. Current investments, if they are\nhighly liquid and held for short term purposes, may also\nqualify. However, inventories do not meet these criteria.\nThey are held for sale in the normal course of business\nand cannot be quickly converted into cash without going\nthrough the sales process. Additionally, their value may\nfluctuate and they are not considered liquid assets.\nTherefore, inventories are excluded from cash and cash\nequivalents. Proper classification ensures accurate\nrepresentation of liquidity in the Cash Flow Statement.", "page": 6}, {"id": 12, "qnum": 12, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following items with their correct classification in\nthe Cash Flow Statement as per AS-3:\nItem\nClassification / Treatment", "options": {"A": "Capital gains tax paid on sale of land 1. Operating activity A-2, B-2, C-4, D-3", "B": "Interest received on long-term investments 2. Investing activity A-1, B-2, C-3, D-3", "C": "Increase in trade payables 3. Financing activity 4. Operating activity (working capital adjustment) A-2, B-3, C-4, D-1 D. A-3, B-2, C-1, D-3", "D": "Dividend paid to shareholders"}, "correctAnswer": "A", "explanation": "A-2, B-2, C-4, D-3\nThis question mixes core classification + exceptions +\nindirect method logic. Capital gains tax is generally an\noperating item, but when it is specifically linked to sale of a\nfixed asset, it is classified under investing activities.\nHence, A Investing. Interest received on long terrn\ninvestments is treated as investing activity, as it\nrepresents return on investments. Increase in trade\npayables is not a direct cash flow but a working capital\nadjustment under operating activities, as it indicates\ndelayed cash outflow and increases operating cash.\nDividend paid to shareholders is a financing activity, as it\nrelates to distribution of profits and affects capital\nstructure. This question tests whether the student can\ndistinguish between direct classification and adjustment\nbased classification, along with exceptions under AS-3.\nChapter 10 | Cash Flow Statement", "page": 6}, {"id": 13, "qnum": 13, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Manan Ltd. is a financial enterprise engaged in lending\nand investment activities. During the financial year, the\ncompany undertook the following transactions: Interest\npaid on borrowings taken for lending operations Interest\nreceived on loans given to customers Dividend received\nfrom long term investments Dividend paid to shareholders\nWhile preparing the Cash Flow Statement as per AS-3,\nthe accountant is classifying these items. Which of the\nfollowing correctly represents the classification of the\nabove items?", "options": {"A": "Operating, Operating, Investing, Financing", "B": "Financing, Investing, Investing, Financing", "C": "Operating, Operating, Operating, Financing", "D": "Financing, Operating, Investing, Operating"}, "correctAnswer": "C", "explanation": "Operating, Operating, Operating,\nFinancing\nFor a financial enterprise, items like interest received and\ninterest paid are part of core business operations, hence\nclassified under operating activities. Therefore, both\ninterest paid on borrowings and interest received on loans\nare operating activities. Further, dividend received is also\ntreated as operating activity for financial enterprises, as\nearning returns on investments is part of their main\nbusiness. However, dividend paid to shareholders is\nalways classified as a financing activity, as it relates to\ndistribution of profits and capital structure. The key trap\nhere is that for non financial companies, interest and\ndividend received are usually investing activities, but for\nfinancial enterprises, they shift to operating activities.\nUnderstanding this distinction is critical for correct\nclassification.", "page": 7}, {"id": 14, "qnum": 14, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Cash flow arising from ______ is a key indicator of the\nextent to which the business operations of the enterprise\nhave generated cash.", "options": {"A": "operating activities", "B": "investing activities", "C": "financing activities D. Both B and C"}, "correctAnswer": "A", "explanation": "operating activities\nCash flow arising from operating activities is a key\nindicator of the extent to which the business operations of\nthe enterprise have generated cash.\nIt indicates whether adequate cash is generated to\nmaintain business operations, pay dividends, repay loans,\nand make new investments.\nIt is also helpful in forecasting future cash flows from\noperations.", "page": 7}, {"id": 15, "qnum": 15, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Cash flow arising from ______ shows the extent to which\nthe expenditure has been incurred for the purchase\n(acquisition) of fixed assets and long-term Investments to\ngenerate future income and cash flows.", "options": {"A": "investing activities", "B": "financing activities", "C": "operating activities D. Both A and B"}, "correctAnswer": "A", "explanation": "investing activities\nCash flow arising from investing activities shows the\nextent to which the expenditure has been incurred for the\npurchase (acquisition) of fixed assets and long-term\nInvestments to generate future income and cash flows.\nHence,\nOption A is the correct answer.\nAs per AS - 3, investing activities are the acquisition and\ndisposal of long-term assets and other investments not\nincluded in cash equivalents. Investing activities relate to\npurchase and sale of long-term assets or fixed assets\nsuch as machinery, furniture, land and building, etc.\nTransactions related to long-term investment are also\ninvesting activities. All other options are incorrect.", "page": 7}, {"id": 16, "qnum": 16, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Cash flow arising from ______ is useful in assessing\nclaims on future cash flows by contributors of funds to the\nenterprise.", "options": {"A": "investing activities", "B": "financing activities", "C": "operating activities D. Both B and C"}, "correctAnswer": "B", "explanation": "financing activities\nCash flow arising from financing activities is useful in\nassessing claims on future cash flows by contributors of\nfunds to the enterprise. Hence, Option B is the correct\nanswer.\nAs per AS - 3, financing activities are activities that result\nin changes in the size and composition of the owners'\ncapital (including preference share capital in case of a\ncompany) and borrowings of the enterprise.\nSeparate disclosure of cash flows arising from financing\nactivities is important because it is useful in predicting\nclaims on future cash flows by providers of funds ( both\ncapital and borrowings ) to the enterprise.\nAll other options are incorrect.\nChapter 10 | Cash Flow Statement", "page": 7}, {"id": 17, "qnum": 17, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the transactions will result into a 'flow of cash'\ninto the business?", "options": {"A": "Deposited 10,000 into the bank.", "B": "Withdrew cash from bank Rs 15,000.", "C": "Sale of Machinery of the book value of Rs 74,000 at a loss of Rs 9,000", "D": "Converted Rs 2,00,000, 10% debentures into equity shares."}, "correctAnswer": "C", "explanation": "Sale of the machinery is the only transaction that results in\nthe flow of cash into the business. Hence, Option C is the\ncorrect answer.\nDeposit and Withdrawal of Cash are management\nactivities and do not involve any cash flow. Hence, options\nA and B are incorrect.\nConversion of debentures into equity shares is a change\nin the capital structure of the company. Hence, Option D is\nincorrect.\nHence, option C is the answer.", "page": 8}, {"id": 18, "qnum": 18, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "An investment normally qualifies as a cash equivalent only\nwhen from the date of acquisition it has a short maturity\nperiod of", "options": {"A": "one month or less", "B": "three months or less", "C": "six months to one year D. six months"}, "correctAnswer": "B", "explanation": "three months or less\nCash equivalents are held for the purpose of meeting\nshort-term cash commitments rather than for investment\nor other purposes.\nFor an investment to qualify as a cash equivalent it must\nbe readily convertible to a known amount of cash and be\nsubject to an insignificant risk of changes in value.\nTherefore, an investment normally qualifies as a cash\nequivalent only when it has a short maturity of, say, three\nmonths or less from the date of acquisition.\nEquity investments are excluded from cash equivalents\nunless they are, in substance, cash equivalents, for\nexample in the case of preference shares acquired within\na short period of their maturity and with a specified\nredemption date.", "page": 8}, {"id": 19, "qnum": 19, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Balance Sheets of ABC Ltd. Depreciation of Rs 60,000 on\nplant and machinery was charged to P&L during the year.\nNo income tax was paid. Find cash flow from operating\nactivities before working capital changes.\nParticulars\n31/03/14; 31/03/15 (Rs)\nEquity share capital\n2,25,000; 3,40,000\nP&L Account\n1,00,000; 1,75,000\nReserves\n50,000; 75,000\nLong-term loans\n3,00,000; 2,00,000\nCreditors\n3,00,000; 4,38,000\nBills payable\n25,000; 22,000\nTotal liabilities\n10,00,000; 12,50,000\nGoodwill\n1,50,000; 1,00,000\nPlant and machinery\n2,50,000; 5,50,000\nDebtors\n2,30,000; 3,00,000\nStock\n2,20,000; 1,00,000\nPreliminary expenses\n15,000; 10,000\nCash\n1,35,000; 1,90,000\nTotal assets\n10,00,000; 12,50,000", "options": {"A": "1,00,000", "B": "2,15,000", "C": "1,90,000", "D": "2,05,000"}, "correctAnswer": "B", "explanation": "2,15,000\nAdjust non-operating and non-cash items from net profit to\nfind operating cash flow before working capital changes.\nNet profit of current year = 1,75,000 - 1,00,000 = 75,000.\nAdd transfer to reserves = 25,000.\nNet profit before tax and extraordinary items = 1,00,000.\nAdd depreciation on plant and machinery = 60,000;\namortisation of goodwill = 50,000; preliminary expenses\nwritten off = 5,000.\nOperating profit before working capital changes =\n2,15,000. Hence option B.\nChapter 10 | Cash Flow Statement", "page": 8}, {"id": 20, "qnum": 20, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Balance Sheets of ABC Ltd. Depreciation of Rs 60,000 on\nplant and machinery was charged to P&L during the year.\nNo income tax was paid. Find the value of plant and\nmachinery purchased during the year.\nParticulars\n31/03/14; 31/03/15 (Rs)\nEquity share capital\n2,25,000; 3,40,000\nP&L Account\n1,00,000; 1,75,000\nReserves\n50,000; 75,000\nLong-term loans\n3,00,000; 2,00,000\nCreditors\n3,00,000; 4,38,000\nBills payable\n25,000; 22,000\nTotal liabilities\n10,00,000; 12,50,000\nGoodwill\n1,50,000; 1,00,000\nPlant and machinery\n2,50,000; 5,50,000\nDebtors\n2,30,000; 3,00,000\nStock\n2,20,000; 1,00,000\nPreliminary expenses\n15,000; 10,000\nCash\n1,35,000; 1,90,000\nTotal assets\n10,00,000; 12,50,000", "options": {"A": "4,00,000", "B": "3,00,000", "C": "3,60,000", "D": "5,50,000"}, "correctAnswer": "C", "explanation": "3,60,000\nClosing plant and machinery = Opening balance +\nPurchases - Depreciation.\n5,50,000 = 2,50,000 + Purchases - 60,000.\nPurchases = 3,60,000. Hence option C.", "page": 9}, {"id": 21, "qnum": 21, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Balance Sheets of ABC Ltd. Depreciation of Rs 60,000 on\nplant and machinery was charged to P&L during the year.\nNo income tax was paid. Find net cash from investing\nactivities during the year.\nParticulars\n31/03/14; 31/03/15 (Rs)\nEquity share capital\n2,25,000; 3,40,000\nP&L Account\n1,00,000; 1,75,000\nReserves\n50,000; 75,000\nLong-term loans\n3,00,000; 2,00,000\nCreditors\n3,00,000; 4,38,000\nBills payable\n25,000; 22,000\nTotal liabilities\n10,00,000; 12,50,000\nGoodwill\n1,50,000; 1,00,000\nPlant and machinery\n2,50,000; 5,50,000\nDebtors\n2,30,000; 3,00,000\nStock\n2,20,000; 1,00,000\nPreliminary expenses\n15,000; 10,000\nCash\n1,35,000; 1,90,000\nTotal assets\n10,00,000; 12,50,000", "options": {"A": "-2,10,000", "B": "2,10,000", "C": "3,60,000", "D": "-3,60,000"}, "correctAnswer": "D", "explanation": "-3,60,000\nLess: Purchase of plant and machinery = (3,60,000).\nNet cash from (or used in) investing activities = (3,60,000).\nHence option D.\nChapter 10 | Cash Flow Statement", "page": 9}, {"id": 22, "qnum": 22, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "ABC Ltd. is analyzing its financial position to understand\ncash movements for strategic decision making. The\nsummarized balance sheets for two consecutive years are\nprovided. Key observations include: Equity share capital\nincreased from Rs 2,25,000 to Rs 3,40,000 Reserves\nincreased from Rs 50,000 to Rs 75,000 Long term loans\ndecreased from Rs 3,00,000 to Rs 2,00,000 Creditors\nincreased from Rs 3,00,000 to Rs 438,000 Bills payable\ndecreased from Rs 25,000 to Rs 22,000 Additional\ninformation: Depreciation of Rs 60,000 was charged on\nplant and machinery No income tax was paid during the\nyear Based on the above case, calculate the net cash flow\nfrom financing activities during the year.", "options": {"A": "25,000", "B": "30,000", "C": "15,000", "D": "20,000"}, "correctAnswer": "C", "explanation": "15,000\nFinancing activities include changes in equity share\ncapital, reserves, and long term borrowings. Increase in\nshare capital = 3,40,000 minus 2,25,000 = Rs 1,15,000\ninflow Increase in reserves = 75,000 minus 50,000 = Rs\n25,000 but this is an internal adjustment and not a direct\ncash flow Decrease in long term loans = 3,00,000 minus\n2,00,000 = Rs 1,00,000 outflow Net cash flow from\nfinancing activities = 1,15,000 minus 1,00,000 = Rs\n15,000 (net inflow)", "page": 10}, {"id": 23, "qnum": 23, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company is preparing its cash flow statement using the\nindirect method for internal financial analysis. The finance\nmanager reports that the profit before tax, after\nconsidering all non cash and extraordinary items, amounts\nto Rs 37,050. Further examination of working capital\nchanges during the year reveals the following: Inventory\nhas decreased by Rs 4,200 due to efficient stock\nmanagement Trade receivables have decreased by Rs\n9,700 indicating improved collections Trade payables\nhave increased by Rs 20,000 reflecting extended credit\nfrom suppliers Prepaid expenses have decreased by Rs\n950 as prior payments have been consumed No tax has\nbeen paid during the year With reference to the above\ninformation, consider the following statements:\n1. All the given working capital changes result in an\nincrease in cash flow from operating activities.\n2. The decrease in inventory and debtors indicates\nrelease of funds into the business.\n3. The increase in creditors represents a temporary\nsource of finance and increases cash flow.\n4. The total cash flow from operating activities after\nadjustments amounts to Rs 71,900. Which of the above\nstatements is or are correct?", "options": {"A": "1, 2 and 3 only", "B": "1, 2, 3 and 4", "C": "2 and 3 only", "D": "1 and 4 only"}, "correctAnswer": "B", "explanation": "1, 2, 3 and 4\nAll working capital changes given lead to increase in cash\nflow. A decrease in inventory and debtors releases funds,\nwhile an increase in creditors delays cash outflow. A\ndecrease in prepaid expenses also frees cash. Total\noperating cash flow = 37,050 plus 4,200 plus 9,700 plus\n20,000 plus 950 = Rs 71,900 Thus, all statements are\ncorrect as they correctly interpret working capital\nadjustments and final computation.", "page": 10}, {"id": 24, "qnum": 24, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "You are given the following information regarding the\nfinancing activities of R Ltd. Issue of Equity Shares:\n60,000 Dividend Paid: 12,000 Redemption of Debenture:\n50,000 Find Cash flows from Financing Activities.", "options": {"A": "-10,000", "B": "+48,000", "C": "+38,000", "D": "-2,000"}, "correctAnswer": "D", "explanation": "-2,000\nIssued Equity Shares 60,000 Dividend paid (12,000)\nRedemption of debenture (50,000)\nNET CASH FLOW FROM FINANCING ACTIVITIES =\n(2,000)\nHence, Option D is the correct answer. All other options\nare incorrect.\nChapter 10 | Cash Flow Statement", "page": 10}, {"id": 25, "qnum": 25, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Given the following particulars of R Ltd. Find cash flow\nbefore working capital changes.\nParticulars\nRs\nProfit before tax\n30,000\nDepreciation for year\n9,000\nIncrease in creditors\n5,000\nDecrease in stock\n6,000\nIncrease in debtors\n7,500\nTaxes paid\n4,000\nPurchase of land\n12,000\nPurchase of building\n15,000\nPurchase of machinery\n20,000\nLoan repaid during year\n15,000\nDividend paid\n6,000\nInterest paid\n4,500", "options": {"A": "43,500", "B": "45,000", "C": "45,500", "D": "50,000"}, "correctAnswer": "A", "explanation": "43,500\nProfit Before Tax = 30,000 Add Depreciation = 9,000 Add\nInterest Paid = 4500 Cash flow before working Capital\nChanges = 43500\nHence, Option A is the correct answer. All other options\nare incorrect.", "page": 11}, {"id": 26, "qnum": 26, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Given the following particulars of R Ltd. Find net cash flow\nfrom operating activities.\nParticulars\nRs\nProfit before tax\n30,000\nDepreciation for year\n9,000\nIncrease in creditors\n5,000\nDecrease in stock\n6,000\nIncrease in debtors\n7,500\nTaxes paid\n4,000\nPurchase of land\n12,000\nPurchase of building\n15,000\nPurchase of machinery\n20,000\nLoan repaid during year\n15,000\nDividend paid\n6,000\nInterest paid\n4,500", "options": {"A": "47,000", "B": "43,000", "C": "44,000", "D": "45,000"}, "correctAnswer": "B", "explanation": "43,000\nFrom the previous question, we find Cash flow before\nworking capital changes = 43500 Increase in Creditors\n(Liabilities) = 5000 Decrease in stock (Asset) = 6000\nIncrease in Debtors (Asset) = 7500 We will add the\nincrease in liabilities;We will add the decrease in\nassets;We will subtract the increase in Assets Cash flow\nafter Working CapitalChanges = 43500 + 5000 + 6000 -\n7500 = = 47000 Taxes paid are 4000 So Net Cash flow\nfrom operating activities = 47000 - 4000 = 43000\nHence, Option B is the correct answer. All other options\nare incorrect.\nChapter 10 | Cash Flow Statement", "page": 11}, {"id": 27, "qnum": 27, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Given the following particulars of R Ltd. Find net cash flow\nfrom investing activities.\nParticulars\nRs\nProfit before tax\n30,000\nDepreciation for year\n9,000\nIncrease in creditors\n5,000\nDecrease in stock\n6,000\nIncrease in debtors\n7,500\nTaxes paid\n4,000\nPurchase of land\n12,000\nPurchase of building\n15,000\nPurchase of machinery\n20,000\nLoan repaid during year\n15,000\nDividend paid\n6,000\nInterest paid\n4,500", "options": {"A": "-35,000", "B": "-20,000", "C": "-37,000", "D": "-47,000"}, "correctAnswer": "D", "explanation": "-47,000\nCash flow from Investing Activities Purchase of Land\n-12,000.00 Purchase of Building -15,000.00 Purchase of\nMachinery -20,000.00\nNet cash from investing activities -47,000\nHence, Option D is the correct answer. All other options\nare incorrect.", "page": 12}, {"id": 28, "qnum": 28, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Given the following particulars of R Ltd. Find net cash flow\nfrom financing activities.\nParticulars\nRs\nProfit before tax\n30,000\nDepreciation for year\n9,000\nIncrease in creditors\n5,000\nDecrease in stock\n6,000\nIncrease in debtors\n7,500\nTaxes paid\n4,000\nPurchase of land\n12,000\nPurchase of building\n15,000\nPurchase of machinery\n20,000\nLoan repaid during year\n15,000\nDividend paid\n6,000\nInterest paid\n4,500", "options": {"A": "-21,000", "B": "-25,500", "C": "-19,500", "D": "-20,000"}, "correctAnswer": "B", "explanation": "-25,500\nCash flow from financing Activities Loan Repaid\n-15,000.00 Interest Paid -4,500.00; Dividend Paid\n-6,000.00\nNet cash from financing activities -25,500.00\nHence, Option B is the correct answer. All other options\nare incorrect.\nChapter 10 | Cash Flow Statement", "page": 12}, {"id": 29, "qnum": 29, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Given the following particulars of R Ltd. Opening cash and\ncash equivalents were Rs 81,500. Find the closing\nbalance.\nParticulars\nRs\nProfit before tax\n30,000\nDepreciation for year\n9,000\nIncrease in creditors\n5,000\nDecrease in stock\n6,000\nIncrease in debtors\n7,500\nTaxes paid\n4,000\nPurchase of land\n12,000\nPurchase of building\n15,000\nPurchase of machinery\n20,000\nLoan repaid during year\n15,000\nDividend paid\n6,000\nInterest paid\n4,500", "options": {"A": "25,000", "B": "52,000", "C": "29,500", "D": "81 ,500"}, "correctAnswer": "B", "explanation": "52,000\nNet Cash flow is the sum of cash flow from Operating +\nInvesting + Financing Activity We have already calculated\nthese cash flows from Operating, Investing and Financing\nactivity in the previous questions. Net Cash Flow = 43000\n+ (-47000) + (-25500) = -29,500 Opening Balance of Cash\n& Cash Equivalents = 81500 Net Cash Flow from all\nactivities = -29500 Closing Balance of Cash and Cash\nEquivalents = 81500 - 29500 = 52000\nHence, Option B is the correct answer. All other options\nare incorrect.", "page": 13}, {"id": 30, "qnum": 30, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company is preparing its cash flow statement in\naccordance with Accounting Standards. During the year,\nthe company frequently uses a bank overdraft facility to\nmanage its day to day cash requirements. The overdraft is\nrepayable on demand and forms an integral part of the\ncompany's cash management system, with frequent\nfluctuations between positive and negative bank balances.\nThe finance manager is unsure how to classify this\noverdraft while preparing the cash flow statement. Based\non the above real life situation, bank overdrafts which are\nrepayable on demand should be included in which of the\nfollowing?", "options": {"A": "Operating Activities", "B": "Financing Activities", "C": "Cash and cash equivalents D. Investment Activities"}, "correctAnswer": "C", "explanation": "Cash and cash equivalents\nAs per Accounting Standards, bank overdrafts that are\nrepayable on demand and form an integral part of cash\nmanagement are treated as cash and cash equivalents.\nThis is because they are short term in nature and are used\nto meet immediate cash needs. Hence, they are not\nclassified under financing activities but are adjusted within\ncash and cash equivalents in the cash flow statement.", "page": 13}];
+    const STORE_KEY = 'visionias_state_accountancy_chapter_10_cash_flow_statement_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_096_accountancy_chapter_10_cash_flow_statement", "title": "Accountancy Chapter 10 Cash Flow Statement", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Accountancy_Chapter_10_Cash_Flow_Statement.pdf", "href": "../pdfs/f42/Accountancy_Chapter_10_Cash_Flow_Statement.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accountancy Chapter 12 Bonus and Rights Shares</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Accountancy Chapter 12 Bonus and Rights Shares</h1>
+          <p>30 EPFO Questions • 30 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Accountancy Chapter 12 Bonus and Rights Shares", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "An equity research analyst is evaluating certain financial\nconcepts while preparing a report on listed comparties.\nDuring the analysis, the following statements were noted:\n1. Market Capitalization is calculated by dividing the total\nnumber of shares by the market price per share.\n2. Bonus shares can be issued out of revaluation reserve\ncreated due to increase in the value of fixed assets.\n3. A bonus share refers to the issue of additional shares\nby a company to its existing shareholders without any\ncost, by capitalizing its reserves. Based on the above\nstatements, identify which of the statements is/are\nincorrect:", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "A", "explanation": "1 and 2\nStatement 1 is incorrect because Market Capitalization is\ncalculated as Number of Shares x Market Price per Share,\nnot by division. Statement 2 is also incorrect because\nbonus shares cannot be issued out of revaluation reserve;\nthey can only be issued from free reserves. Statement 3 is\ncorrect as bonus shares are issued free of cost to existing\nshareholders by capitalizing reserves.", "page": 1}, {"id": 2, "qnum": 2, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "While analyzing corporate actions, a finance student came\nacross the concept of bonus shares and noted the\nfollowing statements:\n1. Bonus issue is considered as capitalization of profits,\nwhere reserves are converted into share capital.\n2. Issue of bonus shares results in cash inflow for the\ncompany as shareholders receive additional shares.\n3. Bonus issue does not change the overall net worth of\nthe company, as it is merely a reclassification within\nshareholders' funds. Based on the above statements,\nidentify which of the statements is/are correct:", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "Only 2"}, "correctAnswer": "C", "explanation": "1 and 3\nStatement 1 is correct because bonus shares involve\ncapitalization of profits, converting reserves into share\ncapital. Statement 2 is incorrect as bonus shares do not\ninvolve any cash inflow, since they are issued free of cost\nto existing shareholders. Statement 3 is correct because\nbonus issue only changes the composition of equity and\ndoes not affect total net worth of the company.", "page": 1}, {"id": 3, "qnum": 3, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company plans to issue bonus shares to its existing\nshareholders out of its accumulated reserves. However,\nbefore proceeding, the management observes that the\nissued capital may exceed the authorised capital after the\nbonus issue. In such a situation, the company must first\n______ the authorised capital. The amount of such\nincrease should be equal to ______ after adjusting for the\n______ already available under the authorised capital\nlimit.", "options": {"A": "reduce, total issued capital, paid-up capital", "B": "increase, value of bonus shares, unused authorised capital", "C": "increase, value of issued capital, reserves", "D": "alter, total reserves, paid-up capital"}, "correctAnswer": "B", "explanation": "increase, value of bonus shares,\nunused authorised capital\nBefore issuing bonus shares, if issued capital is likely to\nexceed authorised capital, the company must increase the\nauthorised capital. The increase required is based on the\nvalue of bonus shares, after considering any unused\nauthorised capital already available.", "page": 1}, {"id": 4, "qnum": 4, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A listed company announces a bonus issue to its existing\nshareholders by capitalizing its free reserves. The\nmanagement clarifies that no fresh funds will be raised\nand the total value of shareholders' funds will remain\nunchanged. However, the number of shares in the market\nwill increase significantly after the bonus issue, which may\nimpact certain per-share metrics and investor perception.\nBased on the above situation, identify which of the\nfollowing will decrease after the bonus issue:", "options": {"A": "Net Worth", "B": "Earning per Share", "C": "Market Capitalization D. Cash"}, "correctAnswer": "B", "explanation": "Earning per Share\nIn a bonus issue, the company only capitalizes reserves,\nso net worth remains unchanged and there is no cash\noutflow. Market capitalization generally remains\nunaffected in total value (though price per share adjusts).\nHowever, since the number of shares increases, the same\nlevel of earnings gets distributed over more shares,\nleading to a decrease in Earnings per Share (EPS).\nChapter 12 | Accounting for Bonus and Rights Shares", "page": 1}, {"id": 5, "qnum": 5, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A mid-sized listed company, Zenith Ltd., is currently\ntrading at a market price of Rs 100 per share. In order to\nreward its existing shareholders and improve liquidity in\nthe market, the company announces a bonus issue in the\nratio of 2:1. The management clarifies that the company's\ntotal market capitalization remains unchanged, and only\nthe number of shares will increase proportionately, leading\nto a theoretical adjustment in the share price. An investor,\nunaware of this adjustment, assumes that the price will fall\ndrastically due to increased supply of shares. Based on\nthe above scenario, calculate the percentage reduction in\nthe market price per share after the bonus issue.", "options": {"A": "50%", "B": "33.33%", "C": "66.67%", "D": "25%"}, "correctAnswer": "B", "explanation": "33.33%\nSource note: The source marks B (33.33%). Its\nexplanation panel shows only \"Loading... please wait\"; no\nexplanation is available in the screenshot.", "page": 2}, {"id": 6, "qnum": 6, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "What would be bonus shares allocated if a bonus issue is\na 6:4 and number of shares held by share holder are\n2000?", "options": {"A": "1200", "B": "1000", "C": "1500", "D": "3000"}, "correctAnswer": "D", "explanation": "3000\n6:4 allocation means 6 bonus shares for every 4 bonus\nshares held. 6 x 2000 / 4= 3000\nThis means 3000 additional shares for every 2000 shares\nheld.", "page": 2}, {"id": 7, "qnum": 7, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "What would be total number of shares issued in the books\nof company if a bonus issue is a 6:4 and number of shares\nissued before the Bonus issue are 2000?", "options": {"A": "3200", "B": "3000", "C": "3500", "D": "5000"}, "correctAnswer": "D", "explanation": "5000\n6:4 allocation = 6 bonus shares for every 4 bonus shares\nheld This means 3000 additional shares for every 2000\nshares held. So, he already has 2000 shares and he will\nget 3000 additional shares. So total no of shares after\nbonus issue = 2000 + 3000 = 5000\nHence, Option D is the correct answer. All other options\nare incorrect.", "page": 2}, {"id": 8, "qnum": 8, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Company has issued total of 500 Shares and they are\nonly issued to A and B. A and B currently hold 200 Shares\nand 300 shares respectively. After the Bonus issue of 1:5,\nwhat would be Impact on % of shares held by B?", "options": {"A": "Increase by 20%", "B": "Increase by 40%", "C": "Increase by 50% D. No change in % of shares held"}, "correctAnswer": "D", "explanation": "No change in % of shares held\nTotal number of shares before bonus issue = 500 Before\nBonus issue % of Shares held By A = 200/500 = 2/5 =\n40% Before Bonus issue % of Shares held By B =\n300/500 = 3/5 = 60% After Bonus issue, Shares held by A\n= 200 + 40 (Bonus shares) = 240 After Bonus issue\nShares held by B = 300 + 60 (Bonus shares) = 360\nTotal number of shares after bonus issue = 240+360 =\n600 After Bonus issue % of Shares held By A = 240/600 =\n2/5 = 40% After Bonus issue % of Shares held By B =\n360/600 = 3/5 = 60%\nAlthough the total number of issued shares increases after\nthe bonus issue, the ratio of number of shares held by\neach shareholder remains constant.\nHence, Option D is the correct answer. All other options\nare incorrect.", "page": 2}, {"id": 9, "qnum": 9, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Suppose a Company had earlier issued 1500 Shares of\nface value Rs 10. The market price of each share was Rs\n57 before the Bonus issue of 2:1 . What will be the market\nprice of each share after bonus issue?", "options": {"A": "Rs 171", "B": "Rs 19", "C": "Rs 76", "D": "Rs 3"}, "correctAnswer": "B", "explanation": "Rs 19\nMarket Capitalization before Bonus issue = 1500 x 10 =\n15000 Number of Shares After Bonus Issue = 1500 +\n3000 (Bonus) = 4500 Market Capitalization after Bonus\nissue will remain the same as that before = 1500 x 57 =\n85500 4500 x Market Price = 85500 Market Price = 85500\n/ 4500 = Rs 19 per share\nHence, Option B is the correct answer. All other options\nare incorrect.\nSource note: The source first states market capitalization\nas 15,000, then uses 85,500 in the calculation. Both\nfigures are retained.\nChapter 12 | Accounting for Bonus and Rights Shares", "page": 2}, {"id": 10, "qnum": 10, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Riya holds 2,000 equity shares in Sigma Ltd. The\ncompany announces a bonus issue in the ratio of 6 to 4.\nAs per correct interpretation, the number of bonus shares\nreceived by Riya will be ______ and her total number of\nshares after the bonus issue will become ______.\nHowever, if she incorrectly assumes that the ratio\nrepresents total shares after the issue, she would\ncalculate her total holding as ______.", "options": {"A": "3,000 ; 5,000 ; 3,000", "B": "1,000 ; 3,000 ; 5,000", "C": "3,000 ; 3,000 ; 5,000 D. 1,500 ; 3,500 ; 3,000"}, "correctAnswer": "A", "explanation": "3,000 ; 5,000 ; 3,000\nA bonus ratio of 6 to 4 means that for every 4 shares held,\n6 additional shares are issued. So, bonus shares equal 6\ndivided by 4 multiplied by 2000, which gives 3000 shares.\nTherefore, total shares after bonus become 2000 plus\n3000, which equals 5000 shares. If Riya misunderstands\nthe ratio and treats it as total shares, she would calculate\n6 divided by 4 multiplied by 2000, which gives 3000 as\ntotal shares, which is incorrect.", "page": 3}, {"id": 11, "qnum": 11, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is incorrect?", "options": {"A": "Bonus Issue is also known as Scrip Issue.", "B": "Liability of a shareholder in a public limited company is limited to reserve price of the shares allotted to him", "C": "The rights are sold to somebody else at a price by the shareholder called renunciation of Rights.", "D": "Both A and C"}, "correctAnswer": "B", "explanation": "Bonus issue is also known as Scrip Issue and\nCapitalization issue. Hence, Option A is a correct\nstatement. The liability of a shareholder in a public limited\ncompany is limited to the face value of the shares allotted\nto them. Hence, Option B is incorrect and is the correct\nanswer. In the case of a public limited company, the\nliability of the shareholder is to pay up to the nominal\nvalue of shares. The company can at any time ask the\nshareholders to pay the unpaid calls on the shares. In\ncase of loss, shareholders are not liable to pay more than\nthe nominal value of shares. Hence, its said that the\nliability of the shareholders is limited to the unpaid calls or\nnominal value of the shares. The rights are sold to\nsomebody else at a price by the shareholder. This is\ncalled renunciation of Rights. Hence, Option C is correct\nstatement. Renunciation of Rights will be only possible if\nthey are not prohibited by Articles of Association", "page": 3}, {"id": 12, "qnum": 12, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A listed company, Orion Ltd., has adequate reserves and\nits Articles of Association already authorize capitalization\nof reserves for issuing bonus shares. The Board of\nDirectors approves a bonus issue in its meeting held on\n1st July. The management delays the process slightly due\nto internal procedural formalities but wants to ensure\ncompliance with SEBI regulations regarding the time limit\nfor allotment of bonus shares. In this context, determine\nthe maximum time period within which the company must\ncomplete the issue of bonus shares from the date of board\napproval, given that no shareholder approval is required.", "options": {"A": "15 days", "B": "30 days", "C": "60 days", "D": "90 days"}, "correctAnswer": "A", "explanation": "15 days\nAs per SEBI regulations, when the Articles of Association\nalready authorize capitalization of reserves, the company\nis not required to seek shareholder approval. In such\ncases, the bonus issue must be implemented within 15\ndays from the date of approval by the Board of Directors.\nThis shorter time limit ensures faster execution since no\nadditional approvals are involved.", "page": 3}, {"id": 13, "qnum": 13, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "According to SEBI Regulations, If there is no Authorization\nby Articles of Company to Capitalize Reserves for Bonus\nissue, then within which time frame the company shall\nissue the bonus shares from the date of approval of the\nissue by its board of directors?", "options": {"A": "15 days", "B": "30 days", "C": "1 month", "D": "2 months"}, "correctAnswer": "D", "explanation": "2 months\nIf there is no Authorization by Articles of Company to\nCapitalize Reserves for Bonus issue and Resolution\nneeds to be passed for making provisions in articles of\nassociation for capitalizing reserves to issued Bonus\nshares, Company Shall implement the bonus issue within\n2 months from the date of approval of the issue by its\nboard of directors.\nChapter 12 | Accounting for Bonus and Rights Shares", "page": 3}, {"id": 14, "qnum": 14, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A listed company, Nova Ltd., plans to raise additional\ncapital through a rights issue. The company currently has\n1,00,000 issued and subscribed equity shares. It decides\nto issue 10,000 new shares to its existing shareholders in\nproportion to their current holdings. Rahul, an existing\nshareholder, holds 1,000 shares in the company. He is\nevaluating how many shares he will be entitled to apply for\nunder the rights issue. Based on the proportion of the\nrights issue, determine the number of shares that will be\noffered to Rahul.", "options": {"A": "100", "B": "1000", "C": "100000", "D": "100000"}, "correctAnswer": "A", "explanation": "100\nThe company is issuing 10,000 shares against an existing\n1,00,000 shares, which means the rights ratio is 1 new\nshare for every 10 existing shares. Rahul holds 1,000\nshares, so his entitlement will be 1,000 divided by 10,\nwhich equals 100 shares.", "page": 4}, {"id": 15, "qnum": 15, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Company has issued 300 shares of face value 10. Now\ncompany announces the rights issue of 1:5. What would\nbe total number of shares after an increase in the number\nof shares of the company?", "options": {"A": "420", "B": "360", "C": "240", "D": "200"}, "correctAnswer": "B", "explanation": "360\n1:5 means 1 right share will be offered for every 5 shares\nheld. for 300 shares held rights shares offered = 300/5 =\n60 total no of shares after rights issue = 300 + 60 = 360\nHence, Option B is the correct answer. All other options\nare incorrect.", "page": 4}, {"id": 16, "qnum": 16, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Company has issued 600 shares of face value 10. Now\ncompany announces the rights issue of 1:5. What would\nbe an increase in the share capital of the company?", "options": {"A": "Rs 600", "B": "Rs 1200", "C": "Rs 500", "D": "Rs 900"}, "correctAnswer": "B", "explanation": "Rs 1200\n1:5 = 1 right share for every 5 shares held for 600 shares,\nRights = 600 / 5 = 30 So increase in share capital = 120 x\nRs 10 = Rs 1200\nHence, Option B is the correct answer. All other options\nare incorrect.\nSource note: The source prints \"600 / 5 = 30\", but uses\n120 shares in the next line. The source text is retained.", "page": 4}, {"id": 17, "qnum": 17, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company issues shares having a face value of 13\nthrough a rights issue at a price of 39. In this case, the\namount credited to Share Capital will be ______, the\namount credited to Securities Premium will be ______,\nand the total cash received per share will be ______.", "options": {"A": "13 ; 26 ; 39", "B": "26 ; 13 ; 39", "C": "13 ; 39 ; 26", "D": "39 ; 13 ; 26"}, "correctAnswer": "A", "explanation": "13 ; 26 ; 39\nWhen shares are issued at a price higher than face value,\nthe face value is credited to Share Capital and the excess\namount is treated as Securities Premium. Here, face value\nis 13 and issue price is 39, so premium is 39 minus 13,\nwhich equals 26. Total cash received per share is 39.", "page": 4}, {"id": 18, "qnum": 18, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company's share face value is 10, book value is 22,\nRight issue price is 34, and Market price is 48, while\nrecording the issue of a right share, the securities\npremium will be credited with ______.", "options": {"A": "Rs 12", "B": "Rs 14", "C": "Rs 24", "D": "Rs 38"}, "correctAnswer": "C", "explanation": "Rs 24\nPremium is always calculated on the face value.\nHence premium = Rs 34 - Rs 10 = Rs 24\nHence, Option C is the correct answer. All other options\nare incorrect.", "page": 4}, {"id": 19, "qnum": 19, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The shareholder shall be given not less than ______ days\nand not more than ______ days to accept the offer of\nRights shares.", "options": {"A": "15; 30", "B": "15; 45", "C": "30; 60", "D": "30; 45"}, "correctAnswer": "A", "explanation": "15; 30\nThe shareholder shall be given not less than 15 days and\nnot more than 30 days to accept the offer and if the offer is\nnot accepted within that period then the offer will be\nassumed to be declined.\nHence, Option A is the correct answer. All other options\nare incorrect.\nChapter 12 | Accounting for Bonus and Rights Shares", "page": 4}, {"id": 20, "qnum": 20, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Under which of the following conditions, the company can\nissue shares to new shareholders without coming out with\nRights issue?", "options": {"A": "Shares allocated to Foreign nationals", "B": "Share allocated under ESOP Scheme", "C": "Shares allotted for Green Shoe Option", "D": "All of the above"}, "correctAnswer": "B", "explanation": "Share allocated under ESOP\nScheme\nIf Share allocated under ESOP Scheme, the company can\nissue shares to new shareholders without coming out with\nRights issue. Hence,\nOption B is the correct answer.\nAdditional Information: Exceptions to Rights Issue: As per\nSection 62, there are 4 situations under which further\nshares are to be issued by a company, but they need not\nbe offered to the existing shareholders i.e, company can\ninstead of coming out with rights issue can offer new\nshares to other people. Shares Issued under ESOP\nscheme: Company can issue shares to employees under\na employee stock option plan subject to certain conditions.\nShares issued using valuation report: Shares can be\nissued to any persons, either for cash or for a\nconsideration other than cash, if the price of such shares\nis determined by the valuation report of a registered\nvaluer. Shares issued under a convertible debt plan:\nSometimes company borrow money through debentures/\nloans and gives the creditor option to buy equity shares of\nthe company when there is a maturity of a debt. The\nshares can be issued when the creditors convert debt into\nshares. Shares issued under conversion of debt into\nshares by the government: If company has taken\nnon-convertible debt or debentures from the govt\ncompany, then govt considers it necessary in the public\ninterest so to do it may by order direct that such\ndebentures or loans shall be converted into the shares of\nthe company. All other options are irrelevant.", "page": 5}, {"id": 21, "qnum": 21, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following situations:\n1. A company makes a rights issue and receives money\nfrom shareholders.\n2. A company issues bonus shares by capitalizing\nreserves.\n3. A company issues shares at a price above face value.\n4. A bonus issue increases the number of shares but does\nnot change total company value. Identify the correct match\nof the above with their financial impact.", "options": {"A": "Cash inflow, No cash inflow, Increase in securities premium, No change in total value", "B": "No cash inflow, Cash inflow, Increase in share capital, Increase in total value", "C": "Cash inflow, Cash inflow, No impact on reserves, Increase in total value", "D": "No cash inflow, No cash inflow, Increase in liabilities, No change in share price"}, "correctAnswer": "A", "explanation": "In a rights issue, existing shareholders are given the\noption to buy additional shares by paying money to the\ncompany.\nTherefore, it results in a cash inflow and increases the\ncompany's financial resources. In contrast, a bonus issue\nis made by converting the company's existing reserves\ninto share capital. No money is received from\nshareholders, so there is no cash inflow. It is simply an\ninternal adjustment within equity. When shares are issued\nat a price above face value, the excess amount over face\nvalue is credited to Securities Premium Reserve, thereby\nincreasing this reserve. Finally, in a bonus issue, although\nthe number of shares increases, the overall value of the\ncompany remains unchanged because reserves decrease\nby the same amount as share capital increases. As a\nresult, the market price per share adjusts downward, but\nthe total market value stays the same.\nChapter 12 | Accounting for Bonus and Rights Shares", "page": 5}, {"id": 22, "qnum": 22, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is the correct journal entry when the\nshares are issued at a premium in the rights issue?", "options": {"A": "Bank A/c Dr; To Share Capital A/c To Securities Premium A/c", "B": "Bank A/c Dr To Share Capital A/c", "C": "Share Capital A/c To Bank A/c", "D": "Both A and C"}, "correctAnswer": "A", "explanation": "Bank A/c Dr; To Share Capital A/c\nTo Securities Premium A/c\nThe correct Journal Entry Bank A/c Dr To Share Capital\nA/c To Securities Premium A/c\nHence, Option A is the correct answer. All other options\nare incorrect.\nAdditional Information: Example:\nA company having 100,000 shares of 10 each as its\nissued share capital, and having a market value of 46,\nissues rights shares in the ratio of 1:10 at an issue price of\n31.\nSolution\nBank A/C 3,10,000\nTo Equity Share Capital A/c 100,000\nTo Securities Premium A/c 210,000", "page": 6}, {"id": 23, "qnum": 23, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is the correct journal entry when the\nbonus shares are transferred to shareholders' account?", "options": {"A": "Securities Premium A/c Dr; Capital Redemption Reserve A/c Dr Other Reserves A/c (only distributable as divided) Dr To Bonus to Shareholder A/c", "B": "Bonus to Shareholders A/c Dr To Equity Share Capital A/c", "C": "Equity Share Capital A/c Dr To Bonus to Shareholders A/c", "D": "No Journal Entry will be passed"}, "correctAnswer": "B", "explanation": "Bonus to Shareholders A/c Dr To\nEquity Share Capital A/c\nThese two journal entries are passed in case of the issue\nof bonus shares:\n1. Upon sanction of an issue of bonus shares:\nDebit Capital Redemption Reserve Account; debit\nSecurities Premium Account; debit General Reserve\nAccount; debit Profit & Loss Account (Retained Earnings).\nCredit Bonus to Shareholders Account.\n2. Upon issue of bonus shares:\nDebit Bonus to Shareholders Account. Credit Share\nCapital Account.\nThe first entry is passed upon sanction: the reserves and\nProfit and Loss Account are debited and Bonus to\nShareholders Account is credited. The second entry is\npassed upon transfer of share capital to shareholders, by\ndebiting Bonus to Shareholders Account and crediting\nShare Capital Account.\nHence, Option B is the correct answer. All other options\nare incorrect.\nChapter 12 | Accounting for Bonus and Rights Shares", "page": 6}, {"id": 24, "qnum": 24, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is incorrect?", "options": {"A": "A bonus issue is made out of free reserves of the company.", "B": "Bonus issue can be made only on fully paid-up shares.", "C": "The bonus shares shall not be issued in lieu of dividend", "D": "A company can withdraw the Bonus Shares offer if once made."}, "correctAnswer": "D", "explanation": "A company can withdraw the\nBonus Shares offer if once made.\nBonus shares are shares issued by a company free of\ncost to its existing shareholders on a pro-rata basis out of\nfree reserves. Section 63 of the Comparties Act, 2013\nmakes the following provisions relating to bonus issue: A\nCompany may issue fully paid-up bonus shares to its\nmembers out of - Free Reserves. Hence, Option A is a\ncorrect statement. Securities Premium Capital\nRedemption Reserve However, the revaluation reserve\ncreated by the revaluation of assets cannot be used for\nthe bonus issue. A company shall comply with the\nfollowing additional conditions for the bonus shares Bonus\nissue is authorized by the company's article of association\nA Bonus issue is made on the recommendation of the\nboard and authorization from the general meeting of the\ncompany. Company has not defaulted in payment of\ninterest or principal in respect of fixed deposits or debt\nsecurities issued by it. Company has not defaulted in\npayment of statutory dues of the employees like PF\ncontribution, gratuity and bonus Bonus issue can be made\nonly on fully paid-up shares. Hence, Option B is correct\nstatement. Company also has to comply with other\nprescribed conditions The bonus shares shall not be\nissued in lieu of dividend. Hence, Option C is correct\nstatement. A company is not eligible to withdraw the\nBonus Shares offer if once made. Hence, Option D is\nincorrect and is the correct answer.", "page": 7}, {"id": 25, "qnum": 25, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is incorrect ?", "options": {"A": "Rights Issue enables the existing shareholders to maintain their proportional holding in the company.", "B": "The accounting treatment of rights share is different as that of issue of ordinary shares.", "C": "Comparties generally offer rights when they need to raise money.", "D": "Both A and B"}, "correctAnswer": "B", "explanation": "Right issue enables the existing shareholders to maintain\ntheir proportional holding in the company and retain their\nfinancial and governance rights. Hence, Option A is a\ncorrect statement. The accounting treatment of rights\nshare is the same as that of the issue of ordinary shares.\nHence, Option B is incorrect and is the correct answer.\nComparties generally offer rights when they need to raise\nmoney. When a company is planning an expansion of its\noperations, it may require a huge amount of capital.\nInstead of opting for debt, they may like to go for equity to\navoid fixed payments of interest. To raise equity capital, a\nrights issue may be a faster way to achieve the objective.\nHence, Option C is a correct statement.", "page": 7}, {"id": 26, "qnum": 26, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is incorrect?", "options": {"A": "Bonus shares increase a company's share capital and its net assets.", "B": "Bonus issue is also known as capitalisation of profits", "C": "Section 63 of the Comparties Act, 2013 deals with the issue of bonus shares.", "D": "Both A and B"}, "correctAnswer": "A", "explanation": "Bonus issues are given to shareholders when comparties\nare short of cash and shareholders expect a regular\nincome. Shareholders may sell the bonus shares and\nmeet their liquidity needs. Bonus shares may also be\nissued to restructure company reserves. Issuing bonus\nshares does not involve cash flow. It increases the\ncompany's share capital but not its net assets. Hence,\nOption A is incorrect and is the correct answer. Bonus\nissue is also known as 'capitalization of profits'. Hence,\nOption B is a correct statement. Capitalization of profits\nrefers to the process of converting profits or reserves into\npaid up capital. A company may capitalise its profits or\nreserves which otherwise are available for distribution as\ndividends among the members by issuing fully paid bonus\nshares to the members. Section 63 of the Comparties Act,\n2013 deals with the issue of bonus shares. Hence, Option\nC is a correct statement.\nChapter 12 | Accounting for Bonus and Rights Shares", "page": 7}, {"id": 27, "qnum": 27, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statement is/are incorrect?\n1. Bonus of 1:1 means that company would give one\nadditional share for already existing 1 share.\n2. Bonus of 1:10 means that company would give one\nadditional share for already existing 10 shares.\n3. Bonus of 1:5 means that company would give one\nadditional share for already existing 5 shares.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "None of the above"}, "correctAnswer": "D", "explanation": "None of the above\nAll statements are correct. Hence, Option D is the correct\nanswer.\nNote: Bonus Issue of X:Y means that company would give\nX additional shares for already existing Y shares.", "page": 8}, {"id": 28, "qnum": 28, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statement is/are correct?\n1. Right of renunciation refers to the right of the\nshareholder to surrender his right.\n2. The renunciation of the right is valuable and can be\nmonetised by the existing shareholders.\n3. The monetised value available to the existing\nshareholders due to the right issue is known as 'value of\nright'", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "All of the above"}, "correctAnswer": "D", "explanation": "All of the above\nRenunciation of Rights:\nRight of renunciation refers to the right of the shareholder\nto surrender his right to buy the securities and transfer\nsuch right to any other person. Hence, Statement 1 is\ncorrect.\nShareholders that have received right shares have three\nchoices of what to do with the rights.\nThey can act on the rights and buy more shares as per the\nparticulars of the rights issue; they can sell them in the\nmarket; or they can pass on taking advantage of their\nrights (i.e., reject the right offer).\nThe renunciation of the right is valuable and can be\nmonetized by the existing shareholders in well-functioning\ncapital market. Hence, Statement 2 is correct.\nThe monetised value available to the existing\nshareholders due to right issue is known as 'value of right'.\nHence, Statement 3 is correct.\nTherefore, All statements are correct.", "page": 8}, {"id": 29, "qnum": 29, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Company decided to issue 20,000 fully paid bonus shares\nof Rs 10 at a premium of Rs 2 per share. Company's\nshare capital will increase by:", "options": {"A": "1,00,000", "B": "2,00,000", "C": "20,00,000", "D": "5,00,000"}, "correctAnswer": "B", "explanation": "2,00,000\nShares Issued: 20,000 Share Price: Rs 10 so, 2,00000.\nShare Capital will increase by 2,00,000\nHence, Option B is the correct answer. All other options\nare incorrect.\nAdditional Information: A Premium Amount of Rs 40,000\n(Rs 2 x 20,000) will be shown under Reserves and\nSurplus.", "page": 8}, {"id": 30, "qnum": 30, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following components with their correct\ndefinitions:\nList I (Component)\nList II (Definition)\n1. Bonus Shares\na. Shares offered to\nexisting shareholders in\nproportion for\nconsideration\n2. Rights Issue\nb. Shares issued to\nexisting shareholders\nwithout any cash inflow\n3. Securities Premium\nc. Amount received over\nand above the face value\nof shares\n4. Public Issue\nd. Shares offered to\ngeneral public for\nsubscription", "options": {"A": "1-b, 2-a, 3-c, 4-d", "B": "1-a, 2-b, 3-c, 4-d", "C": "1-b, 2-c, 3-a, 4-d D. 1-d, 2-a, 3-c, 4-b"}, "correctAnswer": "A", "explanation": "1-b, 2-a, 3-c, 4-d\nBonus shares are issued to existing shareholders without\nany cash inflow, so 1 matches with b. Rights issue\ninvolves offering shares to existing shareholders in\nproportion and requires payment, so 2 matches with a.\nSecurities premium is the excess amount received over\nface value, so 3 matches with c. Public issue refers to\nshares offered to the general public, so 4 matches with d.", "page": 8}];
+    const STORE_KEY = 'visionias_state_accountancy_chapter_12_bonus_and_rights_shares_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_098_accountancy_chapter_12_bonus_and_rights_sh", "title": "Accountancy Chapter 12 Bonus and Rights Shares", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Accountancy_Chapter_12_Bonus_and_Rights_Shares.pdf", "href": "../pdfs/f42/Accountancy_Chapter_12_Bonus_and_Rights_Shares.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

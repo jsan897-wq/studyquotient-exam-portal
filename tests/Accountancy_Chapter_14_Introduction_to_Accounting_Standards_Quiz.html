@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accountancy Chapter 14 Introduction to Accounting Standards</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Accountancy Chapter 14 Introduction to Accounting Standards</h1>
+          <p>30 EPFO Questions • 30 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Accountancy Chapter 14 Introduction to Accounting Standards", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "What does the first 'A' mean in NACAS ?", "options": {"A": "Authority", "B": "Association", "C": "Accounting", "D": "Advisory"}, "correctAnswer": "D", "explanation": "Advisory\nNACAS - National Advisory Committee on Accounting\nStandards.\nUnder Section 210A of Comparties Act, 1956, Accounting\nStandards were issued by MCA on the recommendation of\nNational Advisory Committee on Accounting Standards.\nHence, Option D is the correct answer. All other options\nare incorrect.", "page": 1}, {"id": 2, "qnum": 2, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "What is the full form of IASC ?", "options": {"A": "Institute of Accounting Standards of China", "B": "Indian Accounting Standards Committee", "C": "Indian Accounting Standards Corporation", "D": "International Accounting Standards Committee"}, "correctAnswer": "D", "explanation": "International Accounting\nStandards Committee\nIASC - International Accounting Standards Committee.\nIt is based in London. The IASC comprises professional\nInstitute of Chartered Accountants of India.\nIt is now renamed as International Accounting Standards\nBoard.\nHence, Option D is the correct answer. All other options\nare incorrect.", "page": 1}, {"id": 3, "qnum": 3, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "______ is twisting of accounting policies to produce\nfinancial statements favourable to a particular interest\ngroup.", "options": {"A": "Grey Accounting", "B": "Duplicate Accounting", "C": "Creative Accounting D. Black Mean Accounting"}, "correctAnswer": "C", "explanation": "Creative Accounting\nCreative Accounting is twisting of accounting policies to\nproduce financial statements favorable to a particular\ninterest group.\nCreative accounting consists of accounting practices that\nfollow required laws and regulations, but deviate from\nwhat those standards intend to accomplish.\nCreative accounting capitalizes on loopholes in the\naccounting standards to falsely portray a better image of\nthe company\nHence, Option C is the correct answer. All other options\nare irrelevant.", "page": 1}, {"id": 4, "qnum": 4, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Accounting Standards for 'Non-Corporate entities' in India\nare issued by ______?", "options": {"A": "Central Govt", "B": "State Govt", "C": "RBI", "D": "Institute of Chartered Accountants of India"}, "correctAnswer": "D", "explanation": "Institute of Chartered Accountants\nof India\nThe Accounting standards for non-corporate entities are\nissued by the Institute of Chartered Accountants of India.\nThe Institute of Chartered Accountants of India (ICAI)\napart from issuing Accounting Standards for\nNon-company entities, always takes necessary initiatives\nto ensure the effective and consistent application of these\nStandards.\nHence, Option D is the correct answer. All other options\nare irrelevant.", "page": 1}, {"id": 5, "qnum": 5, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "When was the Accounting Standards Board established\nby ICAI ?", "options": {"A": "1957", "B": "1967", "C": "1977", "D": "1987"}, "correctAnswer": "C", "explanation": "1977\nThe Accounting Standards Board was established by the\nInstitute of Chartered Accountants of India in the year\n1977.\nThe composition of ASB includes representatives of\nindustries (namely, ASSOCHAM, CII, FICCI), regulators,\nacademicians, and government departments.\nAlthough ASB is a body constituted by the council of the\nICAI, it is independent in the formulation of accounting\nstandards and the council of the ICAI is not empowered to\nmake any modifications in the draft accounting standards\nformulated by ASB without consulting ASB\nAll other options are incorrect.\nChapter 14 | Introduction to Accounting Standards", "page": 1}, {"id": 6, "qnum": 6, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements is/are incorrect?\n1. International Accounting Standards Board (IASB) is\nnow named as International Accounting Standards\nCommittee.\n2. Ind AS 101 provides for Revenue from Contracts with\nCustomers.\n3. For applicability of Accounting standards, entities are\nclassified into two categories.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 3"}, "correctAnswer": "A", "explanation": "1 and 2\nInternational Accounting Standards Committee is now\nnamed as International Accounting Standards Board\n(IASB)\nHence, Statement 1 is incorrect.\nInd AS 115 - Revenue from Contracts with Customers.\nHence, Statement 2 is incorrect. The objective of this\nStandard is to establish the principles that an entity shall\napply to report useful information to users of financial\nstatements about the nature, amount, timing and\nuncertainty of revenue and cash flows arising from a\ncontract with a customer.\nFor applicability of Accounting standards, entities are\nclassified into two categories: Non-Corporate Entities:\nOther than comparties such as Partnership Firms, Sole\nProprietorship firms. Corporate Entities: Entities registered\nas comparties.\nHence, Statement 3 is correct.\nTherefore, Option A is the correct answer. All other\noptions are incorrect.", "page": 2}, {"id": 7, "qnum": 7, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is/are incorrect regarding the aims\nof Accounting Standards?", "options": {"A": "To ensure transparency.", "B": "To ensure reliability", "C": "To ensure consistency. D. None of the above"}, "correctAnswer": "D", "explanation": "None of the above\nAccounting Standards aim to ensure transparency,\nreliability, consistency, and comparability of financial\nstatements. Hence, Option D is the correct answer.\nAdditional Information:\nObjectives of Accounting Standards:\n1. Eliminate the non-comparability of financial statements.\n2. Improving the reliability of financial statements.\n3. Improving transparency.\n4. Requirements to Additional disclosures.\n5. Reduction in scope of creative accounting.\nAll other options are incorrect.", "page": 2}, {"id": 8, "qnum": 8, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is incorrect with regard to\naccounting standards?", "options": {"A": "ASB and ICAI can enforce the accounting standards with necessary modifications time to time.", "B": "Comparties Act requires comparties to present their financial statements in accordance with the accounting standards notified under Section 133.", "C": "If the financial statements of a company do not comply with the accounting standards, the reasons for such deviation shall be disclosed in the financial Statement.", "D": "Both A and B"}, "correctAnswer": "A", "explanation": "ASB or ICAI is not a legal body that can enforce\naccounting standards. These need to be enforced by\nsome laws For e.g. The Comparties Act, 2013. Hence,\nOption A is incorrect and is the correct answer.\nSection 129(1) of the comparties act requires comparties\nto present their financial statements in accordance with\nthe accounting standards notified under Section 133.\nHence, Option B is a correct statement.\nSection 129(5) of the comparties act, If the financial\nstatements of a company do not comply with the\naccounting standards, the reasons for such deviation shall\nbe disclosed in the financial Statement Hence, Option C is\na correct statement.\nChapter 14 | Introduction to Accounting Standards", "page": 2}, {"id": 9, "qnum": 9, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following sequences is incorrectly arranged\nwith respect to the process of formulation of Accounting\nStandards?", "options": {"A": "Identification of the area, Preparation of Draft, Finalisation of Exposure Draft, Modification of Draft", "B": "Preparation of Draft, Modification of Draft, Finalisation of Draft, Issue of Accounting Standard", "C": "Constitution of Study Group, Ascertainment of views of different bodies on Draft, Comments received on Exposure Draft, Issue of Accounting Standard", "D": "Identification of the area, Preparation of Draft, Ascertainment of views of different bodies on Draft, Comments received on Exposure Draft"}, "correctAnswer": "B", "explanation": "The formulation of Accounting Standards involves a\nsystematic process. It generally begins with the\nidentification of the area for which an Accounting Standard\nis required: followed by the constitution of a Study Group\nand preparation of the Draft. The views of different bodies\nare then obtained: and the Exposure Draft is issued for\npublic comments. After considering the comments\nreceived: necessary modifications are made to the Draft:\nfollowed by its finalisation and issue of the Accounting\nStandard\nIn Option B: the sequence is Incorrect because it places\n\"Modification of Draft\" before \"Finalisation of Draft\" and\ndoes not follow the proper sequence of the\nstandard-setting process. Therefore, Option B represents\nthe incorrectly arranged sequence.", "page": 3}, {"id": 10, "qnum": 10, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which accounting standard constitute contingencies and\nevents occurring after the balance sheet date ?", "options": {"A": "AS 11", "B": "AS 4", "C": "AS 7", "D": "AS 3"}, "correctAnswer": "B", "explanation": "AS 4\nAccounting Standard 4 (AS 4) pertains to the treatment of\nthe following items in the financial statements:\nContingencies Events occurring after the balance sheet\ndate. Hence, Option B is the correct answer.\nFurther, there are certain subjects that can lead to\ncontingencies. However, these issues are outside the\nscope of this accounting standard on account of special\nconsiderations that apply to them. These include:\nLiabilities of Life Assurance and General Insurance\nenterprises resulting from policies issued. Obligations\nunder Retirement Benefit Plans; commitments arising\nfrom long-term lease contracts\nAll other options are incorrect.\nAdditional Information:\nAS 11: 'The Effects of Changes in Foreign Exchange\nRates'\nAS 3: Cash Flow Statement\nAS 7: relates with accounting of construction contracts.", "page": 3}, {"id": 11, "qnum": 11, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following options are correct If IND AS\nbecome applicable to any company, ______?", "options": {"A": "its holding, subsidiary, associate and joint venture comparties will also have to adopt Ind AS (irrespective of their net worth).", "B": "its subsidiary, associate and joint venture comparties will also have to adopt Ind AS (subject to their net worth).", "C": "its holding and subsidiary comparties will also have to adopt Ind AS (subject to their net worth).", "D": "its holding and subsidiary comparties will also have to adopt Ind AS (irrespective of their net worth)."}, "correctAnswer": "A", "explanation": "If IND AS becomes applicable to any company, then IND\nAS shall automatically be made applicable to all the\nsubsidiaries, holding comparties, associated comparties,\nand joint ventures of that company, irrespective of the\nindividual qualifications of such comparties.\nHence, Option A is the correct answer. All other options\nare incorrect.", "page": 3}, {"id": 12, "qnum": 12, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements are correct?\n1. AS-27 relates to the Financial reporting of interests in\nthe joint venture.\n2. AS-22 relates to Accounting for taxes on income.\n3. AS-20 relates to the impairment of assets", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 3"}, "correctAnswer": "A", "explanation": "1 and 2\nAS-27 relates to the Financial reporting of interests in the\njoint venture. Hence, Statement 1 is correct.\nAS-22 relates to Accounting for taxes on income. Hence,\nStatement 2 is correct.\nAS 20 relates to Earnings per share. Hence, Statement 3\nis incorrect.\nAS 28 Impairment of Assets.\nTherefore, Option A is the correct answer. All other\noptions are incorrect.\nChapter 14 | Introduction to Accounting Standards", "page": 3}, {"id": 13, "qnum": 13, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is correct about the Accounting\nStandards Board established by ICAI?", "options": {"A": "The composition of ASB includes representatives of industries namely, (ASSOCHAM, CII, FICCI), regulators, academicians, a government department", "B": "ASB is dependent upon ICAI in formulation of Accounting Standards", "C": "ICAI has the power to modify the draft accounting standards formulated by ASB without consulting the ASB", "D": "Both A and C"}, "correctAnswer": "A", "explanation": "Although ASB is a body constituted by the Council of the\nICAI, it (ASB) is independent in the formulation of\naccounting standards, and the Council of the ICAI is not\nempowered to make any modifications in the draft\naccounting standards formulated by ASB without\nconsulting ASB. Hence, Options B and C are incorrect.\nTherefore, Option A is the correct answer. All other\noptions are incorrect", "page": 4}, {"id": 14, "qnum": 14, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements is/are incorrect?\n1. Accounting Standards can sometimes be restrictive.\n2. Non- Corporate Comparties are categorised as SMCs\nand Non-SMCs\n3. Corporate Entities are categorized under 4 Levels.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "B", "explanation": "2 and 3\nOne of the major disadvantages of accounting standards\nis that they can be restrictive and inflexible. Hence,\nStatement 1 is correct. Each company faces unique\nsituations and financial transactions. But the company\nmust make these situations fit the guidelines of the\naccounting standards even if they are not the best way to\nrepresent the financial event in question.\nCriteria for classification of Non-company Entities as\ndecided by the Institute of Chartered Accountants of India:\nLevel I Entities. Non-company entities that fall in any one\nor more of the following categories, at the end of the\nrelevant accounting period, are classified as Level I\nentities:\n(i) Entities whose securities are listed or are in the process\nof listing on any stock exchange, whether in India or\noutside India or\n(ii) Banks (including co-operative banks), financial\ninstitutions or entities carrying on insurance business\n(iii)Entities having turnover (Excluding other Income) >\n250 crores in immediately preceding year or\n(iv) Entities having borrowing > 50 crore in immediately\npreceding year or\n(v) Holding and subsidiary entities of any one of the\nabove. Level II Entities. Entities not in Level I and\nfollowing any of the below condition:\n(i) Entities having turnover (Excluding other Income) >50\ncrore but <= 250 crore in immediately preceding year or\n(ii) Entities having borrowing > 10 Crore but <= 50 Crore in\nimmediately preceding year.\n(iii) Holding and subsidiary entities of any one of the\nabove. Level III Entities. Non-company entities which are\nnot covered under Level I and Level II but fall in any one\nor more of the following categories are classified as Level\nIII entities:\n(i) Entities whose turnover > ten crore but <= 50 crore in\nthe immediately preceding accounting year.\n(ii) Entities having borrowing > 2 Crore but < = 10 Crore in\nimmediately preceding year.\n(iii) Holding and subsidiary entities of any one of the\nabove. Level IV Entities. Non-company entities which are\nnot covered under Level I, Level II and Level III are\nconsidered as Level IV entities.\nCriteria for classification of Corporate Entities as decided\nby ICAI:\nSMCs (visible portion): Whose equity or debt securities\nare not listed or are not in the process of listing on any\nstock exchange, whether in India or outside India. Banks\n(including co-operative banks), financial institutions or\nentity carrying on insurance business and [text continues\nbeyond screenshot].\nNon-SMCs: Companies not falling within the definition of\nSMC are considered as Non-SMCs.\nSource note: The SMC classification diagram is cut off at\nthe bottom of the source screenshot; only visible text is\nincluded.\nChapter 14 | Introduction to Accounting Standards", "page": 4}, {"id": 15, "qnum": 15, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following accounting standards is/are not\napplicable to Small and Medium Sized Comparties?", "options": {"A": "AS 3", "B": "AS 17", "C": "AS 1", "D": "Both A and B"}, "correctAnswer": "D", "explanation": "Both A and B\nThe source chart lists the following accounting standards\nas applicable to all companies in their entirety for\naccounting periods commencing on or after 7 December\n2006:\nAS 1 - Disclosures of Accounting Policies; AS 2 (Revised)\n- Valuation of Inventories; AS 4 (Revised) - Contingencies\nand Events Occurring After the Balance Sheet Date; AS 5\n- Net Profit or Loss for the Period, Prior Period Items and\nChanges in Accounting Policies.\nAS 7 - Construction Contracts; AS 9 - Revenue\nRecognition; AS 10 (Revised) - Property, Plant and\nEquipment; AS 11 - The Effects of Changes in Foreign\nExchange Rates; AS 12 - Accounting for Government\nGrants; AS 13 (Revised) - Accounting for Investments; AS\n14 (Revised) - Accounting for Amalgamations.\nAS 16 - Borrowing Costs; AS 18 - Related Party\nDisclosures; AS 22 - Accounting for Taxes on Income; AS\n24 - Discontinuing Operations; AS 26 - Intangible Assets.\nAccounting standards not applicable to SMCs: AS 3 -\nCash Flow Statements; AS 17 - Segment Reporting.\nThe chart also lists standards not applicable to SMCs and\nNon-SMCs since the relevant regulations require\ncompliance with them only by certain Non-SMCs:\n(i) AS 21 (Revised) - Consolidated Financial Statements.\n(ii) AS 23 - Accounting for Investments in Associates in\nConsolidated Financial Statements.\n(iii) AS 27 - Financial Reporting of Interests in Joint\nVentures (to the extent of requirements relating to\nConsolidated Financial Statements).\nAS 3 and AS 17 are not applicable to Small and Medium\nSized Companies. Hence, Option D is the correct answer.\nAll other options are incorrect.", "page": 5}, {"id": 16, "qnum": 16, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is/are incorrect?", "options": {"A": "Accounting Standard helps to attain uniformity in accounting.", "B": "Accounting Standard prevents frauds.", "C": "Accounting Standard do not assists auditors.", "D": "Accounting Standards cannot override the laws or the statutes."}, "correctAnswer": "C", "explanation": "Accounting Standard do not\nassists auditors.\nAccounting Standards provides rules for standard\ntreatment and recording of transactions. They even have a\nstandard format for financial statements. These are steps\nin achieving uniformity in accounting methods. Hence,\nOption A is a correct statement.\nAccounting Standards (AS) lay down the accounting\nprinciples and methodologies that all entities must follow.\nOne outcome of this is that the management of an entity\ncannot manipulate with financial data. Following these\nstandards is not optional: it is compulsory. So these\nstandards make it difficult for the management to\nmisrepresent any financial information. It even makes it\nharder for them to commit any frauds. Hence, Option B is\na correct statement.\nAccounting standards lay down all the accounting policies:\nrules, regulations: etc in a written format. These policies\nhave to be followed. So if an auditor checks that the\npolicies have been correctly followed he can be assured\nthat the financial statements are true and fair. So:\nAccounting Standards assists auditors. Hence, Option C\nis incorrect and is the correct answer.\nAccounting Standards cannot override the laws or the\nstatutes. They have to be framed within the confines of the\nlaws prevailing at the time. That can limit their scope to\nprovide the best policies for the situation. Hence, Option D\nis a correct statement.\nChapter 14 | Introduction to Accounting Standards", "page": 5}, {"id": 17, "qnum": 17, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following:\nStandard\nDescription\n1. Ind AS 1\na. Provisions Contingent\nLiabilities and Contingent\nAssets\n2. Ind AS 29\nb. Consolidated Financial\nStatements\n3. Ind AS 37\nc. Presentation of\nFinancial Statements\n4. Ind AS 110\nd. Financial Reporting in\nHyperinflationary\nEconomies", "options": {"A": "1-c; 2-d; 3-b; 4-a", "B": "1-c; 2-a; 3-d; 4-b", "C": "1-d; 2-c; 3-a; 4-b D. 1-c; 2-d; 3-a; 4-b"}, "correctAnswer": "D", "explanation": "1-c; 2-d; 3-a; 4-b\n1. Ind AS 1 c. Presentation of Financial Statements\n2. Ind AS 29 d. Financial Reporting in Hyperinflationary\nEconomies\n3. Ind AS 37 a. Provisions Contingent Liabilities and\nContingent Assets\n4. Ind AS 110 b. Consolidated Financial Statements\nTherefore, Option D is the correct answer. All other\noptions are incorrect.\nAdditional Information:\nInd AS 1 is a basic standard, which prescribes the overall\nrequirements for the presentation of general purpose\nfinancial statements, i.e. components of financial\nstatements, like, balance sheet, statement of profit and\nloss, statement of cash flows and notes comprising\nsignificant accounting policies, etc.\nThe objective of Ind AS 29 is to establish specific\nstandards for entities reporting in the currency of a\nhyperinflationary economy, so that the financial\ninformation provided is meaningful.\nInd AS 37 defines and specifies the accounting for and\ndisclosure of provisions, contingent liabilities, and\ncontingent assets.\nInd AS 110 on Consolidated Financial Statements\nestablishes principles for the presentation and preparation\nof consolidated financial statements when an entity\ncontrols one or more other entities.", "page": 6}, {"id": 18, "qnum": 18, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following:\nStandard\nDescription\n1. AS 9\na. Revenue Recognition\n2. AS 10\nb. Property Plant and\nEquipment\n3. AS 12\nc. Accounting for\ngovernment grants\n4. AS 13\nd. Accounting for\nInvestments", "options": {"A": "1-a; 2-b; 3-c; 4-d", "B": "1-b; 2-a; 3-c; 4-d", "C": "1-b; 2-a; 3-d; 4-c D. 1-b; 2-d; 3-c; 4-a"}, "correctAnswer": "A", "explanation": "1-a; 2-b; 3-c; 4-d\n1. AS 9 - Revenue Recognition\n2. AS 10 - Property Plant and Equipment\n3. AS 12 - Accounting for government grants\n4. AS 13 - Accounting for Investments\nHence, Option A is the correct answer. All other options\nare incorrect.\nAdditional Information:\nAs per the AS 9 Revenue Recognition issued by ICAI\n\"Revenue is the gross inflow of cash, receivables or other\nconsideration arising in the course of the ordinary\nactivities of an enterprise from the sale of goods,\nrendering of services & from various other sources like\ninterest, royalties & dividends\".\nAS 10 Property, Plant and Equipment prescribe the\naccounting treatment for properties, P&E (Plant and\nEquipment) so that the users of financial statements could\nrecognize and appreciate the information about the\ninvestment made by any enterprise in property Plant and\nEquipment.\nAS 12 deals with the accounting for government grants.\nSuch grants are offered by the government, government\nagencies and similar bodies including local, national or\ninternational.\nAS 13 Accounting for Investments deals with accounting\nfor investments in financial statements prepared by a\nCompany and prescribes various disclosure requirements.\nChapter 14 | Introduction to Accounting Standards", "page": 6}, {"id": 19, "qnum": 19, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following:\nStandard\nDescription\n1. AS 16\na. Related party\ndisclosure\n2. AS 17\nb. Segment Reporting\n3. AS 18\nc. Borrowing Cost", "options": {"A": "1-a; 2-c; 3-b", "B": "1-c; 2-b; 3-a", "C": "1-a; 2-b; 3-c", "D": "1-b; 2-a; 3-c"}, "correctAnswer": "B", "explanation": "1-c; 2-b; 3-a\n1. AS 16 c. Borrowing Cost\n2. AS 17 b. Segment Reporting\n3. AS 18 a. Related party disclosure\nHence, Option B is the correct answer. All other options\nare incorrect.", "page": 7}, {"id": 20, "qnum": 20, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Accounting Standard deals with", "options": {"A": "Recognition of financial events", "B": "Measurement of financial transactions", "C": "Presentation of financial statements in a fair manner", "D": "All of the above"}, "correctAnswer": "D", "explanation": "All of the above\nAccounting Standards mainly deal with four major issues\nof accounting, namely\nRecognition of financial events\nMeasurement of financial transactions\nPresentation of financial statements in a fair manner\nDisclosure requirement of comparties to ensure\nstakeholders are not misinformed\nTherefore, all options are correct. Hence, Option D is the\ncorrect answer.", "page": 7}, {"id": 21, "qnum": 21, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements is/are incorrect?\n1. ICAI is an independent regulator to oversee the auditing\nprofession and accounting standards in India under the\nComparties Act, 2013.\n2. GAAP is a combination of authoritative standards (set\nby policy boards) and the commonly accepted ways of\nrecording and reporting accounting information.\n3. Accounting Standards (ASs) are written policy\ndocuments issued by the Government.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "Only 1"}, "correctAnswer": "D", "explanation": "Only 1\nNational Financial Reporting Authority is an independent\nregulator to oversee the auditing profession and\naccounting standards in India under the Comparties Act,\n2013. Hence, Statement 1 is incorrect.\nGAAP is a combination of authoritative standards (set by\npolicy boards) and the commonly accepted ways of\nrecording and reporting accounting information. Hence,\nStatement 2 is correct. At the international level, such\nauthoritative standards are known as International\nFinancial Reporting Standards (IFRS) and in India we\nhave authoritative standards named as AS and IND-AS.\nAccounting Standards (ASs) are written policy documents\nissued by the Government with the support of other\nregulatory bodies (e.g., Ministry of Corporate Affairs\n(MCA) issuing Accounting Standards for corporates in\nconsultation with National Financial Reporting Authority\n(NFRA). Hence, Statement 3 is correct.\nChapter 14 | Introduction to Accounting Standards", "page": 7}, {"id": 22, "qnum": 22, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements is/are incorrect?\n1. Additional guidance given in Ind AS over and above\nwhat is given in IFRS, is termed as 'Carve in'.\n2. Differences that are in deviation to the accounting\nprinciples and practices stated in IFRS, are commonly\nknown as 'Carve-outs'.\n3. The Government of India in consultation with the ICAI\ndecided to converge and not to adopt IFRS issued by the\nIASB.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "None of the above"}, "correctAnswer": "D", "explanation": "None of the above\nCertain changes have been made considering the\neconomic environment of the country, which is different as\ncompared to the economic environment presumed to be in\nexistence by IFRS- These differences are due to\ndifferences in economic conditions prevailing in India.\nThese differences which are in deviation to the accounting\nprinciples and practices stated in IFRS, are commonly\nknown as 'Carve-outs'. Hence, Statement 2 is correct.\nAdditional guidance given in Ind AS over and above what\nis given in IFRS, is termed as 'Carve in'. Hence,\nStatement 1 is correct.\nThe Government of India in consultation with the ICAI\ndecided to converge and not to adopt IFRS issued by the\nIASB. The decision of convergence rather than adoption\nwas taken after the detailed analysis of IFRS requirements\nand extensive discussion with various stakeholders.\nHence, Statement 3 is correct.\nTherefore, all statements are correct. Hence, Option D is\nthe correct answer.", "page": 8}, {"id": 23, "qnum": 23, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements are correct?", "options": {"A": "Institute of Chartered Accountants of India is a committee under ASB", "B": "Ind AS are named and numbered in a different way as the International Financial Reporting Standards (IFRS).", "C": "The accounting standards aim at improving the quality of financial reporting", "D": "Both A and B"}, "correctAnswer": "C", "explanation": "ASB is a committee under Institute of Chartered\nAccountants of India (ICAI) which consists of\nrepresentatives from government department:\nacademicians: other professional bodies viz. ICSI, ICAI,\nrepresentatives from ASSOCHAM- CII- FICCI- etc. NFRA\nrecommend these standards to the Ministry of Corporate\nAffairs (MCA). MCA has to spell out the Accounting\nStandards applicable for comparties in India. Hence,\nOption A is incorrect.\nInd AS are named and numbered in the same way as the\ncorresponding Intemational Financial Reporting Standards\n(IFRS). Hence, Option B is incorrect.\nThe accounting standards aim at Improving the quality of\nfinancial reporting by promoting comparability:\nconsistency and transparency: in the interests of users of\nfinancial statements. Hence, Option C is the correct\nanswer.", "page": 8}, {"id": 24, "qnum": 24, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which Accounting Standard deals with the inflow of\noutflow of cash?", "options": {"A": "AS 10", "B": "AS 3", "C": "AS 7", "D": "AS 11"}, "correctAnswer": "B", "explanation": "AS 3\nAccounting Standard 3 deals with cash flow statements.\nHence, Option B is the correct answer. This accounting\nstandard accounts for information about changes in cash\nand cash equivalents of an entity during a particular\nperiod-Such information is disclosed in the cash flow\nstatement indicating cash flows from operating, investing\nand financing activities during an accounting period\nAS 10 deals with accounting for Property, Plant, and\nEquipment.\nAS 7 deals with construction contracts.\nAS 11 deals with effects of changes in Foreign Exchange\nRates.\nAll other options are incorrect.\nChapter 14 | Introduction to Accounting Standards", "page": 8}, {"id": 25, "qnum": 25, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which Accounting Standard deals with effects of changes\nin Foreign Exchange Rates?", "options": {"A": "AS 3", "B": "AS 10", "C": "AS 7", "D": "AS 11"}, "correctAnswer": "D", "explanation": "AS 11\nAS 3 deals with Cash Flow Statement. Hence, Option A is\nincorrect.\nAS 10 deals with accounting for Property, Plant and\nEquipment. Hence, Option B is incorrect.\nAS 7 deals with construction contracts. Hence, Option C is\nincorrect.\nAS 11 deals with the principal issue with respect to\naccounting for foreign operations and foreign currency\ntransactions in deciding which exchange rate to be used\nand a guidance on recognizing the financial effect of\nchanges in exchange rates in the financial statements.\nHence, Option D is the correct answer.\nAll other options are incorrect.", "page": 9}, {"id": 26, "qnum": 26, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following:\nStandard\nDescription\n1. AS 2\na. Accounting for fixed\nassets\n2. AS 10\nb. Valuation of Inventories\n3. AS 15\nc. Employee Benefits", "options": {"A": "1-a; 2-b; 3-c", "B": "1-b; 2-a; 3-c", "C": "1-c; 2-b; 3-a", "D": "1-c; 2-a; 3-b"}, "correctAnswer": "B", "explanation": "1-b; 2-a; 3-c\nAS-2: Valuation of Inventories\nAS-10: Accounting for Fixed Assets\nAS-15: Employee Benefits\nHence, Option B is the correct answer. All other options\nare incorrect.", "page": 9}, {"id": 27, "qnum": 27, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following:\nStandard\nDescription\n1. AS 20\na. Impairment of Assets\n2. AS 26\nb. Earnings per Share\n3. AS 28\nc. Intangible Assets", "options": {"A": "1-b; 2-c; 3-a", "B": "1-b; 2-a; 3-c", "C": "1-c; 2-b; 3-a", "D": "1-c; 2-b; 3-a"}, "correctAnswer": "A", "explanation": "1-b; 2-c; 3-a\nAS-20: Earnings per Share\nAS-26: Intangible Assets\nAS-28: Impairment of Assets\nTherefore, Option A is the correct answer. All other\noptions are incorrect.", "page": 9}, {"id": 28, "qnum": 28, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Total of ______ Ind AS have been notified by MCA.", "options": {"A": "41", "B": "29", "C": "49", "D": "51"}, "correctAnswer": "A", "explanation": "41\nTotal of 41 Ind AS have been notified by MCA. Hence,\nOption A is the correct answer.\nList of Ind AS (visible source rows). Each entry gives Ind\nAS / IFRS number, title, and corresponding AS or\nGuidance Note where shown:\n101 / 1 - First Time Adoption of Indian Accounting\nStandards.\n102 / 2 - Share Based Payment. GN 18: Guidance Note\non Accounting for Employee Share-based Payments.\n103 / 3 - Business Combinations. AS 14: Accounting for\nAmalgamations.\n104 / 4 - Insurance Contracts.\n105 / 5 - Non-current Assets Held for Sale and\nDiscontinued Operations. AS 24: Discontinuing\nOperations.\n106 / 6 - Exploration for and Evaluation of Mineral\nResources. GN 15: Guidance Note on Accounting for Oil\nand Gas Producing Activities.\n107 / 7 - Financial Instruments: Disclosures.\n108 / 8 - Operating Segments. AS 17: Segment Reporting.\n109 / 9 - Financial Instruments.\n110 / 10 - Consolidated Financial Statements. AS 21:\nConsolidated Financial Statements.\n111 / 11 - Joint Arrangements. AS 27: Financial Reporting\nof Interests in Joint Ventures.\n112 / 12 - Disclosure of Interests in Other Entities.\n113 / 13 - Fair Value Measurement.\n114 / 14 - Regulatory Deferral Accounts. GN: Accounting\nfor Rate Regulated Activities.\n115 / 15 - Revenue from contracts with customers. AS 7:\nConstruction Contract; AS 9: Revenue Recognition.\n116 / 16 - Leases. AS 19: Leases.\n1 / 1 - Presentation of Financial Statements. AS 1:\nDisclosure of Accounting Policies.\n2 / 2 - Inventories. AS 2: Valuation of Inventories.\n7 / 7 - Statement of Cash Flows. AS 3: Cash Flow\nStatements.\n8 / 8 - Accounting Policies, Changes in Accounting\nEstimates and Errors. AS 5: Net Profit or Loss for the\nPeriod, Prior Period Items and Changes in Accounting\nPolicies.\n10 / 10 - Events after the Reporting Period. AS 4:\nContingencies and Events Occurring After the Balance\nSheet date.\n23 / 23 - Borrowing Costs. AS 16: Borrowing Costs.\n24 / 24 - Related Party Disclosures. AS 18: Related Party\nDisclosures.\n27 / 27 - Separate Financial Statements.\n28 / 28 - Investment in Associates and Joint Ventures. AS\n23: Accounting for Investment in Associates in\nConsolidated Financial Statements.\nChapter 14 | Introduction to Accounting Standards\n29 / 29 - Financial Reporting in [remaining title cut off in\nscreenshot].\nSource note: The reference list is cut off at the bottom of\nthe screenshot. Only readable rows are transcribed; this is\nnot the complete list of 41 standards.", "page": 9}, {"id": 29, "qnum": 29, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "ICAI is established under", "options": {"A": "Comparties Act 2013", "B": "Comparties Act 1956 C. FEMA Act 1999 D. Chartered Accountants act 1949"}, "correctAnswer": "D", "explanation": "Chartered Accountants act 1949\nThe Institute of Chartered Accountants of India (ICAI) is a\nstatutory body established by an Act of Parliament, viz.\nThe Chartered Accountants Act, 1949 (Act No. XXXVIII of\n1949) for regulating the profession of Chartered\nHence, Option D is the correct answer. All other options\nare incorrect.", "page": 10}, {"id": 30, "qnum": 30, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which Ind AS deals with Income Taxes?", "options": {"A": "Ind AS 12", "B": "Ind AS 41", "C": "Ind AS 19", "D": "Ind AS 33"}, "correctAnswer": "A", "explanation": "Ind AS 12\nInd AS 12 deals with Income Taxes. Hence, Option A is\nthe correct answer. The objective of this standard is to\nprescribe the accounting treatment for Income taxes.\nInd AS 41 relates to agriculture. Hence, Option B is\nincorrect.\nInd AS 19 deals with Employee Benefits. Hence, Option C\nis incorrect.\nInd AS 33 deals with Earnings per share. Hence, Option D\nis incorrect.", "page": 10}];
+    const STORE_KEY = 'visionias_state_accountancy_chapter_14_introduction_to_accounting_standards_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_100_accountancy_chapter_14_introduction_to_acc", "title": "Accountancy Chapter 14 Introduction to Accounting Standards", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Accountancy_Chapter_14_Introduction_to_Accounting_Standards.pdf", "href": "../pdfs/f42/Accountancy_Chapter_14_Introduction_to_Accounting_Standards.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

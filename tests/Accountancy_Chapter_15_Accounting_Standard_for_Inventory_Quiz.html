@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accountancy Chapter 15 Accounting Standard for Inventory</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Accountancy Chapter 15 Accounting Standard for Inventory</h1>
+          <p>30 EPFO Questions • 30 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Accountancy Chapter 15 Accounting Standard for Inventory", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "In inventory accounting, the system where stock is not\ncontinuously updated and is instead determined at the\nend of an accounting period through physical verification\nis known as ______ Under this method, purchases are\nrecorded in a separate account and cost of goods sold is\ncalculated at the end, unlike the ______ system where\nrecords are updated continuously. Therefore, the physical\ninventory system is commonly referred to as the ______\nsystem.", "options": {"A": "Periodic Inventory System; Perpetual Inventory System; Periodic Inventory System", "B": "Perpetual Inventory System; Periodic Inventory System; Perpetual Inventory System", "C": "Inventory Record System; Perpetual Inventory System; Inventory Record System", "D": "Periodic Inventory System; Inventory Record System; Perpetual Inventory System"}, "correctAnswer": "A", "explanation": "The physical inventory system refers to a method where\ninventory levels are determined by physically counting\nstock at the end of a specific period. This system does not\nmaintain continuous records of inventory movement.\nInstead, purchases are accumulated separately, and the\ncost of goods sold is derived at the end of the period using\nopening stock, purchases and closing stock. This system\nis therefore known as the periodic inventory system. In\ncontrast, the perpetual inventory system maintains\ncontinuous and real time records of inventory, updating\nstock balances after every transaction. Since the physical\nverification based system does not follow continuous\ntracking, it aligns with the periodic approach. As per\naccounting concepts, the blanks are Periodic Inventory\nSystem; Perpetual Inventory System; Periodic Inventory\nSystem. Therefore, option A is correct.\nHence, Option A is correct answer.", "page": 1}, {"id": 2, "qnum": 2, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Purchases = Rs. 1,10,000, Return outward Rs. 10,000.\nGoods given away as charity = Rs. 1,500. Goods\ndistributed as sample = Rs. 1,000. What is the amount of\nnet purchases ?", "options": {"A": "Rs. 97,500", "B": "Rs. 1,00,000", "C": "Rs. 1,17,500", "D": "Rs. 1,10,000"}, "correctAnswer": "A", "explanation": "Rs. 97,500\nNet purchases = Purchases - Return Outward - Goods\ngiven as charity - Goods distributed as sample = Rs\n(110000-10000-1500-1000)\n= Rs 97500\nHence, Option A is the correct answer. All other options\nare incorrect.", "page": 1}, {"id": 3, "qnum": 3, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "In a trading business, the closing inventory is compared\nwith opening inventory to understand stock movement\nduring the period. If the closing inventory is higher than\nthe opening inventory, it implies that the business has not\nsold all the goods it purchased during the period. Based\non this, an increase in inventories indicates that ______,\nwhile in the opposite situation it would indicate that\n______. Therefore, the increase reflects that goods\navailable for sale exceeded the ______.", "options": {"A": "purchases exceeded sales; sales exceeded purchases; quantity sold", "B": "sales exceeded purchases; purchases exceeded sales; quantity purchased", "C": "purchases exceeded sales; purchases exceeded sales; quantity purchased", "D": "sales exceeded purchases; sales exceeded purchases; quantity sold"}, "correctAnswer": "A", "explanation": "Inventory represents unsold goods at the end of an\naccounting period. When closing inventory is higher than\nopening inventory, it indicates that not all purchased\ngoods were sold. This means purchases exceeded sales\nduring the period. The unsold portion remains as closing\nstock, leading to an increase in inventory levels.\nConversely, if inventory decreases, it indicates that sales\nexceeded purchases, meaning the business sold more\nthan it bought, possibly using opening stock. The key idea\nis that inventory reflects the balance between goods\navailable and goods sold. As per accounting concepts, an\nincrease in inventory indicates purchases exceeded sales\nand goods available exceeded quantity sold.\nHence, option A is correct answer.\nChapter 15 | Accounting Standard for Inventory", "page": 1}, {"id": 4, "qnum": 4, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Inventory valuation plays a crucial role in financial\nreporting as it directly affects both the profit calculation\nand the balance sheet position of a business. Proper\nvaluation ensures that closing stock is neither overstated\nnor understated, thereby helping in the correct\ndetermination of cost of goods sold and true profitability. It\nalso ensures that the financial statements present a fair\nand accurate view of the financial position of the\nenterprise. However, inventory valuation must be carried\nout in accordance with accepted accounting principles and\nnot with any intention of manipulating financial outcomes.\nIn this context, which of the following statements is\nincorrect regarding the objective of inventory valuation?", "options": {"A": "To determine true profit and Loss", "B": "To show true financial position of the business", "C": "To properly value closing stock", "D": "To evade tax liability"}, "correctAnswer": "D", "explanation": "To evade tax liability\nInventory valuation is fundamentally aimed at ensuring\naccurate financial reporting. It directly impacts two critical\nareas profit measurement (through cost of goods sold)\nand financial position (through valuation of closing stock in\nthe balance sheet). Objectives such as determining true\nprofit, presenting a fair financial position, and correctly\nvaluing closing stock are all valid and essential purposes\nof inventory valuation. However, using inventory valuation\nto evade tax liability is not an objective but rather an\nunethical and illegal practice. Accounting standards and\nprinciples explicitly require that valuation be done on a\nconsistent and justifiable basis (such as cost or net\nrealizable value, whichever is lower) to ensure\ntransparency and reliability.\nTherefore, option D is incorrect because it contradicts the\nfundamental principles of accounting and ethical financial\nreporting.", "page": 2}, {"id": 5, "qnum": 5, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A trader had the following inventory transactions during\nthe month: Opening Stock: 100 units @ Rs 10 each\nPurchased: 200 units @ Rs 12 each Purchased: 100 units\n@ Rs 15 each During the month, 300 units were sold. The\nfirm follows the FIFO (First-In, First-Out) method for\ninventory valuation. Calculate the value of Closing Stock.", "options": {"A": "Rs 5,000", "B": "Rs 1,500", "C": "Rs 1,250", "D": "Rs 6,250"}, "correctAnswer": "B", "explanation": "Rs 1,500\nFIFO refers to \"First In First Out\". Thus, the old stock will\nbe issued first, and then new stock.\nOpening stock: 100 x Rs 50 = Rs 5,000.\nAdd purchases: 50 x Rs 40 = Rs 2,000.\nLess issued: [(100 x Rs 50 = Rs 5,000) + (25 x Rs 40 = Rs\n1,000)] = Rs 6,000 (125 units).\nThus, remaining stock = 25 x Rs 40 = Rs 1,000.\nTherefore, Option B is the correct answer. All other\noptions are incorrect.\nSource note: The source marks B (Rs 1,500), but its\nexplanation uses different quantities and prices and\narrives at Rs 1,000. The source explanation is retained.", "page": 2}, {"id": 6, "qnum": 6, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "C Ltd. recorded the following information for the year\nended 31 March 2019. The company maintains\nincomplete records and, therefore, estimates its closing\ninventory based on gross profit. The opening stock as on\n1 April 2018 was Rs 80,000 and total purchases during\nthe year amounted to Rs 1,60,000. The total sales\nrecorded for the year were Rs 2,00,000. During the year, a\nfire broke out in the warehouse and goods costing Rs\n30,000 were destroyed. The insurance company admitted\na claim of Rs 20,000 for the loss. The company follows a\nconsistent pricing policy of earning a profit margin of 33\n1/3% on cost. Based on the above information and\nassuming no other abnormal losses or unrecorded\ntransactions, determine the value of closing inventory.", "options": {"A": "Rs 10,000", "B": "Rs 30,000", "C": "Rs 1,00,000", "D": "Rs 60,000"}, "correctAnswer": "D", "explanation": "Rs 60,000\nThe company earns a profit of 33 1/3% on cost, which\nmeans profit is one-third of cost and sales are four-thirds\nof cost.\nTherefore, cost of goods sold is three-fourths of sales.\nApplying this, cost of goods sold comes to Rs 1,50,000.\nThe goods destroyed by fire amounting to Rs 30,000\nrepresent an abnormal loss and must be added to the cost\nof goods sold to determine total goods consumed during\nthe period, giving a total of Rs 1,80,000. The total goods\navailable for sale during the year is the sum of opening\nstock and purchases, which equals Rs 2,40,000. After\naccounting for the goods consumed and the abnormal\nloss, the remaining balance represents closing inventory.\nSubtracting Rs 1,80,000 from Rs 2,40,000 results in\nclosing stock of Rs 60,000.\nChapter 15 | Accounting Standard for Inventory", "page": 2}, {"id": 7, "qnum": 7, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company is evaluating its inventory at the end of the\nfinancial year in accordance with accounting standards. It\nestimates that the selling price of a product is Rs 500 per\nunit. However, before the product can be sold, additional\nprocessing costs of Rs 50 per unit must be incurred.\nFurther, the company expects to incur selling and\ndistribution expenses of Rs 20 per unit. As per the\nprinciple of valuation of inventory at lower of cost or net\nrealizable value, the company needs to compute the Net\nRealizable Value (NRV) of the inventory. Based on the\nabove information, which of the following correctly\nrepresents the formula for calculating Net Realizable\nValue?", "options": {"A": "Estimated Selling Price + Estimated Cost of Completion + cost of Sale", "B": "Estimated Selling Price - Estimated Cost of Completion + cost of Sale", "C": "Estimated Selling Price - Estimated Cost of Completion - cost of Sale", "D": "Estimated Selling Price + Estimated Cost of Completion - cost of Sale"}, "correctAnswer": "C", "explanation": "Net Realizable Value represents the net amount that a\ncompany expects to realize from the sale of inventory after\naccounting for necessary expenses required to make the\nsale. It is calculated by deducting both the cost required to\ncomplete the product and the cost required to sell it from\nthe estimated selling price.\nIn this case, the company cannot consider the full selling\nprice of Rs 500 as realizable value because it still has to\nincur additional costs. The completion cost of Rs 50 and\nselling expenses of Rs 20 must be deducted. Therefore,\nNRV = 500 - 50 - 20 = Rs 430.\nNet realizable value = Estimated Selling Price - Estimated\nCost of Completion - Cost of sale.\nHence, Option C is the correct answer. All other options\nare incorrect.", "page": 3}, {"id": 8, "qnum": 8, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Find out the value of closing stock:\nOpening stock: Rs 70,000; Purchases: Rs 4,16,000;\nSales: Rs 5,22,000.\nGross profit earned: 25% of cost.", "options": {"A": "Rs 68,400", "B": "Rs 36,000", "C": "Rs 94,500", "D": "Rs 28,600"}, "correctAnswer": "A", "explanation": "Rs 68,400\nGross profit = 25% on cost = 20% on sales Gross profit =\n522000 x 20% = 104400 Cost of goods sold = Sales -\ngross profit = 522000 - 104400 = 417600 Again, COGS =\nOpening stock + purchase -Closing stock . 417600 =\n70000 + 416000 - closing stock 417600 = 486000 -\nclosing stock Closing stock = 486000 - 417600 = 68400.\nTherefore, Option A is the correct answer. All other\noptions are incorrect.", "page": 3}, {"id": 9, "qnum": 9, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following:\nComponent\nValuation Basis\n1. Damaged Inventory\na. Cost\n2. Normal Inventory\nb. Net realizable value\n3. Obsolete Inventory\nc. Lower of cost or net\nrealizable value\n4. Finished Goods\nd. Estimated selling price\nless cost of completion\nand cost of sale", "options": {"A": "1-b; 2-c; 3-b; 4-d", "B": "1-a; 2-b; 3-c; 4-d", "C": "1-b; 2-a; 3-c; 4-d D. 1-c; 2-b; 3-a; 4-d"}, "correctAnswer": "A", "explanation": "1-b; 2-c; 3-b; 4-d\nDamaged inventory is valued at net realizable value\nbecause it cannot be sold at normal price. Normal\ninventory follows the rule of lower of cost or net realizable\nvalue. Obsolete inventory generally has little demand and\nis valued at net realizable value. Finished goods are\nvalued at estimated selling price minus cost of completion\nand selling expenses, which reflects their realizable value.\nSource note: The source marks A, while the explanation\nconcludes \"Option B is the correct answer\".\nChapter 15 | Accounting Standard for Inventory", "page": 3}, {"id": 10, "qnum": 10, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following:\nMethod\nMeaning\n1. FIFO\na. Last goods purchased\nare issued first\n2. LIFO\nb. First goods purchased\nare issued first\n3. Weighted Average\nc. Issue price is based on\naverage cost of all units\n4. Specific Identification\nd. Each item is identified\nand valued individually", "options": {"A": "1-b; 2-a; 3-c; 4-d", "B": "1-a; 2-b; 3-c; 4-d", "C": "1-b; 2-c; 3-a; 4-d D. 1-c; 2-a; 3-b; 4-d"}, "correctAnswer": "A", "explanation": "1-b; 2-a; 3-c; 4-d\nFIFO means First In First Out, where the earliest\npurchased goods are issued first. LIFO means Last In\nFirst Out, where the latest purchases are issued first.\nWeighted Average method calculates a single average\ncost for all units and issues are made at this average\nprice. Specific Identification method tracks each item\nseparately and assigns its actual cost, making it suitable\nfor unique or high-value items.\nFor example, let's say that a bakery produces 200 loaves\nof bread on Monday at a cost of Rs 1 each, and 200 more\non\nTuesday at Rs1.25 each.\nFIFO states that if the bakery sold 200 loaves on\nWednesday, the COGS (on the income statement) is Rs 1\nper loaf because that was the cost of each of the first\nloaves in inventory.\nThe Rs1.25 loaves would be allocated to ending inventory\n(on the balance sheet).\nSource note: The source marks A, while the explanation\nconcludes \"Option D is the correct answer\".", "page": 4}, {"id": 11, "qnum": 11, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company follows a consistent method of inventory\nvaluation. During the current year, due to favorable market\nconditions and better stock management, the value of\nclosing inventory is significantly higher compared to the\nprevious year. As a result, the cost of goods sold for the\nyear is affected accordingly. Considering the impact of\nhigher closing inventory on financial statements, which of\nthe following statements is correct?", "options": {"A": "Value of inventory used will be less", "B": "Lesser Expense", "C": "Profits will be higher", "D": "All of the above"}, "correctAnswer": "D", "explanation": "All of the above\nClosing inventory is deducted while calculating cost of\ngoods sold. When closing stock is higher, it reduces the\ncost of goods sold. A lower cost of goods sold means that\nthe overall expenses of the business decrease. Since\nprofit is calculated as sales minus expenses, a reduction\nin expenses leads to an increase in profit. Therefore,\nhigher closing inventory results in lower cost of goods\nsold, lower expenses, and higher profits, making all the\ngiven statements correct.\nChapter 15 | Accounting Standard for Inventory", "page": 4}, {"id": 12, "qnum": 12, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following situations related to inventory\nvaluation and accounting standards and identify the\ncorrect match:\n1. Inventory is valued at lower of cost or net realizable\nvalue.\n2. Cost of inventory is determined where items are\ninterchangeable and flow of goods is sequential.\n3. Inventory consists of unique, high-value items with\nseparately identifiable costs.\n4. Inventory is damaged or obsolete and expected selling\nprice is reduced.", "options": {"A": "NRV Concept, FIFO Method, Specific Identification, NRV Concept", "B": "Cost Concept, LIFO Method, Weighted Average, Historical Cost", "C": "NRV Concept, Specific Identification, FIFO Method, Cost Concept", "D": "FIFO Method, NRV Concept, Specific Identification, Cost Concept"}, "correctAnswer": "A", "explanation": "Statement 1 relates to the fundamental principle under AS\n2 / Ind AS 2 that inventory should be valued at lower of\ncost or net realizable value, hence it matches with the\nNRV concept. Statement 2 refers to a situation where\ngoods are interchangeable and assumed to be sold in the\norder of purchase, which corresponds to the FIFO\nmethod. Statement 3 clearly indicates that each unit has a\nseparately identifiable cost, which is the defining feature of\nthe Specific Identification method. Statement 4 involves\ndamaged or obsolete inventory where expected selling\nprice falls below cost, requiring valuation at NRV. Thus,\nthe correct matching sequence is NRV Concept, FIFO\nMethod, Specific Identification, NRV Concept.", "page": 5}, {"id": 13, "qnum": 13, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Inventory is always considered to be a ______.", "options": {"A": "Current Asset", "B": "Current Liability", "C": "Long-term asset D. Stockholder's Equity"}, "correctAnswer": "A", "explanation": "Current Asset\nInventory is a current asset because it is something a\ncompany owns yet hasn't sold. Inventory is reported as a\ncurrent asset as the business intends to sell them within\nthe next accounting period or within twelve months from\nthe day it's listed in the balance sheet. Current assets are\nbalance sheet items that are either cash, cash equivalent,\nor can be converted into cash within one year. Inventory is\ngoods and items of value that a business holds and plans\nto sell for profit. This includes merchandise, raw materials,\nwork-in-progress and finished products.\nHence, Option A is the correct answer. All other options\nare incorrect.\nAdditional Information: Current Liability: All liabilities of the\nbusiness that are to be settled in cash within the fiscal\nyear or the operating cycle of a given firm, whichever\nperiod is longer are known as current liabilities. Hence,\nOption B is incorrect. Long-term Asset: Also known as\nnon-current assets, long-term assets can include fixed\nassets such as a company's property, plant, and\nequipment, but can also include other assets such as long\nterm investments, patents, copyright, franchises, goodwill,\ntrademarks, and trade names, as well as software. Hence,\nOption C is incorrect. Stockholder's Equity: It is the\namount that the owners of a company have invested in\ntheir business. Hence, Option D is incorrect.", "page": 5}, {"id": 14, "qnum": 14, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The books of T Ltd. revealed the following information:\nOpening inventory Rs.6,00,000 Purchases during the year\n2018-2019 Rs.34,00,000 Sales during the year\n2018-2019: Rs 48,00,000. On March 31, 2019, the value\nof inventory as per physical Inventory-taking was Rs.\n3,25,000. The company's gross profit on sales has\nremained constant at 25%. The management of the\ncompany suspects that some inventory might have been\npilfered by a new employee. Q. What is the estimated cost\nof missing inventory?", "options": {"A": "Rs 75,000", "B": "Rs 25,000", "C": "Rs 1,00,000", "D": "Rs 1,50,000"}, "correctAnswer": "A", "explanation": "Rs 75,000\nOpening inventory: Rs 600000 + Purchase : Rs 3400000\n+ Gross profit 25% on sales(4800000) : Rs 1200000\n- Sales : Rs 4800000 Closing inventory = Rs 400000\nPhysical inventory = Rs 325000 Missing inventory = Rs\n(400000 - 325000) = Rs 75000\nHence, Option A is the correct answer. All other options\nare incorrect.\nChapter 15 | Accounting Standard for Inventory", "page": 5}, {"id": 15, "qnum": 15, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following case and identify the correct value\nof purchases: A trading firm provides the following\ninformation for the year: Opening Stock = Rs 3,500\nClosing Stock = Rs 1,500 Cost of Goods Sold = Rs 22,000\nUsing the inventory relationship, determine the amount of\nPurchases.", "options": {"A": "Rs. 20,000", "B": "Rs. 24,000", "C": "Rs. 27,000", "D": "Rs. 17,000"}, "correctAnswer": "A", "explanation": "Rs. 20,000\nThe formula for Cost of Goods Sold is: COGS = Opening\nStock + Purchases - Closing Stock Substituting the given\nvalues: 22,000 = 3,500 + Purchases - 1,500 First adjust\nopening and closing stock: 3,500 - 1,500 = 2,000 so,\n22,000 = Purchases + 2,000 Purchases = 22,000 - 2000\nPurchases = Rs 20,000 Thus, the correct answer is Rs\n20,000.", "page": 6}, {"id": 16, "qnum": 16, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements relating to Accounting\nStandards on Inventory and identify the incorrect\nstatements:\n1. Accounting Standard applicable to Inventory under\nIndian GAAP is AS 3, which deals with inventory valuation\nand measurement principles.\n2. Under Indian Accounting Standards (Ind AS), the\nstandard dealing with Inventory is Ind AS 3, which\nprovides guidance on recognition and valuation of\ninventories.\n3. AS 2, which deals with Valuation of Inventories, has\nundergone revisions over time, including a major revision\naligned with updated accounting practices.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 3"}, "correctAnswer": "A", "explanation": "1 and 2\nStatement 1 is incorrect because AS 3 does not deal with\ninventory; it relates to Cash Flow Statements. The correct\nstandard for inventory under Indian GAAP is AS 2.\nStatement 2 is also incorrect because Ind AS 3 deals with\nBusiness Combinations, not inventory. The correct\nstandard for inventory under Ind AS is Ind AS 2.\nStatement 3 is correct because AS 2 has indeed been\nrevised to align with changing accounting requirements\nand international practices. Thus, statements 1 and 2 are\nincorrect.", "page": 6}, {"id": 17, "qnum": 17, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "What are the consequences of undervaluation of closing\nstock ?", "options": {"A": "Under reporting of profit", "B": "Creation of hidden reserves C. Reduction of tax liability D. All of the above"}, "correctAnswer": "D", "explanation": "All of the above\nUndervaluation of closing stock leads to lower gross profit\nwhich creates hidden reserves within the firm and\nundercasting of profit will have a direct impact on the\nreduction of tax liability. Hence Option A, Option B and\nOption C are correct.", "page": 6}, {"id": 18, "qnum": 18, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is/are incorrect in\nrespect to Ind AS 2?\n1. Manufacturing concern can have only semi-finished\ngoods as inventory.\n2. For a trading concern, inventory is anything that is\npurchased for resale.\n3. Net realizable value is also known as discount price.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 3"}, "correctAnswer": "C", "explanation": "1 and 3\nManufacturing concerns can have the raw material,\nsemi-finished or finished goods as inventory. Hence,\nStatement 1 is incorrect. For a trading concern, inventory\nis anything that is purchased for resale. Hence, Statement\n2 is correct. Net realizable value is the estimated selling\nprice in the ordinary course of business less the estimated\ncosts of completion and the estimated costs necessary to\nmake the sale. Hence, Statement 3 is incorrect.", "page": 6}, {"id": 19, "qnum": 19, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "If average stock is Rs. 20,000. Closing stock is Rs. 4,000\nmore than value of opening stock. Closing stock will be\n______.", "options": {"A": "Rs. 16,000", "B": "Rs. 18,000", "C": "Rs. 20,000", "D": "Rs. 22,000"}, "correctAnswer": "D", "explanation": "Rs. 22,000\nLet opening stock be x, then closing stock will be 4000 + x\nAverage stock = (x + x + 4000)/2 = 20000\nSo, opening stock = 18000 and closing stock = 22000\nTherefore, Option D is the correct answer. All other\noptions are incorrect.\nChapter 15 | Accounting Standard for Inventory", "page": 6}, {"id": 20, "qnum": 20, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following:\nComponent\nDescription\n1. Held for sale in ordinary\ncourse of business\na. Finished Goods\n2. In the process of\nproduction for such sale\nb. Work-in-Progress\n3. Materials or supplies to be\nconsumed\nc. Raw Materials", "options": {"A": "1-a; 2-b; 3-c", "B": "1-b; 2-c; 3-a", "C": "1-c; 2-a; 3-b", "D": "1-a; 2-c; 3-b"}, "correctAnswer": "A", "explanation": "1-a; 2-b; 3-c\nAs per Ind AS 2, inventories are classified based on their\nstage and purpose in the business process. Items that are\nheld for sale in the ordinary course of business represent\nfinished goods, which are ready for sale to customers.\nHence, statement 1 matches with finished goods. Items\nthat are still undergoing production but are intended for\nsale are classified as work-in-progress. These goods are\nnot yet complete but are part of the production cycle, so\nstatement 2 matches with work-in - progress. Materials\nand supplies that are yet to be used in production are\nclassified as raw materials. These are inputs that will be\nconsumed in the production process or while rendering\nservices, so statement 3 matches with raw materials.\nThus, the correct matching is I-a; 2-b; 3-c.", "page": 7}, {"id": 21, "qnum": 21, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements is/are correct as per AS\n2?\n1. The cost of inventories should comprise only the cost of\npurchases.\n2. The costs of purchase consist of the purchase price\nincluding duties and taxes only.\n3. The costs of conversion of inventories include costs\ndirectly related to the units of production only.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "None of the above"}, "correctAnswer": "D", "explanation": "None of the above\nThe cost of inventories should comprise all costs of\npurchase, costs of conversion, and other costs incurred in\nbringing the inventories to their present location and\ncondition. Hence, Statement 1 is incorrect.\nThe costs of purchase consist of the purchase price\nincluding duties and taxes (other than those subsequently\nrecoverable by the enterprise from the taxing authorities),\nfreight inwards, and other expenditures directly\nattributable to the acquisition.\nTrade discounts, rebates, duty drawbacks, and other\nsimilar items are deducted in determining the costs of\npurchase.\nHence, Statement 2 is incorrect.\nThe costs of conversion of inventories include costs\ndirectly related to the units of production. They also\ninclude a systematic allocation of fixed and variable\nproduction overheads that are incurred in converting\nmaterials into finished goods. Hence, Statement 3 is\nincorrect.", "page": 7}, {"id": 22, "qnum": 22, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Opening stock Rs. 10,000 Purchases Rs. 1,10,000\nClosing Stock Rs. 20,000 Find out total sales if profit\nmargin is 30% on Cost of Sales", "options": {"A": "Rs 1,20,000", "B": "Rs 1,30,000", "C": "Rs 1,10,000", "D": "Rs 1,25,000"}, "correctAnswer": "B", "explanation": "Rs 1,30,000\nCOGS = Opening Stock + Purchases - Closing Stock\nCOGS = 100000 Profit = 30% on cost Profit = 30000 Total\nSales = Cost + Profit = 130000\nHence, Option B is the correct answer. All other options\nare incorrect.\nChapter 15 | Accounting Standard for Inventory", "page": 7}, {"id": 23, "qnum": 23, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements is/are correct as per AS\n2?\n1. The financial statements should disclose the accounting\npolicies adopted in measuring inventories, including the\ncost formula used.\n2. The financial statements should disclose the total\ncarrying amount of inventories and its classification\nappropriate to the enterprise.\n3. Interest and other borrowing costs are included in the\ncost of inventories.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "A", "explanation": "1 and 2\nThe financial statements should disclose the accounting\npolicies adopted in measuring inventories, including the\ncost formula used. Hence, Statement 1 is correct. The\nfinancial statements should disclose the total carrying\namount of inventories and its classification appropriate to\nthe enterprise. Hence, Statement 2 is correct. Interest and\nother borrowing costs are usually considered as not\nrelating to bringing the inventories to their present location\nand condition and are, therefore, usually not included in\nthe cost of inventories. Hence, Statement 3 is incorrect.", "page": 8}, {"id": 24, "qnum": 24, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A manufacturing company is preparing its financial\nstatements for the year and needs to value its closing\ninventory as per AS 2. During the year, the company\nincurred several types of costs, including abnormal\nwastage due to a machine breakdown, storage costs\nincurred after production (not necessary for further\nprocessing), general administrative expenses unrelated to\nproduction, and selling and distribution expenses such as\nadvertising and delivery to customers. The accountant is\nconfused about which of these costs should be included in\nthe valuation of inventory and which should be excluded\nwhile determining the cost of inventories. As per AS 2,\nonly those costs that help in bringing the inventory to its\npresent location and condition are included, while others\nare treated as period costs. Which of the following costs\nshould be excluded from the cost of inventories?", "options": {"A": "Abnormal wastage costs, unnecessary storage costs, and administrative overheads not related to production", "B": "Only selling and distribution costs", "C": "Only abnormal wastage and storage costs", "D": "Administrative overheads and selling expenses only"}, "correctAnswer": "A", "explanation": "As per AS 2, only those costs which are directly\nattributable to bringing the inventory to its present location\nand condition are included in inventory valuation.\nAbnormal wastage is excluded because it represents\ninefficiency and is treated as a loss of the period. Storage\ncosts are excluded when they are not necessary for the\nproduction process. Administrative overheads that do not\ncontribute to production are also excluded from inventory\ncost. Although selling and distribution costs are also\nexcluded under AS 2, option A captures the major\nproduction-related exclusions in a grouped and\nconceptually correct manner. Hence, it is the most\nappropriate answer among the given options.\nChapter 15 | Accounting Standard for Inventory", "page": 8}, {"id": 25, "qnum": 25, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Opening Stock Rs. 30,000 Closing Stock Rs. 40,000\nPurchases Rs. 5,50,000 Return outward Rs. 5,000 Return\ninward Rs. 20,000 Carriage inward Rs. 5,000 If gross\nprofit is 20% of sales, the gross sales will be ______.", "options": {"A": "Rs 6,95,000", "B": "Rs 6,75,000", "C": "Rs 5,40,000", "D": "Rs 6,68,750"}, "correctAnswer": "A", "explanation": "Rs 6,95,000\nCost of goods sold(net)= Opening stock + Net purchases\n+ direct exp. - closing stock\nSubstitute all values in the above formula, cost of goods\nsold(net) = Rs (30000 + 545000 + 5000 - 40000) = Rs\n540000\nNow question says profit is 20% of net sales which means\nprofit is 1/5th of net sales.\nTo be more clear , If 1 = profit and 5 = net sales in the\nabove fraction, So what is the cost? Cost = net sales -\nprofit\n= 5 - 1 = 4\nWhich we can say, that profit is 1/4th on cost of net sales\nSo profit will be = Rs 540000(cost of net sales) x 1/4th =\nRs 135000 So now the Net sales will be = cost of net\nsales + profit = Rs (540000 +135000)\nNet sales = Rs 675000 Now gross sales will be = Net\nsales + returns inward = Rs (675000 + 20000)\nGross sales = Rs 695000", "page": 9}, {"id": 26, "qnum": 26, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is/are incorrect?", "options": {"A": "Fair value is the estimated selling price in the ordinary course of business less the estimated costs of completion and the estimated costs necessary to make the sale.", "B": "Net realizable value is the price that would be received to sell an asset or paid to transfer a liability in an orderly transaction between market participants at the measurement date.", "C": "Ind AS 2 does not specifically deal with the accounting treatment of excise duty for the purpose of valuation of inventories.", "D": "Both A and B"}, "correctAnswer": "D", "explanation": "Both A and B\nNet realizable value is the estimated selling price in the\nordinary course of business less the estimated costs of\ncompletion and the estimated costs necessary to make\nthe sale. Hence, Option A is incorrect. Fair value is the\nprice that would be received to sell an asset or paid to\ntransfer a liability in an orderly transaction between market\nparticipants at the measurement date. Hence, Option B is\nalso incorrect. In accordance with the above definitions,\nnet realizable value refers to the net amount that an entity\nexpects to realize from the sale of inventory in the ordinary\ncourse of business. Whereas, fair value reflects the price\nat which an orderly transaction to sell the same inventory\nin the principal (or most advantageous) market for that\ninventory would take place between market participants at\nthe measurement date.\nThe former is an entity-specific measurement; the latter is\na market-based measurement. Example: An entity holds\ninventories of 10000 units and it could sell the same in the\nmarket @ Rs.11/- each after selling expenses. The entity\nhas an order in hand to sell the inventories @ Rs. 10/- In\nthis situation, the fair value is Rs 11/- each, but the net\nrealizable value is Rs. 10/- each.\nHence, Option D is the correct answer.\nAdditional Information: Ind AS 2 does not specifically deal\nwith the accounting treatment of excise duty for the\npurpose of valuation of inventories. Hence, Option C is a\ncorrect statement. Accordingly, excise duty will continue to\nbe treated as an element of cost for valuation of inventory\nas it arises as a consequence of the manufacture of\nexcisable goods irrespective of the manner of\nuse/disposal of goods thereafter.\nTax payable by a manufacturer is a cost of manufacture\nlike any other cost incurred by it. It is a cost that must be\nincurred if the goods are to be put in the location and\ncondition in which they can be sold or used further in the\nmanufacturing process. Accordingly, excise duty should\ncontinue to be considered as an element of cost for\ninventory valuation like other manufacturing costs.\nChapter 15 | Accounting Standard for Inventory", "page": 9}, {"id": 27, "qnum": 27, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is/are the correct\nguidelines for recognization of Expenses as per Ind AS 2?", "options": {"A": "Carrying amount of the inventories sold in the period in which related revenue is recognized.", "B": "The amount of any write-down of inventories to net realisable value and all losses and inventories shall be recognized.", "C": "The amount of any reversal of any write-down of inventories, arising from an increase in net realisable value, shall be recognised as a reduction in the amount of inventories.", "D": "All of the above"}, "correctAnswer": "D", "explanation": "All of the above\nRecognition of Expenses as per Ind AS 2:\nWhen inventories are sold, the carrying amount of\ninventories shall be recognised as an expense in the\nperiod in which the related revenue is recognized. Hence,\nOption A is correct.\nThe amount of any write-down to net realisable value and\nall losses of inventories shall be recognised as an\nexpense in the period in which the write-down or loss\noccurs. Hence, Option B is correct.\nThe amount of any reversal of any write-down of\ninventories, arising from an increase in net realisable\nvalue, shall be recognised as a reduction in the amount of\ninventories recognised as an expense in the period in\nwhich the reversal occurs. Hence, Option C is correct.\nTherefore, all options are correct. Hence, Option D is the\ncorrect answer.", "page": 10}, {"id": 28, "qnum": 28, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Opening Stock = Rs. 6,000 Closing Stock = Rs. 8,000\nCost of Goods Sold = Rs. 87,000 Calculate the value of\nPurchases.", "options": {"A": "Rs 1,01,000", "B": "Rs 89,000", "C": "Rs 73,000", "D": "Rs 85,000"}, "correctAnswer": "B", "explanation": "Rs 89,000\nCost of Goods Sold = Opening Stock + Purchases -\nClosing Stock\nHence, Purchases = Cost of Goods Sold - (Opening Stock\n- Closing Stock) or, Purchases = Rs 87,000 + Rs 2,000 =\nRs 89,000\nHence, Option B is the correct answer. All other options\nare incorrect.", "page": 10}, {"id": 29, "qnum": 29, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is/are incorrect\nregarding the classification of inventories as per AS 2?", "options": {"A": "Raw materials and components", "B": "Stores and spares C. Loose tools D. Spare Parts"}, "correctAnswer": "D", "explanation": "Spare Parts\nCommon classifications of inventories are:\n(a) Raw materials and components\n(b) Work-in-progress\n(c) Finished goods\n(d) Stock-in-trade (in respect of goods acquired for\ntrading)\n(e) Stores and spares\n(f) Loose tools\nHence, Option A, B and C are incorrect. Therefore, Option\nD is the correct answer.\nNote: Inventories do not include spare parts, servicing\nequipment and standby equipment which meet the\ndefinition of property, plant and equipment as per AS 10,\nProperty, Plant and Equipment. Such items are accounted\nfor in accordance with Accounting Standard (AS) 10,\nProperty, Plant and Equipment.", "page": 10}, {"id": 30, "qnum": 30, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "AS 2 should be applied in accounting for inventories other\nthan:", "options": {"A": "work in progress arising under construction contracts", "B": "work in progress arising in the ordinary course of business of service providers", "C": "shares, debentures and other financial instruments held as stock-in-trade", "D": "All of the above"}, "correctAnswer": "D", "explanation": "All of the above\nAS 2 should be applied in accounting for inventories other\nthan:\nwork in progress arising under construction contracts,\nincluding directly related service contracts (see\nAccounting Standard (AS) 7, Construction Contracts);\nwork in progress arising in the ordinary course of business\nof service providers; shares, debentures and other\nfinancial instruments held as stock-in-trade; and\nproducers' inventories of livestock, agricultural and forest\nproducts, and mineral oils, ores and gases to the extent\nthat they are measured at net realisable value in\naccordance with well established practices in those\nindustries.\nHence, all options are correct. Therefore, Option D is the\ncorrect answer.", "page": 10}];
+    const STORE_KEY = 'visionias_state_accountancy_chapter_15_accounting_standard_for_inventory_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_101_accountancy_chapter_15_accounting_standard", "title": "Accountancy Chapter 15 Accounting Standard for Inventory", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Accountancy_Chapter_15_Accounting_Standard_for_Inventory.pdf", "href": "../pdfs/f42/Accountancy_Chapter_15_Accounting_Standard_for_Inventory.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

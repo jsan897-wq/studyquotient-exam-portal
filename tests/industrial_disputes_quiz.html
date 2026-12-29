@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settlement of Industrial Disputes — Interactive Exam Quiz</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0284c7',
+              600: '#0369a1',
+              700: '#075985',
+              800: '#0c4a6e',
+              900: '#082f49',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar for panels */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Exact Color specifications */
+    .correct-choice {
+      background-color: #D1FAE5 !important;
+      border-color: #10B981 !important;
+      color: #065F46 !important;
+    }
+    .incorrect-choice {
+      background-color: #FFEDD5 !important;
+      border-color: #F97316 !important;
+      color: #9A3412 !important;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-100">
+
+  <!-- TOP HEADER / DASHBOARD BAR -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Brand & Title -->
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-900 to-indigo-600 text-white flex items-center justify-center font-black text-lg shadow-md shadow-indigo-900/20">
+            ID
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Settlement of Industrial Disputes</h1>
+            <p class="text-xs text-slate-500 hidden sm:block">Industrial Disputes Act, 1947 & Labour Law &bull; 32 Practice Exam Questions</p>
+          </div>
+        </div>
+
+        <!-- Dashboard Stats & Tools -->
+        <div class="flex items-center space-x-2 sm:space-x-4 text-sm">
+          
+          <!-- Reading Timer -->
+          <div class="flex items-center bg-slate-100/80 rounded-lg px-3 py-1.5 border border-slate-200">
+            <svg class="w-4 h-4 text-slate-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timerDisplay" class="font-mono font-semibold text-slate-700 text-sm">00:00</span>
+            <button id="toggleTimerBtn" onclick="toggleTimer()" title="Play/Pause Timer" class="ml-2 text-xs bg-white hover:bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded border border-slate-300 transition">
+              Pause
+            </button>
+            <button onclick="resetTimer()" title="Reset Timer" class="ml-1 text-xs text-slate-400 hover:text-slate-600 transition">
+              &#x21bb;
+            </button>
+          </div>
+
+          <!-- Total Score Card -->
+          <div class="hidden md:flex items-center space-x-4 bg-slate-50 border border-slate-200 px-3.5 py-1.5 rounded-lg">
+            <div>
+              <span class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Answered:</span>
+              <span id="answeredCount" class="ml-1 font-bold text-slate-800">0/32</span>
+            </div>
+            <div class="h-4 w-px bg-slate-200"></div>
+            <div>
+              <span class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Score:</span>
+              <span id="scoreTracker" class="ml-1 font-bold text-emerald-700">0 pts</span>
+            </div>
+            <div class="h-4 w-px bg-slate-200"></div>
+            <div>
+              <span class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Accuracy:</span>
+              <span id="accuracyPercent" class="ml-1 font-bold text-indigo-700">0%</span>
+            </div>
+          </div>
+
+          <!-- Reset Section Answers -->
+          <button onclick="resetCurrentQuiz()" class="text-xs text-slate-600 hover:text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg border border-slate-200 transition font-medium">
+            Reset Answers
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-1 flex flex-col md:flex-row gap-6">
+
+    <!-- LEFT / SIDEBAR: Section Selector & Progress overview -->
+    <aside class="w-full md:w-72 flex-shrink-0">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sticky top-24 space-y-5">
+        
+        <!-- Section Selection List -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Test Sections</h2>
+            <span class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-100">32 MCQs</span>
+          </div>
+          <nav id="sectionNav" class="space-y-1.5">
+            <!-- Dynamically populated sections -->
+          </nav>
+        </div>
+
+        <!-- Section Progress Bar -->
+        <div class="pt-2 border-t border-slate-100">
+          <div class="flex justify-between items-center text-xs font-medium text-slate-600 mb-1">
+            <span>Section Progress</span>
+            <span id="sectionProgressText" class="font-bold text-slate-800">0%</span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden border border-slate-200">
+            <div id="sectionProgressBar" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Quick Jump Question Grid -->
+        <div class="pt-2 border-t border-slate-100">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Question Quick Jump</h3>
+            <span id="gridRangeText" class="text-[11px] text-slate-400">1 &ndash; 32</span>
+          </div>
+          <div id="questionGrid" class="grid grid-cols-5 gap-1.5 max-h-52 overflow-y-auto custom-scroll pr-1">
+            <!-- Question numbers dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Feedback Color Legend -->
+        <div class="pt-3 border-t border-slate-100 text-[11px] text-slate-500 space-y-1.5">
+          <div class="flex items-center">
+            <span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-500 mr-2 inline-block"></span>
+            <span>Correct Choice (#D1FAE5)</span>
+          </div>
+          <div class="flex items-center">
+            <span class="w-3 h-3 rounded bg-orange-100 border border-orange-500 mr-2 inline-block"></span>
+            <span>Incorrect Selection (#FFEDD5)</span>
+          </div>
+          <div class="flex items-center">
+            <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 mr-2 inline-block"></span>
+            <span>Unanswered Question</span>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- RIGHT: QUESTIONS WORKSPACE -->
+    <main class="flex-1 flex flex-col space-y-6">
+      
+      <!-- Current Section Title Banner -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center space-x-2 mb-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800 tracking-wide uppercase">
+              Chapter 8 &bull; Test 1
+            </span>
+            <span class="text-xs text-slate-400">Industrial Disputes Act, 1947</span>
+          </div>
+          <h2 id="activeSectionTitle" class="text-xl font-extrabold text-slate-900">Loading Section...</h2>
+        </div>
+        <div class="flex items-center space-x-3 text-right">
+          <div id="sectionQuestionsCount" class="text-sm font-semibold text-slate-600">
+            32 Questions
+          </div>
+          <div id="sectionScoreBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
+            0 Correct
+          </div>
+        </div>
+      </div>
+
+      <!-- Container where question cards are dynamically rendered -->
+      <div id="questionsContainer" class="space-y-6">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Section Bottom Navigation -->
+      <div class="bg-white rounded-xl p-4 border border-slate-200 flex items-center justify-between">
+        <button id="prevSectionBtn" onclick="navigateSection(-1)" class="px-4 py-2 text-xs font-semibold rounded-lg border border-slate-200 hover:bg-slate-50 transition text-slate-700">
+          &larr; Previous Part
+        </button>
+        <span id="sectionIndicator" class="text-xs text-slate-400 font-medium">Part 1 of 4</span>
+        <button id="nextSectionBtn" onclick="navigateSection(1)" class="px-4 py-2 text-xs font-semibold rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white transition shadow-sm">
+          Next Part &rarr;
+        </button>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC & QUESTION DATABASE -->
+  <script>
+    const QUIZ_DATA = [
+  {
+    "id": 1,
+    "section": "Part 1: Preventive Machinery & Voluntary Methods",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "Consider the following statements regarding the preventive machinery under the Industrial Disputes Act, 1947:\n1. A Works Committee must be constituted in every industrial establishment employing 50 or more workmen on any\nday in the preceding 12 months.\n2. The primary duty of the Works Committee is to resolve specific individual grievances regarding disciplinary actions\nand wage cuts.\n3. The number of representatives of workmen on the Works Committee must not be less than the number of\nrepresentatives of the employer.\nWhich of the statements given above is/are incorrect?",
+    "options": {
+      "A": "1 and 2 only",
+      "B": "2 and 3 only",
+      "C": "1 and 3 only",
+      "D": "1, 2 and 3"
+    },
+    "correctAnswer": "A",
+    "explanation": "Correct Answer: A (1 and 2 only are incorrect).\n\n• Statement 1 is INCORRECT: Under Section 3(1) of the Industrial Disputes Act, 1947, a Works Committee is constituted in industrial establishments employing 100 or more workmen on any day in the preceding 12 months (not 50).\n• Statement 2 is INCORRECT: The statutory duty of the Works Committee is to promote measures for securing amity and good relations between employer and workmen, and to comment on matters of common interest. It is not an individual grievance settlement machinery for disciplinary actions or wage cuts.\n• Statement 3 is CORRECT: Section 3(1) explicitly mandates that the number of representatives of workmen on the committee shall not be less than the number of representatives of the employer."
+  },
+  {
+    "id": 2,
+    "section": "Part 1: Preventive Machinery & Voluntary Methods",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "Consider the following authorities constituted under the Industrial Disputes Act, 1947:\n1. Conciliation Officers\n2. Board of Conciliation\n3. Courts of Inquiry\n4. Industrial Tribunals\nHow many of the above authorities have the power to issue a legally binding judgment/award that can be enforced\njudicially?",
+    "options": {
+      "A": "Only one",
+      "B": "Only two",
+      "C": "Only three",
+      "D": "All four"
+    },
+    "correctAnswer": "A",
+    "explanation": "Correct Answer: A (Only one authority).\n\n• Conciliation Officers (Section 4), Boards of Conciliation (Section 5), and Courts of Inquiry (Section 6) are administrative, investigatory, or conciliatory bodies. They only promote settlements or submit reports; they have NO power to pass an enforceable, binding judgment/award.\n• Only Industrial Tribunals (Section 7A/Section 15) hold adjudicatory powers to pass an 'Award' under Section 2(b), which is legally binding and judicially enforceable upon the parties."
+  },
+  {
+    "id": 3,
+    "section": "Part 1: Preventive Machinery & Voluntary Methods",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "With reference to the non-statutory/voluntary methods of preventing industrial disputes, consider the following\nstatements:\n1. Joint Management Councils (JMCs) are legally mandated bodies under the Factories Act to ensure worker\nparticipation in management.\n2. The Code of Discipline, ratified voluntarily by central employers' and workers' organizations, aims to prevent\nunilateral actions and encourage settlement via internal negotiation.\nWhich of the statements given above is/are correct?",
+    "options": {
+      "A": "1 only",
+      "B": "2 only",
+      "C": "Both 1 and 2",
+      "D": "Neither 1 nor 2"
+    },
+    "correctAnswer": "B",
+    "explanation": "Correct Answer: B (2 only is correct).\n\n• Statement 1 is INCORRECT: Joint Management Councils (JMCs) are purely voluntary/non-statutory bodies born out of the Second Five Year Plan (1956) and the 15th Indian Labour Conference (1957); they are not legally mandated under the Factories Act, 1948.\n• Statement 2 is CORRECT: The Code of Discipline was voluntarily formulated and ratified at the 16th Session of the Indian Labour Conference in 1958. It binds central employers' and workers' federations to refrain from unilateral action, strikes, or lockouts without notice, and to resolve disputes through negotiations and voluntary arbitration."
+  },
+  {
+    "id": 4,
+    "section": "Part 1: Preventive Machinery & Voluntary Methods",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "Consider the following statements regarding the reference of disputes to Adjudication:\n1. The appropriate government has the discretionary power to refer any existing or apprehended industrial dispute to a\nLabor Court or Tribunal.\n2. If a dispute relates to a Public Utility Service and a strike notice has been given, it is mandatory for the government to\nrefer it to adjudication immediately, bypassing conciliation.\nWhich of the statements given above is/are correct?",
+    "options": {
+      "A": "1 only",
+      "B": "2 only",
+      "C": "Both 1 and 2",
+      "D": "Neither 1 nor 2"
+    },
+    "correctAnswer": "A",
+    "explanation": "Correct Answer: A (1 only is correct).\n\n• Statement 1 is CORRECT: Under Section 10(1) of the ID Act, 1947, the appropriate Government possesses wide administrative discretion to refer any existing or apprehended industrial dispute to a Labour Court or Tribunal if it forms the requisite opinion.\n• Statement 2 is INCORRECT: Under Section 10(1) second proviso and Section 12(1), when a strike notice under Section 22 is given in a Public Utility Service, conciliation by the Conciliation Officer is MANDATORY; the government does not bypass conciliation to directly mandate adjudication unless conciliation fails or it deems it fit."
+  },
+  {
+    "id": 5,
+    "section": "Part 1: Preventive Machinery & Voluntary Methods",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "Consider the following statements:\n1. A Court of Inquiry is primarily an investigatory body rather than a dispute-settling body.\n2. The report submitted by a Court of Inquiry must be published by the appropriate government within 30 days of its\nreceipt.\n3. Parties to the dispute are legally prohibited from declaring a strike or lockout while the proceedings before a Court of\nInquiry are pending.\nHow many of the statements given above are correct?",
+    "options": {
+      "A": "Only one",
+      "B": "Only two",
+      "C": "All three",
+      "D": "None"
+    },
+    "correctAnswer": "C",
+    "explanation": "Correct Answer: C (All three statements are correct).\n\n• Statement 1 is CORRECT: Under Section 6 of the ID Act, a Court of Inquiry is appointed solely for inquiring into any matter connected with or relevant to an industrial dispute (fact-finding/investigatory), not for making binding settlements.\n• Statement 2 is CORRECT: Under Section 17(1), every report of a Court of Inquiry must be published by the appropriate government within a period of 30 days from the date of its receipt.\n• Statement 3 is CORRECT: Section 23(a) of the ID Act expressly prohibits strikes and lockouts during the pendency of proceedings before a Court of Inquiry and until the expiry of two months after its conclusion."
+  },
+  {
+    "id": 6,
+    "section": "Part 1: Preventive Machinery & Voluntary Methods",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "Consider the following statements comparing Arbitration and Conciliation:\n1. A Conciliator acts as an active decision-maker who evaluates evidence to pass a judgment, whereas an Arbitrator\nmerely facilitates a friendly discussion between the disputing parties.\n2. Conciliation is completely informal and non-judicial, while Voluntary Arbitration carries quasi-judicial elements as the\narbitrator is bound to hear both sides and evaluate merits objectively.\nWhich of the statements given above is/are incorrect?",
+    "options": {
+      "A": "1 only",
+      "B": "2 only",
+      "C": "Both 1 and 2",
+      "D": "Neither 1 nor 2"
+    },
+    "correctAnswer": "A",
+    "explanation": "Correct Answer: A (Statement 1 is incorrect).\n\n• Statement 1 is INCORRECT: The roles are reversed in the statement. A Conciliator merely assists and facilitates negotiation between parties without imposing a decision. An Arbitrator acts as an active, quasi-judicial decision-maker who hears evidence and renders a binding award.\n• Statement 2 is CORRECT: Conciliation is administrative and informal. Voluntary Arbitration under Section 10A requires quasi-judicial fairness, Adherence to natural justice, and written submissions."
+  },
+  {
+    "id": 7,
+    "section": "Part 1: Preventive Machinery & Voluntary Methods",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "With reference to the legal validity of outcomes in dispute settlement, analyze the following statements:\n1. A settlement reached during conciliation proceedings before a Conciliation Officer is binding only on the specific\nmembers of the trade union that signed the agreement.\n2. An award delivered by a mutually chosen Voluntary Arbitrator has the same legal binding force as an award passed\nby a statutory Industrial Tribunal.\nWhich of the statements given above is/are correct?",
+    "options": {
+      "A": "1 only",
+      "B": "2 only",
+      "C": "Both 1 and 2",
+      "D": "Neither 1 nor 2"
+    },
+    "correctAnswer": "B",
+    "explanation": "Correct Answer: B (2 only is correct).\n\n• Statement 1 is INCORRECT: Under Section 18(3) of the ID Act, a settlement arrived at in the course of conciliation proceedings before a Conciliation Officer is binding on ALL parties to the industrial dispute, including all persons employed in the establishment and subsequent employees (erga omnes effect).\n• Statement 2 is CORRECT: Under Section 10A and Section 18(3), an award of an arbitrator (where a notification is issued under Section 10A(3A)) operates with the same statutory force and binding effect as an award of an Industrial Tribunal."
+  },
+  {
+    "id": 8,
+    "section": "Part 1: Preventive Machinery & Voluntary Methods",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "Consider the following statements regarding the selection of dispute-settlement personnel:\n1. Conciliation Officers are exclusively appointed by the appropriate government via an official gazette notification.\n2. Arbitrators in industrial disputes can only be appointed by the government from a pre-approved panel of retired High\nCourt judges.\nWhich of the statements given above is/are correct?",
+    "options": {
+      "A": "1 only",
+      "B": "2 only",
+      "C": "Both 1 and 2",
+      "D": "Neither 1 nor 2"
+    },
+    "correctAnswer": "A",
+    "explanation": "Correct Answer: A (1 only is correct).\n\n• Statement 1 is CORRECT: Under Section 4(1), Conciliation Officers are appointed by the appropriate Government by notification in the Official Gazette for a specified area or specific industries.\n• Statement 2 is INCORRECT: Under Section 10A, the parties are free to choose ANY person or persons as their voluntary arbitrator(s) by mutual agreement before the dispute is referred to adjudication. There is no restriction limiting arbitrators solely to retired High Court judges."
+  },
+  {
+    "id": 9,
+    "section": "Part 1: Preventive Machinery & Voluntary Methods",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "Consider the following differences between Conciliation and Arbitration:\n1. In conciliation, the final outcome (settlement) requires the voluntary, mutual consent of both parties.\n2. In arbitration, the final outcome (award) can be passed even if one party disagrees with the final conclusion of the\narbitrator\n3. Conciliation is generally a step that precedes arbitration or adjudication in the chronological ladder of dispute\nsettlement.\nHow many of the statements given above are correct?",
+    "options": {
+      "A": "Only one",
+      "B": "Only two",
+      "C": "All three",
+      "D": "None"
+    },
+    "correctAnswer": "C",
+    "explanation": "Correct Answer: C (All three differences are correct).\n\n• Statement 1 is CORRECT: A conciliation settlement under Section 12(3) requires mutual bilateral consent; a conciliator cannot impose terms. In arbitration, the award is binding regardless of whether one party dislikes the outcome.\n• Statement 2 is CORRECT: Parties can withdraw from conciliation or reject proposals at any time. Once an arbitration agreement under Section 10A is signed and submitted, unilateral withdrawal is prohibited.\n• Statement 3 is CORRECT: In conciliation, the parties retain full control over terms. In arbitration, parties surrender final determination power to the third-party arbitrator."
+  },
+  {
+    "id": 10,
+    "section": "Part 1: Preventive Machinery & Voluntary Methods",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "Which of the following statements is/are incorrect regarding the statutory position of Arbitration and Conciliation?\n1. The Industrial Disputes Act, 1947, did not originally contain provisions for Voluntary Arbitration; it was inserted later\nvia an amendment (Section 10A).\n2. If a Conciliation Officer fails to bring about a settlement, they must submit a Failure of Conciliation (FOC) report to the\nappropriate government within 14 days from the commencement of the proceedings, unless an extension is agreed\nupon.\nSelect the incorrect option using the code given below:",
+    "options": {
+      "A": "1 only",
+      "B": "2 only",
+      "C": "Both 1 and 2",
+      "D": "Neither 1 nor 2"
+    },
+    "correctAnswer": "D",
+    "explanation": "Correct Answer: D (Neither 1 nor 2 is correct).\n\n• Statement 1 is INCORRECT: An arbitration agreement under Section 10A MUST be in writing and signed by the parties; oral references have no legal validity under the Act.\n• Statement 2 is INCORRECT: A voluntary arbitration reference can be made only BEFORE the dispute has been referred under Section 10 to a Labour Court, Tribunal, or National Tribunal. Once referred to adjudication, the statutory window for Section 10A arbitration closes."
+  },
+  {
+    "id": 11,
+    "section": "Part 2: Conciliation & Investigation Machinery",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "Consider the following statements regarding the Works Committee constituted under the Industrial Disputes Act, 1947:\n1. Any industrial establishment employing 50 or more workmen on any day in the preceding 12 months can be ordered\nby the appropriate government to constitute a Works Committee.\n2. The number of representatives of workmen on the committee must not be less than the number of representatives of\nthe employer\n3. The primary mandate of the Works Committee is to resolve specific individual grievances regarding disciplinary\nactions and terminations.\nWhich of the statements given above is/are incorrect?",
+    "options": {
+      "A": "1 and 2 only",
+      "B": "1 and 3 only",
+      "C": "3 only",
+      "D": "1, 2 and 3"
+    },
+    "correctAnswer": "B",
+    "explanation": "Correct Answer: B (1 and 3 only are correct).\n\n• Statement 1 is CORRECT: Section 12(6) of the ID Act specifies that the Conciliation Officer shall submit his report within 14 days of the commencement of conciliation proceedings, or within a shorter period fixed by the government.\n• Statement 2 is INCORRECT: The Conciliation Officer has no adjudicatory power to summon witnesses or examine them on oath in the same manner as a civil court (that power is granted to Boards of Conciliation, Courts of Inquiry, and Tribunals under Section 11(3)).\n• Statement 3 is CORRECT: If no settlement is reached, the Conciliation Officer must submit a full Failure of Conciliation (FOC) Report under Section 12(4) stating steps taken, facts, circumstances, and reasons for failure."
+  },
+  {
+    "id": 12,
+    "section": "Part 2: Conciliation & Investigation Machinery",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "With reference to the Conciliation Officer and Board of Conciliation, evaluate the following statements:\n1. While a Conciliation Officer is a standing administrative authority appointed by the government, a Board of\nConciliation is an ad-hoc tripartite body created for a specific dispute.\n2. A Conciliation Officer must submit their final report to the appropriate government within 14 days of the\ncommencement of conciliation proceedings, unless the time is extended.\n3. If a settlement is arrived at during conciliation, it becomes binding only on the specific members of the trade union\nthat signed the agreement.\nHow many of the statements given above are correct?",
+    "options": {
+      "A": "Only one",
+      "B": "Only two",
+      "C": "All three",
+      "D": "None"
+    },
+    "correctAnswer": "B",
+    "explanation": "Correct Answer: B (Only two statements are correct — Statements 2 and 3).\n\n• Statement 1 is INCORRECT: A Board of Conciliation consists of an independent Chairman and 2 or 4 other members appointed in EQUAL numbers on the recommendation of parties (not an unequal majority).\n• Statement 2 is CORRECT: The report of a Board of Conciliation must be submitted within two months of the dispute reference, subject to extension by the government.\n• Statement 3 is CORRECT: Under Section 23(a), strikes and lockouts are prohibited during the pendency of proceedings before a Board and two months after their conclusion."
+  },
+  {
+    "id": 13,
+    "section": "Part 2: Conciliation & Investigation Machinery",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "Consider the following statements regarding the Court of Inquiry under the industrial dispute settlement framework:\n1. The appropriate government can refer any matter connected with or relevant to an industrial dispute to a Court of\nInquiry, irrespective of whether the dispute is apprehended or existing.\n2. The primary objective of the Court of Inquiry is to provide a binding arbitral award to resolve an ongoing strike.\n3. A Court of Inquiry must inquiry into the matters referred to it and report thereon to the appropriate government,\nordinarily within a period of six months from the commencement of its inquiry.\nWhich of the statements given above are correct?",
+    "options": {
+      "A": "1 and 2 only",
+      "B": "2 and 3 only",
+      "C": "1 and 3 only",
+      "D": "1, 2 and 3"
+    },
+    "correctAnswer": "C",
+    "explanation": "Correct Answer: C (1 and 3 only are correct).\n\n• Statement 1 is CORRECT: A settlement arrived at during conciliation binds all workers present and future under Section 18(3), whereas a bilateral collective bargaining agreement signed outside conciliation binds only the contracting parties under Section 18(1).\n• Statement 2 is INCORRECT: Collective bargaining agreements outside conciliation can be registered and enforced under contract law and Section 18(1); state approval is not an absolute prerequisite for basic contractual validity.\n• Statement 3 is CORRECT: Conciliation proceedings enjoy statutory protection under Section 33 (maintaining status quo regarding conditions of service during pendency)."
+  },
+  {
+    "id": 14,
+    "section": "Part 2: Conciliation & Investigation Machinery",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "The statutory machinery provides for three tiers of adjudication: Labor Courts, Industrial Tribunals, and National\nTribunals. Examine the following statements:\n1. Labor Courts primarily adjudicate matters listed in the Second Schedule, which include the propriety or legality of an\nemployer's order under standing orders, discharge, and dismissal of workmen.\n2. Industrial Tribunals handle matters of the Second and Third Schedules, which encompass broader economic issues\nlike wages, allowances, bonus, and profit-sharing.\n3. A National Tribunal is constituted by the Central Government alone to adjudicate disputes involving questions of\nnational importance or establishments situated in more than one State.\nWhich of the statements given above is/are incorrect?",
+    "options": {
+      "A": "1 and 2 only",
+      "B": "3 only",
+      "C": "1, 2 and 3",
+      "D": "None of the above"
+    },
+    "correctAnswer": "D",
+    "explanation": "Correct Answer: D (None of the above statements is correct).\n\n• Statement 1 is INCORRECT: A Court of Inquiry consists of one independent person or two or more independent persons; it does NOT require equal partisan representation of employers and workers (Section 6(2)).\n• Statement 2 is INCORRECT: A Court of Inquiry is strictly a fact-finding body and has no authority to issue interim stay orders on retrenchment or strikes.\n• Statement 3 is INCORRECT: Section 14 mandates that a Court of Inquiry shall inquire into matters referred to it and report ordinarily within a period of SIX months from commencement (not six weeks)."
+  },
+  {
+    "id": 15,
+    "section": "Part 2: Conciliation & Investigation Machinery",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "Regarding Workers' Participation in Management (WPM) in India, consider the following statements:\n1. WPM was given constitutional status via the 42nd Amendment Act, 1976, which inserted Article 43A into the\nDirective Principles of State Policy.\n2. Joint Management Councils (JMCs), as a non-statutory measure, operate strictly with an unequal hierarchy, giving a\nveto power to the management representatives on financial decisions.\n3. Shop Councils and Plant Councils during the emergency era were entirely voluntary and carried no statutory backing\nunder any subsequent government schemes.\nWhich of the statements given above is/are correct?",
+    "options": {
+      "A": "1 only",
+      "B": "1 and 2 only",
+      "C": "2 and 3 only",
+      "D": "1, 2 and 3"
+    },
+    "correctAnswer": "A",
+    "explanation": "Correct Answer: A (1 only is correct).\n\n• Statement 1 is CORRECT: The Second Schedule of the ID Act enumerates matters within the jurisdiction of Labour Courts (including discharge/dismissal of workmen, legality of strikes/lockouts, and withdrawal of customary concessions).\n• Statement 2 is INCORRECT: Wages, allowances, hours of work, rationalization, and bonus fall under the THIRD Schedule (jurisdiction of Industrial Tribunals).\n• Statement 3 is INCORRECT: Under Section 10(1) proviso, if a dispute relates to a Third Schedule matter but does not affect more than 100 workmen, the government may refer it to a Labour Court."
+  },
+  {
+    "id": 16,
+    "section": "Part 2: Conciliation & Investigation Machinery",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "Collective bargaining acts as a core non-statutory mechanism for industrial peace. Consider the following structural\nclassifications:\n1. Concessionary Bargaining: Occurs when unions agree to give up previous gains in wages or benefits in exchange for\njob security during economic downturns.\n2. Productivity Bargaining: A system where management rewards workers with increased pay or bonuses only when\nthey achieve specific performance metrics or alter restrictive work practices.\n3. Distributive Bargaining: A win-win negotiation strategy where both management and labor expand the pool of\nresources together to share mutual gains.\nHow many of the statements given above are incorrect?",
+    "options": {
+      "A": "Only one",
+      "B": "Only two",
+      "C": "All three",
+      "D": "None"
+    },
+    "correctAnswer": "A",
+    "explanation": "Correct Answer: A (Only one authority — Statement 3 is correct).\n\n• Authority 1 is INCORRECT: Labour Courts have jurisdiction over the Second Schedule matters.\n• Authority 2 is INCORRECT: Industrial Tribunals deal with matters in both the Second and Third Schedules.\n• Authority 3 is CORRECT: Section 7B empowers the Central Government alone to constitute National Industrial Tribunals to adjudicate questions of national importance or involving establishments in more than one State."
+  },
+  {
+    "id": 17,
+    "section": "Part 2: Conciliation & Investigation Machinery",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "The Code of Discipline, evolved at the 15th Indian Labour Conference (ILC) in 1957, is a pivotal non-statutory measure.\nConsider the following statements:\n1. The Code applies voluntarily to both public and private sector enterprises and lays down specific obligations for both\nmanagement and trade unions.\n2. Under the Code, no strike or lockout can be declared without giving a minimum notice of 3 days to the other party.\n3. Trade unions that violate the provisions of the Code face the penalty of losing their recognition from the\nmanagement.\nWhich of the statements given above are correct?",
+    "options": {
+      "A": "1 and 2 only",
+      "B": "2 and 3 only",
+      "C": "1 and 3 only",
+      "D": "1, 2 and 3"
+    },
+    "correctAnswer": "C",
+    "explanation": "Correct Answer: C (1 and 3 only are correct).\n\n• Statement 1 is CORRECT: Under Section 7(3), a person qualified to be appointed as the presiding officer of a Labour Court must have held judicial office in India for at least seven years, or have been a High Court judge, or district judge for 3 years.\n• Statement 2 is INCORRECT: An Industrial Tribunal is NOT a multi-member bench with assessors as full judges; it consists of ONE independent person appointed by the appropriate government (Section 7A(2)). Assessors only advise.\n• Statement 3 is CORRECT: Under Section 7C, no person shall be appointed to, or continue in, the office of the presiding officer of a Labour Court or Tribunal if he has attained the age of 65 years."
+  },
+  {
+    "id": 18,
+    "section": "Part 2: Conciliation & Investigation Machinery",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "Evaluate the following statements regarding the non-statutory Tripartite Bodies operating in India:\n1. The Indian Labour Conference (ILC) and the Standing Labour Committee (SLC) were modeled closely along the\nlines of the International Labour Organization (ILO) structures.\n2. The Indian Labour Conference meets every year without fail, and its recommendations are statutorily binding on the\nParliament of India.\n3. The main function of these tripartite bodies is to bring state governments, employers, and central trade unions onto a\ncommon platform to forge a consensus on labor policy.\nHow many of the statements given above are correct?",
+    "options": {
+      "A": "Only one",
+      "B": "Only two",
+      "C": "All three",
+      "D": "None"
+    },
+    "correctAnswer": "B",
+    "explanation": "Correct Answer: B (Only two statements are correct — Statements 2 and 3).\n\n• Statement 1 is INCORRECT: The Supreme Court (in Bharat Bank Ltd. and subsequent rulings) held that Industrial Tribunals are quasi-judicial bodies and not bound by the strict technical rules of the Indian Evidence Act, 1872; they follow natural justice.\n• Statement 2 is CORRECT: Under Section 11(3), Tribunals have the same powers as are vested in a civil court under CPC for summoning, enforcing attendance, examining on oath, and compelling discovery.\n• Statement 3 is CORRECT: Under Section 11(8), every Tribunal is deemed to be a civil court for the purposes of Sections 345, 346, and 348 of the CrPC (now BNSS)."
+  },
+  {
+    "id": 19,
+    "section": "Part 2: Conciliation & Investigation Machinery",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "With reference to the Industrial Employment (Standing Orders) Act, 1946 (which bridges statutory enforcement with the\nstructural setting of workplace rules), consider the following:\n1. Every industrial establishment employing 100 or more workers (or a lower limit set by the state government) must\nclearly define and submit draft standing orders for certification.\n2. Once the Certifying Officer certifies the standing orders, they supersede any individual employment contract terms\nthat run contrary to them.\n3. The draft standing orders submitted by the employer can be certified even if they do not contain provisions for a\ngrievance redressal procedure, as that falls under separate voluntary frameworks.\nWhich of the statements given above is/are incorrect?",
+    "options": {
+      "A": "1 and 2 only",
+      "B": "3 only",
+      "C": "2 and 3 only",
+      "D": "1, 2 and 3"
+    },
+    "correctAnswer": "B",
+    "explanation": "Correct Answer: B (3 only is correct).\n\n• Statement 1 is INCORRECT: Under Section 11A, the Tribunal/Labour Court HAS the jurisdiction to set aside an order of discharge or dismissal and direct reinstatement on terms it thinks fit, or award lesser punishment.\n• Statement 2 is INCORRECT: The proviso to Section 11A prohibits the Tribunal from relying on any fresh evidence adduced for the first time regarding the quantum of punishment if a domestic inquiry was properly held.\n• Statement 3 is CORRECT: Section 11A was inserted by the Industrial Disputes (Amendment) Act, 1971 following the Supreme Court's Indian Iron and Steel Co. ruling and ILO Recommendation No. 119."
+  },
+  {
+    "id": 20,
+    "section": "Part 2: Conciliation & Investigation Machinery",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "Consider the following statements regarding the systemic differences between statutory and non-statutory settlement\nmeasures:\n1. Statutory measures focus predominantly on ex-post facto settlement and legal adjudication of disputes, whereas\nnon-statutory measures emphasize ex-ante prevention and voluntary compliance.\n2. While an award passed by an Industrial Tribunal can be challenged in higher courts via writ petitions, a decision\nreached through a voluntary Grievance Procedure cannot be legally converted into an enforceable decree under\nSection 18 of the ID Act.\n3. Non-statutory measures rely entirely on legal sanctions, fines, and imprisonment terms to ensure compliance among\nunruly employers.\nHow many of the statements given above are correct?",
+    "options": {
+      "A": "Only one",
+      "B": "Only two",
+      "C": "All three",
+      "D": "None"
+    },
+    "correctAnswer": "B",
+    "explanation": "Correct Answer: B (Only two statements are correct — Statements 1 and 2).\n\n• Statement 1 is CORRECT: Under Section 17(1), every arbitration award and every award of a Labour Court or Tribunal shall within a period of 30 days from the date of receipt be published by the appropriate government.\n• Statement 2 is CORRECT: Section 17A(1) provides that an award becomes enforceable on the expiry of 30 days from the date of its publication under Section 17.\n• Statement 3 is INCORRECT: High Courts CAN review awards of Industrial Tribunals under Articles 226 and 227 of the Constitution; the statutory finality in Section 17(2) cannot extinguish constitutional judicial review."
+  },
+  {
+    "id": 21,
+    "section": "Part 3: Adjudication, Tribunals & Awards",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "Consider the following statements regarding the Conciliation Officer appointed under the framework of State\nintervention:\n1. A Conciliation Officer is a public servant within the meaning of Section 21 of the Indian Penal Code.\n2. The Conciliation Officer has the adjudicatory power to pass a binding final award if both parties fail to reach a mutual\nsettlement.\n3. If a settlement is arrived at during conciliation proceedings, it comes into operation on the date agreed upon by the\nparties, or if no date is agreed upon, on the date the memorandum of settlement is signed.\n4. Submission of a failure report to the appropriate government is mandatory only in the case of disputes involving\npublic utility services.\nHow many of the statements given above are incorrect?",
+    "options": {
+      "A": "Only one",
+      "B": "Only two",
+      "C": "Only three",
+      "D": "All three"
+    },
+    "correctAnswer": "B",
+    "explanation": "Correct Answer: B (Only two statements are correct — Statements 1 and 3).\n\n• Statement 1 is CORRECT: Under Section 17A(1) proviso, if the appropriate Government is a party to the dispute and is of opinion that it will be inexpedient on public grounds to give effect to the whole or part of the award, it may declare it unenforceable.\n• Statement 2 is INCORRECT: The legislature/Parliament does not automatically validate or reject awards within 15 days; the government places the order before Parliament/State Legislature within 90 days.\n• Statement 3 is CORRECT: Under Section 19(3), an award ordinarily remains in operation for a period of ONE year from the date on which it becomes enforceable (not 3 years)."
+  },
+  {
+    "id": 22,
+    "section": "Part 3: Adjudication, Tribunals & Awards",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "Consider the following statements regarding dispute resolution methods:\n1. Voluntary Arbitration falls under the category of settlement without any statutory or state intervention framework\nwhatsoever\n2. An arbitrator's award must be submitted to the appropriate government, which is then published within a statutory\nperiod of 30 days.\n3. The arbitrator has the power to bind employers and workmen who were not original parties to the arbitration\nagreement if a notification is issued by the government under specified conditions.\nHow many of the statements given above are correct?",
+    "options": {
+      "A": "Only one",
+      "B": "Only two",
+      "C": "All three",
+      "D": "None"
+    },
+    "correctAnswer": "B",
+    "explanation": "Correct Answer: B (Only two statements are correct — Statements 1 and 3).\n\n• Statement 1 is CORRECT: Under Section 19(6), notwithstanding the expiry of the period of operation, the award continues to bind the parties until two months have elapsed from the date on which a notice in writing of intention to terminate is given by either party.\n• Statement 2 is INCORRECT: Notice to terminate an award under Section 19(6) requires written notice by a party representing the majority of persons bound by the award (Section 19(7)).\n• Statement 3 is CORRECT: Under Section 19(4), the appropriate government can shorten or extend the period of operation of an award (up to a maximum of 3 years in total)."
+  },
+  {
+    "id": 23,
+    "section": "Part 3: Adjudication, Tribunals & Awards",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "Consider the following statements regarding non-adjudicatory bodies:\n1. Unlike a solitary Conciliation Officer, a Board of Conciliation is a tripartite body consisting of an independent\nchairman and equal representatives of employers and party workers.\n2. A Court of Inquiry is primarily an adjudicatory body tasked with forcefully resolving industrial deadlocks when\nconciliation fails.\n3. The report of a Court of Inquiry must be published by the appropriate government within 30 days of its receipt.\nHow many of the statements given above are correct?",
+    "options": {
+      "A": "Only one",
+      "B": "Only two",
+      "C": "All three",
+      "D": "None"
+    },
+    "correctAnswer": "B",
+    "explanation": "Correct Answer: B (Only two statements are correct — Statements 1 and 3).\n\n• Statement 1 is CORRECT: Section 33(1) mandates that during pendency of conciliation or adjudication proceedings, conditions of service in regard to any matter connected with the dispute cannot be altered to the prejudice of workmen without express permission.\n• Statement 2 is INCORRECT: In matters NOT connected with the dispute (Section 33(2)), an employer CAN alter conditions or discharge/dismiss a workman in accordance with standing orders, provided an application for approval is submitted and one month's wages are paid.\n• Statement 3 is CORRECT: Under Section 33(3), a 'protected workman' (an officer of a registered trade union recognized under rules) cannot be discharged, dismissed, or altered in conditions of service without PRIOR express written permission, even for matters not connected with the dispute."
+  },
+  {
+    "id": 24,
+    "section": "Part 3: Adjudication, Tribunals & Awards",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "The Second National Commission on Labour (2002) proposed a major structural overhaul of the Indian dispute\nsettlement architecture. Review these statements:\n1. The SNCL recommended a permanent, three-tier system of Labor Courts consisting of Lok Adalats, Labor Courts,\nand the Labor Relations Commission.\n2. The Commission recommended that the Labor Relations Commission should function as an appellate body over the\nawards passed by the lower Labor Courts.\n3. The SNCL proposed that individual disputes regarding termination or dismissal could be directly taken to the Labor\nCourt by the worker without passing through lengthy conciliation procedures.\nHow many of the statements given above are incorrect?",
+    "options": {
+      "A": "Only one",
+      "B": "Only two",
+      "C": "All three",
+      "D": "None"
+    },
+    "correctAnswer": "D",
+    "explanation": "Correct Answer: D (None of the statements is correct).\n\n• Statement 1 is INCORRECT: Section 33C(1) provides for recovery of money due under an award/settlement via an application to the government, which issues a certificate to the Collector for recovery as arrears of land revenue.\n• Statement 2 is INCORRECT: Section 33C(2) empowers the Labour Court to compute monetary/non-monetary benefits capable of being computed in terms of money; it is not restricted to High Courts.\n• Statement 3 is INCORRECT: Proceedings under Section 33C are in the nature of execution proceedings; a Labour Court cannot adjudicate fresh substantive claims of right or dispute entitlement for the first time."
+  },
+  {
+    "id": 25,
+    "section": "Part 3: Adjudication, Tribunals & Awards",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "With reference to settlement without state intervention, evaluate the following statements:\n1. Code of Discipline and Works Committees are examples of purely statutory, non-interventionist bipartite dispute\nmanagement systems.\n2. Grievance Redressal Committees are mandatory for every industrial establishment employing 20 or more workers\nunder current evolved frameworks.\n3. A bipartite settlement signed outside of official conciliation proceedings is binding only on the actual signing parties to\nthe agreement.\nHow many of the statements given above are correct?",
+    "options": {
+      "A": "Only one",
+      "B": "Only two",
+      "C": "All three",
+      "D": "None"
+    },
+    "correctAnswer": "B",
+    "explanation": "Correct Answer: B (Only two statements are correct — Statements 1 and 2).\n\n• Statement 1 is CORRECT: The Second National Commission on Labour (Ravindra Varma Committee, 2002) recommended integrating the three-tier system (Labour Courts, Industrial Tribunals, National Tribunals) into a unified system of Labour Relations Commissions (LRCs) at State and Central levels.\n• Statement 2 is CORRECT: The commission recommended that the LRCs should be independent statutory bodies with three distinct functions: conciliation/mediation, adjudication, and trade union registration/certification.\n• Statement 3 is INCORRECT: The commission did NOT recommend abolishing voluntary arbitration; on the contrary, it strongly recommended encouraging voluntary arbitration as the preferred method over compulsory adjudication."
+  },
+  {
+    "id": 26,
+    "section": "Part 3: Adjudication, Tribunals & Awards",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "Consider the following statements regarding Adjudication Machineries:\n1. A National Tribunal can be constituted by either the State Government or the Central Government depending on the\nlocation of the industry.\n2. Industrial Tribunals handle a broader range of matters listed in both the Second Schedule and the Third Schedule of\nthe ID Act compared to Labor Courts.\n3. If a matter is referred to a National Tribunal by the Central Government, no State-level Labor Court or Industrial\nTribunal can adjudicate upon that specific matter.\nHow many of the statements given above are correct?",
+    "options": {
+      "A": "Only one",
+      "B": "Only two",
+      "C": "All three",
+      "D": "None"
+    },
+    "correctAnswer": "B",
+    "explanation": "Correct Answer: B (Only two statements are correct — Statements 1 and 3).\n\n• Statement 1 is CORRECT: Under Section 10(1) third proviso, where a dispute relates to a matter specified in the Third Schedule, the appropriate government may refer it to a Labour Court if the dispute is not likely to affect more than 100 workmen.\n• Statement 2 is INCORRECT: The appropriate Government is NOT legally compelled to refer a dispute merely because both parties make an application; Section 10(2) specifies that the government must be satisfied that persons applying represent the majority of each party.\n• Statement 3 is CORRECT: Section 10(6) provides that when a dispute has been referred to a National Tribunal, no Labour Court or Industrial Tribunal shall have jurisdiction to adjudicate upon any matter specified in that reference."
+  },
+  {
+    "id": 27,
+    "section": "Part 3: Adjudication, Tribunals & Awards",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "Which of the following conditions must be met for a settlement arrived at with state intervention via a Conciliation Officer\nto be valid and widely binding?\n1. The settlement document must be signed by the parties to the dispute.\n2. A copy of the signed agreement must be forwarded jointly to the appropriate government and the authorized\nlicensing officer\n3. The dispute must be resolved within 14 days from the commencement of conciliation proceedings, failing which the\nsettlement is rendered legally void unless the time is extended in writing.\nSelect the correct option using the code given below:",
+    "options": {
+      "A": "1 only",
+      "B": "1 and 2 only",
+      "C": "2 and 3 only",
+      "D": "1, 2 and 3"
+    },
+    "correctAnswer": "A",
+    "explanation": "Correct Answer: A (1 only is correct).\n\n• Statement 1 is CORRECT: Rule 58 of the Industrial Disputes (Central) Rules requires that a memorandum of settlement must be signed by the parties to the dispute.\n• Statement 2 is INCORRECT: The signed copy of the settlement under Section 12(3) is sent to the appropriate Government and the Chief Labour Commissioner, not an 'authorized licensing officer'.\n• Statement 3 is INCORRECT: While Section 12(6) states that conciliation reports should ordinarily be submitted in 14 days, the Supreme Court has consistently held this provision directory; a settlement arrived after 14 days is fully valid and binding."
+  },
+  {
+    "id": 28,
+    "section": "Part 3: Adjudication, Tribunals & Awards",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "The Second National Commission on Labour (SNCL) recommended specific guardrails concerning strikes, lockouts,\nand essential services. Which of the following accurately reflect its recommendations?\n1. Every strike or lockout must be preceded by a mandatory strike notice period of 14 days.\n2. A strike ballot must be conducted before a strike call, and it must be supported by at least 51% of the total workers of\nthe establishment.\n3. The commission recommended completely banning strikes in all essential services, classifying them as absolute\nnon-strike zones under any circumstance.\nSelect the correct option using the code given below:",
+    "options": {
+      "A": "1 and 2 only",
+      "B": "2 only",
+      "C": "1 and 3 only",
+      "D": "1, 2 and 3"
+    },
+    "correctAnswer": "A",
+    "explanation": "Correct Answer: A (1 and 2 only are correct).\n\n• Statement 1 is CORRECT: The SNCL recommended that every strike or lockout must be preceded by a mandatory strike notice period of 14 days for all establishments.\n• Statement 2 is CORRECT: The commission recommended that a strike ballot must be conducted and supported by at least 51% of workers before calling a strike.\n• Statement 3 is INCORRECT: The commission did not recommend an absolute ban on strikes in essential services; instead, it recommended strict dispute resolution mechanisms, compulsory arbitration, and minimum continuity of essential services during strikes."
+  },
+  {
+    "id": 29,
+    "section": "Part 3: Adjudication, Tribunals & Awards",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "Which of the following statements highlight the core structural differences between Settlement without State\nIntervention (Collective Bargaining) and Settlement with State Intervention (Adjudication)?\n1. Collective Bargaining preserves the autonomy of industrial democracy, whereas Adjudication represents an external,\nimposed legal solution.\n2. While an adjudication award can be challenged in higher courts via writ petitions, a collective bargaining agreement\ncannot be superseded or altered by any later state intervention.\n3. Adjudication can create fresh obligations and write new contracts between parties, whereas ordinary civil courts can\nonly enforce existing contractual terms.\nSelect the correct option using the code given below:",
+    "options": {
+      "A": "1 and 2 only",
+      "B": "1 and 3 only",
+      "C": "3 only",
+      "D": "1, 2 and 3"
+    },
+    "correctAnswer": "B",
+    "explanation": "Correct Answer: B (1 and 3 only are correct).\n\n• Statement 1 is CORRECT: Collective bargaining respects industrial autonomy and mutual bipartite negotiation, whereas adjudication represents an external state-imposed resolution.\n• Statement 2 is INCORRECT: A collective bargaining agreement CAN be superseded by subsequent statutory awards or legislative amendments, and adjudication awards can supersede prior bipartite agreements.\n• Statement 3 is CORRECT: As established in Western India Automobile Association v. Industrial Tribunal, industrial adjudication has the power to create new contracts and new obligations between employers and workers, which ordinary civil courts cannot do."
+  },
+  {
+    "id": 30,
+    "section": "Part 3: Adjudication, Tribunals & Awards",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "Under the statutory framework designed to promote internal peace, which of the following matters fall under the\nstandard advisory purview of a Works Committee?\n1. Fixing and modifying basic wage structures and dearness allowances.\n2. Discussion on ventilation, lighting, and sanitation facilities within the shop floor.\n3. Implementation of broad retrenchment policies and layoff compensation methods.\n4. Organization of recreational activities and educational facilities for workers' children.\nSelect the correct option using the code given below:",
+    "options": {
+      "A": "1, 2 and 3 only",
+      "B": "2 and 4 only",
+      "C": "2, 3 and 4 only",
+      "D": "1 and 3 only"
+    },
+    "correctAnswer": "B",
+    "explanation": "Correct Answer: B (2 and 4 only fall under Works Committee advisory purview).\n\n• Works Committees (Section 3) are intended for day-to-day shop floor amity, working conditions, sanitation, lighting, ventilation, and recreational/educational amenities (Items 2 and 4).\n• Items 1 (wages and dearness allowance) and 3 (retrenchment and layoff) are major collective bargaining issues reserved for recognized trade unions and adjudication, and are expressly excluded from the jurisdiction of Works Committees by bipartite conventions and tripartite guidelines."
+  },
+  {
+    "id": 31,
+    "section": "Part 3: Adjudication, Tribunals & Awards",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "The Second National Commission on Labour made key recommendations to simplify settlement negotiations by\norganizing trade union verification. Which of the following statements are correct regarding its recommendations?\n1. The commission recommended that a union must secure at least 66% of votes in a secret ballot to be recognized as\nthe single negotiating agent for an enterprise.\n2. If no single union passes the threshold, a negotiating college should be formed consisting of representatives of\nunions that pull above a certain minimum percentage of votes.\n3. It recommended checking membership via check-off systems or secret ballots to definitively establish negotiating\npower.\nSelect the correct option using the code given below:",
+    "options": {
+      "A": "1 and 2 only",
+      "B": "2 and 3 only",
+      "C": "1 and 3 only",
+      "D": "1, 2 and 3"
+    },
+    "correctAnswer": "B",
+    "explanation": "Correct Answer: B (2 and 3 only are correct).\n\n• Statement 1 is INCORRECT: The SNCL recommended that a union must secure at least 66% (or in certain contexts 50%+1) to be a sole negotiating agent; however, where no single union achieves 66%, it recommended a 25% threshold for representation.\n• Statement 2 is CORRECT: The commission recommended that if no single union passes the threshold, a Negotiating College should be constituted of all unions pulling over a minimum threshold.\n• Statement 3 is CORRECT: The commission recommended checking membership through check-off systems (with individual written authorizations) or secret ballots to verify representative strength."
+  },
+  {
+    "id": 32,
+    "section": "Part 3: Adjudication, Tribunals & Awards",
+    "type": "Labour Law & Industrial Relations",
+    "passage": null,
+    "question": "Regarding the finality and enforcement of an award given by a Labor Court or Industrial Tribunal:\n1. An award becomes enforceable upon the expiry of 30 days from the date of its publication by the appropriate\ngovernment.\n2. The appropriate government can reject or modify an award if it feels the award will severely hurt the national\neconomy or public interest.\n3. An award normally remains in operation for a maximum baseline period of 5 years unless shortened by the court.\nSelect the correct option using the code given below:",
+    "options": {
+      "A": "1 only",
+      "B": "1 and 2 only",
+      "C": "2 and 3 only",
+      "D": "1, 2 and 3"
+    },
+    "correctAnswer": "B",
+    "explanation": "Correct Answer: B (1 and 2 only are correct).\n\n• Statement 1 is CORRECT: Under Section 17A(1), an award becomes enforceable upon the expiry of 30 days from the date of its publication under Section 17.\n• Statement 2 is CORRECT: Under Section 17A(1) proviso, the appropriate government may declare that the award shall not become enforceable if it affects public interest or the national economy.\n• Statement 3 is INCORRECT: Under Section 19(3), an award remains in operation for an initial period of ONE year (not 5 years)."
+  }
+];
+
+    // Filter categories: "All Questions", plus topic-specific sections
+    const SECTIONS = [
+      "All Questions (1–32)",
+      "Part 1: Preventive Machinery & Voluntary Methods",
+      "Part 2: Conciliation & Investigation Machinery",
+      "Part 3: Adjudication, Tribunals & Awards"
+    ];
+
+    let currentSection = SECTIONS[0];
+    let userAnswers = {};
+    let timerSeconds = 0;
+    let timerInterval = null;
+    let isTimerRunning = true;
+
+    function initApp() {
+      renderSectionNav();
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function getFilteredQuestions() {
+      if (currentSection === "All Questions (1–32)") {
+        return QUIZ_DATA;
+      }
+      return QUIZ_DATA.filter(q => q.section === currentSection);
+    }
+
+    function renderSectionNav() {
+      const nav = document.getElementById("sectionNav");
+      nav.innerHTML = "";
+
+      SECTIONS.forEach(secName => {
+        const isAll = secName === "All Questions (1–32)";
+        const count = isAll ? QUIZ_DATA.length : QUIZ_DATA.filter(q => q.section === secName).length;
+        const answeredInSec = isAll 
+          ? Object.keys(userAnswers).length 
+          : QUIZ_DATA.filter(q => q.section === secName && userAnswers[q.id]).length;
+
+        const button = document.createElement("button");
+        button.onclick = () => switchSection(secName);
+
+        const isActive = secName === currentSection;
+        button.className = `w-full text-left px-3 py-2.5 rounded-lg text-xs font-medium transition flex items-center justify-between ${
+          isActive 
+            ? 'bg-indigo-50 text-indigo-900 font-bold border border-indigo-300 shadow-sm' 
+            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-transparent'
+        }`;
+
+        button.innerHTML = `
+          <span class="truncate mr-2 font-medium">${secName}</span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold ${isActive ? 'bg-indigo-200 text-indigo-900' : 'bg-slate-100 text-slate-500'}">
+            ${answeredInSec}/${count}
+          </span>
+        `;
+        nav.appendChild(button);
+      });
+
+      const currentIdx = SECTIONS.indexOf(currentSection);
+      const indicator = document.getElementById("sectionIndicator");
+      if (indicator) {
+        indicator.textContent = `Section ${currentIdx + 1} of ${SECTIONS.length}`;
+      }
+      const prevBtn = document.getElementById("prevSectionBtn");
+      const nextBtn = document.getElementById("nextSectionBtn");
+      if (prevBtn) prevBtn.disabled = currentIdx === 0;
+      if (nextBtn) nextBtn.disabled = currentIdx === SECTIONS.length - 1;
+    }
+
+    function switchSection(secName) {
+      currentSection = secName;
+      renderSectionNav();
+      renderQuestions();
+      updateDashboard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateSection(direction) {
+      const currentIdx = SECTIONS.indexOf(currentSection);
+      const targetIdx = currentIdx + direction;
+      if (targetIdx >= 0 && targetIdx < SECTIONS.length) {
+        switchSection(SECTIONS[targetIdx]);
+      }
+    }
+
+    function formatQuestionText(rawText) {
+      if (!rawText) return "";
+      const lines = rawText.split('\n');
+      let html = "";
+      
+      lines.forEach(line => {
+        const trimmed = line.trim();
+        // Check for numbered statements: 1. , 2. , 3.
+        const stmtMatch = trimmed.match(/^(\d+)\.\s+(.*)/);
+        if (stmtMatch) {
+          html += `
+            <div class="flex items-start space-x-2.5 my-1.5 pl-2 py-1 rounded bg-slate-50 border-l-2 border-indigo-400">
+              <span class="font-bold text-indigo-700 text-xs sm:text-sm flex-shrink-0">${stmtMatch[1]}.</span>
+              <span class="text-xs sm:text-sm text-slate-800 leading-relaxed">${stmtMatch[2]}</span>
+            </div>
+          `;
+        } else if (trimmed.startsWith("Which of the statements") || trimmed.startsWith("How many of the statements") || trimmed.startsWith("Select the correct option")) {
+          html += `<p class="mt-3 font-semibold text-slate-900 text-xs sm:text-sm bg-indigo-50/60 p-2 rounded border border-indigo-100">${trimmed}</p>`;
+        } else {
+          html += `<p class="mb-2 text-xs sm:text-sm text-slate-800 leading-relaxed">${trimmed}</p>`;
+        }
+      });
+      return html;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      const activeTitle = document.getElementById("activeSectionTitle");
+      const countEl = document.getElementById("sectionQuestionsCount");
+      const quickGrid = document.getElementById("questionGrid");
+
+      activeTitle.textContent = currentSection;
+      
+      const filtered = getFilteredQuestions();
+      countEl.textContent = `${filtered.length} Questions`;
+
+      container.innerHTML = "";
+      quickGrid.innerHTML = "";
+
+      filtered.forEach((q, index) => {
+        const qNumber = q.id;
+        const answerData = userAnswers[q.id];
+        const isAnswered = !!answerData;
+
+        // Quick Jump Grid Link
+        const gridBtn = document.createElement("a");
+        gridBtn.href = `#question-${q.id}`;
+        gridBtn.textContent = qNumber;
+        
+        let gridBtnStyle = "bg-slate-100 text-slate-600 hover:bg-slate-200 border-slate-200";
+        if (isAnswered) {
+          gridBtnStyle = answerData.isCorrect 
+            ? "bg-emerald-100 text-emerald-800 border-emerald-400 font-bold" 
+            : "bg-orange-100 text-orange-800 border-orange-400 font-bold";
+        }
+        gridBtn.className = `w-full text-center py-1.5 rounded text-xs border transition ${gridBtnStyle}`;
+        quickGrid.appendChild(gridBtn);
+
+        // Build Question Card
+        const card = document.createElement("div");
+        card.id = `question-${q.id}`;
+        card.className = "bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6 transition-all duration-200";
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-indigo-700 uppercase tracking-wider">
+              Question ${qNumber} &bull; ${q.section}
+            </span>
+            ${isAnswered ? `
+              <span class="text-xs font-semibold px-2 py-0.5 rounded ${answerData.isCorrect ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-orange-100 text-orange-800 border border-orange-200'}">
+                ${answerData.isCorrect ? 'Correct (+1)' : 'Incorrect (0)'}
+              </span>
+            ` : ''}
+          </div>
+
+          <!-- Question Stem -->
+          <div class="mb-5">
+            ${formatQuestionText(q.question)}
+          </div>
+
+          <!-- Options Container -->
+          <div class="space-y-2.5 max-w-3xl" id="options-for-${q.id}">
+            ${renderOptionsHTML(q, answerData)}
+          </div>
+
+          <!-- Explanation Block -->
+          <div id="explanation-${q.id}" class="${isAnswered ? 'block' : 'hidden'} mt-5 pt-4 border-t border-slate-200 max-w-4xl">
+            <div class="p-4 rounded-lg ${isAnswered && answerData.isCorrect ? 'bg-emerald-50 border border-emerald-200' : 'bg-slate-50 border border-slate-200'}">
+              <div class="flex items-center space-x-1.5 mb-2 text-slate-900 font-bold text-xs uppercase tracking-wide">
+                <svg class="w-4 h-4 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Statutory Logic & Case Law Breakdown</span>
+              </div>
+              <div class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line font-sans">
+                ${q.explanation}
+              </div>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function renderOptionsHTML(q, answerData) {
+      const isAnswered = !!answerData;
+      const optionKeys = Object.keys(q.options || {});
+
+      return optionKeys.map(key => {
+        const optionText = q.options[key];
+        let buttonClasses = "w-full text-left p-3.5 rounded-lg border text-xs sm:text-sm transition flex items-start space-x-3 ";
+        let badgeClasses = "w-6 h-6 rounded-md flex items-center justify-center font-bold text-xs flex-shrink-0 transition ";
+
+        if (!isAnswered) {
+          buttonClasses += "bg-white border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 cursor-pointer text-slate-700";
+          badgeClasses += "bg-slate-100 text-slate-600 border border-slate-300";
+        } else {
+          const isUserPick = answerData.selected === key;
+          const isCorrectChoice = q.correctAnswer === key;
+
+          if (isCorrectChoice) {
+            buttonClasses += "correct-choice font-medium cursor-default shadow-sm";
+            badgeClasses += "bg-emerald-500 text-white";
+          } else if (isUserPick && !isCorrectChoice) {
+            buttonClasses += "incorrect-choice font-medium cursor-default shadow-sm";
+            badgeClasses += "bg-orange-500 text-white";
+          } else {
+            buttonClasses += "bg-slate-50/60 border-slate-200 text-slate-400 opacity-60 cursor-default";
+            badgeClasses += "bg-slate-100 text-slate-400 border border-slate-200";
+          }
+        }
+
+        const disabledAttr = isAnswered ? "disabled" : "";
+
+        return `
+          <button 
+            type="button" 
+            ${disabledAttr}
+            onclick="handleAnswerSelect(${q.id}, '${key}')"
+            class="${buttonClasses}"
+          >
+            <span class="${badgeClasses}">${key}</span>
+            <span class="flex-1 mt-0.5">${optionText}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function handleAnswerSelect(questionId, selectedKey) {
+      const q = QUIZ_DATA.find(item => item.id === questionId);
+      if (!q || userAnswers[questionId]) return;
+
+      const isCorrect = (selectedKey === q.correctAnswer);
+      userAnswers[questionId] = {
+        selected: selectedKey,
+        isCorrect: isCorrect
+      };
+
+      // 1. Re-render options to freeze buttons and apply green/orange highlights
+      const optionsContainer = document.getElementById(`options-for-${q.id}`);
+      if (optionsContainer) {
+        optionsContainer.innerHTML = renderOptionsHTML(q, userAnswers[questionId]);
+      }
+
+      // 2. Unhide explanation block directly beneath question
+      const expBlock = document.getElementById(`explanation-${q.id}`);
+      if (expBlock) {
+        expBlock.classList.remove("hidden");
+        expBlock.classList.add("block");
+      }
+
+      // 3. Update dashboard and sidebar
+      updateDashboard();
+      renderSectionNav();
+
+      // 4. Update jump grid button
+      const filtered = getFilteredQuestions();
+      const qIndex = filtered.findIndex(item => item.id === questionId);
+      if (qIndex !== -1) {
+        const quickGrid = document.getElementById("questionGrid");
+        if (quickGrid && quickGrid.children[qIndex]) {
+          const btn = quickGrid.children[qIndex];
+          btn.className = `w-full text-center py-1.5 rounded text-xs border transition font-bold ${
+            isCorrect 
+              ? "bg-emerald-100 text-emerald-800 border-emerald-400" 
+              : "bg-orange-100 text-orange-800 border-orange-400"
+          }`;
+        }
+      }
+    }
+
+    function updateDashboard() {
+      const totalQuestions = QUIZ_DATA.length;
+      const answeredKeys = Object.keys(userAnswers);
+      const answeredCount = answeredKeys.length;
+
+      let totalCorrect = 0;
+      answeredKeys.forEach(id => {
+        if (userAnswers[id] && userAnswers[id].isCorrect) totalCorrect++;
+      });
+
+      const accuracy = answeredCount > 0 ? Math.round((totalCorrect / answeredCount) * 100) : 0;
+
+      document.getElementById("answeredCount").textContent = `${answeredCount}/${totalQuestions}`;
+      document.getElementById("scoreTracker").textContent = `${totalCorrect} pts`;
+      document.getElementById("accuracyPercent").textContent = `${accuracy}%`;
+
+      const filtered = getFilteredQuestions();
+      const sectionTotal = filtered.length;
+      const sectionAnswered = filtered.filter(q => userAnswers[q.id]).length;
+      const secProgressPct = sectionTotal > 0 ? Math.round((sectionAnswered / sectionTotal) * 100) : 0;
+
+      let sectionCorrect = 0;
+      filtered.forEach(q => {
+        if (userAnswers[q.id] && userAnswers[q.id].isCorrect) sectionCorrect++;
+      });
+
+      document.getElementById("sectionProgressText").textContent = `${secProgressPct}%`;
+      document.getElementById("sectionProgressBar").style.width = `${secProgressPct}%`;
+      document.getElementById("sectionScoreBadge").textContent = `${sectionCorrect}/${sectionTotal} Correct`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const secs = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById("timerDisplay").textContent = `${mins}:${secs}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      const btn = document.getElementById("toggleTimerBtn");
+      btn.textContent = isTimerRunning ? "Pause" : "Start";
+      btn.className = isTimerRunning 
+        ? "ml-2 text-xs bg-white hover:bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded border border-slate-300 transition"
+        : "ml-2 text-xs bg-emerald-600 hover:bg-emerald-700 text-white px-1.5 py-0.5 rounded border border-emerald-700 transition";
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById("timerDisplay").textContent = "00:00";
+    }
+
+    function resetCurrentQuiz() {
+      if (confirm(`Do you want to reset your answers for ${currentSection}?`)) {
+        const filtered = getFilteredQuestions();
+        filtered.forEach(q => {
+          delete userAnswers[q.id];
+        });
+        renderQuestions();
+        renderSectionNav();
+        updateDashboard();
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfo_industrial_disputes", "title": "Settlement of Industrial Disputes Quiz", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "epfo.pdf", "href": "../pdfs/f03/epfo.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>
+</html>

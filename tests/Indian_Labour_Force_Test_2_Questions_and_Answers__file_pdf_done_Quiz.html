@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian Labour Force Test 2 Questions and Answers (pdf done)</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Indian Labour Force Test 2 Questions and Answers (pdf done)</h1>
+          <p>30 EPFO Questions • 30 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Indian Labour Force Test 2 Questions and Answers (pdf done)", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "In the context of the Indian labor market structure, \"Self-Employed\" individuals can be sub-categorized\ninto which of the following?\n1. Own-account workers (e.g., independent shopkeepers or farmers)\n2. Employers (those who run enterprises and hire external labor)\n3. Unpaid family helpers (helpers in household enterprises)\nSelect the correct answer using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2, and 3"}, "correctAnswer": "D", "explanation": "(1, 2, and 3)\nSelf-employment in India is remarkably diverse and is broadly divided into three segments by statistical agencies\nlike the National Statistical Office (NSO):\n• Own-account workers: Operate enterprises without hiring any paid labor (e.g., a street vendor or independent artisan).\n• Employers: Self-employed individuals who own a business and actively hire one or more casual/regular workers.\n• Unpaid family helpers: Individuals who work in a family enterprise (like a family farm or a small grocery shop) but do not\nreceive regular direct wages. They are legally classified as self-employed because their livelihood depends entirely on the\nfamily enterprise's returns.", "page": 1}, {"id": 2, "qnum": 2, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the standard labor force surveys, a person who already has a formal job attachment but was\ntemporarily away from work during the reference week due to an illness or a temporary strike is classified\nas:", "options": {"A": "Unemployed", "B": "Out of the Labor Force", "C": "Employed", "D": "Underemployed"}, "correctAnswer": "C", "explanation": "(Employed)\nAccording to the International Labour Organization (ILO) and India's Periodic Labour Force Survey (PLFS) guidelines, an\nindividual is still considered employed if they have a formal job attachment but are temporarily not working during the\nspecific reference period.\nValid reasons for this temporary absence include illness, injury, industrial disputes (strikes/lockouts), vacation, educational\nleave, or temporary disruption due to weather.\nIndustrial Relations & Labour Law — Quiz 2 Study Material\nChapter 2: Indian Labour Force — Test 2 (Questions & Solutions)", "page": 1}, {"id": 3, "qnum": 3, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "In the context of the Indian labor market, which of the following workers is/are classified under the\n'Self-Employed' category?\n1. A street vendor who runs a juice stall without hiring any external workers.\n2. A person working daily in their family's retail grocery shop without receiving a direct wage.\n3. A small-scale garment factory owner who employs five tailors on a regular basis.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "1 and 2 only", "C": "3 only", "D": "1, 2, and 3"}, "correctAnswer": "D", "explanation": "(1, 2, and 3)\nThe National Statistical Office (NSO) classifies self-employed individuals into three specific sub-categories:\n• Own-account workers: Those who operate an enterprise without hiring any paid labor (e.g., the independent street\nvendor). Statement 1 is correct.\n• Unpaid family helpers: Those who work in a household enterprise but do not receive a designated salary or wage.\nBecause their livelihood is tied to the family business's income, they are counted as self-employed. Statement 2 is correct\ntoo.\n• Employers: Self-employed individuals who own and run an enterprise and hire one or more external workers. Statement 3\nis correct too.", "page": 2}, {"id": 4, "qnum": 4, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the categorization of wage earners in India:\n1. Regular salaried/wage employees are characterized by a long-term or semi-permanent contract with their employer and\na predictable, periodic income.\n2. Casual wage laborers are distinguished by the absence of job security, a lack of regular social security benefits, and\nemployment based on day-to-day or short-term contracts.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "(Both 1 and 2)\nStatement 1 is correct: Regular salaried employees (like corporate professionals, government employees, or registered\nfactory staff) have a stable relationship with their employer. This often includes structural entitlements like paid leaves,\nmedical insurance, or retirement funds.\nStatement 2 is correct: Casual labor is highly flexible and precarious. Workers are hired as needed (e.g., daily construction\nworkers, seasonal agricultural loaders) and do not enjoy institutional safety nets or legal job security given to regular\nemployees.\nIndustrial Relations & Labour Law — Quiz 2 Study Material\nChapter 2: Indian Labour Force — Test 2 (Questions & Solutions)", "page": 2}, {"id": 5, "qnum": 5, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following worker categories historically faces the highest level of economic vulnerability and\nlacks formal legislative protections like the Employees' Provident Fund (EPF) or Gratuity in India?", "options": {"A": "Regular Salaried Employees", "B": "Employers", "C": "Casual Wage Laborers", "D": "Own-account Professional Consultants"}, "correctAnswer": "C", "explanation": "(Casual Wage Laborers)\nCasual Wage Laborers are the most vulnerable segment of the wage-earning workforce. Because their employment is\nirregular, intermittent, and seasonal, traditional employer-linked social security architectures (like the EPF Act or Payment of\nGratuity Act) rarely cover them effectively.\nAddressing this gap is a primary objective of modern social security reforms, such as the registration of unorganized workers\non portals like e-Shram.", "page": 3}, {"id": 6, "qnum": 6, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "According to official data on the structure of the Indian labor force (such as the Periodic Labour Force\nSurvey - PLFS), which category accounts for the largest share of total employment in India?", "options": {"A": "Regular Salaried/Wage Work", "B": "Casual Labor", "C": "Self-Employment", "D": "Public Sector Employment"}, "correctAnswer": "C", "explanation": "(Self-Employment)\nUnlike developed nations where regular salaried jobs dominate, Self-Employment remains the backbone of the Indian\nlabor market, consistently accounting for over 50% of total employment.\nThis high share is driven heavily by own-account farming, small-scale retail trade, and micro-scale informal household\nenterprises across both rural and urban areas. Regular salaried employment generally constitutes less than a quarter of the\nentire workforce.\nIndustrial Relations & Labour Law — Quiz 2 Study Material\nChapter 2: Indian Labour Force — Test 2 (Questions & Solutions)", "page": 3}, {"id": 7, "qnum": 7, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Regular Salaried/Wage Employees in India:\n1. They enter into a long-term or semi-permanent explicit or implicit contract with their employer.\n2. They are distinctively characterized by receiving a periodic, predictable wage or salary.\n3. They are universally covered under formal social security networks like the EPF Act, irrespective of the size of the\nestablishment they work in.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "(Only two)\nStatement 1 is correct: Regular salaried workers have a stable relationship with their employer based on a continuous\nemployment arrangement, unlike casual labor.\nStatement 2 is correct: Their remuneration is regular and periodic (monthly/weekly) and does not fluctuate on a daily\npiece-rate basis.\nStatement 3 is incorrect: Regular salaried workers are not universally covered under formal social security. A large portion\nof regular salaried workers in India are engaged in informal enterprises or small businesses (e.g., establishments with\nfewer than 20 workers) where statutory benefits like the Employees' Provident Fund (EPF) are not legally mandatory.\nTherefore, a regular worker can still be an \"informal\" worker.", "page": 4}, {"id": 8, "qnum": 8, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "In national labor surveys conducted by agencies like the National Statistical Office (NSO), consider the\nfollowing statements regarding worker classification:\n1. A person who owns a small enterprise but is temporarily away from work due to an illness is still counted as\n'Self-Employed' under the workforce.\n2. Unpaid family helpers are completely excluded from the official definition of 'Workforce' because no monetary\ntransaction occurs.\n3. Domestic chores performed by homemakers are legally classified under 'Casual Labor'.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "A", "explanation": "(Only one)\nStatement 1 is correct: Under standard Activity Status guidelines (Status: \"with a job/enterprise but not at work\"),\ntemporary absence due to sickness, vacation, or industrial disputes does not change their structural economic classification.\nStatement 2 is incorrect: Unpaid family helpers are explicitly included in the workforce. Their labor results in economic\noutput and household income, so omitting them would severely underestimate India's productivity and female labor force\nparticipation.\nStatement 3 is incorrect: Non-market domestic chores performed by household members (cooking, cleaning for one's own\nfamily) are classified as non-economic activities, and these individuals are categorized as \"Out of the Labor Force\", not as\ncasual labor.\nIndustrial Relations & Labour Law — Quiz 2 Study Material\nChapter 2: Indian Labour Force — Test 2 (Questions & Solutions)", "page": 4}, {"id": 9, "qnum": 9, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the structural distribution of worker categories in India, consider the following statements:\n1. Self-employment constitutes the single largest employment block in the Indian economy.\n2. Casual labor outnumbers regular salaried employment in the overall composition of India's workforce.\n3. Urban areas show a significantly higher concentration of self-employed workers compared to rural areas.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "(Only two)\nStatement 1 is correct: Historically and structurally, Self-Employment accounts for more than 50% of India's total\nworkforce, largely driven by smallholder farming and informal retail/services.\nStatement 2 is correct: In the aggregate Indian workforce, casual wage labor forms a larger share than regular salaried\njobs, highlighting the dominance of the informal sector.\nStatement 3 is incorrect: It is rural areas that have a much higher concentration of self-employment (due to massive\nnumbers of self-employed cultivators and unpaid family helpers on farms). Urban areas typically have a higher share of\nregular salaried or wage earners compared to the countryside.", "page": 5}, {"id": 10, "qnum": 10, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "In national labor force surveys (like the PLFS), the statistical treatment of worker categories follows\nstrict rules. Consider the following statements:\n1. A regular salaried employee who is temporarily absent from work due to an ongoing legal factory strike is classified as\n'Unemployed' for that reference period.\n2. An individual performing non-market domestic chores (like cooking for their own family) is legally classified under\n'Unpaid Family Helpers'.\n3. A self-employed shop owner who closes their business for a week due to medical illness remains classified under the\n'Employed' workforce.\nSelect the correct answer using the code given below:", "options": {"A": "3 only", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1, 2, and 3"}, "correctAnswer": "A", "explanation": "(3 only)\nStatement 1 is incorrect: Under standard Activity Status rules, workers who have a formal job attachment but are\ntemporarily away due to strikes, lockouts, illness, or vacation are still counted as Employed (\"with a job but not at work\").\nStatement 2 is incorrect: Domestic chores for one's own household are classified as non-economic activities. Individuals\ndoing this full-time are categorized as \"Out of the Labor Force\". To be an \"Unpaid Family Helper,\" the individual must\ncontribute directly to a household economic enterprise that sells goods or services.\nStatement 3 is correct: Temporary economic inactivity due to health issues does not erase an individual's structural status\nas a self-employed business owner.\nIndustrial Relations & Labour Law — Quiz 2 Study Material\nChapter 2: Indian Labour Force — Test 2 (Questions & Solutions)", "page": 5}, {"id": 11, "qnum": 11, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the categorization of wage earners in India:\n1. Regular salaried/wage employees are distinguished by an explicit or implicit long-term contract and a guaranteed\nperiodic remuneration.\n2. A worker engaged in an establishment with fewer than 10 workers cannot be classified as a regular salaried employee\nunder national labor surveys.\n3. Casual wage laborers are characterized by the absence of job security, mutual obligations between employer and\nemployee, and statutory leave benefits.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2, and 3"}, "correctAnswer": "C", "explanation": "(1 and 3 only)\nStatement 1 is correct: The defining feature of regular salaried employment is the continuity of service and predictability of\nincome (monthly or weekly), which separates it from casual or piece-rated daily work.\nStatement 2 is incorrect: Classification as a \"regular salaried worker\" depends on the nature of the employment contract\nand payment terms, not the size of the enterprise. A clerk working regularly at a small neighborhood shop with only 2\nemployees is still classified as a regular salaried employee, even though they work in the unorganized sector.\nStatement 3 is correct: Casual labor is temporary, transactional, and lacks institutional safety nets. There is no obligation\nfor the employer to provide work tomorrow, nor is there an obligation for the worker to report.", "page": 6}, {"id": 12, "qnum": 12, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the Organized Sector in India:\n1. It is distinctively characterized by high job security, fixed working hours, and regular periodic accounting of wages.\n2. According to historical estimates from the Ministry of Labour & Employment, it accommodates more than 40% of India's\ntotal workforce.\n3. Within the organized sector, employment in public sector enterprises structurally outnumbers employment in private\nsector organizations by a 3:1 ratio.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "A", "explanation": "(Only one)\nStatement 1 is correct: The organized sector encompasses enterprises that are registered with the government and follow\nstatutory rules regarding employment terms, standard work hours, and predictable pay structures.\nStatement 2 is incorrect: The organized sector is quite small in terms of employment volume, historically absorbing less\nthan 10% to 15% of India's total workforce. The vast majority of Indian workers are in the unorganized sector.\nStatement 3 is incorrect: According to estimates from the Ministry of Labour & Employment, within the organized workforce\nitself, around two-thirds (2/3rd) of total employment is concentrated in the public sector, while the remaining one-third (1/3rd)\nis in the private sector. The ratio is (2:1), not (3:1).\nIndustrial Relations & Labour Law — Quiz 2 Study Material\nChapter 2: Indian Labour Force — Test 2 (Questions & Solutions)", "page": 6}, {"id": 13, "qnum": 13, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the division of employment in the Organized Sector:\n1. The public sector component includes all government departments and public sector undertakings (PSUs).\n2. The private sector component comprises formal business enterprises that are registered and employ a workforce over\nstatutory thresholds.\n3. Private sector regular employment historically absorbs the largest volume of total employment within the aggregate\nIndian workforce.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2, and 3"}, "correctAnswer": "A", "explanation": "(1 and 2 only)\nStatements 1 and 2 are correct: The organized sector is structurally split into public (state-owned) and private entities that\ncomply with legal frameworks.\nStatement 3 is incorrect: Organized private sector employment is highly sought after but constitutes a very minor segment\n(less than 5%) of India's overall aggregate workforce. The largest employment absorber in the country is the\ninformal/unorganized sector.", "page": 7}, {"id": 14, "qnum": 14, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following conditions must be met for an enterprise or employment arrangement to be\nbroadly classified within the \"Organised Sector\"?\n1. The presence of formal, documented employment conditions or contracts.\n2. The regular enterprise operations must fall under the purview of government registration and compliance.\n3. The workforce must be granted universal access to employer-financed pension schemes, irrespective of the enterprise's\nprofitability.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1, 2, and 3"}, "correctAnswer": "B", "explanation": "(1 and 2 only)\nStatements 1 and 2 are correct: The baseline criteria for the organized sector are government tracking, operational\nregistration, and explicit or implicit standardized contracts that shield workers from abrupt dismissal.\nStatement 3 is incorrect: While organized workers often get social security (like EPF), there is no law stating an enterprise\nmust provide a \"universal employer-financed pension regardless of profit\" to be labeled organized. Classification rests on\nregistration and contract types, not specific funding models of post-retirement accounts.\nIndustrial Relations & Labour Law — Quiz 2 Study Material\nChapter 2: Indian Labour Force — Test 2 (Questions & Solutions)", "page": 7}, {"id": 15, "qnum": 15, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the Indian labor market, how does a transition from agriculture to the unorganized\nservice sector affect a worker's profile?\n1. It shifts their classification from regular salaried employment to casual labor.\n2. It completely insulates them from seasonal income fluctuations.\n3. It keeps their broad macroeconomic status unchanged as an unorganized sector worker.\nWhich of the statements given above is/are correct?", "options": {"A": "3 only", "B": "1 and 2 only", "C": "1 and 3 only", "D": "1, 2, and 3"}, "correctAnswer": "A", "explanation": "(3 only)\nStatement 1 is incorrect: Most agricultural workers are already self-employed or casual daily laborers, not regular salaried\nstaff. Moving to an unorganized service role (like a helper at an unregistered tea stall) does not shift them away from regular\nsalary status because they never had it.\nStatement 2 is incorrect: Unorganized services (like festival catering, street retail, or tourism transport assistance) are\nheavily prone to seasonal variations, meaning the worker is still exposed to income volatility.\nStatement 3 is correct: Because both traditional agriculture and small-scale informal services fall outside the organized\nbracket, the worker's systemic profile remains within the boundaries of the unorganized workforce.", "page": 8}, {"id": 16, "qnum": 16, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the role of the National Statistical Office (NSO) in\nmeasuring employment sectors:\n1. The NSO regularly tracks structural transformations in the labor force through the Periodic Labour Force Survey (PLFS).\n2. It defines the activity status of individuals to accurately isolate workers engaged across different enterprise types.\n3. The creation of the NSO involved merging the statistical operations of the Labour Bureau with the Central Statistical\nOffice (CSO).\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2, and 3"}, "correctAnswer": "A", "explanation": "(1 and 2 only)\nStatements 1 and 2 are correct: The NSO administers the PLFS, which calculates parameters like Worker Population\nRatio, Labour Force Participation Rate, and the distribution of workers across organized/unorganized matrices using defined\nactivity statuses.\nStatement 3 is incorrect: The NSO was created by merging the National Sample Survey Organization (NSSO) with the\nCentral Statistical Office (CSO). The Labour Bureau remains a distinct attached office under the Ministry of Labour &\nEmployment and was not part of the NSO merger.\nIndustrial Relations & Labour Law — Quiz 2 Study Material\nChapter 2: Indian Labour Force — Test 2 (Questions & Solutions)", "page": 8}, {"id": 17, "qnum": 17, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding historical legislative and policy measures aimed at\nprotecting unorganized and casual workers:\n1. The Rashtriya Swasthya Bima Yojana (RSBY) was explicitly designed to provide health insurance cover to unorganized\nsector workers living below the poverty line (BPL).\n2. The Unorganised Sector Workers' Social Security Bill, 2007 was formulated with the primary objective of creating an\ninstitutional framework to provide social security to unorganized workers.\n3. Both the RSBY and the initiatives stemming from the 2007 legislative efforts universally cover casual workers in both the\nformal and informal sectors without any regional or income-based thresholds.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "(Only two)\nStatement 1 is correct: The Rashtriya Swasthya Bima Yojana (RSBY) was launched by the Ministry of Labour and\nEmployment to provide market-linked, smart-card-based health insurance coverage (up to a specified annual cap) to BPL\nfamilies in the unorganized workforce.\nStatement 2 is correct: The Unorganised Sector Workers' Social Security Bill, 2007 (which became an Act in 2008) was a\nlandmark step to legally recognize the rights of informal and casual workers, recommending the creation of National and\nState Social Security Boards to formulate welfare schemes.\nStatement 3 is incorrect: These schemes were not universal or completely free of thresholds. RSBY was initially restricted\nprimarily to registered BPL households and specific marginal occupational groups (like street vendors or domestic workers).\nIndustrial Relations & Labour Law — Quiz 2 Study Material\nChapter 2: Indian Labour Force — Test 2 (Questions & Solutions)", "page": 9}, {"id": 18, "qnum": 18, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the characteristics of 'Casual Labor' in the Indian unorganized sector, consider the\nfollowing statements:\n1. Casual wage labor forms a significant component of the unorganized sector, uniquely characterized by the absolute\nabsence of standard, regular job contracts.\n2. Structurally, the manufacturing sector acts as the primary absorber of the majority of casual labor in India, closely\nfollowed by agriculture.\n3. Casual laborers are generally excluded from traditional enterprise-linked social security benefits, making them highly\nvulnerable to economic shocks.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2, and 3"}, "correctAnswer": "C", "explanation": "(1 and 3 only)\nStatement 1 is correct: Casual laborers are hired on an ad-hoc, day-to-day, or task-based arrangement. They lack any\nformal job security or written long-term employment contracts, separating them from regular salaried employees.\nStatement 2 is incorrect: According to official data and labor force structures, Agriculture remains the main sector where\nthe absolute majority of casual labor is absorbed in India, followed by construction, manufacturing, and services—not the\nother way around.\nStatement 3 is correct: Because their employment is intermittent and seasonal, traditional employer-employee linked\nstatutory architectures (like the EPF or Gratuity Acts) fail to cover them, leaving them without basic economic safety nets.", "page": 10}, {"id": 19, "qnum": 19, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the structural profile of the Indian labor force:\n1. The vast majority of the Indian labor force is engaged in the informal or unorganized sector, which lacks comprehensive\ninstitutional social security coverage.\n2. A defining demographic feature of Indian labor is the consistently high and rapidly rising female labor force participation\nrate (LFPR) in urban areas compared to rural areas.\n3. Low average productivity and a high incidence of underemployment are significant structural challenges within the\nworkforce.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2, and 3"}, "correctAnswer": "C", "explanation": "(1 and 3 only)\nStatement 1 is correct: Over 85–90% of India's total workforce is concentrated in the unorganized sector. These workers\ngenerally lack employment security, regular contracts, and statutory benefits like provident funds or gratuity.\nStatement 2 is incorrect: Historically, India's female labor force participation rate (LFPR) has faced structural stagnation,\nand it is rural areas that traditionally showcase a higher female LFPR compared to urban areas. This is driven by distress-led\nemployment in household agriculture and manual casual labor in rural zones.\nStatement 3 is correct: Indian labor is characterized by a high degree of disguised unemployment (especially in agriculture)\nand low capital-per-worker ratios, which suppresses average labor productivity.\nIndustrial Relations & Labour Law — Quiz 2 Study Material\nChapter 2: Indian Labour Force — Test 2 (Questions & Solutions)", "page": 10}, {"id": 20, "qnum": 20, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following are recognized as the primary socio-economic structural drivers fueling child\nlabor within the Indian labor market matrix?\n1. Severe household poverty and absolute dependence on immediate supplementary income.\n2. Lack of institutional access to quality, accessible, and affordable basic education.\n3. The high demand from informal employers for cheap, compliant, and non-unionized labor.\nSelect the correct answer using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2, and 3"}, "correctAnswer": "D", "explanation": "(1, 2, and 3)\nStatements 1 and 2 are correct: Poverty forces vulnerable households to view children as economic assets who can\nsupplement survival wages. When schools are unavailable or fail to offer practical socio-economic upward mobility, children\nare easily pulled into the active workforce.\nStatement 3 is correct: On the demand side, informal employers in sectors like agriculture, brick kilns, and carpet weaving\ndeliberately seek out child workers because they can be paid substandard wages, lack legal recourse, and cannot form\ntrade unions to demand statutory rights.", "page": 11}, {"id": 21, "qnum": 21, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding policy frameworks targeted at eradicating child labor in\nIndia:\n1. The National Child Labour Project (NCLP) Scheme focuses on identifying, rehabilitating, and enrolling child laborers into\nspecial training centers to prepare them for formal schooling.\n2. The implementation machinery of the NCLP scheme is structurally managed at the grassroots level by a District Project\nSociety headed by the District Magistrate/Collector.\n3. Following recent administrative revisions, the operational components of the NCLP scheme have been seamlessly\nintegrated with the Samagra Shiksha Abhiyan under the Ministry of Education.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only 2", "C": "All three", "D": "None"}, "correctAnswer": "C", "explanation": "(All three)\nStatement 1 is correct: Under the NCLP scheme, children rescued from hazardous worksites are placed in Special\nTraining Centers where they receive bridge education, vocational training, a monthly stipend, and health check-ups before\nbeing mainstreamed into the regular school system.\nStatement 2 is correct: The execution utilizes a decentralized mechanism. The District Project Society, chaired by the\nDM/District Collector, holds the localized operational mandate to run and monitor these rehabilitation centers.\nStatement 3 is correct: To prevent institutional overlap and maximize funds, the budget and operational mandates of the\nNCLP have been aligned and integrated with the integrated school education framework, Samagra Shiksha, optimizing\ngovernment resource usage across ministries.\nIndustrial Relations & Labour Law — Quiz 2 Study Material\nChapter 2: Indian Labour Force — Test 2 (Questions & Solutions)", "page": 11}, {"id": 22, "qnum": 22, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the Child Labour (Prohibition and Regulation) Amendment Act, 2016, consider the\nfollowing statements:\n1. The Act completely bars the employment of children below 14 years across all occupations, removing all exceptions\nincluding family occupations to ensure complete eradication.\n2. It legally defines an 'Adolescent' as a person between 14 and 18 years of age and explicitly bars them from being\nemployed in any hazardous occupations and processes.\n3. Under this amended framework, the penalties for employers violating the law have been drastically reduced to\nencourage small businesses to self-report violations.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "A", "explanation": "(Only one)\nStatement 1 is incorrect: The Act bans child labor under 14, but it contains two key exceptions: (a) where the child helps\ntheir family or family enterprise after school hours or during vacations (provided it is non-hazardous), or (b) where the child\nworks as an artist in the audio-visual entertainment industry.\nStatement 2 is correct: The 2016 amendment created the distinct category of \"Adolescent\" (14 to 18 years). While they can\nwork in regulated, safe settings, they are completely barred from hazardous industries (like mining, explosives, or factories\nlisted under the Factories Act).\nStatement 3 is incorrect: Penalties were actually enhanced/increased to act as a deterrent. The fine was raised to\nI20,000–I50,000 (up from I10,000–I20,000) and imprisonment terms were increased to 6 months to 2 years (up from 3\nmonths to 1 year).\nIndustrial Relations & Labour Law — Quiz 2 Study Material\nChapter 2: Indian Labour Force — Test 2 (Questions & Solutions)", "page": 12}, {"id": 23, "qnum": 23, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the international frameworks and domestic drivers of child\nlabor in India:\n1. India has ratified both International Labour Organization (ILO) Core Conventions on Child Labour: Convention No. 138\n(Minimum Age) and Convention No. 182 (Worst Forms of Child Labour).\n2. The supply side of child labor in India is deeply tied to the \"poverty-survival matrix,\" where children are utilized as\neconomic assets to supplement volatile household casual incomes.\n3. Informal employers in industries like brick kilns, glass blowing, and carpet weaving often prefer child labor because\nchildren cannot form legally recognized trade unions.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "C", "explanation": "(All three)\nStatement 1 is correct: India ratified both ILO Convention 138 and Convention 182 in 2017, signaling its international\nalignment with global benchmarks to eradicate the economic exploitation of children.\nStatement 2 is correct: Poverty acts as the primary supply driver. For households operating on precarious casual daily\nwagers, a child's supplementary earnings are often vital for immediate household survival.\nStatement 3 is correct: On the demand side, informal employers actively exploit children because they represent cheap,\nsubmissive labor that cannot organize, strike, or assert statutory legal rights.", "page": 13}, {"id": 24, "qnum": 24, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the policy interventions for rescuing and rehabilitating child laborers in India, consider\nthe following statements:\n1. The National Child Labour Project (NCLP) scheme operates through a highly centralized mechanism, bypassing local\ndistrict authorities to directly clear urban sweatshops.\n2. Under the NCLP scheme, rescued children are enrolled in Special Training Centers to receive bridge education,\nvocational skills, a stipend, and nutrition before being mainstreamed into formal schools.\n3. The operational components of the NCLP scheme have been aligned and integrated with the Samagra Shiksha Abhiyan\nunder the Ministry of Education to maximize institutional efficiency.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "Only three", "D": "None"}, "correctAnswer": "B", "explanation": "(Only two)\nStatement 1 is incorrect: The NCLP scheme is structurally decentralized. At the grassroots level, it is managed by a\nDistrict Project Society, which is chaired by the local District Magistrate (DM) / District Collector, who is responsible for\nlocalized implementation, rescue, and monitoring.\nStatement 2 is correct: The core strategy of NCLP involves placing rescued child laborers into temporary Special Training\nCenters to bridge their learning gaps, prepare them psychologically, and provide them with nutrition and stipends before\nputting them into standard schools.\nStatement 3 is correct: To remove programmatic duplication, avoid funding bottlenecks, and ensure smooth\nmainstreaming, the rehabilitation infrastructure of NCLP has been structurally integrated with the Samagra Shiksha Abhiyan.\nIndustrial Relations & Labour Law — Quiz 2 Study Material\nChapter 2: Indian Labour Force — Test 2 (Questions & Solutions)", "page": 13}, {"id": 25, "qnum": 25, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the structural organization of Labour Administration in\nIndia:\n1. Under the Constitution of India, 'Labour' is explicitly placed under the Concurrent List, allowing both Central and State\ngovernments to enact relevant legislations.\n2. The Ministry of Labour and Employment (MoLE) functions as the apex central body responsible for formulating national\npolicies, protecting labor interests, and monitoring social security execution.\n3. The enforcement of labor legislations is decentralized, with both Central and State governments having enforcement\nresponsibilities.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "(Only two)\nStatement 1 is correct: Labour falls under Entry 55 of the Concurrent List (List III) of the Seventh Schedule of the Indian\nConstitution, giving legislative jurisdiction to both the Centre and the States.\nStatement 2 is correct: The MoLE is the supreme administrative ministry at the central level tasked with policy formation,\ncoordinating safety setups, and overseeing safety, health, and welfare codes.\nStatement 3 is incorrect: The administrative machinery is divided. While the Central Government handles specific\njurisdictions (like railways, mines, oilfields, and major ports through the Central Labour Commissioner), the vast majority of\nlabor law enforcement—such as factory inspections, shops and establishment laws, and minimum wage compliance—is\nexecuted by State Government labor departments.", "page": 14}, {"id": 26, "qnum": 26, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the Directorate General, Factory Advice Service and\nLabour Institutes (DGFASLI):\n1. DGFASLI operates as an attached office under the Ministry of Health and Family Welfare to regulate medical conditions\nin public sector factories.\n2. It functions as a technical arm to advise the Central and State Governments on the administration of the Factories Act,\n1948.\n3. It directly monitors occupational safety and health (OSH) policies specifically in the manufacturing sector and major\nports of India.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All", "D": "None"}, "correctAnswer": "B", "explanation": "(Only two)\nStatement 1 is incorrect: DGFASLI is an attached office operating directly under the Ministry of Labour and Employment\n(MoLE), not the Ministry of Health.\nStatement 2 is correct: It acts as a specialized technical hub that advises state factories inspectorates and union bodies\nregarding the scientific administration and enforcement of safety provisions within the Factories Act, 1948.\nStatement 3 is correct: Its operational mandate is explicitly centered around optimizing Occupational Safety and Health\n(OSH) in the manufacturing sector, factories, and the docks/major ports of the country.\nIndustrial Relations & Labour Law — Quiz 2 Study Material\nChapter 2: Indian Labour Force — Test 2 (Questions & Solutions)", "page": 14}, {"id": 27, "qnum": 27, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the Central Industrial Relations Machinery (CIRM) / Chief\nLabour Commissioner (Central) organization:\n1. Its foundational mandate is to maintain industrial peace and harmony in the central sphere by settling industrial disputes\nthrough conciliation and mediation.\n2. It handles the enforcement of central labor enactments, such as the Contract Labour (Regulation and Abolition) Act,\n1970, across central undertakings.\n3. It has the judicial authority to pronounce final binding criminal sentences on employers who violate safety standards in\nmanufacturing mills.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2, and 3"}, "correctAnswer": "A", "explanation": "(1 and 2 only)\nStatements 1 and 2 are correct: The CIRM (headed by the CLC-C) is primarily tasked with maintaining harmonious\nemployer–employee relations via conciliation, preventing strikes, and ensuring central public sector units and key\ninfrastructures implement statutory provisions.\nStatement 3 is incorrect: The CIRM is an administrative and quasi-judicial conciliation body. It can conduct inquiries and\nfile formal legal complaints in courts, but it does not possess judicial criminal powers to independently sentence or jail\nemployers; criminal trials are handled by competent judicial courts.", "page": 15}, {"id": 28, "qnum": 28, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the role of the labor machinery in formulating national\noccupational benchmarks:\n1. DGFASLI acts as a national resource center for collecting and analyzing data on industrial accidents, occupational\ndiseases, and hazardous chemical exposures.\n2. The specialized divisions within the Central Labour Institute (CLI) regularly evaluate the physiological fatigue levels of\nworkers to draft optimal shift-work models.\n3. The labor administration machinery functions without any reference to international standards, relying completely on\nlocalized customary workplace arrangements.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2, and 3"}, "correctAnswer": "A", "explanation": "(1 and 2 only)\nStatements 1 and 2 are correct: DGFASLI and the CLI compile statistics on workplace injuries to identify risk trends. Their\nindustrial physiology and ergonomics divisions use scientific metrics to study the impact of heat stress, heavy lifting, and shift\ntimings on human health.\nStatement 3 is incorrect: India's labor machinery aligns its safety regulations with global benchmarks, incorporating\nguidelines from the International Labour Organization (ILO) conventions and international OSH standards to update its\ndomestic codes.\nIndustrial Relations & Labour Law — Quiz 2 Study Material\nChapter 2: Indian Labour Force — Test 2 (Questions & Solutions)", "page": 15}, {"id": 29, "qnum": 29, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is the defining characteristic of a \"Regular Salaried/Wage Employee\" in India?", "options": {"A": "They are paid exclusively in cash at the end of every working day.", "B": "They work on a contract that changes daily based on market demand.", "C": "They are engaged by an employer on a long-term or continuous basis and receive a periodic wage or salary.", "D": "They are automatically exempt from paying any income tax."}, "correctAnswer": "C", "explanation": "(They are engaged by an employer on a long-term or continuous basis and\nreceive a periodic wage or salary)\nA regular salaried or wage worker is someone who has a continuous employment relationship with an employer. Instead of\nbeing hired day-to-day, they receive a predictable payment at regular intervals (usually monthly or weekly), regardless of\ndaily output fluctuations.\nCommon examples include office clerks, permanent factory workers, and school teachers.", "page": 16}, {"id": 30, "qnum": 30, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding \"Casual Wage Laborers\":\n1. They are hired on a temporary, ad-hoc basis for specific short-term tasks.\n2. They enjoy legal protection ensuring a mandatory 30 days of paid annual leave.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "(1 only)\nStatement 1 is correct: Casual laborers are temporary hands brought in to handle immediate workloads (e.g., loading\ncargo, seasonal agricultural harvesting, or construction work). Their employment relationship ends when the task is done.\nStatement 2 is incorrect: Because they are hired on an irregular, short-term basis, casual laborers do not have a\npermanent relationship with an employer. Consequently, they lack formal benefits like paid annual leaves, sick leaves, or\nmaternity benefits.\nIndustrial Relations & Labour Law — Quiz 2 Study Material", "page": 16}];
+    const STORE_KEY = 'visionias_state_indian_labour_force_test_2_questions_and_answers__file_pdf_done_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_063_indian_labour_force_test_2_questions_and_a", "title": "Indian Labour Force Test 2 Questions and Answers (pdf done)", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Indian_Labour_Force_Test_2_Questions_and_Answers.pdf", "href": "../pdfs/f21/Indian_Labour_Force_Test_2_Questions_and_Answers.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

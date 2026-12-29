@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accountancy Chapter 4 Recording Transactions 2</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Accountancy Chapter 4 Recording Transactions 2</h1>
+          <p>30 EPFO Questions • 30 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Accountancy Chapter 4 Recording Transactions 2", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is correct?", "options": {"A": "When a cashbook is maintained, no separate account for cash is required in the ledger.", "B": "The accounts of expenses losses and gains/revenues are not balanced.", "C": "If the debit side exceeds the credit side, the difference is written on the credit side.", "D": "All of the above"}, "correctAnswer": "D", "explanation": "All of the above\n1. Since every cash transaction is recorded in the\ncashbook, no separate account for cash is required in the\nledger. 2. The accounts of expenses losses and\ngains/revenues are not balanced, but are closed by\ntransferring to trading and profit and loss account. 3.1n\ncase the debit side exceeds the credit side, the difference\nis written on the credit side, if the credit side exceeds the\ndebit side, the difference between the two appears on the\ndebit side and is called debit and credit balance\nrespectively. 4. Credit transactions are not recorded in the\ncash book as it does not involve any cash inflows or\noutflows.", "page": 1}, {"id": 2, "qnum": 2, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "In order to ensure systematic and efficient recording of\nrepetitive business transactions, a firm maintains separate\nbooks for similar types of entries such as credit\npurchases, credit sales, bills accepted, and bills drawn.\nThese books are maintained to reduce the burden on the\nJournal and facilitate quick posting to the Ledger. Books\nsuch as Purchase Book, Sales Book, Bills Payable Book,\nand Bills Receivable Book are collectively known as\n______ books and are also referred to as ______ or\n______ books.", "options": {"A": "Principal, journal, ledger", "B": "Subsidiary, day, special purpose C. Ledger, prime entry, control D. Cash, subsidiary, memorandum"}, "correctAnswer": "B", "explanation": "Subsidiary, day, special purpose\nSubsidiary books are books of original entry maintained to\nrecord transactions of a similar nature in a systematic\nmanner. Instead of recording every transaction in the main\nJournal, businesses use specialized books such as\nPurchase Book, Sales Book, Bills Payable Book, and Bills\nReceivable Book to improve efficiency and accuracy.\nThese books are also known as day books or special\npurpose books because they are designed to record\nspecific categories of transactions. This classification\nreduces clerical work, avoids overcrowding of the Journal,\nand ensures better internal control.", "page": 1}, {"id": 3, "qnum": 3, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "A trading entity supplies goods on credit to various\ncustomers. During the year, certain goods are returned by\ncustomers due to defects and excess supply. In such\ncases, the supplier issues a document reducing the\namount receivable from the customer. This document\nserves as evidence of reduction in sales and adjustment in\nthe customer's account. A credit note is prepared by the\n______ and is issued when goods are ______ by the\ncustomer, resulting in a ______ in the amount receivable.", "options": {"A": "Buyer, sold, decrease", "B": "Seller, returned, decrease C. Seller, purchased, increase D. Buyer, returned, increase"}, "correctAnswer": "B", "explanation": "Seller, returned, decrease\nA credit note is issued by the seller when goods sold on\ncredit are returned by the customer or when an\novercharge needs correction. It reduces the amount\nreceivable from the debtor and adjusts the customer's\naccount accordingly. The document acts as formal\nevidence of reduction in sales value and is generally\nprepared in red ink for distinction. From an accounting\nperspective, it leads to a decrease in sundry debtors and a\ncorresponding reduction in sales or revenue. Therefore, it\nis always prepared by the seller and reflects a decrease in\nreceivable balance.", "page": 1}, {"id": 4, "qnum": 4, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is correct?", "options": {"A": "Purchase of furniture will be recorded in the purchases book.", "B": "Cash and credit purchase of goods will be recorded in the purchases book.", "C": "Only Credit purchases of goods will be recorded in the purchases book.", "D": "Purchase of stationery will be recorded in the purchases book."}, "correctAnswer": "C", "explanation": "Purchases book records all credit purchases of goods\n(i.e., goods in which the enterprise deals). Cash\npurchases, purchases of assets (for cash or on credit),\nand purchases of stationery for office use (for cash or on\ncredit) are not recorded in the purchase book.\nThis book is prepared based on invoices or bills received\nby the firm from the suppliers of the goods with the\namount net of trade discount/quantity discount. Purchase\nbook is also known as invoice book/bought book/purchase\nday book/purchase journal/supplier's journal.\nChapter 4 | Recording Transactions II", "page": 1}, {"id": 5, "qnum": 5, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following transactions will be recorded in a\ndouble-column cashbook?", "options": {"A": "Cash and Credit", "B": "Cash and Bills Payable", "C": "Cash and Bills Receivable D. Cash and Bank"}, "correctAnswer": "D", "explanation": "Cash and Bank\nThe double - column cash book (also known as two\ncolumn cash book) has two money columns on both debit\nand credit sides - one to record cash transactions and one\nto record bank transactions. Hence, Option D is the\ncorrect answer. All other options are irrelevant.", "page": 2}, {"id": 6, "qnum": 6, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is incorrect?", "options": {"A": "Cash Sales of Goods are recorded in Cash Book", "B": "Cash Book serves the purpose of both journal as well as the ledger (cash) account.", "C": "Single column cash book records all cash transactions of the business in a chronological order", "D": "Single Column Cash book will always have the credit balance"}, "correctAnswer": "D", "explanation": "Single Column Cash book will\nalways have the credit balance\nOption D is incorrect because a Single Column Cash Book\nrecords only cash transactions and always shows a debit\nbalance, not a credit balance. This is because cash is an\nasset, and an asset account normally carries a debit\nbalance. A credit balance would imply negative cash,\nwhich is not possible in a single column cash book.", "page": 2}, {"id": 7, "qnum": 7, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "A trading firm purchases goods on credit from a supplier.\nOn inspection, part of the goods are found to be defective\nand are returned to the supplier. To formally intimate the\nsupplier about the return and to reduce the amount\npayable in the books, a document is issued. A debit note\nis prepared by the ______ when goods are ______ to the\nsupplier, resulting in a ______ in the amount payable.", "options": {"A": "Seller, returned, decrease", "B": "Buyer, returned, decrease C. Buyer, sold, increase D. Seller, purchased, increase"}, "correctAnswer": "B", "explanation": "Buyer, returned, decrease\nA debit note is prepared by the buyer when goods\npurchased on credit are returned to the supplier. It serves\nas an intimation that the buyer's account in the supplier's\nbooks should be debited, thereby reducing the amount\npayable. From the buyer's perspective, it results in a\ndecrease in creditors or accounts payable. The document\nprovides formal evidence of purchase return and ensures\nproper adjustment in both parties' ledgers. Therefore, in\ncase of return of goods to the supplier, the buyer prepares\nthe debit note and the payable amount decreases\naccordingly.", "page": 2}, {"id": 8, "qnum": 8, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is incorrect?", "options": {"A": "Credit Purchase of Goods are recorded in Journal Proper.", "B": "The periodic total of sales return journal is posted to Sales Return A/C.", "C": "Cash Sales of Goods are recorded in Cash Book.", "D": "Sales Book records all the transactions related to credit sales."}, "correctAnswer": "A", "explanation": "Credit Purchase of Goods are\nrecorded in Journal Proper.\nUnder the system of subsidiary books, transactions are\nrecorded according to their nature. The Purchases Book is\nspecifically maintained to record credit purchases of\ngoods meant for resale. The Journal Proper is used only\nfor miscellaneous and adjusting entries that cannot be\nrecorded in any special purpose book. Therefore, credit\npurchases of goods are not entered in Journal Proper.\nThe Sales Return Journal total is periodically posted to the\nSales Return Account. Cash sales are entered in the Cash\nBook. The Sales Book records only credit sales of goods.", "page": 2}, {"id": 9, "qnum": 9, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "A business purchases office furniture and computer\nequipment on credit from a supplier. Since these items are\nassets and not meant for resale, they are not recorded in\nthe Purchase Book. Such credit transactions are entered\nin the ______, which is used to record ______\ntransactions that do not belong to any ______ book.", "options": {"A": "Purchase Book, trading, subsidiary", "B": "Cash Book, cash, special", "C": "Journal Proper, miscellaneous, special purpose", "D": "Sales Book, credit sales, main"}, "correctAnswer": "C", "explanation": "Journal Proper, miscellaneous,\nspecial purpose\nThe Purchase Book is used only for recording credit\npurchases of goods meant for resale. When assets such\nas furniture, office equipment, or machinery are\npurchased on credit, they are not goods and therefore are\nnot recorded in the Purchase Book. Such transactions are\ntreated as miscellaneous transactions and are recorded in\nthe Journal Proper. The Journal Proper captures entries\nthat do not fall under any special purpose (subsidiary)\nbook, such as asset purchases on credit, depreciation,\nrectification entries, and adjustment entries.\nChapter 4 | Recording Transactions II", "page": 2}, {"id": 10, "qnum": 10, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the Cash\nBook:\n1. Cash Book is considered a subsidiary book of journal,\nalthough it performs the function of a ledger for cash\ntransactions.\n2. Transactions recorded in the Cash Book are required to\nbe posted again to the Cash Account in the ledger.\n3. In a single column cash book, cash payments can\nexceed cash receipts resulting in a credit balance.\n4. Entries in Cash Book are made directly without\npreparing journal entries separately.\nWhich of the statements given above are correct?", "options": {"A": "1 and 4 only", "B": "1, 3 and 4 only", "C": "2 and 3 only", "D": "1, 2 and 4 only"}, "correctAnswer": "A", "explanation": "1 and 4 only\nThe Cash Book is treated as a subsidiary book of journal,\nbut practically it also performs the function of a ledger for\ncash and bank transactions.\nEntries are directly recorded in Cash Book, so no separate\njournal entry is required.\nAlso, no separate Cash Account is maintained in ledger.\nIn a single column cash book, there is always a debit\nbalance because cash payments cannot exceed available\ncash.", "page": 3}, {"id": 11, "qnum": 11, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "When goods previously sold on credit are returned by a\ncustomer, and goods earlier purchased on credit are\nreturned to the supplier, these transactions are recorded\nin the ______ and ______ respectively. Both these books\nare classified as ______ books.", "options": {"A": "Sales Book, Purchase Book, principal", "B": "Sales Return Book, Purchase Return Book, subsidiary", "C": "Journal Proper, Cash Book, special", "D": "Purchase Book, Sales Book, subsidiary"}, "correctAnswer": "B", "explanation": "Sales Return Book, Purchase\nReturn Book, subsidiary\nWhen goods are returned by a debtor, the transaction is\nrecorded in the Sales Return Book, also known as the\nReturns Inward Book, because it relates to goods\npreviously sold on credit. Similarly, when goods are\nreturned to a creditor, the entry is made in the Purchase\nReturn Book, also called the Returns Outward Book, since\nit relates to credit purchases. Both of these are subsidiary\nbooks, also known as books of original entry, maintained\nfor systematic recording of similar credit transactions.\nThey help in reducing the volume of entries in the Journal\nand ensure efficient posting to ledger accounts.", "page": 3}, {"id": 12, "qnum": 12, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statement is/are incorrect?\n1. Purchased Goods for Cash is recorded in Journal\nProper.\n2. Sold Goods on credit will be recorded in Sales Book.\n3. Purchase book is also known as invoice book or bought\nbook.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "Only 1"}, "correctAnswer": "D", "explanation": "Only 1\nWhen the Goods are bought in Cash, the purchase will be\nrecorded in Cash Book. Hence, Statement 1 is incorrect\nand is the correct answer.\nHowever, if the Goods were purchased on credit then the\npurchase will be recorded in the purchase book.\nSold Goods on credit will be recorded in Sales Book.\nHowever, if the goods were sold for cash then this would\nbe recorded in the cash book.\nPurchases book records all credit purchases of goods\n(i.e., goods in which the enterprise deals in).\nPurchase book is also known as invoice book/bought\nbook/purchase day book/purchase journal/supplier's\njournal.", "page": 3}, {"id": 13, "qnum": 13, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statement is/are correct?\n1. Balancing of account means total of debit side.\n2. If separate journal books are not maintained then all\ntransactions would be posted in Journal.\n3. Credit Sale of an asset will be recorded in Sales Book.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "D", "explanation": "only 2\nBalancing of an account means that the two sides are\ntotalled and the difference between them is shown on the\nside, which is shorter in order to make their totals equal.\nThe words 'balance carried down (c/d)' is written against\nthe amount of the difference between the two sides.\nTherefore, the Balancing of accounts means the\ndifference in the total of debit & credit side. Hence,\nStatement 1 is incorrect. If separate journal books are not\nmaintained then the transactions can be posted only in the\nJournal. Hence, statement 2 is correct. Credit Sale of an\nasset will be recorded in Journal Proper. Hence,\nStatement 3 is incorrect.\nChapter 4 | Recording Transactions II", "page": 3}, {"id": 14, "qnum": 14, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Transactions that do not belong to any special purpose\nbook are recorded in the ______ For example, goods\ndestroyed by fire and recognition of prepaid insurance are\ntreated as ______ transactions and therefore entered in\nthe ______.", "options": {"A": "Cash Book, routine, Purchases Book", "B": "Purchase Book, trading, Sales Book", "C": "Journal Proper, miscellaneous, Journal Proper", "D": "Sales Book, credit, Cash Book"}, "correctAnswer": "C", "explanation": "Journal Proper, miscellaneous,\nJournal Proper\nThe Journal Proper is used to record miscellaneous\ntransactions that do not fall under any subsidiary book\nsuch as the Cash Book, Purchase Book, or Sales Book.\nGoods destroyed by fire represent an abnormal loss and\nare not routine purchase or sale transactions. Similarly,\nprepaid insurance is an adjustment entry made at the end\nof the accounting period. Both are classified as\nmiscellaneous or adjustment transactions. Since these\ntransactions do not belong to any special purpose book,\nthey are recorded in the Journal Proper. This ensures\nsystematic classification and accurate posting to the\nledger.", "page": 4}, {"id": 15, "qnum": 15, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Double\nColumn Cash Book:\n1. Double Column Cash Book contains both cash and\nbank columns on each side.\n2. Cash and bank transactions are first recorded in journal\nand then posted to cash book.\n3. Contra entries involve transfer between cash and bank\nand are not posted to ledger.\n4. Separate ledger accounts for cash and bank are\nmaintained even when double column cash book is\nprepared.\nWhich of the statements given above are correct?", "options": {"A": "1 and 3 only", "B": "1, 2 and 3 only", "C": "2 and 4 only", "D": "1, 3 and 4 only"}, "correctAnswer": "A", "explanation": "1 and 3 only\nThe Double Column Cash Book includes both cash and\nbank columns on debit and credit sides.\nTransactions are directly recorded in cash book, not\nthrough journal.\nContra entries represent transfer between cash and bank,\nand are not posted to ledger.\nSince cash book itself acts as ledger for cash and bank,\nno separate accounts are maintained.", "page": 4}, {"id": 16, "qnum": 16, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following transactions and identify the\ncorrect match:\n1. Credit purchase of goods from a supplier\n2. Cash purchase of furniture\n3. Return of goods purchased on credit to supplier\n4. Cash purchase of goods", "options": {"A": "Purchases Book, Purchases Book, Cash Book, Cash Book", "B": "Cash Book, Purchases Book, Purchases Return Book, Purchases Book", "C": "Purchases Book, Cash Book, Purchases Return Book, Cash Book", "D": "Cash Book, Cash Book, Purchases Return Book, Purchases Book"}, "correctAnswer": "C", "explanation": "Purchases Book, Cash Book,\nPurchases Return Book, Cash Book\nThe Purchases Book records only credit purchases of\ngoods, so transaction 1 is recorded there. The Cash Book\nrecords all cash transactions, including cash purchase of\ngoods and assets like furniture, so transactions 2 and 4\nare recorded in the cash book. The Purchases Return\nBook records only returns of goods purchased on credit,\nso transaction 3 is recorded there. Thus, each transaction\nis recorded based on nature of purchase (cash or credit)\nand type of item (goods vs asset).\nChapter 4 | Recording Transactions II", "page": 4}, {"id": 17, "qnum": 17, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "While finalizing the books of accounts of Aryan Ltd., the\naccountant balances all ledger accounts at the end of the\nfinancial year. For this purpose, both sides of each\naccount are totaled and the difference is written as\nbalance carried down on the side having the lower total to\nequalize the account. These balances are then brought\nforward in the next accounting period. However, during\ninternal audit, it is observed that in some accounts where\nthe debit side exceeded the credit side, the accountant\ntreated the resulting balance as a credit balance. It was\nalso noticed that in a few cases, the balance carried down\nwas incorrectly written on the side having the higher total.\nIn the context of the above paragraph, which of the\nfollowing statements is not correct?", "options": {"A": "Balancing of accounts is done to determine the net position of each account at a given point of time.", "B": "Balance carried down should be written on the side having the lower total to make both sides equal.", "C": "When the debit side exceeds the credit side, the account shows a debit balance.", "D": "Writing balance carried down on the side having higher total is a correct accounting practice."}, "correctAnswer": "D", "explanation": "Balancing of ledger accounts is done to find the net\nposition of each account by equalizing both sides. The\ndifference between totals is recorded as balance c/d on\nthe shorter side, not on the higher side. When the debit\nside exceeds the credit side, the account shows a debit\nbalance, and vice versa. These balances are then brought\nforward as balance b/d, indicating that the account\ncontinues into the next period. Therefore, writing balance\nc/d on the higher side is incorrect, making option D wrong.", "page": 5}, {"id": 18, "qnum": 18, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Mohan Traders maintains proper subsidiary books for\nrecording routine transactions. During April, the following\nevents occurred: Defective goods worth Rs 75,000 earlier\nsold on credit to Riya were returned by her. Office\nequipment worth Rs 40,000 was purchased on credit from\nArjun Enterprises. Goods worth Rs 20,000 were returned\nto a supplier due to quality issues. Based on the above,\nthe transactions will be recorded respectively in the\n______, ______, and ______.", "options": {"A": "Sales Return Book, Journal Proper, Purchase Return Book", "B": "Sales Book, Purchases Book, Purchase Return Book", "C": "Journal Proper, Purchases Book, Sales Return Book", "D": "Sales Return Book, Purchases Book, Journal Proper"}, "correctAnswer": "A", "explanation": "Sales Return Book, Journal\nProper, Purchase Return Book\nIn a system of subsidiary books, credit transactions\nrelating to goods are recorded separately for efficiency.\nGoods returned by a debtor are recorded in the Sales\nReturn Book, as it relates to return of credit sales. Credit\npurchase of office equipment is not a purchase of goods\nfor resale; therefore, it is treated as a miscellaneous credit\ntransaction and recorded in the Journal Proper. Goods\nreturned to a supplier are recorded in the Purchase Retum\nBook, which captures returns related to credit purchases\nof goods.\nChapter 4 | Recording Transactions II", "page": 5}, {"id": 19, "qnum": 19, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "While finalizing the books of accounts of Zenith Traders,\nthe accountant recorded cash and bank transactions\ndirectly in the cash book without preparing journal entries.\nCredit purchases of goods were recorded in the\npurchases book, whereas credit purchases of furniture\nwere recorded in the journal proper. During the year,\nsome goods purchased on credit were returned to\nsuppliers and recorded in the purchases return book\nsupported by debit notes. At the end of the accounting\nperiod, ledger accounts were balanced, and balances\nwere carried forward to the next period. However, the\naccountant also attempted to balance all expense and\nrevenue accounts in the same manner as asset and\nliability accounts. In the context of the above paragraph,\nwhich of the following statements is not correct ?", "options": {"A": "Cash and bank transactions need not be recorded in journal as they are directly entered in the cash book.", "B": "Credit purchase of furniture is recorded in the journal proper and not in the purchases book.", "C": "Purchases return book records return of goods purchased on credit and is supported by debit note.", "D": "All types of accounts including expense and revenue accounts are required to be balanced at the end of the period."}, "correctAnswer": "D", "explanation": "The Cash Book records all cash and bank transactions\ndirectly, so no separate journal entry is required. The\nPurchases Book records only credit purchases of goods,\nwhile credit purchases of assets such as furniture are\nrecorded in Journal Proper. The Purchases Return Book\nrecords only return of goods purchased on credit,\nsupported by a debit note. At the end of the period, only\nreal and personal accounts such as assets, liabilities and\ncapital are balanced, while nominal accounts such as\nexpenses and revenues are not balanced but transferred\nto Trading and Profit and Loss Account. Therefore, the\nstatement that all accounts are balanced is incorrect.", "page": 6}, {"id": 20, "qnum": 20, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following will be recorded in the Journal\nProper?", "options": {"A": "Purchase/sale of items on credit other than goods", "B": "Goods withdrawn by the owner for personal use", "C": "Goods distributed as samples for sales promotion", "D": "All of the above"}, "correctAnswer": "D", "explanation": "All of the above\nThe following transactions are recorded in the journal\nproper: Opening Entry: In order to open a new set of\nbooks at the beginning of a new accounting year and\nrecord therein opening balances of assets, liabilities, and\ncapital, the opening entry is made in the journal.\nAdjustment Entries: In order to update the ledger account\non an accrual basis ,such entries are made at the end of\nthe accounting period. Such as Rent outstanding, Prepaid\ninsurance, Depreciation and Commission received in\nadvance. Rectification entries: To rectify errors in\nrecording transactions in the books of original entry and\ntheir posting to ledger accounts this journal is used.\nTransfer entries: Drawing account is transferred to the\ncapital account at the end of the accounting year.\nExpenses accounts and revenue accounts that are not\nbalanced at the time of balancing are opened to record\nspecific transactions. Accounts relating to the operation of\na business such as Sales, Purchases, Opening Stock,\nIncome, Gains and Expenses, etc., and drawings are\nclosed at the end of the year and their Total/balances are\ntransferred to the Trading and Profit and Loss account by\nrecording the journal entries. These are also called closing\nentries. Other entries: In addition to the above-mentioned\nentries in points number 1 to 4, recording of the following\ntransaction is done in the journal proper : At the time of\ndishonor of a cheque, the entry for cancellation for\ndiscount received or discount allowed earlier.\nPurchase/sale of items on credit other than goods.\nGoods withdrawn by the owner for personal use. Goods\ndistributed as samples for sales promotion. Endorsement\nand dishonor of bills of exchange. Transaction in respect\nof consignment and joint venture, etc. Loss of goods by\nfire/theft/spoilage.\nFrom the above information, we can ascertain that all of\nthe given transactions would be recorded in Journal\nProper. Hence,\nOption D is the correct answer.\nChapter 4 | Recording Transactions II", "page": 6}, {"id": 21, "qnum": 21, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is incorrect?", "options": {"A": "Entries that are made on both sides of the cash book are known as Contra entries.", "B": "Contra entries are posted into the ledger", "C": "To indicate a contra entry 'C' is written in the Ledger Folio column.", "D": "Both A and B"}, "correctAnswer": "B", "explanation": "Contra entries are posted into the\nledger\nContra entries mean entries that are made on both sides\nof cash book. In a double-column cash book, there are\nsome transactions that relate to both cash and bank. Such\ntransactions are entered on both sides of the cash book.\nSuch entries are known as contra entries and are not\nposted into the ledger. Hence, Option B is incorrect and is\nthe correct answer. Against such entries, the letter 'C' is\nwritten in the LF column to indicate that these are contra\ntransactions and are not posted into the ledger account.\nFor example, a company withdraws cash from the bank\naccount to meet its daily expenses and this entry is\nrecorded as follows: the Cash Account is debited while the\nBank account is credited. Contra entries are required to be\npassed in the following cases: Cash Deposited into Bank.\nCash is withdrawn from Bank for office use.", "page": 7}, {"id": 22, "qnum": 22, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is correct?", "options": {"A": "A cash book is a journalized ledger.", "B": "Credit Balance of Double Column cashbook indicates bank overdraft.", "C": "A business unit must have a journal proper.", "D": "All of the above"}, "correctAnswer": "D", "explanation": "All of the above\nCash book is a journal since the transactions are recorded\nin it for the first time from the source documents and from\nthere these are posted to the respective accounts in the\nledger.\nThe cash book is also a ledger in the sense that it serves\nthe purpose of a cash account also.\nWhen a cash book is prepared, no separate cash account\nis opened in the ledger.\nAs such, the cash book is a journal, as well as, a ledger\nand hence it may be called a journalised ledger. Hence,\nOption A is correct.\nThe cash book is debited when cash comes in and\ncredited when cash goes out. So, overdraft means credit\nbalance in the bank column of the cash book. Hence,\nOption B is correct.\nOverdraft means that we have taken a loan from the bank.\nSpecial Journal (Subsidiary\nBooks)\nGeneral Journal (Journal\nProper)\nRecords transactions of\nsimilar nature.\nDoes not record\ntransactions of a similar\nnature.\nIn the form of a statement.\nIn the form of a journal.\nA business unit may not\nhave a special journal.\nA business unit must have\na journal proper.\nEach transaction is not\nrecorded in the ledger\nseparately.\nEach transaction is\nrecorded in the ledger\nseparately.\nA mistake is rectified by the\njournal proper.\nA mistake is not rectified\nby a special journal.\nChapter 4 | Recording Transactions II", "page": 7}, {"id": 23, "qnum": 23, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Rohit runs a trading business and maintains proper books\nof accounts. During the year, he records all cash and bank\ntransactions directly in the cash book. He purchases\ngoods both on cash and credit, and also buys furniture on\ncredit. Some goods purchased on credit are later returned\nto suppliers due to defects, for which debit notes are\nissued. At the end of the accounting period, Rohit\nbalances all ledger accounts and carries forward the\nbalances to the next period. However, he also attempts to\nbalance purchase account, sales account, and other\nexpense accounts in the same way as asset and liability\naccounts. Which of the following correctly evaluates the\naccounting treatment followed by Rohit?", "options": {"A": "All treatments are correct as per accounting principles", "B": "Only recording of purchases and returns is incorrect", "C": "Balancing of nominal accounts such as purchases and sales is incorrect", "D": "Recording of credit purchase of furniture is incorrect"}, "correctAnswer": "C", "explanation": "In real-life accounting, the Cash Book is used to record all\ncash and bank transactions directly, so no journal entry is\nrequired. The Purchases Book records only credit\npurchases of goods, while credit purchase of assets like\nfurniture is recorded in Journal Proper, which is correctly\nfollowed. The Purchases Return Book records return of\ngoods purchased on credit, supported by a debit note,\nwhich is also correct. However, at the end of the\naccounting period, only real and personal accounts such\nas assets, liabilities and capital are balanced, whereas\nnominal accounts such as purchases, sales, and\nexpenses are not balanced but transferred to Trading and\nProfit and Loss Account. Therefore, Rohit's treatment of\nbalancing nominal accounts is incorrect.", "page": 8}, {"id": 24, "qnum": 24, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "XYZ Ltd., a listed entity, during the financial year entered\ninto the following transactions: Purchased trading goods\nworth Rs 4,80,000 on credit from a registered supplier.\nCreated a provision for doubtful debts at 7% on year-end\ntrade receivables as part of financial statement\nadjustments. In accordance with standard accounting\nframework applicable to comparties, the above\ntransactions shall be recorded in which books of original\nentry respectively?", "options": {"A": "Purchases Book; General Ledger", "B": "Journal Proper; Purchases Book C. Purchases Book; Journal Proper D. Sales Book; Journal Proper"}, "correctAnswer": "C", "explanation": "Purchases Book; Journal Proper\nA credit purchase of trading goods is recorded in the\nPurchases Book, which is a subsidiary book meant\nexclusively for credit purchases of goods intended for\nresale. Creation of provision for doubtful debts is an\nadjusting entry, not a routine transaction. Since it does not\ninvolve cash or credit purchase/sale of goods, it is\nrecorded in the Journal Proper (General Journal).\nUnder financial reporting principles followed by listed\nentities, routine trade transactions go to subsidiary books,\nwhereas adjustments, provisions, depreciation, and\naccrual entries are recorded in the Journal Proper.", "page": 8}, {"id": 25, "qnum": 25, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "RST Enterprises maintains proper subsidiary books.\nDuring April, the following transactions occurred:\nPurchased a second hand delivery van on credit from Mr.\nImran for business use. Purchased goods worth Rs\n2,40,000 on credit from a registered supplier for resale.\nReceived back goods worth Rs 30,000 from a debtor due\nto quality defects. Assuming separate subsidiary books\nare maintained, the above transactions shall be recorded\nin ______, ______, and ______ respectively.", "options": {"A": "Journal Proper, Purchases Book, Sales Return Book", "B": "Purchases Book, Purchases Book, Sales Return Book", "C": "Journal Proper, Journal Proper, Sales Return Book", "D": "Journal Proper, Purchases Book, Purchase Return Book"}, "correctAnswer": "A", "explanation": "Journal Proper, Purchases Book,\nSales Return Book\nUnder the subsidiary book system, only credit purchases\nof trading goods are recorded in the Purchases Book.\nSince the delivery van is a fixed asset purchased on\ncredit, it does not qualify as goods for resale and must\ntherefore be recorded in the Journal Proper, which\ncaptures non routine and non trading credit transactions.\nGoods returned by a debtor represent sales returns, and\nsuch transactions are recorded in the Sales Return Book,\nalso known as the Returns Inward Book. The distinction\nbetween trading goods and fixed assets, and between\nreturns inward and returns outward, is crucial in\ndetermining the correct book of original entry.\nChapter 4 | Recording Transactions II", "page": 8}, {"id": 26, "qnum": 26, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which one of the following transactions is correctly\nmatched with the book in which it is recorded?", "options": {"A": "Cash purchase of goods - Purchases Book", "B": "Credit purchase of machinery - Purchases Book", "C": "Credit purchase of goods - Purchases Book", "D": "Cash purchase of furniture - Purchases Book"}, "correctAnswer": "C", "explanation": "Credit purchase of goods -\nPurchases Book\nThe Purchases Book records only credit purchases of\ngoods, not cash purchases or purchase of assets. Cash\npurchases, whether of goods or assets, are recorded in\nthe Cash Book. Credit purchase of assets such as\nmachinery or furniture is recorded in the Journal Proper,\nnot in the Purchases Book. Further, return of goods\npurchased on credit is recorded in the Purchases Return\nBook, not in the Cash Book. Therefore, only credit\npurchase of goods is correctly matched with Purchases\nBook.", "page": 9}, {"id": 27, "qnum": 27, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following:\nList I\nList II\n1. Defective goods returned\nby Raja", "options": {"A": "Journal Proper 2. Providing interest on capital 1-C, 2-A, 3-D, 4-B", "B": "Purchase Book 3. Sold Goods to Ravi 1-B, 2-A, 3-D, 4-C", "C": "Sales Return Book 4. Purchased goods from Asha Traders 1-C, 2-D, 3-A, 4-B D. 1-A, 2-C, 3-D, 4-B", "D": "Sales Book"}, "correctAnswer": "A", "explanation": "1-C, 2-A, 3-D, 4-B\nDefective goods returned by Raja will be recorded in\nSales Return Book. It records all the transactions related\nto inward returns. It is also known as a return inward book.\nWhen the customer returns goods, a credit note is issued\nto the customer for every return, and it is recorded in the\nSales Return Book. Providing interest on capital will be\nrecorded in Journal Proper as it is a miscellaneous\ntransaction. Sold goods to Ravi will be recorded in the\nSales Book. It records all the transactions related to credit\nsales. The sales book cannot record the sale of assets.\nPurchased goods from Asha Traders will be recorded in\nPurchase Book. It is used to record all the transactions\nrelated to credit purchases. The purchases of the asset\nare never recorded in the purchase book.\nTherefore, Option A is the correct answer. All other\noptions are incorrect.", "page": 9}, {"id": 28, "qnum": 28, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "A trader sold goods for cash amounting to Rs 30,000.\nGST at 5 percent was charged separately on the invoice.\nWhile passing the journal entry under the double entry\nsystem, what amount should be credited to the Sales\nAccount?", "options": {"A": "Rs 30,000, since GST collected is a liability and not income.", "B": "Rs 31,500, since total cash received including GST must be credited to Sales.", "C": "Rs 28,500, after adjusting GST component from the invoice value.", "D": "Rs 30,000 plus GST shown as Sales revenue separately."}, "correctAnswer": "A", "explanation": "When goods are sold for Rs 30,000 and GST at 5 percent\nis charged, total cash received becomes Rs 31,500.\nHowever, GST collected is not revenue of the business. It\nis collected on behalf of the Government and represents a\nstatutory liability.\nAccounting entry: Cash A/c Dr 31,500 To Sales A/c\n30,000 To Output GST A/c 1,500 Only the actual sale\nvalue is credited to Sales Account. GST is credited to\nOutput GST Account, which is later paid to the\nGovernment.", "page": 9}, {"id": 29, "qnum": 29, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Paridhi Traders received a bill receivable of Rs 10,000\nfrom Mr. Rohit in full settlement of a debt of Rs 10,100. On\nthe due date, the bill was dishonored and noting charges\nof Rs 200 were paid by Aman Traders. As per the rules\nrelating to books of original entry, the dishonour of the bill\nwill be recorded in ______, the debtor's account will be\ndebited with ______ and the noting charges paid will be\nrecorded as ______.", "options": {"A": "Journal Proper, Rs 10,200, expense in Journal Proper", "B": "Bills Receivable Book, Rs 10,000, Cash Book", "C": "Journal Proper, Rs 10,000, Purchases Book", "D": "Sales Book, Rs 10,200, Journal Proper"}, "correctAnswer": "A", "explanation": "Journal Proper, Rs 10,200,\nexpense in Journal Proper\nWhen a bill is dishonored, the transaction is not recorded\nin Bills Receivable Book because it is not a routine bill\nentry. It is an adjustment entry and therefore recorded in\nthe Journal Proper. On dishonour, the debtor becomes\nliable again. The amount debited to the debtor includes\nthe bill amount of Rs 10,000 plus noting charges of Rs\n200, making total Rs 10,200. Noting charges are treated\nas an expense initially paid by the holder and are also\nrecorded through the Journal Proper along with\nrestoration of the debtor's liability.\nChapter 4 | Recording Transactions II", "page": 9}, {"id": 30, "qnum": 30, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which one of the following statements correctly describes\nthe Sales Book?", "options": {"A": "It records all sales whether cash or credit", "B": "It records only cash sales of goods", "C": "It records only credit sales of goods", "D": "It records credit sales of goods and assets"}, "correctAnswer": "C", "explanation": "It records only credit sales of\ngoods\nThe Sales Book records only credit sales of goods, that is,\ngoods sold on credit to customers. It does not include\ncash sales, which are recorded in the Cash Book, and it\nalso does not include sale of assets such as furniture or\nmachinery, whether on cash or credit, which are recorded\nin the Journal Proper. Therefore, its scope is limited\nstrictly to credit sales of goods only.", "page": 10}];
+    const STORE_KEY = 'visionias_state_accountancy_chapter_4_recording_transactions_2_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_110_accountancy_chapter_4_recording_transactio", "title": "Accountancy Chapter 4 Recording Transactions 2", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Accountancy_Chapter_4_Recording_Transactions_2.pdf", "href": "../pdfs/f42/Accountancy_Chapter_4_Recording_Transactions_2.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

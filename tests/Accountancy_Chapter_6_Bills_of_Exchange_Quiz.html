@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accountancy Chapter 6 Bills of Exchange</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Accountancy Chapter 6 Bills of Exchange</h1>
+          <p>30 EPFO Questions • 30 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Accountancy Chapter 6 Bills of Exchange", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Mr. Arjun, a trader, draws a bill of exchange on Mr. Bharat\nfor Rs. 50,000 payable after 60 days. The bill is properly\nwritten and signed by Mr. Arjun and contains an\nunconditional order to pay. However, Mr. Bharat has not\nyet accepted the bill.\nLater, Mr. Arjun presents the bill in court claiming that it is\na valid and enforceable bill of exchange. At the same time,\nit is also observed that the bill clearly mentions the amount\npayable and is duly signed by the drawer.\nBased on the provisions of the Negotiable Instruments\nAct, 1881, which of the following statements is correct?", "options": {"A": "The bill is invalid because it has not been accepted by the drawee", "B": "The bill is valid as it satisfies all essential conditions except acceptance, which is required only for enforceability", "C": "The bill is invalid because the order is not conditional", "D": "The bill is invalid because it is not payable on demand"}, "correctAnswer": "B", "explanation": "A Bill of Exchange must be in writing, contain an\nunconditional order to pay, be signed by the drawer: and\nspecify a definite amount payable to a certain person. In\nthis case: all these essential conditions are fulfilled: so the\nbill is valid as an instrument.\nHowever: acceptance by the drawee is required only to\nmake the bill legally enforceable against the drawee- not\nfor its basic validity. Since Mr. Bharat has not yet accepted\nthe bill: it cannot be enforced against him at this stage: but\nit still remains a valid bill of exchange.", "page": 1}, {"id": 2, "qnum": 2, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the provisions of the Negotiable\nInstruments Act, 1881, examine the following statements\nregarding bills of exchange and transfer of instruments:\n1. A bill of exchange is an instrument drawn by a creditor\n(drawer) directing his debtor (drawee) to pay a specified\nsum of money to a certain person or to the order of that\nperson.\n2. The transfer of a negotiable instrument to another\nperson by signing on the instrument for the purpose of\nnegotiation is known as endorsement, which enables the\ntransferee to obtain title to the instrument.\n3. A bill of exchange cannot be discounted or encashed\nfrom a bank before its maturity, as it is payable only on the\ndue date mentioned in the instrument.\nWhich of the above statements are correct?", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "A", "explanation": "1 and 2\nA bill of exchange is drawn by a creditor (drawer) on his\ndebtor (drawee): so statement 1 is correct. The transfer of\na negotiable instrument by signing on it is called\nendorsement: which allows the transferee to become the\nholder of the instrument: so statement 2 is also correct.\nHowever: statement 3 is Incorrect because a bill of\nexchange can be discounted with a bank before its\nmaturity, allowing the holder to receive cash earlier after\ndeducting a discount.\nChapter 6 | Bills of Exchange", "page": 1}, {"id": 3, "qnum": 3, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the provisions relating to Bills of\nExchange and Promissory Notes, examine the following\nstatements:\n1. While calculating the due date of a bill of exchange, five\ndays of grace are added to the term of the bill.\n2. A person who transfers a promissory note in favour of\nanother person by signing on it is known as an endorser,\nand the act is termed as endorsement.\n3. A bill which is accepted by a party and for which he is\nliable to make payment is treated as a Bills Receivable in\nhis books.\nWhich of the above statements are incorrect?", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "C", "explanation": "1 and 3\nWhile determining the maturity of a bill of exchange: only\nthree days of grace are added to the due date as per the\nprovisions of the Negotiable Instruments Act, 1881.\nTherefore, statement 1 is incorrect because it wrongly\nmentions five days of grace.\nStatement 2 is correct because when a holder of a\nnegotiable instrument signs it for the purpose of\ntransferring it to another person: he is called the endorser,\nand this process is known as endorsement. This is a\nstandard method of transfer under negotiable instruments.\nStatement 3 is Incorrect because when a bill is accepted\nby a party: it creates a liability for that party. Hence: in his\nbooks, it is recorded as Bills Payable and not Bills\nReceivable. Bills Receivable are recorded by the person\nwho is entitled to receive the money.", "page": 2}, {"id": 4, "qnum": 4, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "On 28 April 2019, Mr Arvind drew a bill of exchange on Mr\nKaran for Rs 5,00,000 payable after 30 days. The bill was\nduly accepted on the same date. While calculating the\nmaturity date, the accountant remembered that in bills of\nexchange, the date of drawing is excluded and three days\nof grace are added after the expiry of the term. He also\nrecalled that if the maturity date falls on a public holiday, it\nis shifted according to legal provisions. Assuming there is\nno public holiday involved, the bill drawn on 28 April 2019\npayable after 30 days will mature on ______ after adding\n______ and excluding ______.", "options": {"A": "31 May 2019, three days of grace, date of drawing", "B": "30 May 2019, three days of grace, date of acceptance", "C": "29 May 2019, no grace days, date of drawing", "D": "31 March 2019, three days of grace, date of drawing"}, "correctAnswer": "A", "explanation": "31 May 2019, three days of grace,\ndate of drawing\nFor calculating the maturity date of a bill payable after a\nspecified number of days: the date of drawing is excluded.\nThe term begins from the next day In this case: 30 days\nfrom 29 April 2019 will expire on 28 May 2019. After the\nexpiry of the term: three days of grace are added as per\nthe provisions of the Negotiable Instruments Act. Adding\nthree days to 28 May 2019 results in 31 May 2019. Since\nno public holiday is assumed, no further adjustment is\nrequired. Therefore: the bill will mature on 31 May 2019\nafter excluding the date of drawing and adding three days\nof grace.\nChapter 6 | Bills of Exchange", "page": 2}, {"id": 5, "qnum": 5, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "What is the accounting entry in the books of the creditor\non the date of final maturity of the bill, in case the Creditor\nRetains the Bill till Maturity?", "options": {"A": "Cash/Bank A/c Dr. to Bills Receivable A/c", "B": "Bills Receivable A/c Dr. to Debtors A/c", "C": "Debtors A/c Dr. to Creditors A/c", "D": "Creditors A/c Dr. to Debtors A/c"}, "correctAnswer": "A", "explanation": "Cash/Bank A/c Dr. to Bills\nReceivable A/c\nIn the books of the creditor on the date of final maturity of\nthe bill, in case the Creditor Retains the Bill till Maturity\nCash/Bank A/c. Dr.\nTo Bills Receivable A/c\nHence, Option A is the correct answer. All other options\nare incorrect.\nAdditional Information:\nWhen the drawer retains the bill until maturity and collects\nit directly:\nSale/Purchase of goods: Creditor/Drawer - Debtor's A/c\nDr.; To Sales A/c. Debtor/Acceptor - Purchases A/c Dr.;\nTo Creditor's A/c.\nReceiving/Accepting the bill: Creditor/Drawer - Bills\nReceivable A/c Dr.; To Debtor's A/c. Debtor/Acceptor -\nCreditor's A/c Dr.; To Bills Payable A/c.\nCollection of the bill: Creditor/Drawer - Cash/Bank A/c Dr.;\nTo Bills Receivable A/c. Debtor/Acceptor - Bills Payable\nA/c Dr.; To Cash/Bank A/c.", "page": 3}, {"id": 6, "qnum": 6, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Nirmal Traders had accepted a bill receivable of Rs\n3,00,000 from a customer and recorded it in the books.\nBefore maturity, due to immediate working capital\nrequirements, the firm discounted the bill with its bank.\nThe bank deducted Rs 9,000 as discount and credited the\nremaining amount to the firm's bank account. The\naccountant is required to record the transaction properly\nby removing the bill from the books, recognizing the\nexpense, and recording the amount received. Accordingly,\nBank Account will be debited with Rs ______, Discount\nAccount will be ______ with Rs 9,000, and Bills\nReceivable Account will be ______ with Rs 3,00,000.", "options": {"A": "2,91,000, debited, credited", "B": "3,00,000, credited, debited C. 2,91,000, credited, debited D. 2,91,000, debited, debited"}, "correctAnswer": "A", "explanation": "2,91,000, debited, credited\nWhen a bill receivable is discounted, the holder receives\nthe net proceeds after deduction of discount. Here, bill\namount is Rs 3,00,000 and discount is Rs 9,000.\nTherefore: bank receives Rs 2,91,000. Hence: Bank\nAccount is debited with Rs 2,91,000 as it represents an\nIncrease in asset. The discount charged by the bank is an\nexpense: so Discount Account is debited with Rs 9,000.\nSince the business no longer holds the bill: Bills\nReceivable Account is credited with Rs 3,00,000 to\nremove the asset from the books. This ensures correct\nrecognition of expense and proper derecognition of the\nreceivable.", "page": 3}, {"id": 7, "qnum": 7, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "When a bill is drawn and accepted, which of the following\njournal entry is passed in the books of the drawer?", "options": {"A": "Debtors A/c Dr. to Bills Receivable A/c", "B": "Creditors A/c Dr. to Debtors A/c", "C": "Bills Receivable A/c Dr. to Acceptors A/c", "D": "Acceptor's A/c Dr. to Creditor's A/c"}, "correctAnswer": "C", "explanation": "Bills Receivable A/c Dr. to\nAcceptors A/c\nIn the books of the drawer\nBills Receivable A/c Dr.\nTo Acceptors A/c\nAcceptor is the other name for Drawee.\nHence, Option C is the correct answer. All other options\nare incorrect.\nAdditional Information:\nA bill receivable can be treated in the following ways by its\nreceiver.\nHe can retain it till the date of maturity, and get it collected\non the date of maturity directly, or get it collected through\nthe banker.\nHe can get the bill discounted from the bank.\nHe can endorse the bill in favour of his Creditor.\nChapter 6 | Bills of Exchange", "page": 3}, {"id": 8, "qnum": 8, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "When the bill is accepted, the drawee passes which of the\nfollowing journal entries in his books?", "options": {"A": "Drawer's A/c Dr. to Bills Payable A/c", "B": "Bills Payable A/c Dr. to Creditors A/c", "C": "Debtors A/c Dr. to Creditors A/c", "D": "Bills Receivable A/c Dr. to Bills Payable A/c"}, "correctAnswer": "A", "explanation": "Drawer's A/c Dr. to Bills Payable\nA/c\nIn the books of the Drawee\nDrawers A/c Dr.\nTo Bills Payable A/c\nHence, Option A is the correct answer. All other options\nare incorrect.\nAdditional Information:\nThe following journal entries are recorded in the books of\nthe acceptor or promisor under all alternatives. It makes\nno difference whether the bill is retained discounted,\nendorsed or pledged.\nOn accepting the bill Creditor's A/c Dr. To Bills Payable\nA/c\nOn Maturity of the bill Bills Payable A/c Dr To Bank A/c", "page": 4}, {"id": 9, "qnum": 9, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Mohan Traders received a bill of exchange for Rs\n1,80,000 from a customer, payable after three months. On\nthe due date, the bill was presented to the acceptor for\npayment. However, the acceptor failed to make the\npayment and the bank returned the bill unpaid along with\nnoting charges. The accountant recorded the necessary\nentries to restore the debtor's liability and recognize the\ncharges. In accounting terminology, when payment of a\nbill is not made on the due date, the bill is said to be\n______, the holder must reverse the ______ account, and\nthe debtor's liability is ______ again.", "options": {"A": "Endorsed, Bank, discharged", "B": "Discounted, Bills Payable, cancelled", "C": "Honored, Bills Receivable, settled", "D": "Dishonored, Bills Receivable, revived"}, "correctAnswer": "D", "explanation": "Dishonored, Bills Receivable,\nrevived\nWhen a bill of exchange is presented for payment on the\ndue date and the acceptor fails to pay, the bill is said to be\ndishonored. Upon dishonor: the asset Bills Receivable\nmust be reversed because the amount has not been\nrealized. The debtor becomes liable again for the amount\nof the bill along with any noting charges. Thus: the original\nliability of the debtor is revived in the books. If the bill had\nbeen honored: it would mean payment was made.\nEndorsement and discounting are different concepts\nrelated to transfer or early realization of the bill.\nTherefore: non payment on the due date results in\ndishonor: reversal of Bills Receivable: and revival of\ndebtor's liability.", "page": 4}, {"id": 10, "qnum": 10, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "A bill of exchange for Rs 4,00,000 was drawn by Ritesh on\nSuman for three months. After one month, Suman\nrequested to settle the bill before its maturity date due to\navailability of surplus funds. Ritesh agreed to accept the\npayment earlier than the due date and allowed a\ndeduction for the unexpired period of the bill. The\naccountant recorded the necessary entries to reflect early\nsettlement and the concession provided. In accounting\nterminology, when a bill of exchange is paid before\nmaturity, ______ is allowed to the acceptor, it is treated as\na ______ for the drawer, and it reduces the amount\n______ from the acceptor.", "options": {"A": "Rebate, expense, receivable", "B": "Honor, income, payable C. Dishonor, loss, receivable D. Endorsement, asset, payable"}, "correctAnswer": "A", "explanation": "Rebate, expense, receivable\nWhen a bill of exchange is paid before its maturity date:\nthe holder may allow a deduction for the unexpired period.\nThis deduction is known as Rebate. Rebate represents\ncompensation for early payment and is calculated for the\nremaining period of the bill. For the drawer or holder,\nrebate is treated as an expense because the full amount\nof the bill is not received. It reduces the amount receivable\nfrom the acceptor. Early payment with rebate is different\nfrom honour on due date, which involves no concession. It\nis also different from dishonour, which occurs when\npayment is not made. Therefore, early settlement leads to\nrebate: which is an expense and reduces receivable.", "page": 4}, {"id": 11, "qnum": 11, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are incorrect?\n1. There are three parties in a bill of exchange.\n2. Drawer is the person upon whom the bill of exchange is\ndrawn.\n3. Drawee is the maker of the bill of exchange.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "B", "explanation": "2 and 3\nStatement 1 is correct. A Bill of Exchange involves three\nparties: namely the Drawer: the Drawee- and the Payee.\nThe drawer draws the bill, the drawee is directed to pay:\nand the payee is the person who receives the payment.\nStatement 2 is Incorrect. The Drawer is the person who\ndraws or makes the bill of exchange. The statement\nwrongly describes the drawer as the person upon whom\nthe bill is drawn. The person upon whom the bill is drawn\nis known as the Drawee.\nStatement 3 is Incorrect. The Drawee is not the maker of\nthe bill of exchange. The maker or creator of the bill is the\nDrawer. The drawee is the person who is directed to pay\nand who accepts the bill.\nTherefore: statements 2 and 3 are incorrect.\nChapter 6 | Bills of Exchange", "page": 4}, {"id": 12, "qnum": 12, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is/are incorrect?", "options": {"A": "Normally, the drawer and the payee are the same person.", "B": "Drawer and Drawee cannot be the same parties in a bill of exchange.", "C": "According to the Reserve Bank of India Act, a promissory note payable to the bearer is legal.", "D": "A promissory note does not require any acceptance."}, "correctAnswer": "C", "explanation": "Statement A is correct. In a Bill of Exchange: the Drawer\nand Payee are normally the same person- unless the bill\nis drawn in favour of a third party.\nStatement B is correct. In a bill of exchange, the Drawer\nand Drawee cannot be the same person: because the\ndrawer is the person who orders payment- and the drawee\nis the person who is directed to pay. These are distinct\nroles.\nStatement C is incorrect. Under the Reserve Bank of India\nAct: a Promissory Note payable to bearer on demand is\nillegal, except when issued by the Reserve Bank of India\nor the Central Government Therefore, a promissory note\npayable to bearer is generally not legal.\nStatement D is correct. A Promissory Note does not\nrequire acceptance because it contains a direct and\nunconditional promise to pay by the maker himself\nTherefore: only statement C is Incorrect.", "page": 5}, {"id": 13, "qnum": 13, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is/are incorrect?", "options": {"A": "There are two parties to a promissory note.", "B": "Drawee is the person who makes or draws the promissory note.", "C": "Payee is the person in whose favour the promissory note is drawn.", "D": "Drawer cannot be the payee of the promissory note."}, "correctAnswer": "B", "explanation": "Statement A is correct. A Promissory Note involves two\nparties, namely the Maker and the Payee. The maker\npromises to pay a certain sum of money to the payee.\nStatement B is incorrect. In a promissory note, there is no\ndrawee- The person who makes or draws the promissory\nnote is called the Maker, not the drawee- The term drawee\nis used in a Bill of Exchange: not in a promissory note.\nStatement C is correct. The Payee is the person in whose\nfavour the promissory note is drawn and who is entitled to\nreceive the payment.\nStatement D is correct. In a promissory note: the maker\nand the payee cannot be the same person, because the\nmaker promises to pay another person.\nTherefore, only statement B is Incorrect.", "page": 5}, {"id": 14, "qnum": 14, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is/are incorrect?", "options": {"A": "Noting authenticates the fact of dishonour", "B": "A fees is charged by the Notary Public which is called Noting Charges.", "C": "When a bill is dishonored, it is customary to get it Noted by Notary Public.", "D": "Noting charges are ultimately borne by the drawer"}, "correctAnswer": "D", "explanation": "Noting charges are ultimately\nborne by the drawer\nStatement A is correct. Noting is the formal process\ncarried out by a Notary Public to authenticate the fact of\ndishonour of a bill of exchange or promissory note.\nStatement B is correct. The Notary Public charges a fee\nfor noting: and this fee is called Noting Charges.\nStatement C is correct. When a bill is dishonoured: it is\ncustomary and legally advisable to have it noted by a\nNotary Public as evidence of dishonour.\nStatement D is incorrect Noting charges are ultimately\nborne by the drawee or acceptor: not the drawer. Although\nthe holder may initially pay the noting charges: they are\nrecoverable from the party responsible for dishonour.\nTherefore, only statement D is incorrect", "page": 5}, {"id": 15, "qnum": 15, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the concepts relating to Bills of\nExchange, examine the following statements:\n1. A Kite Bill is an informal name used for an\nAccommodation Bill, which is drawn without any genuine\ntrade transaction.\n2. An Accommodation Bill is a bill drawn and accepted for\nthe purpose of providing financial assistance or mutual\nhelp between the parties involved.\n3. The due date of a bill refers to the period between the\ndate of drawing of the bill and the date on which it\nbecomes payable.\nWhich of the above statements are incorrect?", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 3"}, "correctAnswer": "D", "explanation": "only 3\nA Kite Bill is indeed an informal term used for an\nAccommodation Bill- which is drawn without any real trade\ntransaction: so statement 1 is correct. An Accommodation\nBill IS specifically drawn and accepted to provide financial\nsupport or mutual benefit to the parties, and not for actual\nsale of goods: so statement 2 is also correct.\nHowever: statement 3 is Incorrect because the due date is\nnot the period between two dates. Instead, it refers to the\nspecific date on which the bill becomes payable: which is\ncalculated by adding the term of the bill and three days of\ngrace to the date of drawing or acceptance.\nChapter 6 | Bills of Exchange", "page": 5}, {"id": 16, "qnum": 16, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Mahesh draws a bill of exchange on Sanjay for Rs 3,000\npayable after two months. Sanjay accepts the bill. Mahesh\nendorses the bill to Suresh to settle a liability. Later,\nSuresh further endorses the bill to Ramesh for\nconsideration. On the due date, the bill is presented for\npayment to Sanjay. In this transaction, Mahesh is the\n______, Sanjay is the ______, and Ramesh, being the\nlast endorsee, becomes the ______ entitled to receive\npayment.", "options": {"A": "Drawer, Acceptor, Holder", "B": "Acceptor, Drawer, Endorser C. Drawer, Drawee, Endorser D. Endorser, Acceptor, Drawee"}, "correctAnswer": "A", "explanation": "Drawer, Acceptor, Holder\nIn a bill of exchange: the Drawer is the person who draws\nthe bill. The Drawee becomes the Acceptor once he signs\nthe bill agreeing to pay. The person who finally possesses\nthe bill after endorsement is known as the Holder or holder\nin due course and is legally entitled to receive payment at\nmaturity.\nHere, Mahesh draws the bill: so he is the Drawer Sanjay\naccepts the bill, so he becomes the Acceptor. Mahesh\nendorses to Suresh and Suresh further endorses to\nRamesh. Therefore, Ramesh becomes the final Holder\nand is entitled to receive payment.", "page": 6}, {"id": 17, "qnum": 17, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Who can request the renewal of the bill of exchange?", "options": {"A": "Drawer", "B": "Payee", "C": "Endorser", "D": "Drawee"}, "correctAnswer": "D", "explanation": "Drawee\nRenewal of a Bill of Exchange occurs when the acceptor\nis unable to pay the bill on the due date and requests an\nextension of time. The party who is primarily liable to\nmake payment is the Drawee: also known as the Acceptor\nafter acceptance of the bill.\nIf the drawee anticipates difficulty in meeting the obligation\non maturity: he may approach the Drawer and request\nrenewal of the bill. The drawer may agree to cancel the\nold bill and draw a new bill for an extended period: often\nincluding interest for the extended time.", "page": 6}, {"id": 18, "qnum": 18, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following situations and identify the correct\nmatch:\n1. A firm increases its inventory level significantly without\nincrease in sales.\n2. A company issues equity shares to repay long-term\ndebt.\n3. A business records outstanding expenses at year-end.\n4. A firm converts credit sales into cash quickly by strict\ncollection policy.", "options": {"A": "Decrease in inventory turnover, Increase in solvency, Accrual concept, Improvement in liquidity", "B": "Increase in inventory turnover, Decrease in solvency, Matching concept, Improvement in liquidity", "C": "Decrease in inventory turnover, Improvement in solvency, Accrual concept, Improvement in liquidity", "D": "Increase in inventory turnover, Improvement in solvency, Prudence concept, Deterioration in liquidity"}, "correctAnswer": "C", "explanation": "When inventory increases without increase in sales: it\nleads to a decline in inventory turnover ratio: showing\ninefficiency. Issuing equity to repay debt reduces\ndependence on debt: thereby improving solvency position.\nRecording outstanding expenses reflects the accrual\nconcept: where expenses are recorded when Incurred.\nFaster conversion of receivables into cash Improves\nliquidity position.\nChapter 6 | Bills of Exchange", "page": 6}, {"id": 19, "qnum": 19, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following situations and identify the correct\nmatch:\n1. A bill is discounted with a bank before maturity\n2. A bill is transferred by signing on its back.\n3. A bill is accepted by the drawee.\n4. A bill is sent to bank for collection on due date.", "options": {"A": "Liquidity, Endorsement, Liability creation, Collection service", "B": "Borrowing, Transfer, Asset creation, Payment delay", "C": "Liquidity, Negotiation, Asset creation, Settlement", "D": "Financing, Endorsement, Receivable creation, Collection service"}, "correctAnswer": "A", "explanation": "When a bill is discounted with a bank before maturity: the\nholder receives Immediate cash after deducting a small\ndiscount. This converts the bill into ready funds: thereby\nproviding liquidity to the holder.\nWhen a bill is transferred by signing on its back: it is\nknown as endorsement. Through endorsement: the\nownership of the bill is transferred from one person to\nanother, allowing the new holder to claim the amount.\nWhen a bill is accepted by the drawee: it creates a legal\nobligation on him to pay the amount on the due date.\nThus, acceptance results in the creation of a liability for\nthe drawee.\nWhen a bill is sent to the bank for collection: the bank acts\nas an agent of the holder and presents the bill on the due\ndate to collect payment. This service is known as a\ncollection service.", "page": 7}, {"id": 20, "qnum": 20, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are incorrect?\n1. Bills Receivable is a liability.\n2. Bills Payable is an asset.\n3. From an Accounting point of view, Bills of Exchange are\nof two types.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 3"}, "correctAnswer": "A", "explanation": "1 and 2\nStatement 1 is Incorrect. Bills Receivable represent\namounts due to the business and are classified as a\nCurrent Asset: not a liability. They indicate the right to\nreceive payment in the future.\nStatement 2 is Incorrect. Bills Payable represent amounts\nthat the business is obligated to pay and are classified as\na Liability: not an asset.\nStatement 3 is correct. From an Accounting Point of View:\nBills of Exchange are classified into Bills Receivable and\nBills Payable, depending upon whether the business is\nentitled to receive or required to pay the amount.\nTherefore, statements 1 and 2 are Incorrect.", "page": 7}, {"id": 21, "qnum": 21, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "A bill of exchange was drawn on 11 July 2013 for a term of\none month and was accepted on the same date. The\naccountant while calculating the maturity date\nremembered that for bills payable after a specified number\nof months, the date of drawing is included while counting\nthe month, and three days of grace are added after the\nexpiry of the term. He also verified that there were no\npublic holidays affecting the due date. Based on these\nprovisions, the bill drawn on 11 July 2013 payable after\none month will mature on ______ after adding ______ and\ncalculating from ______.", "options": {"A": "14 August 2013, three days of grace, 11 July 2013", "B": "15 August 2013, three days of grace, 11 July 2013", "C": "11 August 2013, no grace days, 11 July 2013", "D": "16 August 2013, three days of grace, 12 July 2013"}, "correctAnswer": "A", "explanation": "14 August 2013, three days of\ngrace, 11 July 2013\nWhen a bill is drawn for a term expressed in months: the\nmaturity date is calculated by taking the corresponding\ndate in the month of maturity. A bill drawn on 11 July for\none month becomes due on 11 August 2013. After\ndetermining the due date, three days of grace are added\nas per the provisions of the Negotiable Instruments Act.\nAdding three days to 11 August results in 14 August 2013.\nSince no public holiday is involved: no further adjustment\nis required. Therefore: the bill matures on 14 August 2013\nafter adding three days of grace and calculating the period\nfrom 11 July 2013.", "page": 7}, {"id": 22, "qnum": 22, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which act governs theBills of Exchange in India?", "options": {"A": "Comparties Act 2013", "B": "Indian Negotiable Instruments Act, 1881", "C": "Foreign Exchange Management Act, 1999", "D": "Consumer Protection Act, 1986"}, "correctAnswer": "B", "explanation": "Indian Negotiable Instruments Act,\n1881\nThe Bills of Exchange in India are governed by the Indian\nNegotiable Instruments Act, 1881. It appears in Section 5\nof the negotiable instrument act.\nAccording to this, the order to pay is not \"conditional\" and\nthe payable amount is \"certain\". It also includes future\ninterest and rate of exchange if there is a default in the\npayment.\nThe Reserve Bank of India and India's Government are\nthe only entities that can draw a bill payable on demand to\nthe person who is the bearer of the Bill.\nHence, Option B is the correct answer. All other options\nare incorrect.\nChapter 6 | Bills of Exchange", "page": 7}, {"id": 23, "qnum": 23, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Noting charges are borne by the", "options": {"A": "Notary", "B": "Bank", "C": "Drawee", "D": "Drawer"}, "correctAnswer": "C", "explanation": "Drawee\nWhen a Bill of Exchange is dishonoured, it is usually noted\nby a Notary Public to officially authenticate the fact of\ndishonour. The Notary charges a fee known as Noting\nCharges.\nAlthough the holder may initially pay the noting charges at\nthe time of noting, these charges are ultimately\nrecoverable from the party responsible for dishonour. The\nparty primarily liable to pay the bill is the Drawee or\nAcceptor. Therefore, the noting charges are ultimately\nborne by the Drawee-\nThis treatment reflects the principle that the party who fails\nto honour the bill must bear the additional expenses\narising from dishonour.", "page": 8}, {"id": 24, "qnum": 24, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following situations with their correct due date\ntreatment:\nList I\nList II\n1. Due date falls on a public\nholiday\na. Same day\n2. Due date falls on an\nemergency holiday\nb. Preceding working day\n3. Bill is payable after date\nc. Following working day\n4. Bill is payable after sight\nd. Calculated from date of\nacceptance", "options": {"A": "1-b, 2-c, 3-a, 4-d", "B": "1-c, 2-b, 3-a, 4-d", "C": "1-b, 2-a, 3-c, 4-d D. 1-a, 2-c, 3-b, 4-d"}, "correctAnswer": "A", "explanation": "1-b, 2-c, 3-a, 4-d\nWhen the due date of a bill falls on a public holiday, the\npayment is made on the preceding working day, so 1\nmatches with (b). In case of an emergency holiday: the\ndue date shifts to the next working day: so 2 matches with\n(c).\nA bill payable after date is calculated from the date\nmentioned on the bill: so it matches with (a). A bill payable\nafter sight is calculated from the date of acceptance:\nbecause only after acceptance the liability is confirmed, so\n4 matches with (d).", "page": 8}, {"id": 25, "qnum": 25, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is/are incorrect?", "options": {"A": "Bill of Exchange is payable on demand.", "B": "Days of Grace are not allowed in Bills on sight.", "C": "Rebate is a discount allowed by the drawer to the drawee.", "D": "Date of Maturity is also known as due date."}, "correctAnswer": "A", "explanation": "Bill of Exchange is payable on\ndemand.\nStatement A is incorrect. A Bill of Exchange is not\nnecessarily payable on demand. It may be payable on\ndemand or after a specified period such as after date or\nafter sight. Therefore, it is incorrect to state that a bill of\nexchange is always payable on demand.\nStatement B is correct. Days of Grace are not allowed in\ncase of bills payable on sight or on demand. Grace days\nare applicable only to time bills.\nStatement C is correct. Rebate refers to the discount\nallowed by the Drawer to the Drawee when the bill is paid\nbefore its due date.\nStatement D is correct. The Date of Maturity is also known\nas the Due Date: which is the date on which the bill\nbecomes payable.", "page": 8}, {"id": 26, "qnum": 26, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Ramesh drew on Suresh three Bills of Exchange\nrespectively on 29th, 30th, and 31st January, 2013. The\nterm in each case is 1 month. What will be the due date of\npayment in each case?", "options": {"A": "1st March", "B": "2nd March", "C": "3rd March", "D": "4th March"}, "correctAnswer": "C", "explanation": "3rd March\nThere are 3 bills\nBill-1 was drawn on 29 January 2013\nBill-2 was drawn on 30 January 2013\nBill-3 was drawn on 31 January 2013\nThe term of the Bill is one month.\nTherefore, the due dates of the above bills are\nBill-1. 28 Feb 2013\nAdd: 3 grace days\n3 March 2013\nBill-2 28 Feb 2013\nAdd: 3 grace days\n3 March 2013\nBill-3 28 Feb 2013\nAdd: 3 grace days\n3 March 2013\nHence, Option C is the correct answer. All other options\nare incorrect.\nChapter 6 | Bills of Exchange", "page": 8}, {"id": 27, "qnum": 27, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the situations with journal entries in the books of\nthe drawee:\nList I\nList II\n1. Acceptance of a bill\na. Bills Payable A/c Dr.;\nTo Drawer's A/c\n2. Cancellation of old bill (on\nrenewal)\nb. Drawer's A/c Dr.; To\nBills Payable A/c\n3. Payment of bill on\nmaturity\nc. Bills Payable A/c Dr.; To\nBank A/c\n4. Dishonor of bill\nd. Bills Payable A/c Dr.;\nTo Drawer's A/c (with\nnoting charges if any)", "options": {"A": "1-b, 2-a, 3-c, 4-d", "B": "1-a, 2-b, 3-c, 4-d", "C": "1-b, 2-a, 3-d, 4-c D. 1-b, 2-c, 3-a, 4-d"}, "correctAnswer": "A", "explanation": "1-b, 2-a, 3-c, 4-d\nWhen a bill is accepted, the drawee becomes liable, so\nDrawer's A/c is debited and Bills Payable A/c is credited:\nmaking I - b correct. When an old bill is cancelled, the\nliability is reversed, so Bills Payable A/c is debited and\nDrawer's A/c is credited: making 2 - a correct.\nOn payment at maturity, the liability is settled, so Bills\nPayable A/c is debited and Bank A/c is credited: making 3\n- c correct. In case of dishonour: the liability is cancelled\nand again becomes payable to the drawer, so Bills\nPayable A/c is debited and Drawer's A/c is credited,\nmaking 4 - d correct.", "page": 9}, {"id": 28, "qnum": 28, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The act of signing and transferring the bill is called an", "options": {"A": "Honoured", "B": "Dishonoured", "C": "Endorsement D. Discounted"}, "correctAnswer": "C", "explanation": "Endorsement\nAny holder may transfer a bill unless its transfer is\nrestricted: i.e., the bill has been negotiated to contain\nwords prohibiting its transfer\nThe bill can be initially endorsed by the drawer by putting\nhis signatures at the back of the bill along with the name of\nthe party to whom it is being transferred.\nThe act of signing and transferring the bill is called an\nendorsement.\nHence, Option C is correct.\nAdditional Information:\nDiscounted: If the holder of the bill needs funds, he can\napproach the bank for encashment of the bill before the\ndue date. The bank shall make the payment of the bill\nafter deducting some interest (called a discount in this\ncase). This process of encashing the bill with the bank is\ncalled discounting the bill. The bank gets the amount from\nthe drawee on the due date. Hence, Option D is incorrect.\nHonoured: A bill is said to be honored when the acceptor\nof the bill makes payment on the date specified in the bill.\nHence, Option A is incorrect.\nDishonoured:A bill is said to have been dishonored when\nthe drawee fails to make the payment on the date of\nmaturity-Hence, Option B is incorrect.", "page": 9}, {"id": 29, "qnum": 29, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "When the bill of exchange is retained by the receiver with\nhim and sent to the bank for collection a few days before\nmaturity, what journal entry will be made at the time of\ncollection?", "options": {"A": "Bills Sent for Collection A/c Dr.; To Bills Receivable A/c", "B": "Bank A/c Dr.; Discount A/c Dr.; To Bills Receivable A/c", "C": "Bills Receivable A/c Dr. To Debtor's A/c", "D": "Bank A/c Dr. To Bills Sent for Collection A/c"}, "correctAnswer": "D", "explanation": "Bank A/c Dr. To Bills Sent for\nCollection A/c\nWhen the bill is retained by the receiver and sent to the\nbank for collection a few days before maturity, the\nfollowing two entries are recorded:\nOn sending the bill for collection: Bills Sent for Collection\nA/c Dr.; To Bills Receivable A/c.\nOn receiving advice that the bill has been collected: Bank\nA/c Dr.; To Bills Sent for Collection A/c.\nChapter 6 | Bills of Exchange", "page": 9}, {"id": 30, "qnum": 30, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Arjun Traders drew a bill of exchange on a customer for\nRs 5,00,000 and recorded it as Bills Receivable. Due to\nurgent liquidity needs, the firm discounted the bill with its\nbank before maturity. On the date of discounting, the\nnecessary entry was passed debiting Bank and Discount\nand crediting Bills Receivable. On the maturity date, the\nbill was duly honoured by the acceptor and the bank\ncollected the amount directly. The accountant reviewed\nthe books to determine whether any further journal entry\nwas required in the books of the drawer on the date of\nmaturity. In such a case, the correct treatment on maturity\nwill be ______ because the bill has already been ______\nand the amount is realized by the ______.", "options": {"A": "Pass Bank entry, recorded again, drawer", "B": "Reverse Discount entry, cancelled, debtor", "C": "No entry, discounted, bank", "D": "Debit Bills Receivable, transferred, bank"}, "correctAnswer": "C", "explanation": "No entry, discounted, bank\nWhen a bill is discounted with a bank: the drawer receives\nthe proceeds before maturity and transfers the bill to the\nbank. At the time of discounting: Bills Receivable is\ncredited and Bank and Discount are debited. After this: the\ndrawer no longer holds the bill. On maturity: if the bill is\nhonoured: the bank directly collects the amount from the\nacceptor. Since the drawer has already removed the bill\nfrom his books at the time of discounting: no further\njournal entry is required on the date of maturity. Only in\ncase of dishonour would an entry be necessary.", "page": 10}];
+    const STORE_KEY = 'visionias_state_accountancy_chapter_6_bills_of_exchange_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_112_accountancy_chapter_6_bills_of_exchange_qu", "title": "Accountancy Chapter 6 Bills of Exchange", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Accountancy_Chapter_6_Bills_of_Exchange.pdf", "href": "../pdfs/f42/Accountancy_Chapter_6_Bills_of_Exchange.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

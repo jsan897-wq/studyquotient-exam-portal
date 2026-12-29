@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 3 Industrial Employment Standing Orders Act Tests</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Chapter 3 Industrial Employment Standing Orders Act Tests</h1>
+          <p>65 EPFO Questions • 65 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Chapter 3 Industrial Employment Standing Orders Act Tests", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is an objective of the Industrial\nEmployment (Standing Orders) Act, 1946?", "options": {"A": "To make the workmen aware about the orders of the employer of the industrial establishment", "B": "To require employers in industrial establishments formally to define conditions of employment under them and to make the said conditions known to workmen employed by them", "C": "To make the workmen informed about the orders of the appropriate Government under the Act", "D": "None of the above"}, "correctAnswer": "B", "explanation": "The objective of the Industrial Employment (Standing\nOrders) Act, 1946 is to require employers in industrial\nestablishments formally to define conditions of\nemployment under them and to make the said conditions\nknown to workmen employed by them.", "page": 1}, {"id": 2, "qnum": 2, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Industrial Employment (Standing Orders) Act, 1946\napplies to every industrial establishment wherein how\nmany workmen are employed or were employed on any\nday of the preceding 12 months?", "options": {"A": "10 or more", "B": "100 or more", "C": "500 or more", "D": "50 or more"}, "correctAnswer": "B", "explanation": "100 or more\nIndustrial Employment (Standing Orders) Act, 1946\napplies to every industrial establishment wherein one\nhundred or more workmen are employed, or were\nemployed on any day of the preceding twelve months:\nProvided that the appropriate Government may, after\ngiving not less than two months' notice of its intention so\nto do, by notification in the Official Gazette, apply the\nprovisions of this Act to any industrial establishment\nemploying such number of persons less than one hundred\nas may be specified in the notification.", "page": 1}, {"id": 3, "qnum": 3, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following shall be considered as an employer\nas per the Industrial Employment (Standing Orders) Act,\n1946?", "options": {"A": "In a factory any person named under the Factories Act, 1948 as manager of the factory", "B": "In any industrial establishment under the control of any department of any Government in India, the authority appointed by such Government in this behalf, or where no authority is so appointed, the head of the department", "C": "In any other industrial establishment, any person responsible to the owner for the supervision and control of the industrial establishment", "D": "All of the above"}, "correctAnswer": "D", "explanation": "All of the above\n\"Employer\" means the owner of an industrial\nestablishment to which this Act for the time being applies:\nand includes\nIn a factory, any person named under the Factories Act:\n194S as manager of the factory;\nin any industrial establishment under the control of any\ndepartment of any Government in India: the authority\nappointed by such Government in this behalf: or vchere no\nauthority is so appointed: the head of the department;\nin any other industrial establishment, any person\nresponsible to the owner for the supervision and control of\nthe industrial establishment;", "page": 1}, {"id": 4, "qnum": 4, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Industrial Employment (Standing Orders) Act,\n1946, within how many month/s from the date on which\nthis Act becomes applicable to an industrial\nestablishment, the employer shall submit to the Certifying\nOfficer five copies of the draft standing orders proposed\nby him for adoption in his industrial establishment?", "options": {"A": "3 months", "B": "1 month", "C": "6 months", "D": "12 months"}, "correctAnswer": "C", "explanation": "6 months\nSubmission of draft standing orders - (1) Within six\nmonths from the date on which this Act becomes\napplicable to an industrial establishment, the employer\nshall submit to the Certifying Officer five copies of the draft\nstanding orders proposed by him for adoption in his\nindustrial establishment.\nChapter 3 | Industrial Employment (Standing Orders) Act, 1946", "page": 1}, {"id": 5, "qnum": 5, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Industrial Employment (Standing Orders) Act,\n1946, On receipt of the draft, the Certifying Officer shall\nforward a copy thereof to the trade union, if any, of the\nworkmen, or where there is no such trade union, to the\nworkmen in such manner as may be prescribed, together\nwith a notice in the prescribed form requiring objections, if\nany, which the workmen may desire to make to the draft\nstanding orders to be submitted to him within how many\ndays from the receipt of the notice?", "options": {"A": "10", "B": "15", "C": "30", "D": "21"}, "correctAnswer": "B", "explanation": "15\nCertification of standing orders - (1) On receipt of the draft\nunder section 3: the Certifying Officer shall forward a copy\nthereof to the trade union, if any, of the workmen, or\nwhere there is no such trade union: to the workmen in\nsuch manner as may be prescribed, together with a notice\nin the prescribed form requirmg objections, if any, which\nthe workmen may desire to make to the draft standing\norders to be submitted to him within fifteen days from the\nreceipt of the notice.", "page": 2}, {"id": 6, "qnum": 6, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Industrial Employment (Standing Orders) Act,\n1946, the Certifying Officer shall certify the draft standing\norders, after making any modifications therein which his\norder may require, and shall within how many days\nthereafter send copies of the certified standing orders\nauthenticated in the prescribed manner to the employer\nand to the trade union or other prescribed representatives\nof the workmen?", "options": {"A": "5 days", "B": "7 days", "C": "10 days", "D": "15 days"}, "correctAnswer": "B", "explanation": "7 days\nThe Certifying Officer shall thereupon certify the draft\nstanding orders, after making any modifications therein\nwhich his order may require, and shall within seven days\nthereafter send copies of the certified standing orders\nauthenticated in the prescribed manner and of his order to\nthe employer and to the trade union or other prescribed\nrepresentatives of the workmen.", "page": 2}, {"id": 7, "qnum": 7, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Industrial Employment (Standing Orders) Act,\n1946, any employer workmen, trade union or other\nprescribed representatives of the workmen aggrieved by\nthe order of the Certifying Officer may, within how many\ndays from the date on which copies are sent, appeal to the\nappellate authority?", "options": {"A": "15 days", "B": "21 days", "C": "30 days", "D": "45 days"}, "correctAnswer": "C", "explanation": "30 days\nAppeals - Any employer: workmen: trade union or other\nprescribed representatives of the workmen aggrieved by\nthe order of the Certifying Officer may, within 30 days from\nthe date on which copies are sent, appeal to the appellate\nauthority: and the appellate authority, whose decision\nshall be final: shall by order in writing confirm the standmg\norders either in the form cenified by the Certifying Officer\nor after amending the said standing orders by making\nsuch modifications thereof or additions thereto as it thinks\nnecessary to render the standing orders certifiable under\nthis Act.", "page": 2}, {"id": 8, "qnum": 8, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Industrial Employment (Standing Orders) Act,\n1946, the appellate authority shall, within how many days\nof its order, send copies thereof to the Certifying Officer, to\nthe employer and to the trade union or other prescribed\nrepresentatives of the workmen?", "options": {"A": "3 days", "B": "7 days", "C": "15 days", "D": "30 days"}, "correctAnswer": "B", "explanation": "7 days\nThe appellate authority shall, within 7 days of its order:\nsend copies thereof to the Certifying Officer: to the\nemployer and to the trade union or other prescribed\nrepresentatives of the workmen, accompanied: unless it\nhas confirmed without amendment the standing orders as\ncertified by the Certifying Officer, by copies of the standing\norders as cenified by it and authenticated in the prescribed\nmanner.", "page": 2}, {"id": 9, "qnum": 9, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Industrial Employment (Standing Orders) Act,\n1946, standing orders shall come into operation on the\nexpiry of how many days from the date on which\nauthenticated copies thereof are sent?", "options": {"A": "15 days", "B": "30 days", "C": "45 days", "D": "60 days"}, "correctAnswer": "B", "explanation": "30 days\nDate of operation of standing orders - Standing orders\nshall come into operation on the expiry of 30 days from\nthe date on which authenticated copies thereof are sent.\nChapter 3 | Industrial Employment (Standing Orders) Act, 1946", "page": 2}, {"id": 10, "qnum": 10, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Industrial Employment (Standing Orders) Act,\n1946, where an appeal is preferred, standing orders shall\ncome into operation on the expiry of how many days from\nthe date on which copies of the order of the appellate\nauthority are sent?", "options": {"A": "10 days", "B": "30 days", "C": "7 days", "D": "15 days"}, "correctAnswer": "C", "explanation": "7 days\nAs per the Industrial Employment (Standing Orders) Act:\n1946: where an appeal is preferred: standing orders shall\ncome into operation on the expiry of 7 days from the date\non which copies of the order of the appellate authority are\nsent.", "page": 3}, {"id": 11, "qnum": 11, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Industrial Employment (Standing Orders) Act,\n1946, a copy of all standing orders as finally certified shall\nbe filed by which of the following authority in a register?", "options": {"A": "Appellate Authority", "B": "Certifying Officer", "C": "Appropriate Government D. Employer"}, "correctAnswer": "B", "explanation": "Certifying Officer\nRegister of standing orders - A copy of all standing orders\nas finally certified under this Act shall be filed by the\nCertifying Officer in a register in the prescribed form\nmaintained for the purpose, and the Certifying Officer shall\nfumish a copy thereof to any person applying therefore on\npayment of the prescribed fee.", "page": 3}, {"id": 12, "qnum": 12, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Industrial Employment (Standing Orders) Act,\n1946, standing orders finally certified under this Act shall\nnot be liable to modification until the expiry of how many\nmonth/s from the date on which the standing orders or the\nlast modifications thereof came into operation?", "options": {"A": "3 months", "B": "2 months", "C": "6 months", "D": "1 month"}, "correctAnswer": "C", "explanation": "6 months\nDuration and modification of standing orders - (1)\nStanding orders finally certified under this Act shall not,\nexcept on agreement between the employer and the\nworkmen or a trade union or other representative body of\nthe workmen]: be liable to modification until the expiry of\nsix months from the date on which the standing orders or\nthe last modifications thereof came into operation.", "page": 3}, {"id": 13, "qnum": 13, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Industrial Employment (Standing Orders) Act,\n1946, where any workmen is suspended by the employer\npending investigation or inquiry into complaints or charges\nof misconduct against him, the employer shall pay to such\nworkman subsistence allowance at what rate of the wages\nwhich the workman was entitled to immediately preceding\nthe date of such suspension, for the first ninety days of\nsuspension?", "options": {"A": "20% of the wages", "B": "30% of the wages", "C": "50% of the wages D. 75% of the wages"}, "correctAnswer": "C", "explanation": "50% of the wages\nPavment of subsistence allowance - (1) 11\"here any\nworkmen is suspended by the employer pending\ninvestigation or inquiry into complaints or charges of\nmisconduct against him, the employer shall pay to such\nworkman subsistence allowance at the rate of fifty per\ncent of the wages which the workman was entitled to\nimmediately preceding the date of such suspension: for\nthe first ninety days of suspension", "page": 3}, {"id": 14, "qnum": 14, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Industrial Employment (Standing Orders) Act,\n1946, where any workmen is suspended by the employer\npending investigation or inquiry into complaints or charges\nof misconduct against him, the employer shall pay to such\nworkman subsistence allowance at what rate of the wages\nfor the remaining period of suspension if the delay in the\ncompletion of disciplinary proceedings against such\nworkman is not directly attributable to the conduct of such\nworkman?", "options": {"A": "20% of the wages", "B": "70% of the wages", "C": "75% of the wages D. 80% of the wages"}, "correctAnswer": "C", "explanation": "75% of the wages\nPavment of subsistence allowance - (1) 11\"here any\nworkmen is suspended by the employer pending\ninvestigation or inquiry into complaints or charges of\nmisconduct against him. the employer shall pay to such\nworkman subsistence allowance -\nat the rate of fifty per cent. of the wages which the\nworkman was entitled to Immediately preceding the date\nof such suspension, for the first ninety days of suspension;\nand\nat the rate of seventy-five per cent. of such wages for the\nremaming period of suspension if the delay in the\ncompletion of disciplinary proceedings against such\nworkman is not directly attributable to the conduct of such\nworkman\nChapter 3 | Industrial Employment (Standing Orders) Act, 1946", "page": 3}, {"id": 15, "qnum": 15, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Industrial Employment (Standing Orders) Act,\n1946, if any dispute arises regarding the subsistence\nallowance payable to a workman, the workman or the\nemployer concerned may refer the dispute to:", "options": {"A": "Industrial Tribunal", "B": "Labour Commissioner", "C": "Labour Court D. Industrial Employment Court"}, "correctAnswer": "C", "explanation": "Labour Court\nAs per the Industrial Employment (Standing Orders) Act:\n1946: if any dispute arises regarding the subsistence\nallowance payable to a workman: the workman or the\nemployer concemed may refer the dispute to the Labour\nCourt, constituted under the Industrial Disputes Act, 1947:\nwithin the local limits of whose jurisdiction the industrial\nestablishment wherein such workman is employed is\nsituate and the Labour Court to which the dispute is so\nreferred shall, after giving the panies an opportunity of\nbeing heard, decide the dispute and such decision shall\nbe final and binding on the parties.", "page": 4}, {"id": 16, "qnum": 16, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Industrial Employment (Standing Orders) Act,\n1946, every Certifying Officer and appellate authority shall\nhave all the powers of:", "options": {"A": "a Civil Court", "B": "a Criminal Court", "C": "a Metropolitan Magistrate D. a Judicial Magistrate First Class"}, "correctAnswer": "A", "explanation": "a Civil Court\nCertifying Officers and appellate authorities to have\npowers of civil court - Every Certifying Officer and\nappellate authority shall have all the powers of a Civil\nCourt for the purposes of receiving evidence,\nadministering oaths, enforcing the attendance of\nwitnesses, and compelling the discovery and production of\ndocuments, and shall be deemed to be a civil coun-", "page": 4}, {"id": 17, "qnum": 17, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Industrial Employment (Standing Orders) Act,\n1946, no Court inferior to that of a ______ shall try any\noffence in case an employer who fails to submit draft\nstanding orders as required.", "options": {"A": "Metropolitan Magistrate or Judicial Magistrate of the first class", "B": "District Magistrate", "C": "Session Judge", "D": "Metropolitan Magistrate or Judicial Magistrate of the second class"}, "correctAnswer": "D", "explanation": "Industrial Employment (Standing Orders) Act, 1946. No\nCourt inferior to that of a Metropolitan Magistrate or\nJudicial Magistrate of the second class shall try any\noffence under this section.", "page": 4}, {"id": 18, "qnum": 18, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Industrial Employment (Standing Orders) Act,\n1946, if any question arises as to the application or\ninterpretation of a standing order certified under this Act,\nany employer or workman or a trade union or other\nrepresentative body of the workmen may refer the\nquestion to:", "options": {"A": "Labour Commissioner", "B": "Labour Court", "C": "Industrial Tribunal D. Industrial Employment Tribunal"}, "correctAnswer": "B", "explanation": "Labour Court\nIf any question arises as to the application or interpretation\nof a standing order certified under this Act, any employer\nor workman or a trade union or other representative body\nof the workmen may refer the question to any one of the\nLabour Courts constituted under the Industrial Disputes\nAct: 1947: and specified for the disposal of such\nproceeding by the appropriate Government by notification\nin the Official Gazette, and the Labour Court to which the\nquestion is so referred shall, after giving the parties an\nopportunity of being heard: decide the question and such\ndecision shall be final and binding on the parties.", "page": 4}, {"id": 19, "qnum": 19, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following shall not be considered as an\nindustrial establishment within the meaning of the\nIndustrial Employment (Standing Orders) Act, 1946?", "options": {"A": "An industrial establishment as defined in the Payment of Wages Act, 1936", "B": "A factory as defined in the Factories Act, 1948", "C": "A railway as defined in the Indian Railways Act, 1890", "D": "An industrial establishment as defined in the Minimum Wages Act, 1948"}, "correctAnswer": "D", "explanation": "As per the Industrial Employment (Standing Orders) Act:\n194: \"industrial establishment\" means -\nan industrial establishment as defined in clause (ii) of\nsection 2 of the Payment of Wages Act, 1936\na factory as defined in the Factories Act- 1948\na railway as defined in the Indian Railways Act: 1S90\nthe establishment of a person who: for the purpose of\nfulfilling a contract with the owner of any industrial\nestablishment: employs workmen;\nChapter 3 | Industrial Employment (Standing Orders) Act, 1946", "page": 4}, {"id": 20, "qnum": 20, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Industrial Employment (Standing Orders) Act,\n1946, it shall be the function of which of the following\nauthority to adjudicate upon the fairness or\nreasonableness of the provisions of any standing orders?", "options": {"A": "Labour Court", "B": "Appropriate Government", "C": "Certifying Officer or appellate authority", "D": "None of the above"}, "correctAnswer": "C", "explanation": "Certifying Officer or appellate\nauthority\nConditions for certification of standing orders - Standing\norders shall be certifiable under this Act if -\nprovision is made therein for every matter set out in the\nSchedule which is applicable to the industrial\nestablishment: and\nthe standing orders are otherwise in conformity with the\nprovisions of this Act;\nand it shall be the function of the Certifying Officer or\nappellate authority to adjudicate upon the fairness or\nreasonableness of the provisions of any standing orders.\nChapter 3 | Industrial Employment (Standing Orders) Act, 1946", "page": 5}, {"id": 21, "qnum": 1, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "What is the primary objective of the Industrial Employment\n(Standing Orders) Act, 1946?", "options": {"A": "To promote trade union activities in industrial establishments", "B": "To formally define and communicate conditions of employment to workmen", "C": "To regulate the wages of industrial workers", "D": "To ensure the safety of industrial workers"}, "correctAnswer": "B", "explanation": "The Industrial Employment (Standing Orders) Act: 1946:\naims to ensure that employers in industrial establishments\nformally define the conditions of employment and\ncommunicate them to the workers.", "page": 6}, {"id": 22, "qnum": 2, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "To which industrial establishments does the Industrial\nEmployment (Standing Orders) Act, 1946, apply?", "options": {"A": "Establishments employing 50 or more workmen", "B": "Establishments employing 75 or more workmen", "C": "Establishments employing 100 or more workmen", "D": "None of the above"}, "correctAnswer": "C", "explanation": "Establishments employing 100 or\nmore workmen\nThe Act applies to all Industrial establishments where 100\nor more workmen are employed or were employed on any\nday during the preceding 12 months.", "page": 6}, {"id": 23, "qnum": 3, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under what conditions can the provisions of the Industrial\nEmployment (Standing Orders) Act, 1946, be extended to\nestablishments with less than 100 employees?", "options": {"A": "By issuing an immediate order without notice", "B": "By providing at least 1 month's notice", "C": "By providing at least 2 months' notice", "D": "By obtaining consent from the employees"}, "correctAnswer": "C", "explanation": "By providing at least 2 months'\nnotice\nThe Act allows the appropriate Government to extend its\nprovisions to industrial establishments employing fewer\nthan 100 workers: provided a notice of not less than 2\nmonths is given.", "page": 6}, {"id": 24, "qnum": 4, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the term\n\"Appropriate Government • as per the Industrial\nEmployment (Standing Orders) Act, 1946:\n1. The term refers to the Central Government for industrial\nestablishments under its control, such as railways, major\nports, mines, and oil fields.\n2. For industrial establishments not under the control of\nthe Central Government, the term refers to the State\nGovernment.\n3. In case of a dispute about whether an establishment\nfalls under the Central Government's control, the Central\nGovernment has the authority to make a final decision\nafter consulting the concerned parties.\nWhich of the statements given above is/are correct?", "options": {"A": "Only 1 and 2", "B": "Only 2 and 3", "C": "Only 1 and 3", "D": "[Not visible in screenshot]"}, "correctAnswer": "D", "explanation": "Statement 1: Correct. The \"Appropriate Government\"\nrefers to the Central Government for establishments under\nits control, such as railways, major ports: mines, and oil\nfields.\nStatement 2: Correct. For establishments not under the\nCentral Government's control: the State Government is\nthe appropriate authority\n.Statement 3: Correct. In case of a dispute about the\njurisdiction of an establishment, the Central Government\ncan make a final decision after considering the input from\nthe concemed parties.", "page": 6}, {"id": 25, "qnum": 5, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Who is a \"Certifying Officer\" as per the Industrial\nEmployment (Standing Orders) Act, 1946?", "options": {"A": "A judge of the High Court", "B": "An employer in the industrial establishment", "C": "An employee representative", "D": "A Labor Commissioner or Regional Labor Commissioner designated by the appropriate Government"}, "correctAnswer": "D", "explanation": "The Certifying Officer is typically a Labor Commissioner or\nRegional Labor Commissioner appointed by the\nappropriate Government to perform specific functions\nunder the Act.\nChapter 3 | Industrial Employment (Standing Orders) Act, 1946", "page": 6}, {"id": 26, "qnum": 6, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the term\n\"Employer\" under the Industrial Employment (Standing\nOrders) Act, 1946:\n1. In a factory, the employer refers to the person\ndesignated as the factory manager under the Factories\nAct, 1948.\n2. For industrial establishments under the control of the\nGovernment of India, the employer is the authority\nappointed by the Government or, in the absence of such\nan appointment, the head of the department.\n3. In any other industrial establishment, the employer is\nany person responsible for supervising and controlling the\nestablishment on behalf of the owner.\nWhich of the statements given above is/are correct?", "options": {"A": "Only 1 and 2", "B": "Only 2 and 3", "C": "Only 1 and 3", "D": "[Not visible in screenshot]"}, "correctAnswer": "D", "explanation": "Statement 1: Correct. In a factory: the employer is the\nfactory manager designated under the Factories Act:\n1948.\nStatement 2: Correct. For industrial establishments\ncontrolled by the Government of India: the employer is the\nauthority appointed by the Government or, if no authority\nis appointed, the head of the department.\nStatement 3: Correct. For other industrial establishments,\nthe employer is any person responsible for supervising\nand controlling the establishment on behalf of the owner.", "page": 7}, {"id": 27, "qnum": 7, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the term\n\"Employer\" as per the Industrial Employment (Standing\nOrders) Act, 1946:\n1. In a factory, the employer refers to the person\ndesignated as the factory manager under the Factories\nAct, 1948.\n2. For industrial establishments under the control of the\nGovernment of India, the employer refers to the authority\nappointed by the government or, if none is appointed, the\nhead of the department.\n3. In all other industrial establishments, the employer\nrefers to the trade union leader of the establishment.\nWhich of the statements given above is/are correct?", "options": {"A": "Only 1 and 2", "B": "Only 2 and 3", "C": "Only 1 and 3", "D": "[Not visible in screenshot]"}, "correctAnswer": "A", "explanation": "Only 1 and 2\nStatement 1: Correct. In a factory: the employer is the\nperson designated as the factory manager under the\nFactories Act, 1948.\nStatement 2: Correct. For establishments under the\ncontrol of the Government of India, the employer is the\nauthority appointed by the government or the head of the\ndepartment if no authority is designated.\nStatement 3: Incorrect. In other industrial establishments:\nthe employer is a person responsible for supervising and\ncontrolling the establishment on behalf of the owner, not\nthe trade union leader.", "page": 7}, {"id": 28, "qnum": 8, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nconditions for the certification of standing orders under the\nIndustrial Employment (Standing Orders) Act, 1946:\n1. Standing orders must include provisions for all matters\nlisted in the applicable Schedule.\n2. They must comply with the other provisions of the Act.\n3. The Certifying Officer or appellate authority evaluates\nthe fairness and reasonableness of the standing orders.\nWhich of the statements given above is/are correct?", "options": {"A": "Only 1 and 2", "B": "Only 2 and 3", "C": "Only 1 and 3", "D": "1, 2, and 3"}, "correctAnswer": "D", "explanation": "1, 2, and 3\nStatement 1: Correct. For certification: standing orders\nmust address all matters listed in the applicable Schedule.\nStatement 2: Correct. Standing orders must adhere to the\nprovisions of the Act to qualify for certification.\nStatement 3: Correct. The Certifying Officer or appellate\nauthority has the authority to assess the fairness and\nreasonableness of the standing orders.\nChapter 3 | Industrial Employment (Standing Orders) Act, 1946", "page": 7}, {"id": 29, "qnum": 9, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "What is the process for the certification of standing orders\nunder the Industrial Employment (Standing Orders) Act,\n1946?", "options": {"A": "The Certifying Officer drafts the standing orders and implements them directly.", "B": "The Certifying Officer sends the draft standing orders to the trade union or workmen for objections, if any, within 15 days.", "C": "The trade union is solely responsible for drafting and certifying the standing orders.", "D": "The standing orders are automatically certified without seeking objections from workmen or trade unions."}, "correctAnswer": "B", "explanation": "The Certifying Officer receives the draft standing orders\nand sends them to the trade union or, if none exists,\ndirectly to the workmen: requesting objections within 15\ndays.", "page": 8}, {"id": 30, "qnum": 10, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Within how many days must the Certifying Officer send\ncopies of the certified standing orders to the employer and\nthe trade union or representatives of workmen after\ncertification?", "options": {"A": "7 days", "B": "10 days", "C": "15 days", "D": "30 days"}, "correctAnswer": "A", "explanation": "7 days\nThe Certifying Officer is required to send copies of the\ncertified standing orders to the employer and the trade\nunion or workmen's representatives within 7 days of\ncertification.", "page": 8}, {"id": 31, "qnum": 11, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Who can file an appeal if aggrieved by the Certifying\nOfficer's order under the Industrial Employment (Standing\nOrders) Act, 1946?", "options": {"A": "The employer", "B": "The workmen", "C": "The trade union D. All of the above"}, "correctAnswer": "D", "explanation": "All of the above\nThe Act allows any aggrieved party, including the\nemployer, workmen: trade unton- or other prescribed\nrepresentatives of the workmen: to file an appeal against\nthe Certifying Officer's order", "page": 8}, {"id": 32, "qnum": 12, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the appeal\nprocess under the Industrial Employment (Standing\nOrders) Act, 1946:\n1. An appeal can be filed by the employer, workmen, trade\nunion, or other prescribed representatives within 30 days\nfrom the date when copies are sent.\n2. The appellate authority's decision is final and can\nconfirm or amend the standing orders to make them\ncertifiable under the Act.\n3. The appellate authority must send copies of its order\nwithin 7 days to the Certifying Officer, employer, and trade\nunion or prescribed workmen's representatives.\nWhich of the statements given above is/are correct?", "options": {"A": "Only 1 and 2", "B": "Only 2 and 3", "C": "Only 1 and 3", "D": "[Not visible in screenshot]"}, "correctAnswer": "D", "explanation": "Statement 1: Correct. The appeal must be filed within 30\ndays from the date when the copies of the Certifying\nOfficer's order are sent.\nStatement 2: Correct. The appellate authority's decision is\nfinal, and it can confirm or modify the standing orders to\nensure compliance with the Act.\nStatement 3: Correct. The appellate authority is required\nto send copies of its order within 7 days to the relevant\nparties: including the Certifying Officer, employer: and\ntrade union or prescribed representatives.", "page": 8}, {"id": 33, "qnum": 13, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the date of\noperation of Standing Orders under the Industrial\nEmployment (Standing Orders) Act, 1946:\n1. Standing Orders come into operation 30 days after\nauthenticated copies are sent by the Certifying Officer to\nthe employer and the trade union or workmen's\nrepresentatives.\n2. If an appeal is made, Standing Orders come into\noperation 7 days after the appellate authority sends copies\nof its order to the Certifying Officer, employer, trade union,\nor workmen's representatives.\nWhich of the statements given above is/are correct?", "options": {"A": "Only 1", "B": "Only 2", "C": "Both 1 and 2", "D": "[Not visible in screenshot]"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1: Correct. Standing Orders become\noperational 30 days after the Certifying Officer sends\nauthenticated copies to the employer and the trade union\nor workmen's representatives, provided no appeal is\nmade.\nStatement 2: Correct. In the case of an appeal: Standing\nOrders come into operation 7 days after the appellate\nauthority sends copies of its order to the concerned\nparties.\nChapter 3 | Industrial Employment (Standing Orders) Act, 1946", "page": 8}, {"id": 34, "qnum": 14, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Where must an employer display the certified standing\norders under the Industrial Employment (Standing Orders)\nAct, 1946?", "options": {"A": "Only in the office of the employer", "B": "Near the entrance used by the majority of workmen and in all departments where workmen are employed", "C": "Only on the industrial establishment's website", "D": "At any convenient location chosen by the employer"}, "correctAnswer": "B", "explanation": "Employers are required to prominently display the certified\nstanding orders in English and the language understood\nby the majority of workmen near the entrance used by\nmost workmen and in all departments where workmen are\nemployed.", "page": 9}, {"id": 35, "qnum": 15, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nmodification of Standing Orders under the Industrial\nEmployment (Standing Orders) Act, 1946:\n1. Standing Orders finally certified can be modified only\nthrough an agreement between the employer and the\nworkmen, trade union, or other representative body of the\nworkmen.\n2. Standing Orders finally certified cannot be modified until\nthe expiry of 6 months from the date they or the last\nmodifications thereof came into operation.\nWhich of the statements given above is/are correct?", "options": {"A": "Only 1", "B": "Only 2", "C": "Both 1 and 2", "D": "[Not visible in screenshot]"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1: Correct. The Act specifies that Standing\nOrders finally certified can only be modified through an\nagreement between the employer and the workmen, trade\nunion, or their representatives.\nStatement 2: Correct. The Act prohibits modifications to\nStanding Orders within 6 months of their commg into\noperation or the last modifications thereof\nChapter 3 | Industrial Employment (Standing Orders) Act, 1946", "page": 9}, {"id": 36, "qnum": 1, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the historical\nbackground of the Industrial Employment (Standing\nOrders) Act, 1946:\n1. Prior to the enactment of this Act, conditions of\nemployment in industrial establishments were primarily\ngoverned by ill-defined, oral, or asymmetric written\ncontracts.\n2. The Tripartite Labour Conference of 1944 first stressed\nthe absolute necessity of a legislative measure to enforce\nuniform and precise standing orders.\n3. The Act was intended to eliminate friction between\nemployers and workmen regarding the everyday terms of\nemployment.\nSelect the correct answer using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "[Not visible in screenshot]"}, "correctAnswer": "D", "explanation": "Statement 1 is correct: Before 1946, there was no uniform\nstatutory mandate requiring employers to define service\nconditions clearly. It was governed by uneven individual\ncontracts or arbitrary oral understandings: leading to\nfrequent industrial disputes.\nStatement 2 is correct: The discussion surrounding the\nInstitutionalization of standing orders gained structural\nmomentum during the 1 lth session of the Standing\nLabour Committee and the Tripartite Labour Conference\nin 1944, paving the way for the bill.\nStatement 3 is correct: The prime historical mischief the\nAct sought to remedy was the pervasive ambiguity in\nworking conditions, which regularly sparked industrial\nunrest. Defining these terms legally minimized frictio:u", "page": 10}, {"id": 37, "qnum": 2, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the scope\nand application under Section 1 of the Industrial\nEmployment (Standing Orders) Act, 1946:\n1. The Act automatically applies to every industrial\nestablishment wherein one hundred or more workmen are\nemployed, or were employed on any day of the preceding\ntwelve months.\n2. The appropriate Government is prohibited from\napplying the provisions of this Act to establishments\nemploying fewer than one hundred workmen.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: As per Section 1(3), the statutory\nthreshold for automatic application is 100 or more\nworkmen on any day of the preceding 12 months.\nStatement 2 is incorrect: The proviso to Section 1(3)\nexplicitly empowers the appropr:ate Government to set a\nlower threshold by givmg not less than two months' notice\nin the Official Gazette. For instance, in many states: it\napplies to establishments with 50 or even 20 workmen.", "page": 10}, {"id": 38, "qnum": 3, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nexemptions listed under Section 1 of the Industrial\nEmployment (Standing Orders) Act, 1946:\n1. The Act does not apply to any industrial establishment\nto which the provisions of Chapter VII of the Bombay\nIndustrial Relations Act, 1946 apply.\n2. Any industrial establishment governed by the Madhya\nPradesh Industrial Employment (Standing Orders) Act,\n1961 is exempted from this Central Act.\n3. Civil servants governed by Fundamental and\nSupplementary Rules are exempted from this Act even if\nthey work in an industrial establishment.\nSelect the correct answer using the code given below:", "options": {"A": "1 and 2 only", "B": "3 only", "C": "1 and 3 only", "D": "[Not visible in screenshot]"}, "correctAnswer": "D", "explanation": "Statement 1 is correct: Section 1(4) explicitly exempts\nestablishments covered under the Bombay Industrial\nRelations Act, 1946, provided state-specific standing order\nrules apply to them.\nStatement 2 is correct: Establishments covered under the\nMadhya Pradesh Industrial Employment (Standing\nOrders) Acta 1961 are similarly exempted to avoid\nlegislative overlap and duplicatio:u\nStatement 3 is correct: As per Section 1(4), the Act does\nnot apply to workmen who are governed by Fundamental\nand Supplementary Rules: Civil Services (Classification,\nControl and Appeal) Rules: or specific government railway\nservant regulations.\nChapter 3 | Industrial Employment (Standing Orders) Act, 1946", "page": 10}, {"id": 39, "qnum": 4, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the definition\nof Appellate Authority' under Section 2(a) of the Industrial\nEmployment (Standing Orders) Act, 1946:\n1. An Appellate Authority means an authority appointed by\nthe appropriate Government by notification in the Official\nGazette to exercise the functions of an Appellate Authority\nunder this Act.\n2. Only an Industrial Tribunal can be designated as an\nAppellate Authority under this Act.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: Section 2(a) defines the Appellate\nAuthority as any authority specifically appointed by the\nappropriate Government by gazette notification to perform\nappellate functions.\nStatement 2 is incorrect: The definition does not confine\nthis role exclusively to an Industrial Tribunal; any legal or\nadministrative authority deemed fit by the appropriate\nGovernment can be designated as the Appellate\nAuthority.", "page": 11}, {"id": 40, "qnum": 5, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the definition\nof 'Certifying Officer' under Section 2(c) of the Industrial\nEmployment (Standing Orders) Act, 1946\n1. A Certifying Officer includes a Labour Commissioner or\na Regional Labour Commissioner.\n2. The appropriate Government can designate any officer,\nby notification in the Official Gazette, to perform the\nfunctions of a Certifying Officer\n3. An employer can mutually appoint an independent\narbitrator to act as a Certifying Officer\nSelect the correct answer using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct: As per Section 2(c), the definition\nexplicitly includes a Labour Commissioner or a Regional\nLabour Commissioner\nStatement 2 is correct: The statutory definition permits the\nappropriate Government to expand this definition to\ninclude any other officer appointed via an official gazette\nnotification.\nStatement 3 is incorrect: A Certifying Officer is a statutory\nauthority appointed exclusively by the sovereign\nappropriate Government. Private employers and workmen\ncannot contractually create or appoint a Certifying Officer.", "page": 11}, {"id": 41, "qnum": 6, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the definition\nof 'Employer' under Section 2(d) of the Industrial\nEmployment (Standing Orders) Act, 1946 :\n1. In an industrial establishment under the control of any\ndepartment of the Central Government, the authority\nappointed in this behalf (or the head of the department) is\nthe employer.\n2. In any other industrial establishment, the owner or\noccupier is covered under the definition, but a manager\nnamed under the Factories Act, 1948 cannot be held as\nan employer under this Act.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: Section 2(d)(i) states that for\ngovernment-controlled departments, the designated\nauthority or the Head of Department is deemed the\nemployer.\nStatement 2 is incorrect: Vnder Section the definition\nexplicitly includes the manager of the factory named under\nclause (f) of sub-section (1) of section 7 of the Factories\nAct, 1948, as well as any person responsible to the owner\nfor the supervision and control of the industrial\nestablishment.", "page": 11}, {"id": 42, "qnum": 7, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the definition\nof 'Industrial Establishment' under Section 2(e) of the\nIndustrial Employment (Standing Orders) Act, 1946:\n1. It includes an industrial establishment as defined in\nclause (i) of section 2 of the Payment of Wages Act, 1936.\n2. It includes a factory as defined in clause (m) of section\n2 of the Factories Act, 1948.\n3. It completely excludes any railway company or\nestablishment.\nSelect the correct answer using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct: The Act cross-references and\nincorporates the definition of an industrial establishment\nfrom the Payment of Wages Act, 1936.\nStatement 2 is correct: A factory under Section 2(m) of the\nFactories Act, 194S is legally encapsulated within the\ndefinition of an industrial establishment under this Act.\nStatement 3 is incorrect: Section 2(e)(iii) explicitly includes\nrailways as defined in the Indian Railways Act within the\nscope of an industrial establishment under this Act.\nChapter 3 | Industrial Employment (Standing Orders) Act, 1946", "page": 11}, {"id": 43, "qnum": 8, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the definition\nof 'Workman' under Section 2(i) Industrial Employment\n(Standing Orders) Act,1946 :\n1. It adopts the definition of a workman from Section 2(s)\nof the Industrial Disputes Act, 1947.\n2. It includes apprentice workers.\n3. It includes persons employed mainly in a managerial or\nadministrative capacity.\nSelect the correct answer using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct: The definition of a workman\nexplicitly mirrors and cross-references the definition found\nin the Industrial Disputes Act, 1947.\nStatement 2 is correct: The statutory definition explicitly\nincludes apprentices within the protective fold of the Act.\nStatement 3 is incorrect: Persons employed mainly in a\nmanagerial or administrative capacity are expressly\nexcluded from the definition of a workman under this Act.", "page": 12}, {"id": 44, "qnum": 9, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 3 of\nthe Industrial Employment (Standing Orders) Act,1946\nconcerning the submission of draft standing orders:\n1. Every employer must submit five copies of the draft\nstanding orders within six months from the date on which\nthe Act becomes applicable to the establishment.\n2. The draft standing orders submitted by the employer\nmust make provision for every matter set out in the\nSchedule of the Act.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1 is correct: Under Section 3(1), the statutory\nobligation requires the employer to submit 5 copies of the\ndraft standing orders within 6 months of the Act's\napplicability\nStatement 2 is correct: Section 3(2) mandates that the\ndraft must make provision for every matter set out in the\nSchedule to the Act which may be applicable to the\nindustrial establishment.", "page": 12}, {"id": 45, "qnum": 10, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the contents\nof the draft submission under Section 3 of the Industrial\nEmployment (Standing Orders) Act,1946:\n1. The draft standing orders must be accompanied by a\nstatement giving prescribed particulars of the workmen\nemployed in the industrial establishment, including the\nname of the trade union, if any.\n2. If a group of employers belongs to similar industrial\nestablishments, they are strictly prohibited from submitting\na joint draft of standing orders.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: Section 3(3) requires a structural\nstatement containing particulars of the workmen and\ninformation regarding their Trade Unions to assist the\nCertifying Officer during verification.\nStatement 2 is incorrect: Section 3(4) explicitly permits a\ngroup of employers owning similar Industrial\nestablishments to submit a joint draft of standing orders to\nthe Certifying Officer.", "page": 12}, {"id": 46, "qnum": 11, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nconditions for certification under Section 4 of the Industrial\nEmployment (Standing Orders) Act, 1946\n1. standing orders shall be certifiable under this Act if\nprovision is made therein for every matter set out in the\nSchedule.\n2. The Certifying Officer has no legal power to adjudicate\nupon the fairness or reasonableness of the provisions of\nthe draft standing orders.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: This is a core requirement under\nSection 4(a); every item in the Schedule must be\naddressed if applicable.\nStatement 2 is incorrect: Originally: Certifying Officers did\nnot have this power. However: Vla an amendment in\n1956: Section 4 was amended to explicitly state that it\nshall be the duty of the Certifying Officer or Appellate\nAuthority to adjudicate upon the fairness or\nreasonableness of the provisions.\nChapter 3 | Industrial Employment (Standing Orders) Act, 1946", "page": 12}, {"id": 47, "qnum": 12, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nprocedure for certification under Section 5 of the Industrial\nEmployment (Standing Orders) Act,1946:\n1. on receipt of the draft, the Certifying Officer must\nforward a copy thereof to the trade union, or where there\nis no trade union, to the workmen in the prescribed\nmanner.\n2. The Certifying Officer must provide a notice requiring\nobjections, if any, to be submitted within fifteen days of\nreceipt of the notice.\n3. The Certifying Officer must give the employer and the\nworkmen an opportunity of being heard before making any\nmodifications.\nSelect the correct answer using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "[Not visible in screenshot]"}, "correctAnswer": "D", "explanation": "Statement 1 is correct: Section 5(1) mandates the\nCertifying Officer to serve copies of the draft to the trade\nunion or the designated representatives of the workmen to\nensure natural justice.\nStatement 2 is correct: The statutory timeline given under\nSection 5(1) for submitting objections IS exactly 15 days.\nStatement 3 is correct: Under Section 5(2), a full\nopportunity of being heard must be extended to both the\nemployer and workmen before any order of modification or\ncertification is finalized.", "page": 13}, {"id": 48, "qnum": 13, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\ncertification order and copies under Section 5 of the\nIndustrial Employment (Standing Orders) Act, 1946:\n1. After completing the adjudication, the Certifying Officer\nmust certify the draft standing orders with or without\nmodifications.\n2. The Certifying Officer must send authenticated copies\nof the certified standing orders to the employer and the\ntrade union within seven days of certification.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1 is correct: Section 5(2) empowers the officer\nto complete the certification process after deciding\nwhether modifications are necessary based on fairness.\nStatement 2 is correct: Section 5(3) states that the\nCertifying Officer shall, within seven days: send copies of\nthe certified standing orders authenticated in the\nprescribed manner to the parties.", "page": 13}, {"id": 49, "qnum": 14, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the appellate\nmechanism under Section 6 of the Industrial Employment\n(Standing Orders) Act,1946:\n1. Any employer, workman, or trade union aggrieved by\nthe order of the Certifying Officer may appeal to the\nAppellate Authority within thirty days from the date on\nwhich copies are sent.\n2. The Appellate Authority's decision to amend or confirm\nthe standing orders is final and cannot be subjected to\nfurther appeal under this Act.\n3. The Appellate Authority has the power to set aside the\nstanding orders completely and draft a fresh one from\nscratch.\nSelect the correct answer using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "[Not visible in screenshot]"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct: Section 6(1) provides a 30-day\nstatutory limitation period for filing an appeal to the\nAppellate Authority\nStatement 2 is correct: Under Section 6(1), the order of\nthe Appellate Authority is conclusive and final regarding\nthe operational dynamics of this Act.\nStatement 3 is incorrect: The Appellate Authority can only\nconfirm, vary, or amend the standmg orders: or choose to\nremand the case back to the Certifying Officer. It cannot\nsimply throw out the entire structural draft to build its own\noutside the scope of the original draft.", "page": 13}, {"id": 50, "qnum": 15, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the date of\noperation of standing orders under Section 7 of the\nIndustrial Employment (Standing Orders) Act, 1946:\n1. If no appeal is filed under Section 6, standing orders\ncome into operation on the expiry of thirty days from the\ndate on which authenticated copies are sent.\n2. If an appeal is filed, the standing orders come into\noperation on the expiry of seven days from the date on\nwhich copies of the order of the Appellate Authority are\nsent.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1 is correct: Under Section 7, if no appeal is\npreferred, the timeline for commg into force is 30 days\nfrom the date copies are sent under Section 5(3).\nStatement 2 is correct: If an appeal is preferred: the\ncertified orders come Into force on the expiry of 7 days\nfrom the date on which copies of the Appellate Authority's\norder are sent.\nChapter 3 | Industrial Employment (Standing Orders) Act, 1946", "page": 13}, {"id": 51, "qnum": 16, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 8\nand Section 9 of the Industrial Employment (Standing\nOrders) Act,1946:\n1. The Certifying Officer must file a copy of all certified\nstanding orders in a register maintained in the prescribed\nform.\n2. The text of the standing orders must be prominently\nposted by the employer in English and in the language\nunderstood by the majority of his workmen at or near the\nmain entrance of the establishment.\n3. The register maintained by the Certifying Officer is\nconfidential and cannot be inspected by any member of\nthe public or workmen.\nSelect the correct answer using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "[Not visible in screenshot]"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct: Section S explicitly mandates the\nCertifying Officer to maintain a legal register of all certified\nstanding orders.\nStatement 2 is correct: Section 9 requires conspicuous\nposting at or near the mam entrance and in specific\ndepartments to ensure widespread notice among workers.\nStatement 3 is incorrect: Section S states that the\nCertifying Officer shall fumish a copy of the register to any\nperson applymg for it on payment of the prescribed fee:\nmeaning it is a public document open to inspection.", "page": 14}, {"id": 52, "qnum": 17, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 10 of\nthe Industrial Employment (Standing Orders) Act,1946\nconcerning the duration and modification of standing\norders:\n1. Certified standing orders cannot be modified until the\nexpiry of six months from the date on which they came\ninto operation, except by mutual agreement between the\nemployer and the workmen.\n2. An application for modification can only be made by the\nemployer, workmen have no statutory right to initiate\nmodifications under Section 10.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: Section 10(1) provides a 6-month\ncooling-down period during which no modification can be\nsought unless both parties mutually agree in writing.\nStatement 2 is incorrect: Section 10(2) explicitly allows an\nemployer: a workman, or a trade union (or other\nrepresentative body of workmen) to apply to the Certifying\nOfficer for modification.", "page": 14}, {"id": 53, "qnum": 18, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 11 of\nthe Industrial Employment (Standing Orders) Act,1946:\n1. Every Certifying Officer and Appellate Authority is\ndeemed to be a Civil Court for the purposes of receiving\nevidence, administering oaths, and enforcing the\nattendance of witnesses.\n2. They possess the power to execute their own financial\ndecrees as if they were a full-fledged principal Civil Court\nof original jurisdiction.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: Section 11(1) equips these\nauthorities with the operational powers of a Civil Court for\nsummoning, enforcing attendance: compelling production\nof documents: and administering oaths.\nStatement 2 is incorrect: Their civil court status is a legal\nfiction limited to procedural inquiries and evidence\ncollection under Sections 345 and 346 of the Code of\nCriminal Procedure, 1973. They do not have general\npowers to pass or execute independent civil property\nfinancial decrees.", "page": 14}, {"id": 54, "qnum": 19, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 12A\nof the Industrial Employment (Standing Orders) Act, 1946:\n1. Model standing orders prescribed by the Government\napply to an industrial establishment during the period\ncommencing on the date the Act becomes applicable and\nending on the date certified standing orders come into\noperation.\n2. If there are existing state-specific model standing\norders, they will not apply under Section 12A; only the\nCentral Model Standing Orders apply uniformly\neverywhere.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: Section 12A was Introduced to\neliminate any legal vacuum. It ensures that Model\nStanding Orders govern the establishment automatically\nuntil the specific draft is officially certified.\nStatement 2 is incorrect: The application of Model\nStanding Orders depends on whether the appropriate\nGovernment is Central or State. If the State Government\nis the appropr:ate authority: its own prescribed Model\nStanding Orders will take precedence and apply\ntemporarily.\nChapter 3 | Industrial Employment (Standing Orders) Act, 1946", "page": 14}, {"id": 55, "qnum": 20, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding interpretation\nand legal actions under Section 13A and Section 14 of the\nIndustrial Employment (Standing Orders) Act,1946:\n1. Any question relating to the application or interpretation\nof a certified standing order may be referred to a Labour\nCourt by the employer or workman.\n2. The appropriate Government may, by notification,\ndelegate its powers under this Act to any officer\nsubordinate to it.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1 is correct: Section 13A creates an exclusive\nwindow where employers or workmen can directly\napproach a Labour Court to resolve doubts regarding the\ninterpretation or application of standing orders without\nrouting it as a massive industrial dispute.\nStatement 2 is correct: Section 14 deals with delegation of\npowers: allowing the appropriate Government to delegate\nits executive functions to subordinate officers or\nauthorities via official notifications.", "page": 15}, {"id": 56, "qnum": 21, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the penalties\nstipulated under Section 13 of the Industrial Employment\n(Standing Orders) Act,1946 Act and identify the incorrect\nstatement/statements:\n1. An employer who fails to submit draft standing orders\nas required by Section 3 shall be punishable with a fine\nwhich may extend to five thousand rupees.\n2. If an employer continues to contravene the provisions\nafter conviction for not submitting drafts, a further fine up\nto two hundred rupees for every day can be imposed.\n3. An employer who acts in contravention of the standing\norders finally certified for his establishment shall be\npunishable with a fine up to one hundred rupees.\nSelect the correct answer using the code given below:", "options": {"A": "1 and 2 only", "B": "3 only", "C": "1 and 3 only", "D": "[Not visible in screenshot]"}, "correctAnswer": "B", "explanation": "3 only\nStatement 1 is correct: Under Section 13(1): the initial fine\nfor failing to submit draft standing orders is a maximum of\nfive thousand rupees\nStatement 2 is correct: For a continuing offense under\nSection 13(1), the daily fine can go up to two hundred\nrupees per day.\nStatement 3 is incorrect: Under Section 13(2), if an\nemployer modifies or violates the certified standing orders,\nthe penalty is a fine which may extend to one hundred\nrupees: and for a continuing offense, a further fine which\nmay extend to twenty-five rupees for every day. The\nstatement mentions just 100 rupees without highlighting\nits continuous threshold layout accurately: but structurally\nthe primary mismatch is that acting in contravention of\ncertified standing orders carries a flat ceiling of one\nhundred rupees initially, whereas continuing daily\ncontravention scales at 25 rupees per day.\nChapter 3 | Industrial Employment (Standing Orders) Act, 1946", "page": 15}, {"id": 57, "qnum": 22, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Identify the incorrect statement/statements regarding the\nrules around modifications under Section 10 of the\nIndustrial Employment (Standing Orders) Act,1946:\n1. No certified standing orders can be modified within six\nmonths of operation even if there is a written agreement\nbetween the employer and the trade union.\n2. A Certifying Officer possesses the power to modify a\ncertified standing order on his own motion without\nreceiving an application from either party.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1 is incorrect: Section 10(1) explicitly provides\nthat standing orders can be modified within 6 months if\nthere is a mutual agreement in writing between the\nemployer and the workmen/trade union.\nStatement 2 is incorrect: The Certifying Officer cannot\nmodify standing orders suo motu (on his own motion). He\ncan only act upon receiving an application from either the\nemployer or the workmen'trade union under Section 10(2).", "page": 16}, {"id": 58, "qnum": 23, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Identify the incorrect statement/statements regarding the\npayment of subsistence allowance under Section 10A of\nthe Industrial Employment (Standing Orders) Act, 1946:\n1. A workman suspended by the employer pending\ninvestigation of charges against him is entitled to a\nsubsistence allowance equal to 100% of his wages for the\nentire suspension period from day one.\n2. If the investigation is delayed due to reasons directly\nattributable to the conduct of the workman, the\nsubsistence allowance can be reduced to 25% for the\nremaining period.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1 is incorrect: Under Section the subsistence\nallowance is 50% of the wages for the first 90 days: and\nscales up to 75% for the remaining period under Section\n10A(1)(b) if the delay is not due to the workman. It is never\n100% from day one.\nStatement 2 is incorrect: Under the proviso to Section\n10A(I), if the delay in completing the disciplinary\nproceedings is directly attributable to the conduct of the\nworkman, the subsistence allowance shall be reduced to\n25% for the period beyond the first 90 days, not across the\nenure remaming timeline arbitrarily.", "page": 16}, {"id": 59, "qnum": 24, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Identify the incorrect statement/statements regarding\njudicial cognizance under Section 13 of the Industrial\nEmployment (Standing Orders) Act, 1946:\n1. NO Court inferior to that of a Metropolitan Magistrate or\nJudicial Magistrate of the second class shall try any\noffense under this Act.\n2. No prosecution for an offense punishable under Section\n13 shall be instituted except with the previous sanction of\nthe Certifying Officer.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1 is incorrect: Section 13(3) states that no\nCourt inferior to that of a Metropolitan Magistrate or\nJudicial Magistrate of the first class shall try any offense\nunder this Act. Second-class magistrates are excluded.\nStatement 2 is incorrect: As per Section 13(4), no\nprosecution can be Instituted under this section except\nwith the previous sanction of the appropriate Government\n(or an officer authorized by it): not the Certifying Officer.", "page": 16}, {"id": 60, "qnum": 25, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the schedule\nitems of the Industrial Employment (Standing Orders) Act,\n1946 and identify the incorrect statement/statements:\n1. The classification of workmen (e.g., whether\npermanent, temporary, apprentices, or probationers) does\nnot fall under the matters to be provided in Standing\nOrders under the Schedule.\n2. Procedures for suspension or dismissal for misconduct\nform an integral part of the Schedule of this Act.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is incorrect: The classification of workmen\n(permanent, temporary, casual: skilled: probationers:\nbadlis: or apprentices) is Item 1 of the Schedule and is\none of the most fundamental requirements.\nStatement 2 is correct: Item 9 of the Schedule explicitly\ncovers suspension or dismissal for misconduct: and acts\nor omissions which constitute misconduct.\nChapter 3 | Industrial Employment (Standing Orders) Act, 1946", "page": 16}, {"id": 61, "qnum": 26, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following matters specified in the Schedule\nof the Industrial Employment (Standing Orders) Act, 1946:\n1. Manner of intimating to workmen periods and hours of\nwork, holidays, paydays, and wage rates.\n2. Shift working conditions and regulations.\n3. Attendance and conditions of late coming.\n4. Conditions, procedure of, and authority granting leave\nand holidays.\nHow many of the statements given above are explicitly\nincluded as matters in the Schedule of the Act?", "options": {"A": "Only one", "B": "Only two", "C": "Only three", "D": "All four"}, "correctAnswer": "D", "explanation": "All four\nAll four matters are correct: The Schedule encapsulates\nthese key items:\nItem 2: Manner of intimating work periods: hours, holidays,\npaydays.\nItem 3: Shift working.\nItem 4: Attendance and late coming.\nItem 5: Conditions and authority granting leave and\nholidays.", "page": 17}, {"id": 62, "qnum": 27, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 10A\nof the Industrial Employment (Standing Orders) Act, 1946:\n1. For the first 90 days of suspension, the allowance rate\nis 50% of the wages the workman was earning.\n2. For the period beyond 90 days, the allowance rate is\n75% if the employer is not responsible for the delay.\n3. Any dispute regarding the subsistence allowance must\nbe referred exclusively to the Supreme Court of India.\nHow many of the statements given above is/are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two\nStatement 1 is correct: Under Section 50% is the statutory\nrate for the first 90 days.\nStatement 2 is correct: Under Section it scales up to 75%\nfor the remaming period if the delay is not caused by the\nworker.\nStatement 3 is incorrect: As per Section 10A(2), if any\ndispute arises regarding the subsistence allowance, it may\nbe referred to the Labour Court constituted under the\nIndustrial Disputes Act, 1947, not the Supreme Court.", "page": 17}, {"id": 63, "qnum": 28, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following entities/persons under the\nIndustrial Employment (Standing Orders) Act, 1946:\n1. A Regional Labour Commissioner.\n2. A Labour Commissioner.\n3. Any officer authorized by the appropriate Government\nvia Gazette Notification to act as a Certifying Officer.\nHow many of the above authorities can exercise the\nstatutory powers of a Certifying Officer under Section\n2(c)?", "options": {"A": "Only one", "B": "only two", "C": "All three", "D": "None"}, "correctAnswer": "C", "explanation": "All three\nAll three entities are correct: Under Section 2(c), the\ndefinition of a Certifying Officer includes a Labour\nCommissioner and a Regional Labour Commissioner: and\nexplicitly allows the appropriate Government to include\nany other officer via official gazette notification.", "page": 17}, {"id": 64, "qnum": 29, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following legal attributes of a Certified\nStanding Order under the Industrial Employment\n(Standing Orders) Act, 1946:\n1. It has a statutory force that overrides inconsistent terms\nin an individual contract of service.\n2. It can be modified within three months of its operation\nwithout needing any mutual consent.\n3. It remains valid even if the establishment's headcount\nfalls below one hundred.\nHow many of the statements given above is/are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two\nStatement 1 is correct: The Supreme Court has repeatedly\nheld that certified standing orders have statutory flavor\nand bind the employer and workmen: overriding individual\ncontracts to the contrary.\nStatement 2 is incorrect: Section 10(1) explicitly sets a\nsix-month floor period before modifications can be made\nwithout mutual consent.\nStatement 3 is correct: Once the Act applies: it continues\nto apply to the establishment even if the number of\nworkmen falls below 100, unless explicitly exempted or\nchanged via a government directive.\nChapter 3 | Industrial Employment (Standing Orders) Act, 1946", "page": 17}, {"id": 65, "qnum": 30, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statutory powers allocated under\nSection 11 of the Industrial Employment (Standing\nOrders) Act, 1946:\n1. Power to summon and enforce the attendance of any\nperson.\n2. Power to compel the production of documents.\n3. Power to assign criminal prison sentences for contempt\nof court directly during certification hearings.\nHow many of the statements given above describe valid\npowers conferred upon a Certifying Officer or Appellate\nAuthority?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two\nStatement 1 is correct: Section 11(1) explicitly grants them\nthe powers of a Civil Court to summon and enforce\nattendance.\nStatement 2 is correct: The power to compel production of\ndocuments is also explicitly granted under Section 11(1).\nStatement 3 is incorrect: While they are deemed a civil\ncourt under Sections 345 and 346 of the CrPC for minor\ncontempt procedures, they do not possess general\nindependent criminal powers to award full prison\nsentences directly on their own motion during certification.\nThey must forward the matter to a competent magistrate.", "page": 18}];
+    const STORE_KEY = 'visionias_state_chapter_3_industrial_employment_standing_orders_act_tests_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_088_chapter_3_industrial_employment_standing_o", "title": "Chapter 3 Industrial Employment Standing Orders Act Tests", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Chapter_3_Industrial_Employment_Standing_Orders_Act_Tests.pdf", "href": "../pdfs/f38/Chapter_3_Industrial_Employment_Standing_Orders_Act_Tests.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accountancy Chapter 1 Introduction</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Accountancy Chapter 1 Introduction</h1>
+          <p>35 EPFO Questions • 35 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Accountancy Chapter 1 Introduction", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "While recording transactions, the accountant observes\nthat only those happenings which affect the financial\nposition of the enterprise and can be expressed in money\nterms are entered in the books. Personal or qualitative\nmatters such as employee satisfaction or brand image are\nignored because they cannot be quantified reliably. Such\nrecordable happenings are classified as ______ events,\nmust be ______ in nature, and should be capable of\n______ measurement.", "options": {"A": "external, legal, statistical", "B": "economic, financial, monetary C. internal, operational, physical D. social, qualitative, subjective"}, "correctAnswer": "B", "explanation": "economic, financial, monetary\nIn accounting, only economic events are recorded\nbecause accounting focuses on transactions that affect\nthe financial position of a business. These events must\ninvolve measurable changes in assets, liabilities, income,\nor expenses and therefore must be financial in nature.\nAdditionally, they should be capable of monetary\nmeasurement, as accounting records are maintained in\nmoney terms. Non quantifiable aspects such as\nreputation, employee morale, or customer satisfaction are\nexcluded since they cannot be reliably measured. This\nprinciple ensures objectivity, reliability, and consistency in\nfinancial reporting and forms the foundation of the\naccounting process.\nAdditional Information: If an event involves transactions\nbetween an outsider and an organization, these are\nknown as external events. Examples: Sale of\nmerchandise to the customers. Rendering services to the\ncustomers by ABC Limited. Purchase of materials from\nsuppliers. Payment of monthly rent to the landlord, etc. An\ninternal event is an economic event that occurs entirely\nbetween the internal wings of an enterprise, Examples:\nSupply of raw materials or components by the inventory\ndepartment to the manufacturing department. Payment of\nwages to the employees, etc.", "page": 1}, {"id": 2, "qnum": 2, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is incorrect?", "options": {"A": "Recording is the process of entering business transactions in the books of original entry.", "B": "Communication involves communicating the financial statements to various users.", "C": "Identifying involves analyzing and interpreting financial data.", "D": "Measuring means quantification of business transactions into financial terms."}, "correctAnswer": "C", "explanation": "Identifying means determining what transactions to\nrecord, i.e., to identify events that are to be recorded. It\ninvolves observing activities and selecting those events\nthat are considered of financial character and relate to the\norganization. The business transactions and other\neconomic events, therefore, are evaluated for deciding\nwhether it has to be recorded in books of account. For\nexample, the value of human resources, changes in\nmanagerial policies, or appointment of personnel are\nimportant but none of these are recorded in books of\naccount. However, when a company makes a sale or\npurchase, whether on cash or credit or pays salary it is\nrecorded in the books of account.", "page": 1}, {"id": 3, "qnum": 3, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "During preparation of accounts, the accountant notes that\ncertain transactions such as depreciation, internal stock\ntransfers, or usage of materials occur completely within\nthe organization and do not involve any outside party.\nAlthough no external exchange takes place, these events\nstill affect the financial position and must be recorded in\nthe books. Such transactions are classified as ______\nevents, occur ______ the organization, and do not involve\nany ______ parties.", "options": {"A": "external, outside, internal", "B": "internal, within, outside C. economic, beyond, third D. contingent, after, external"}, "correctAnswer": "B", "explanation": "internal, within, outside\nIn accounting, events are classified as internal or external.\nInternal events take place within the organization and do\nnot involve any outside parties, yet they affect financial\nstatements. Examples include depreciation, internal\nconsumption of materials, or adjustments for provisions.\nEven though no cash or third party transaction occurs,\nthese events change asset values or expenses and\ntherefore must be recorded. Recognizing internal events\nensures accurate profit measurement and faithful\nrepresentation of the firm's financial position. Ignoring\nthem would understate expenses and distort results.\nHence option B is correct answer. In the following\nexamples, we can see that here economic events are\nhappening between the internal wings of an enterprise:\nPayment of Wages to the employees In this example, the\ncompany is paying wages to its employees. Hence, here\nthe economic event occurs between the employee and the\ncompany.\nChapter 1 | Introduction to Accounting", "page": 1}, {"id": 4, "qnum": 4, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statement will be recorded in the\nbooks of Accounts?", "options": {"A": "A new communication channel was implemented by the company.", "B": "Rajlaxmi was appointed as the Manager of the company.", "C": "Company paid salary to Ratan", "D": "Rohit was shifted from Manufacturing Department to Sales Department."}, "correctAnswer": "C", "explanation": "Company paid salary to Ratan\nIdentification involves observing activities and selecting\nthose events that are considered of financial character\nand relate to the organization. Hence, Events that are\nconsidered of financial character are recorded in the\nbooks of accounts. Company Paid Salary to Ratan:\nPayment of salary can be measured in monetary terms.\nAdditional Information: A new communication channel was\nimplemented by the company. This means there is a\nchange in the managerial policies of the company.\nChange in managerial policies will not be recorded in the\nbooks of accounts as it is not of financial nature. Rajlaxmi\nwas appointed as the Manager of the company. This\nindicates that Rajlaxmi is hired. You might be thinking at\nthis point if Rajlaxmi is appointed, then she will receive\nremuneration. But, the option is limited to the appointment\nof Rajlaxmi. Hence, this won't be recorded in the books of\naccounts. Rohit was shifted from Manufacturing\nDepartment to Sales Department. This denotes a transfer\nof a person from one department to another. In this case,\nthere is no financial transaction, so this will not be\nrecorded in the books of accounts.", "page": 2}, {"id": 5, "qnum": 5, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "What type of event involves transactions between an\noutsider and an organization?", "options": {"A": "Internal", "B": "Diagonal", "C": "Horizontal", "D": "External"}, "correctAnswer": "D", "explanation": "External\nIf an event involves transactions between an outsider and\nan organization, these are known as external events.\nExamples:\nSale of Reebok shoes to customers.\nRendering services to the customers by Videocon Limited.\nPurchase of materials from suppliers.\nPayment of monthly rent to the landlord.", "page": 2}, {"id": 6, "qnum": 6, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are correct?\n1. Measurement means the quantification of business\ntransactions into financial terms by using monetary units.\n2. Communication means determining what transactions\nto record.\n3. Recording is the process of entering business\ntransactions in the books of accounts.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "C", "explanation": "1 and 3\nMeasurement means quantification (including estimates)\nof business transactions into financial terms by using the\nmonetary units, viz. rupees, and paisa as a measuring\nunit. If an event cannot be quantified in monetary terms, it\nis not considered for recording in financial accounts.\nHence, Statement 1 is correct. Recording: Once the\neconomic events are identified and measured in financial\nterms, these are recorded in books of account in monetary\nterms and in chronological order. Hence, Statement 3 is\ncorrect. Example: Purchase of furniture for Rs. 5,000 will\nbe recorded whereas the appointment of a new managing\ndirector, will not be recorded in the books of accounts.\nAdditional Information: Identification means determining\nwhat transactions to record, i.e., to identify events that are\nto be recorded. It involves observing activities and\nselecting those events that are considered of financial\ncharacter and relate to the organization. Hence,\nStatement 2 is incorrect. Communication is when the\neconomic events are identified, measured, and recorded\nin order that the pertinent information is generated and\ncommunicated in a certain form to management and other\ninternal and external users.", "page": 2}, {"id": 7, "qnum": 7, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "An entity formed to carry out systematic economic or\nservice activities may operate with a profit motive or\nwithout a profit motive. Such an entity is broadly referred\nto as an ______ , which may exist in the form of a ______,\npartnership, company, or even a charitable ______.", "options": {"A": "industry, corporation, venture", "B": "organization, proprietorship, trust", "C": "enterprise, estate, society", "D": "institution, cottage, association"}, "correctAnswer": "B", "explanation": "organization, proprietorship, trust\nThe term organization is comprehensive and includes any\nstructured body engaged in economic or social activities. It\nmay function either for profit or not for profit. Such\norganizations may exist as a proprietorship, partnership,\ncompany, or even a trust. The defining feature is\nstructured and coordinated activity, not profit motive.\nChapter 1 | Introduction to Accounting", "page": 2}, {"id": 8, "qnum": 8, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are correct?\n1. External users are people inside the business\norganization.\n2. Labour Unions are an example of external users.\n3. Line Supervisor is an example of an internal user.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 3"}, "correctAnswer": "B", "explanation": "2 and 3\nExternal users are people outside the business\norganization. Hence, Statement 1 is incorrect. External\nusers include: Present and potential Investors\n(shareholders) Creditors (Banks and other Financial\nInstitutions)\nDebenture holders and other Lenders),\nTax Authorities Regulatory Agencies (Department of\nCompany Affairs, Registrar of Comparties, Securities\nExchange Board of India)\nLabour Unions, Trade Associations. Hence, Statement 2\nis correct. Stock Exchange Customers\nInternal users are people within a business organization.\nInternal users include: Chief Executive Financial Officer\nVice President Business Unit Manager Plant Manager\nStore Managers Line Supervisors. Hence, Statement 3 is\ncorrect.", "page": 3}, {"id": 9, "qnum": 9, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "While maintaining books of account, the accountant\nensures that every transaction is recorded as soon as it\noccurs so that the sequence of events can be tracked\nproperly. This method avoids confusion and helps in\ntracing the history of financial activities over time.\nTherefore, accounting records events in ______ terms,\nfollows a ______ order of recording, and arranges\ntransactions based on their ______ of occurrence.", "options": {"A": "qualitative, random, importance", "B": "statistical, upward, value C. monetary, chronological, time D. narrative, diagonal, size"}, "correctAnswer": "C", "explanation": "monetary, chronological, time\nAccounting records only those events that can be\nmeasured in monetary terms, ensuring objectivity and\ncomparability. Further, transactions are entered in\nchronological order, meaning they are recorded according\nto the time at which they occur. This systematic sequence\nhelps maintain proper audit trails, prevents omission or\nduplication, and allows easy tracing of business activities.\nRecording in order of occurrence is a fundamental\nprinciple followed in journals and books of original entry.\nWithout chronological recording, financial information\nwould become disorganized and unreliable.\nDid you Know? Why transactions are recorded\nchronologically? The first and most important purpose of\njournalizing transactions is to keep the business' finances\naccurate and well- organized. So, the transactions are\nrecorded chronologically. Also, a transaction is recorded\nas soon as it occurs. So, all the transactions are recorded\nin chronological order. Accounting maintains the\nchronological approach of recording all the transactions.\nHence, it becomes easier to retrieve data regarding a\nparticular transaction on a specified date.\nChapter 1 | Introduction to Accounting", "page": 3}, {"id": 10, "qnum": 10, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is not an example of an external\nevent?", "options": {"A": "Sale of Nike shoes to the customers.", "B": "Rendering services to the customers by Videocon Limited.", "C": "Supply of raw material or components by the stores department to the manufacturing department.", "D": "Purchase of materials from suppliers."}, "correctAnswer": "C", "explanation": "The supply of raw materials or components by the store's\ndepartment to the manufacturing department is an Internal\nEvent. As the event takes place within the internal wings\nof the business. So, it is an Internal Event.\nAdditional Information: Sale of Nike shoes to the\ncustomers. Here, customers are external users. Hence, it\nis an external event. Rendering services to the customers\nby Videocon Limited. Here, customers are external users.\nHence, it is an external event. Purchase of materials from\nsuppliers. Here, suppliers are external users. Hence, it is\nan external event. Payment of monthly rent to the\nlandlord. Here, landlord is an external user. Hence, it is an\nexternal event.", "page": 4}, {"id": 11, "qnum": 11, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is the first step in accounting?", "options": {"A": "Communicating information to the users", "B": "Preparation of trial balance", "C": "Recording of transactions", "D": "Identification of Economic Events"}, "correctAnswer": "D", "explanation": "Identification of Economic Events\nIdentification of Economic Events is the first step in\naccounting. Identification of Economic Events means\ndetermining what transactions to record, i.e., to identify\nevents that are to be recorded. It involves observing\nactivities and selecting those events that are considered of\nfinancial character and relate to the organization.", "page": 4}, {"id": 12, "qnum": 12, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statement is/are incorrect?", "options": {"A": "Financial Accounting is only concerned with generating accounting information.", "B": "Cost Accounting helps in price-fixation decisions.", "C": "Management Accounting addresses the needs of the management.", "D": "Accounting is an art as well as a Science."}, "correctAnswer": "A", "explanation": "Financial accounting assists in keeping a systematic\nrecord of financial transactions and the preparation and\npresentation of financial reports. The purpose of Financial\nAccounting is to keep a record of all financial transactions\nso that: The profit earned or loss sustained by the\nbusiness during an accounting period can be worked out,\nThe financial position of the business at the end of the\naccounting period can be ascertained, and The financial\ninformation required by the management and other\ninterested parties can be provided.\nHence, Option A is incorrect and is the correct answer.", "page": 4}, {"id": 13, "qnum": 13, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are correct?\n1. Quantitative Characteristics are the attributes of\naccounting information that tend to enhance its\nunderstandability and usefulness.\n2. Relevance means information should be free from error\nand bias.\n3. Relevance, Understandability, Reliability, and\nComparability are the Qualitative Characteristics of\naccounting information.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 3"}, "correctAnswer": "D", "explanation": "only 3\nQualitative Characteristics are the attributes of accounting\ninformation that tend to enhance its understandability and\nusefulness. Hence, Statement 1 is incorrect\nReliability means the users must be able to depend upon\nthe information. It must be factual and verifiable. A reliable\ninformation should be free from error and bias. Hence,\nStatement 2 is incorrect.\nIn order to assess whether accounting information is\nuseful, it must possess the characteristics of reliability,\nrelevance, understandability, and comparability. Hence,\nStatement 3 is correct.\nChapter 1 | Introduction to Accounting", "page": 4}, {"id": 14, "qnum": 14, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "While preparing financial statements, management\nensures that the information is presented clearly with\nproper classification, simple language, and adequate\ndisclosure notes so that users can easily comprehend it.\nThis enables investors and other decision makers to\ninterpret the data correctly without ambiguity. Such a\nqualitative characteristic is known as ______ it helps\nusers ______ financial information properly, and\nenhances the ______ of accounting reports.", "options": {"A": "reliability, verify, neutrality", "B": "relevance, predict, timeliness", "C": "comparability, contrast, uniformity", "D": "understandability, interpret, clarity"}, "correctAnswer": "D", "explanation": "understandability, interpret, clarity\nUnderstandability is an important qualitative characteristic\nof accounting information. Financial statements should be\npresented in a clear, logical, and simple manner so that\nusers can interpret the information correctly. Complex or\nambiguous presentation reduces usefulness even if the\ndata is accurate. Proper headings, classification, notes,\nand disclosures improve clarity, enabling informed\ndecision making. This characteristic ensures that\nstakeholders such as investors, creditors, and regulators\ncan easily comprehend financial performance and position\nwithout specialized knowledge. Therefore, clarity and\nease of interpretation are central to understandability.", "page": 5}, {"id": 15, "qnum": 15, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are correct?\n1. Management accounting assists in analyzing the\nexpenditure for ascertaining the cost of various products\nmanufactured.\n2. Cost accounting is not GAAP compliant.\n3. Cost accounting considers all input costs associated\nwith production, including both variable and fixed costs.", "options": {"A": "1 and 2", "B": "1 and 3", "C": "2 and 3", "D": "Only 1"}, "correctAnswer": "C", "explanation": "2 and 3\nCost accounting assists in analyzing the expenditure for\nascertaining the cost of various products manufactured.\nHence Statement 1 is incorrect. The purpose of cost\naccounting is to analyze the expenditure so as to\nascertain the cost of various products manufactured by\nthe firm and fix the prices. It also helps in controlling the\ncosts and providing necessary costing information to\nmanagement for decision-making. Cost accounting is not\nGAAP(generally accepted accounting\nprinciples)-compliant. Hence, Statement 2 is correct.\nCost accounting considers all input costs associated with\nproduction, including both variable and fixed costs. Hence,\nStatement 3 is correct.\nAdditional Information: Branches of Accounting: The\nfollowing are the other main branches of accounting:\nFinancial accounting: It is that branch of accounting that\ninvolves identifying, measuring, recording, classifying, and\nsummarising the business transactions, i.e. it involves the\nsteps from Identifying, Recording of transactions to\nSummarisation, and communicating the financial data.\nManagement Accounting: It refers to that branch of\naccounting that is concerned with presenting the\naccounting information in such a way that helps the\nmanagement in planning and controlling the operations of\na business and in decision making.\nChapter 1 | Introduction to Accounting", "page": 5}, {"id": 16, "qnum": 16, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "While comparing the financial statements of different\ncomparties, an analyst observes that meaningful\ncomparison is possible only when figures are prepared\nusing uniform principles and the same basis of reporting. If\ndifferent measurement scales or formats are adopted,\ninterpretation becomes misleading. Therefore, accounting\nreports must use a ______ unit of measurement, follow a\n______ format of reporting, and ensure ______\npresentation across entities.", "options": {"A": "common, uniform, comparability", "B": "distinct, flexible, variation C. multiple, independent, diversity D. standard, optional, subjectivity"}, "correctAnswer": "A", "explanation": "common, uniform, comparability\nFor accounting information to be useful, it must be\nprepared using a common unit of measurement, generally\nmonetary terms, and follow a uniform format of reporting.\nUniformity ensures that users can easily compare results\nacross periods and between organizations. Without\nconsistency in measurement or presentation, financial\nstatements lose reliability and become difficult to interpret.\nThis practice enhances comparability, which is a key\nqualitative characteristic of financial reporting.\nStandardized measurement and format allow investors,\nregulators, and analysts to draw meaningful conclusions\nfrom financial data.", "page": 6}, {"id": 17, "qnum": 17, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are incorrect?\n1. Generally, Sundry Creditors are considered as Current\nAssets.\n2. Debtors and Bills Receivables are recorded as Current\nAssets.\n3. Octroi is a cost to the company.\n4. Furniture is considered a fixed asset.", "options": {"A": "1,2 and 3", "B": "2,3 and 4", "C": "1 and 3", "D": "only 1"}, "correctAnswer": "D", "explanation": "only 1\nA liability is classified as a current liability if it is expected\nto be settled in the normal operating cycle i. e. within 12\nmonths. Generally, Sundry creditors are the amounts\npayable to the suppliers of goods. Creditors are the\ncurrent liability of the business entity. Hence, Statement 1\nis incorrect. The image depicts the classification of\nliabilities into Current and Non - Current Liabilities.\nDebtors are recorded as current assets in a balance sheet\nas payments are expected to be received from them in the\ncurrent accounting period. Bills Receivables are a current\nasset as it is repayable within 12 months. A bill receivable\nis a negotiable instrument/bill received from a customer in\nreturn of the goods purchased on credit. Hence,\nStatement 2 is correct. Octroi is a tax charged by the state\ngovernment on the movement of commodities within and\nbeyond the state. Octroi is a cost to the company. Hence,\nStatement 3 is correct. Furniture is considered a fixed\nasset as it provides value to the business in the long term.\nHence, Statement 4 is correct.\nAdditional Information: These are the three main\nclassifications of liabilities: Current liabilities (short-term\nliabilities) are liabilities that are due and payable within\none year. Non - current liabilities (long-term liabilities) are\nliabilities that are due after a year or more.\nContingent liabilities are liabilities that may or may not\narise, depending on a certain event.\nChapter 1 | Introduction to Accounting", "page": 6}, {"id": 18, "qnum": 18, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The Chief Financial Officer of a manufacturing company\nreceives three different reports at month end. The first\nreport contains audited financial statements prepared for\nshareholders. The second report provides detailed\nproduct wise cost sheets and inventory valuation. The\nthird report includes flexible budgets, break even analysis,\nvariance reports, and recommendations regarding make\nor buy decisions and pricing strategies. Only the third\nreport is specifically designed to assist internal managers\nin planning and strategic decision making. Identify the\nbranch of accounting that prepares such reports.", "options": {"A": "Financial Accounting", "B": "Cost Accounting C. Management Accounting D. Both A and B"}, "correctAnswer": "C", "explanation": "Management Accounting\nManagement Accounting is specifically designed to\nprovide decision oriented, analytical, and forward looking\ninformation to internal management. It uses data from\nboth financial accounting and cost accounting, but goes\nbeyond mere reporting or cost ascertainment. Techniques\nsuch as budgeting, variance analysis, break even\nanalysis, and make or buy decisions are tools of\nmanagement accounting that support planning and\ncontrol. Financial accounting is mainly for external\nstakeholders, while cost accounting focuses on cost\ndetermination. Only management accounting integrates all\ninformation to guide strategic decisions.", "page": 7}, {"id": 19, "qnum": 19, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Mr. A, who runs an electronic goods business, withdraws\na television set from his shop inventory and gifts it to his\nfriend for personal reasons. No money is received and the\ntransaction is not related to business promotion or sales\nactivity. The accountant must record this transaction\nappropriately so that business profit is not overstated and\nthe owner's capital is adjusted correctly. Identify the\nproper accounting treatment of this transaction in the\nbooks.", "options": {"A": "Record as Drawings", "B": "Record as Capital introduced C. Record as Business expense D. Record as Sales"}, "correctAnswer": "A", "explanation": "Record as Drawings\nWhen the proprietor withdraws goods for personal use,\nthe transaction is treated as Drawings, not as a business\nexpense or sale. Since no revenue is earned and the\nwithdrawal does not relate to business operations, it\ncannot be classified as sales or expense. Instead, it\nrepresents reduction of owner's capital, as the owner is\ntaking assets out of the business. Recording it as\ndrawings ensures that profit is not distorted and capital\naccount is reduced appropriately. This follows the\nbusiness entity concept, which separates personal and\nbusiness transactions.", "page": 7}, {"id": 20, "qnum": 20, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements is/are incorrect?", "options": {"A": "Amount invested by the owner in the firm is known as capital.", "B": "Sales are total revenues from goods or services sold or provided to customers.", "C": "Cash is an example of a current asset.", "D": "None of the above"}, "correctAnswer": "D", "explanation": "None of the above\nAmount invested by the owner in the firm is known as\ncapital. It can be brought in the form of cash or assets by\nthe owner.\nSales are the proceeds a company generates from selling\ngoods or services to its customers. Sales revenue is the\nincome received by a company from its sales of goods or\nthe provision of services.\nCash is the most liquid asset. So, this is an example of a\ncurrent asset.\nThe loan is taken for 10 years. It is a Long Term Liability.", "page": 7}, {"id": 21, "qnum": 21, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is not a business transaction?", "options": {"A": "Purchased furniture worth Rs 10,000 for business.", "B": "Paid son's fees of Rs 2,000 from the business.", "C": "Paid daughter's fees of Rs 3,000 from his personal bank account.", "D": "Paid for salaries of employees Rs 1,00,00"}, "correctAnswer": "C", "explanation": "Identification involves observing activities and selecting\nthose events that are of considered financial character\nand relate to the organization. The business transactions\nand other economic events are evaluated for deciding\nwhether it has to be recorded in books of account. Paid\ndaughter's fees of Rs 3,000 from his personal bank\naccount:\nThe transaction has been undertaken by the owner for his\npersonal expenses from his personal account. So, this is\nnot a business transaction. When the transaction is done\nby the company or received by the company then the\ntransaction constitutes the business transaction.\nChapter 1 | Introduction to Accounting", "page": 7}, {"id": 22, "qnum": 22, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are incorrect?\n1. Balance Sheet is a financial statement that provides\naggregate data regarding all cash inflows and outflows of\na company.\n2. A trial balance is a financial statement that reports a\ncompany's assets, liabilities, and shareholder equity at a\nspecific point in time.\n3. The Cash Flow Statement only shows the company's\noutflows.\n4. Income Statement that shows the company's income\nand expenditures.", "options": {"A": "1,2 and 4", "B": "2 and 3", "C": "1 and 3", "D": "1,2 and 3"}, "correctAnswer": "D", "explanation": "1,2 and 3\nA proper record of resources owned by business\norganizations (Assets) and claims against such resources\n(Liabilities) facilitates the preparation of a statement\nknown as a balance sheet. Hence, Statement 1 is\nincorrect. A balance sheet is a financial statement that\nreports a company's assets, liabilities, and shareholder\nequity at a specific point in time. Hence, Statement 2 is\nincorrect. Cash Flow Statement: It is a financial statement\nthat provides aggregate data regarding all cash inflows\nand outflows of a company. Hence, Statement 3 is\nincorrect. Income Statement: It is a financial statement\nthat shows the company's income and expenditures.\nHence, Statement 4 is correct. Trial Balance: A trial\nbalance is a statement prepared by business\norganizations regularly for a period. It compiles the\nbalances of all company ledgers into columns of debit\naccount and credit account totals which are supposed to\nbe equal to each other.", "page": 8}, {"id": 23, "qnum": 23, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statement is incorrect?", "options": {"A": "Assets can be categorized into Current Assets and Non- Current Assets.", "B": "Inventories is a type of Current Asset.", "C": "Fixed Assets is a type of Non-Current Asset.", "D": "None of the above"}, "correctAnswer": "D", "explanation": "None of the above\nTangible assets are not necessarily fixed assets. The term\ntangible only means that the asset has a physical form.\nAssets are first classified as current or non - current, and\nthen further classified based on their nature. For example,\ninventory is a tangible asset because it has physical\nexistence, but it is a current asset, not a fixed asset.\nTherefore, saying that \"tangible assets are part of fixed\nassets\" is incorrect, because tangible assets can be either\ncurrent assets (like inventory) or non - current assets (like\nplant and machinery)", "page": 8}, {"id": 24, "qnum": 24, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which one of the following correctly represents the first\nand the last step in the accounting process?", "options": {"A": "Recording and Analysis and Interpretation", "B": "Classification and Communication", "C": "Identification and Communication", "D": "Recording and Summarisation"}, "correctAnswer": "C", "explanation": "Identification and Communication\nThe accounting process begins with Identification, where\nbusiness transactions are recognized and analyzed. This\nis the first step because without identifying a transaction,\nno further accounting treatment is possible. The process\nends with Communication, where the financial information\nis presented to users such as investors, creditors, and\nmanagement for decision making. Thus, the correct\nsequence starts with Identification and ends with\nCommunication.", "page": 8}, {"id": 25, "qnum": 25, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statement is incorrect?", "options": {"A": "Liabilities can only be categorized as current.", "B": "The excess of revenues of a period over its related expenses during an accounting year is profit.", "C": "Withdrawal of money and/or goods by the owner from the business for personal use is known as drawings.", "D": "The documentary evidence in support of a transaction is known as voucher."}, "correctAnswer": "A", "explanation": "Liabilities can only be categorized\nas current.\nIn accounting, liabilities are classified into current liabilities\nand non current liabilities depending on their repayment\nperiod. Obligations payable within one year are treated as\ncurrent, whereas those payable after one year are non\ncurrent or long term liabilities. Therefore, stating that\nliabilities can only be categorized as current is factually\nincorrect. The other statements correctly describe basic\naccounting concepts such as profit determination,\ndrawings, voucher evidence, and discount. Proper\nclassification of liabilities is essential for assessing liquidity\nand solvency.\nChapter 1 | Introduction to Accounting", "page": 8}, {"id": 26, "qnum": 26, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following:\nList I\nList II\n1. Amount invested by the\nowner in the business", "options": {"A": "Drawings 2. Amount withdrawn by the owner 1-A, 2-D, 3-B, 4-C", "B": "External Users 3. Tax Authorities 1-D, 2-A, 3-C, 4-B", "C": "Internal Users 4. Employees 1-D, 2-B, 3-A, 4-C D. 1-D, 2-A, 3-B, 4-C", "D": "Capital"}, "correctAnswer": "D", "explanation": "1-D, 2-A, 3-B, 4-C\nCapital: It is the amount invested by the owner in the\nbusiness. It may be in the form of cash or in the form of\nassets. The following relationship should be kept in mind\nrelating to assets, liabilities and capital: Capital: Assets-\nLiabilities Drawings: It is the amount withdrawn by the\nowner in cash or assets from the business for personal\nuse. Drawings reduces the capital of the owner in the\nbusiness. External users are people outside the business\norganization. External users include: Present and potential\nInvestors (shareholders) Creditors (Banks and other\nFinancial Institutions)\nDebenture holders and other Lenders),\nTax Authorities Regulatory Agencies (Department of\nCompany Affairs, Registrar of Comparties, Securities\nExchange Board of India)\nLabour Unions, Trade Associations. Stock Exchange\nCustomers Internal users are people within a business\norganization. Internal users include: Chief Executive\nFinancial Officer Vice President Employees Business Unit\nManager Plant Manager Store Managers Line\nSupervisors.", "page": 9}, {"id": 27, "qnum": 27, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statement is incorrect?", "options": {"A": "Financial Accounting records quantitative and qualitative aspects.", "B": "Management Accounting records quantitative and qualitative aspects.", "C": "Cost Accounting records quantitative aspects only.", "D": "Income Statement shows the company's income and expenditures."}, "correctAnswer": "A", "explanation": "Financial Accounting records only quantitative information\nthat can be expressed in monetary terms. It does not\ncapture qualitative aspects such as employee morale,\nmanagement efficiency, or customer satisfaction because\nthese cannot be measured reliably in money. Hence, the\nstatement that financial accounting records both\nquantitative and qualitative aspects is incorrect.\nManagement Accounting may consider both quantitative\nand qualitative data for decision making, Cost Accounting\nprimarily deals with quantitative cost measurement, and\nthe Income Statement correctly presents income and\nexpenditures of the business.", "page": 9}, {"id": 28, "qnum": 28, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "A firm reports total revenue of Rs 21,000 for the year. In\norder to generate this revenue, it incurs operating and\nother expenses amounting to Rs 15,000. According to the\nbasic accounting principle of income measurement, profit\nor income is determined by matching revenues with the\nrelated expenses of the same period. Based on this\ninformation, which of the following statements correctly\nrepresents the income of the firm?", "options": {"A": "The firm has earned an income of Rs 3,000 after adjusting only variable expenses and ignoring fixed costs", "B": "The firm has earned an income of Rs 6,000, being the excess of revenue over the total expenses incurred during the period", "C": "The firm has earned an income of Rs 16,500 by deducting only indirect expenses from the revenue", "D": "The firm has earned an income of Rs 37,000 by aggregating both revenue and expenses as net inflow"}, "correctAnswer": "B", "explanation": "Income is calculated as revenue minus expenses,\nfollowing the matching concept of accounting. The firm\nearned Rs 21,000 and incurred Rs 15,000 as expenses.\nTherefore, income equals Rs 21,000 minus Rs 15,000,\nwhich is Rs 6,000. Only expenses related to earning the\nrevenue are deducted. Capital transactions are not\nconsidered in profit computation.\nChapter 1 | Introduction to Accounting", "page": 9}, {"id": 29, "qnum": 29, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is not a business transaction?", "options": {"A": "Purchase of goods for resale amounted to Rs 50,000", "B": "Paid Salaries and Wages worth Rs 30,000", "C": "Paid rent for office premises Rs 15,000", "D": "Purchased a television for personal use"}, "correctAnswer": "D", "explanation": "Purchased a television for\npersonal use\nA business transaction is an event that affects the\nfinancial position of the business entity and is undertaken\nfor business purposes. Transactions such as purchase of\ngoods for resale, payment of salaries and wages, and\npayment of rent are directly related to business operations\nand therefore are recorded in the books. However,\npurchasing a television for personal use does not relate to\nbusiness activity and does not affect business operations.\nAccording to the business entity concept, personal\ntransactions of the owner are kept separate from business\ntransactions and are not treated as business events.", "page": 10}, {"id": 30, "qnum": 30, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are incorrect?\n1. Accounting has a wider scope than book-keeping.\n2. Bookkeeping is the foundation of accounting.\n3. Accounting refers to the entire body of the theoretical\nknowledge of accountancy.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 3"}, "correctAnswer": "D", "explanation": "only 3\nknowledge of accounting. Hence, Statement 3 is incorrect.\nIt is the theory part of accounting, whereas accounting\nrelates to applying the knowledge of accountancy.\nDiagrammatically, the relationship can be viewed as\nSource note: The explanation refers to a diagram, but no\ndiagram is visible in the screenshot.", "page": 10}, {"id": 31, "qnum": 31, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the accounting framework, only those events that\nare ______ in monetary terms and involve an actual\n______ transaction are recorded in the books of accounts,\nwhereas purely ______ changes are ignored.", "options": {"A": "estimated, personal, capital", "B": "measurable, economic, unrealised C. historical, legal, realised D. qualitative, business, notional"}, "correctAnswer": "B", "explanation": "measurable, economic, unrealised\nAccounting records recognise only economic events that\nare measurable in monetary terms and involve an actual\ntransaction. Events such as unrealised or notional\nchanges, for example increase in market value of land, do\nnot involve an actual exchange and hence are not\nrecorded. This follows the principles of objectivity and\nreliability.", "page": 10}, {"id": 32, "qnum": 32, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "When a business collects Rs 50,000 from trade\nreceivables, the transaction results in an ______ of one\nasset, a corresponding ______ of another asset, and\n______ effect on profit or capital.", "options": {"A": "increase, increase, favourable", "B": "decrease, decrease, adverse C. increase, decrease, no D. decrease, increase, partial"}, "correctAnswer": "C", "explanation": "increase, decrease, no\nCollection from trade receivables simply converts\nreceivables into cash, meaning one asset increases while\nanother decreases by the same amount. There is no\ncreation of income or expense, and therefore no effect on\nprofit or capital. Such transactions are called internal asset\nexchanges and only change the composition of assets,\nnot their total value.", "page": 10}, {"id": 33, "qnum": 33, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following best represents a situation where\nthe business entity concept is violated?", "options": {"A": "Charging depreciation on assets", "B": "Recording prepaid expenses", "C": "Paying owner's personal income tax from business bank account as expense", "D": "Accruing outstanding wages"}, "correctAnswer": "C", "explanation": "The Business Entity Concept separates business and\nowner transactions. Paying the owner's personal tax from\nbusiness funds and recording it as expense mixes\npersonal and business affairs. It should be treated as\ndrawings, not expense. Hence, this violates the concept.", "page": 10}, {"id": 34, "qnum": 34, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "A proprietor introduces additional capital, withdraws goods\nfor personal use, pays office rent, and records\ndepreciation on furniture. Among these, office rent and\ndepreciation are treated as ______ items that ______\nprofit, whereas capital introduced and drawings affect only\nthe ______ of the business.", "options": {"A": "capital, increase, revenue", "B": "revenue, reduce, capital C. internal, increase, assets D. financing, adjust, income"}, "correctAnswer": "B", "explanation": "revenue, reduce, capital\nOffice rent and depreciation are revenue expenses\nincurred for earning income and therefore reduce profit.\nCapital introduced increases owner's funds, and drawings\nreduce capital, but neither affects the Profit and Loss\nAccount. These are capital or equity transactions,\naffecting only the capital structure.\nChapter 1 | Introduction to Accounting", "page": 10}, {"id": 35, "qnum": 35, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "A firm reported the following transactions during the year:\nPurchased goods on credit for Rs 1,00,000\nReceived Rs 60,000 from trade receivables\nCharged depreciation of Rs 25,000 on machinery\nConverted a short term bank loan into a long term loan\nThe accountant is asked to identify which of the above\ntransactions will reduce profit without causing immediate\ncash outflow, while also not affecting working capital\ndirectly. Which of the following transactions satisfies both\nconditions?", "options": {"A": "Purchase of goods on credit", "B": "Collection from receivables", "C": "Depreciation on machinery", "D": "Conversion of short term loan into long term loan"}, "correctAnswer": "C", "explanation": "Depreciation on machinery\nDepreciation is a non cash expense, so it reduces profit\nbut does not involve any cash outflow at the time of\nrecording. It also does not affect working capital, since it\nonly reduces the value of a fixed asset, not current assets\nor current liabilities. Credit purchases affect working\ncapital, receivable collection changes asset composition,\nand loan conversion alters liability structure but does not\naffect profit. Hence, only depreciation meets both\nconditions simultaneously.", "page": 11}];
+    const STORE_KEY = 'visionias_state_accountancy_chapter_1_introduction_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_106_accountancy_chapter_1_introduction_quiz", "title": "Accountancy Chapter 1 Introduction", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Accountancy_Chapter_1_Introduction.pdf", "href": "../pdfs/f42/Accountancy_Chapter_1_Introduction.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

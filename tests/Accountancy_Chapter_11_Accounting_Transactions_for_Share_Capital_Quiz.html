@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accountancy Chapter 11 Accounting Transactions for Share Capital</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Accountancy Chapter 11 Accounting Transactions for Share Capital</h1>
+          <p>50 EPFO Questions • 50 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Accountancy Chapter 11 Accounting Transactions for Share Capital", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A corporate law trainee is revising provisions of the\nComparties Act 2013 related to share capital before\nadvising a client company on structuring its equity. During\nthe discussion, the following statements are made\nregarding legal provisions governing share capital:\n1. Section 43 of the Comparties Act 2013 classifies share\ncapital into equity share capital and preference share\ncapital.\n2. Section 43 applies only to private comparties and not to\npublic comparties.\n3. Equity share capital may be with voting rights or with\ndifferential rights as to dividend or voting.\n4. Preference share capital carries preferential rights with\nrespect to dividend and repayment of capital. Which of the\nabove statements is or are correct?", "options": {"A": "1, 3 and 4 only", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1, 2, 3 and 4"}, "correctAnswer": "A", "explanation": "1, 3 and 4 only\nSection 43 clearly provides that share capital is divided\ninto equity and preference share capital, making\nstatement 1 correct. Statement 2 is incorrect because\nSection 43 applies generally, although certain exemptions\nmay be provided to private comparties. Statement 3 is\ncorrect as equity shares can have differential voting or\ndividend rights. Statement 4 is also correct since\npreference shares have priority in dividend and capital\nrepayment.\nHence, option A is correct answer.", "page": 1}, {"id": 2, "qnum": 2, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company secretary trainee is preparing notes on\ndifferent components of share capital and reserves for\nadvising a newly incorporated company. During the\ndiscussion, the following statements are made:\n1. Reserve capital represents that portion of uncalled\ncapital which the company resolves to call only in the\nevent of winding up.\n2. Capital reserve arises from capital profits such as profit\non sale of fixed assets or revaluation gains and is\ngenerally not available for dividend distribution.\n3. It is mandatory for every company to create reserve\ncapital as part of its capital structure. Based on the above\nstatements, which of the following is or are correct?", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "A", "explanation": "1 and 2\nReserve capital is a portion of uncalled capital that is\nspecifically kept for use only at the time of winding up,\nhence statement 1 is correct. Capital reserve is created\nout of capital profits, which are not earned from normal\nbusiness operations and are generally not distributable as\ndividends, making statement 2 correct. Statement 3 is\nincorrect because creation of reserve capital is not\nmandatory; it is optional and depends on the company's\ndecision.\nHence, option A is correct answer.", "page": 1}, {"id": 3, "qnum": 3, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A financial analyst is explaining different types of shares\nand their characteristics to a group of new investors.\nDuring the discussion, the following statements are made:\n1. The rate of dividend is fixed in the case of preference\nshares.\n2. Equity shares can be converted into debentures at the\noption of the shareholder.\n3. Preference shares are generally redeemable on or after\na specified period as per the terms of issue.\n4. Equity shareholders have voting rights and can\nparticipate in the management of the company. Which\namong the above statements is incorrect?", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "2 only"}, "correctAnswer": "D", "explanation": "2 only\nStatement 1 is correct because preference shares carry a\nfixed rate of dividend. Statement 3 is correct as preference\nshares are usually redeemable based on agreed terms.\nStatement 4 is also correct since equity shareholders have\nvoting rights and participate in management decisions.\nStatement 2 is incorrect because equity shares cannot be\nconverted into debentures. Instead, debentures may be\nconvertible into equity shares, not the reverse.\nHence, option D is correct answer.\nChapter 11 | Accounting Transactions for Share Capital", "page": 1}, {"id": 4, "qnum": 4, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A junior accountant is reviewing concepts related to share\ncapital and balance sheet presentation before preparing\nfinancial statements. During the review, the following\nstatements are noted:\n1. Calls in arrears represent the amount that has been\ncalled up by the company but not yet received from\nshareholders.\n2. Calls in advance are shown under the Equity and\nLiabilities section of the balance sheet as they represent\namounts received before they are due.\n3. A company can raise its capital by issuing shares to the\npublic or existing shareholders. Based on the above\nstatements, identify the correct option.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "All of the above"}, "correctAnswer": "D", "explanation": "All of the above\nStatement 1 is correct because calls in arrears refer to\nunpaid amounts by shareholders on called up capital.\nStatement 2 is correct as calls in advance are treated as a\nliability and shown under Equity and Liabilities. Statement\n3 is also correct since comparties raise capital through\nissue of shares. Since all statements are correct.\nHence, option D is correct answer.", "page": 2}, {"id": 5, "qnum": 5, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is incorrect?", "options": {"A": "A company has separate legal entity.", "B": "Shareholders are the owners of the company", "C": "Liability of a shareholder is limited to paid-up value of the shares allotted to him", "D": "Maximum number of members in a private company is 200"}, "correctAnswer": "C", "explanation": "A company has a separate legal entity that is distinct and\nseparate from its members. It can hold and deal with any\ntype of property. It can enter into contracts and even open\na bank account in its own name. Hence, Option A is a\ncorrect statement. A shareholder is any person, company,\nor institution that owns shares in a company's stock. So,\nthey are regarded as owners of the company. Hence,\nOption B is a correct statement. The liability of a\nshareholder is limited to the face value of the shares\nallotted to him. Hence, Option C is incorrect and is the\ncorrect answer. According to the provisions of the\nComparties Act 2013, a Private company can be started\nwith a minimum of 2 members and a maximum of 200\nmembers. Hence, Option D is a correct statement.", "page": 2}, {"id": 6, "qnum": 6, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A business studies instructor is explaining the\nfundamentals of company capital and shareholder rights\nto students. During the session, the following statements\nare discussed with missing terms: The capital of a\ncompany is divided into small units called ______.\nShareholders receive returns from the company in the\nform of ______. A company can issue both equity shares\nand ______ shares as part of its share capital structure.\nChoose the correct set of words to fill in the blanks.", "options": {"A": "Debentures, Interest, Preference", "B": "Shares, Dividend, Preference C. Shares, Profit, Debentures D. Stocks, Dividend, Equity"}, "correctAnswer": "B", "explanation": "Shares, Dividend, Preference\nThe capital of a company is divided into shares, not\ndebentures. Shareholders receive returns in the form of\ndividend, which is a distribution of profits. A company's\nshare capital consists of equity shares and preference\nshares, making preference the correct third term. This\ncombination correctly reflects the structure and functioning\nof company capital.\nHence, option B is correct answer.", "page": 2}, {"id": 7, "qnum": 7, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "While discussing company law concepts, a professor\nexplains that a company cannot issue ______ equity\nshares under the Comparties Act. Further, a preference\nshare which does not have the right to participate in\nsurplus profits is known as a ______ preference share. He\nalso clarifies that reserve capital is not the same as\n______ reserve, as both serve different purposes in\nfinancial structuring. Choose the correct set of words to fill\nin the blanks.", "options": {"A": "Redeemable, Participating, General", "B": "Irredeemable, Non-participating, Capital", "C": "Redeemable, Non-participating, Capital", "D": "Irredeemable, Participating, Revenue"}, "correctAnswer": "C", "explanation": "Redeemable, Non-participating,\nCapital\nUnder the Comparties Act, equity shares are always\nirredeemable in nature, meaning a company cannot issue\nredeemable equity shares. Only preference shares can be\nredeemable subject to legal provisions. Hence, the first\nblank logically relates to this restriction. A non -\nparticipating preference share is one that does not have\nthe right to participate in surplus profits beyond the fixed\ndividend. This makes the second blank clear, as it directly\nrefers to the absence of additional profit-sharing rights.\nFurther, reserve capital and capital reserve are often\nconfused but are fundamentally different. Reserve capital\nrefers to uncalled capital that can be called only at the\ntime of liquidation, whereas capital reserve is created out\nof capital profits and is used for specific purposes like\nissuing bonus shares. Hence, they are not the same,\nwhich correctly fills the third blank.\nChapter 11 | Accounting Transactions for Share Capital", "page": 2}, {"id": 8, "qnum": 8, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "While analyzing the share capital structure of ABC Ltd., a\ntrainee notes that each share has a value printed on the\ncertificate, part of which has been demanded by the\ncompany, and a portion has actually been paid by\nshareholders. The senior explains that the value printed\non the certificate is called ______, the amount demanded\nby the company is known as ______, and the amount\nactually paid by shareholders is referred to as ______.\nChoose the correct set of terms to fill in the blanks.", "options": {"A": "Paid-up Value, Face Value, Called-up Value", "B": "Face Value, Called-up Value, Paid-up Value", "C": "Called-up Value, Face Value, Paid-up Value", "D": "Face Value, Paid-up Value, Called-up Value"}, "correctAnswer": "B", "explanation": "Face Value, Called-up Value,\nPaid-up Value\nThe value printed on the share certificate is the face value,\nwhich is the nominal value assigned at the time of issue.\nThe called-up value is the portion of the face value that\nthe company has demanded from shareholders, while the\npaid - up value is the amount that shareholders have\nactually paid.", "page": 3}, {"id": 9, "qnum": 9, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following components with their correct\ndefinitions:\nComponent\nDefinition\n1. Debenture Holders\na. Owners of the company\nwith residual claim on\nassets after all obligations\nare met\n2. Preference Shareholders\nb. Creditors of the\ncompany having the first\nright to be paid during\nwinding up\n3. Equity Shareholders\nc. Shareholders who have\npreferential rights over\ndividend and repayment of\ncapital\n4. Trade Creditors\nd. Short-term creditors\nwho are paid before\nshareholders but after\nsecured creditors", "options": {"A": "1-b, 2-c, 3-a, 4-d", "B": "1-c, 2-b, 3-a, 4-d", "C": "1-b, 2-a, 3-c, 4-d D. 1-d, 2-c, 3-a, 4-b"}, "correctAnswer": "A", "explanation": "1-b, 2-c, 3-a, 4-d\nDebenture holders are treated as creditors and thus have\nthe first claim during winding up. Preference shareholders\nenjoy priority over equity shareholders for dividend and\ncapital repayment. Equity shareholders are residual\nowners, receiving funds only after all liabilities are settled.\nTrade creditors are short - term liabilities, paid before\nshareholders but after secured creditors", "page": 3}, {"id": 10, "qnum": 10, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "______ are free reserves which can be used for anything.", "options": {"A": "Capital Reserve", "B": "Specific Reserve", "C": "Revenue Reserve D. General Reserve"}, "correctAnswer": "D", "explanation": "General Reserve\nGeneral reserve is referred to as the reserve fund that is\ncreated by keeping aside a part of the profit earned by the\nbusiness during the course of an account ing period for\nfulfilling various business needs like meeting\ncontingencies, offsetting future losses, enhancing the\nworking capital, paying dividends to the shareholders, etc.\nHence, Option D is the correct answer. General reserves\nare created without any specific purpose and can be used\nfor the business in various ways. It is also known as free\nreserve, which means that the creation of a general\nreserve is not mandatory for the business, but a company\ncan create a general reserve only when there is the\nsufficient profit earned by the business. However, if the\narticles of association of a company has a clause of\ntransferring a certain portion of its profit to the general\nreserve account before distributing the profit among\nshareholders, then the company has to set aside a portion\nof the profit under the General Reserve Account. General\nreserves are shown on the liabilities side of the balance\nsheet under the head of reserves and surplus.\nAdditional Information: Specific Reserves: These are\nreserves created for some specific purpose and can be\nused only for those specific purposes. Examples include\ninvestment fluctuation reserves, debenture redemption\nreserves, etc. Revenue and Capital Reserves: This\nclassification is done according to the nature of profits.\nRevenue Reserves: These are created out of the revenue\nprofits which are earned out of operating activities. They\ncan be freely used for paying of dividends. Capital\nReserves: These are created out of capital profits which\narise out of non-operating activities. These cannot be\nused for paying dividends but can be used for the issue of\nbonus shares. They can also be used for writing off capital\nlosses.\nTherefore, Option D is the correct answer. All other option\nare irrelevant.\nChapter 11 | Accounting Transactions for Share Capital", "page": 3}, {"id": 11, "qnum": 11, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following term is used to describe the\nuncalled capital reserved by a company and is only called\nupon in the event of the company's liquidation?", "options": {"A": "Capital Reserve", "B": "Reserve Capital", "C": "General Reserve D. Specific Reserve"}, "correctAnswer": "B", "explanation": "Reserve Capital\nAs per Section 65 of the Comparties Act, 2013 some\nuncalled capital is kept as reserve and is only called only\nin case of winding up of the company. Such uncalled\namount is called 'Reserve Capital' of the company. It is\navailable only for the creditors on winding up of the\ncompany. Hence, Option B is the correct answer. It is a\npart of the subscribed capital remaining uncalled that a\ncompany resolves, by a Special Resolution, not to call\nexcept in the event of winding up of the company. Where\na company has passed a resolution for Reserves Capital,\nthese shares are shown as 'Subscribed but not fully\npaid-up.' Let us take an illustration for better\nunderstanding: Babulal Ltd issued 1,00,000 Equity Shares\nat Rs 10 each for subscription. The company resolved that\nout of Rs 10, Rs 3 will be called up at the time when the\ncompany is wound up. Rs 3 per share, i.e. Rs 3,00,000 is\nthe reserve capital.\nAdditional Information: Capital Reserve is a reserve, that\nis created out of capital profits and is not free for\ndistribution as dividends. Hence, Option A is incorrect.\nGeneral reserve is referred to as the reserve fund that is\ncreated by keeping aside a part of profit earned by the\nbusiness during the course of an account ing period for\nfulfilling various business needs like meeting\ncontingencies, offsetting future losses, enhancing the\nworking capital, paying dividends to the shareholders, etc.\nHence, Option C is incorrect. Specific Reserves: These\nare reserves created for some specific purpose and can\nbe used only for those specific purposes. Examples\ninclude investment fluctuation reserves, debenture\nredemption reserves, etc. Hence, Option D is incorrect.", "page": 4}, {"id": 12, "qnum": 12, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The excess Price received over par value of shares\nshould be credited to ______.", "options": {"A": "General Reserve", "B": "Share Premium A/c", "C": "Capital Reserve D. Specific Reserve"}, "correctAnswer": "B", "explanation": "Share Premium A/c\nIssue of Shares at a premium means shares have been\nissued at a value that is more than its nominal value.\nExample: A share with a nominal value of Rs 10 issued at\nRs 15, the premium being Rs 5. The Comparties Act 2013\n(Section 52(1)) requires that the amount of the premium\nreceived on securities is to be credited to Securities\nPremium Account. Hence, Option B is the correct answer.\nAdditional Information: Premium received being a capital\nreceipt is credited to Securities Premium Reserve Account\nand is shown in the Equity and Liabilities part of Balance\nSheet under the main head 'Shareholders' Funds' and\nsub-head 'Reserves and Surplus' as Securities Premium\nReserve. Utilization of Securities Premium Reserve:\nSection 52(2) of the Comparties Act, 2013 restricts the\nuse of the amounts received as premium on securities for\nthe following purposes: Issuing fully paid bonus shares to\nthe members; Writing off preliminary expenses of the\ncompany; Writing off the expenses of, or the commission\npaid or discount allowed on any issue of securities or\ndebentures of the company; Providing for the premium\npayable on the redemption of any redeemable Preference\nShares or of any debentures of the company; In\npurchasing its own shares (buy-back).\nAll other options are incorrect.\nChapter 11 | Accounting Transactions for Share Capital", "page": 4}, {"id": 13, "qnum": 13, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following situations with the method of share\nallotment:\nSituation\nMethod of Allotment\n1. Applications received are\nmore than shares offered\na. Pro-rata allotment\n2. Applications received are\nless than shares offered\nb. Full allotment\n3. Applications received\nequal to shares offered\nc. Full allotment without\nadjustment\nd. Pro-rata with\nadjustment", "options": {"A": "1-a, 2-b, 3-c, 4-d", "B": "1-d, 2-b, 3-c, 4-a", "C": "1-a, 2-c, 3-b, 4-d D. 1-d, 2-c, 3-b, 4-a 4. Excess application money adjusted towards allotment"}, "correctAnswer": "A", "explanation": "1-a, 2-b, 3-c, 4-d\nWhen the number of applications received is more than\nthe number of shares offered, it is called over -\nsubscription, and in such cases, the company uses pro -\nrata allotment to distribute shares proportionately among\napplicants. When applications are less than shares\noffered (under - subscription), every applicant gets full\nallotment. When applications are exactly equal, it results\nin full allotment without any adjustment. Further, in cases\nof over-subscription, the excess application money\nreceived is usually adjusted towards allotment or future\ncalls, which is termed as pro - rata with adjustment.", "page": 5}, {"id": 14, "qnum": 14, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "XYZ Ltd. is planning its capital structure and has issued\nshare capital worth Rs 1,00,000. During the subscription\nprocess, the company observes that investors have\nsubscribed to only 90% of the issued capital. The\nmanagement is now analyzing the extent to which funds\ncan actually be recognized as paid-up capital, considering\nthat paid-up capital cannot exceed the subscribed portion\nand depends on the amount actually called and received\nfrom shareholders. Based on this situation, what is the\nmaximum possible paid-up capital that XYZ Ltd. can\nhave?", "options": {"A": "20,000", "B": "90,000", "C": "1,00,000", "D": "50,000"}, "correctAnswer": "B", "explanation": "90,000\nIssued capital represents the portion of authorized capital\noffered to the public, while subscribed capital is the part\nthat investors actually agree to take. In this case, only\n90% of Rs 1,00,000 is subscribed, which equals Rs\n90,000. The paid - up capital is the amount actually paid\nby shareholders on the subscribed capital and cannot\nexceed the subscribed capital. Even if the company calls\nthe full amount, the maximum paid-up capital will be\nlimited to what has been subscribed. Thus, the maximum\npossible paid-up capital is Rs 90,000.", "page": 5}, {"id": 15, "qnum": 15, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "PQR Ltd., a well-established company with strong\nfinancial performance, decides to issue shares with a face\nvalue of Rs 10 at an issue price of Rs 150 per share.\nDuring a discussion, one of the interns argues that such a\nhigh premium may violate legal limits, as comparties are\nnot allowed to charge excessive premium over face value.\nAnother intern counters that while pricing may seem high,\nthe law does not prescribe any upper ceiling on the\npremium amount, provided proper disclosures are made.\nIn light of the above situation, identify the correct position\nregarding the maximum limit on share premium.", "options": {"A": "Premium cannot exceed the face value of shares", "B": "Premium is restricted to 100% of face value", "C": "Premium is limited based on government approval", "D": "There is no statutory upper limit on share premium"}, "correctAnswer": "D", "explanation": "There is no statutory upper limit on\nshare premium\nA common misconception is that share premium is capped\nat a certain percentage of face value. However, under the\nComparties Act, there is no prescribed maximum limit on\nthe premium that a company can charge. The premium\ndepends on factors like company performance, goodwill,\nand market demand. What is regulated is not the amount,\nbut the utilization of the Securities Premium Account,\nwhich can be used only for specific purposes. Thus, even\na very high premium (like Rs 140 on a Rs 10 share) is\nlegally valid if justified.", "page": 5}, {"id": 16, "qnum": 16, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is correct?", "options": {"A": "Retained Earnings are the profits accumulated over the years", "B": "Shares Forfeited cannot be re-issued to a different Party", "C": "Capital Reserve can be used to provide dividends", "D": "Discount cannot be given for the reissue of forfeited shares"}, "correctAnswer": "A", "explanation": "Retained earnings are an accumulation of a company's\nnet income and net losses over all the years the business\nhas been operating. Retained earnings make up part of\nthe stockholder's equity on the balance sheet. Hence,\nOption A is correct. The company auctions the forfeited\nshares and disposes them off. Forfeited shares can be\nreissued. Hence, Option B is incorrect. Sums allocated to\na capital reserve are invested long-term and cannot be\nused to pay dividends to shareholders. They are\nearmarked for specific purposes, which may include\nlong-term projects, mitigating capital losses, or other\ncontingencies. Hence, Option C is incorrect. A company\ncan re-issue these shares at any price but the total\namount received on these shares should not be less than\nthe amount in arrears on these shares. So, forfeited\nshares can be reissued at a discount. Hence, Option D is\nincorrect.\nChapter 11 | Accounting Transactions for Share Capital", "page": 5}, {"id": 17, "qnum": 17, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statement is/are incorrect?\n1. Authorized Capital can be increased.\n2. Issued Capital is that part of subscribed capital that has\nbeen subscribed by the public.\n3. Paid-Up Capital: Calls in Arrears+ Called Up Capital", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 1"}, "correctAnswer": "B", "explanation": "2 and 3\nAuthorized capital is the amount of share capital that a\ncompany is authorized to issue by its Memorandum of\nAssociation. The company cannot raise more than the\namount of capital as specified in the Memorandum of\nAssociation. It is also called Nominal or Registered capital.\nThe authorized capital can be increased or decreased as\nper the procedure laid down in the Comparties Act.\nHence, Statement 1 is correct. It should be noted that the\ncompany need not issue the entire authorized capital for\npublic subscription at a time. Depending upon its\nrequirement, it may issue share capital but in any case, it\nshould not be more than the amount of authorized capital.\nSubscribed Capital is that part of the issued capital which\nhas been actually subscribed by the public. Hence,\nStatement 2 is incorrect. When the shares offered for\npublic subscription are subscribed fully by the public the\nissued capital and subscribed capital would be the same.\nIt may be noted that ultimately, the subscribed capital may\nbe equal to or less than issued capital. Paid Up capital is\nthat portion of the called-up capital that has been received\nfrom the shareholders. So, Paid up Capital = Called Up\nCapital - Calls in Arrears. Hence, Statement 3 is incorrect.\nTherefore, Option B is the correct answer. All other\noptions are incorrect.", "page": 6}, {"id": 18, "qnum": 18, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "If a share of Rs 100 on which Rs 60 has been forfeited,\nthe minimum price it can be reissued is at ______.", "options": {"A": "Rs 60", "B": "Rs 40", "C": "Rs 100", "D": "Rs 200"}, "correctAnswer": "B", "explanation": "Rs 40\nThe forfeited shares can be reissued by the company at\nany price. But in no case, the amount collected on the\nreissue of share price plus the amount already forfeited be\nless than the amount credited as paid upon reissue of\nshares.\nHence, Option B is the correct answer. In simple words, if\nforfeited shares are issued at discount, the discount\nallowed should not exceed the amount forfeited on\nreissued shares. For example, if a share of Rs. 100 on\nwhich Rs 60 has already been paid is forfeited and\nreissued as fully paid, the a minimum of Rs. 40 must be\ncollected. All other options are incorrect.", "page": 6}, {"id": 19, "qnum": 19, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "LMN Ltd. acquires a running business from a vendor for a\ntotal purchase consideration of Rs 1,50,000. As part of the\nsettlement, the company issues fully paid-up equity\nshares worth Rs 1,25,000 at par value to the vendor.\nDuring the finalization of accounts, the accountant notices\nthat the value of net assets acquired exceeds the value of\nshares issued. He is unsure whether this difference should\nbe treated as revenue profit, securities premium, or a\ncapital adjustment. Based on this situation, how should\nthe excess amount of Rs 25,000 be treated in the books of\nthe company?", "options": {"A": "General Reserve Account", "B": "Securities Premium Reserve Account C. Capital Reserve Account D. Profit and Loss Account"}, "correctAnswer": "C", "explanation": "Capital Reserve Account\nIn this case, the company acquires net assets worth Rs\n1,50,000 but issues shares of only Rs 1,25,000, resulting\nin a gain of Rs 25,000. This gain is not a revenue profit\narising from normal business operations, but a capital\nprofit arising from acquisition of business at a bargain.\nSince shares are issued at par, there is no securities\npremium involved, so it cannot be credited to Securities\nPremium Account. Also, it is not transferred to Profit and\nLoss Account, as it is not an operational income. Such\ngains are credited to Capital Reserve Account, which\nrepresents capital profits not available for dividend\ndistribution.", "page": 6}, {"id": 20, "qnum": 20, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A Company issued 50,000 shares of Rs 20 each at 10%\npremium. Rs 10 were payable on the application and the\nbalance on the allotment. What will be the allotment\namount?", "options": {"A": "5,00,000", "B": "6,00,000", "C": "5,50,000", "D": "4,50,000"}, "correctAnswer": "B", "explanation": "6,00,000\n50,000 Shares for Rs 20 + Rs 2 Premium. Total amount =\nRs 22 per share (Rs 2 of premium)\nShare Application amount: 50,000 x Rs 10 = Rs 5,00,000.\nShare Allotment amount: 50,000 x Rs 12 = Rs 6,00,000.\nHence, Option B is the correct answer. All other options\nare incorrect.\nChapter 11 | Accounting Transactions for Share Capital", "page": 6}, {"id": 21, "qnum": 21, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The following amounts were payable on the issue of\nshares by a Company: Rs 3 on application, Rs 3 on\nallotment, Rs 2 on first call and Rs 2 on final call. X\nholding 500 shares paid only application and allotment\nmoney whereas Y holding 400 shares did not pay final\ncall. Amount of calls in arrear will be:", "options": {"A": "Rs 3,800", "B": "Rs 2,800", "C": "Rs 6,200", "D": "Rs 1,800"}, "correctAnswer": "B", "explanation": "Rs 2,800\nX holding 500 shares did not pay the first call (Rs 2) and\nfinal call (Rs 2): 500 x (2 + 2) = Rs 2,000.\nY holding 400 shares did not pay the final call (Rs 2): 400\nx 2 = Rs 800. Total calls in arrears = 2,000 + 800 = Rs\n2,800.\nHence, Option B is the correct answer. All other options\nare incorrect.\nAdditional Information: If any shareholder makes default in\npaying the call money within the appointed date, the\namount which is not paid is called Calls - in - Arrear.", "page": 7}, {"id": 22, "qnum": 22, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The subscribed capital of a company is Rs 80,00,000 and\nthe nominal value of the share is Rs 100 each. There were\nno calls in arrear till the final call was made. The final call\nmade was paid on 77,500 shares only. The balance in the\ncalls in arrears amounted to 62,500. Calculate the final\ncall on share.", "options": {"A": "Rs 20", "B": "Rs 25", "C": "Rs 30", "D": "Rs 10"}, "correctAnswer": "B", "explanation": "Rs 25\nSubscribed Capital: Rs 80,00,000. Nominal value of\nshare: Rs 100. Total shares: 80,00,000 / 100 = 80,000\nshares.\nThe final call was paid on only 77,500 shares. Therefore,\n80,000 - 77,500 = 2,500 shares did not pay the final call.\nCalls in arrears for these 2,500 shares: Rs 62,500.\nFinal call amount = 62,500 / 2,500 = Rs 25.\nHence, Option B is the correct answer. All other options\nare incorrect.", "page": 7}, {"id": 23, "qnum": 23, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Authorised capital of a Company is divided into 1,00,000\nshares of Rs 10 each. It issued 50,000 shares. Public\napplied for 80,000 shares. The amount of issued capital\nwill be:", "options": {"A": "Rs 5,00,000", "B": "Rs 50,000", "C": "Rs 8,00,000", "D": "Rs 10,00,000"}, "correctAnswer": "A", "explanation": "Rs 5,00,000\nAuthorized capital: 1,00,000 shares x Rs 10 = Rs\n10,00,000. Company issued 50,000 shares. Issued\ncapital: 50,000 x Rs 10 = Rs 5,00,000.\nHence, Option A is the correct answer. All other options\nare incorrect.", "page": 7}, {"id": 24, "qnum": 24, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "If applicants for 80,000 shares were allotted 50,000\nshares on a pro-rata basis, the shareholder who was\nallotted 1,200 shares must have applied for:", "options": {"A": "1,200 shares", "B": "1,820 shares", "C": "1,920 shares D. 2,400 shares"}, "correctAnswer": "C", "explanation": "1,920 shares\nThe company has allotted 50,000 shares to the applicants\nof 80,000 shares. So, pro-rata ratio: 8:5\nTherefore, 8 x 1200 / 5= 1,920 shares.\nHence, the correct answer is Option C. All other options\nare incorrect.", "page": 7}, {"id": 25, "qnum": 25, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A Building was purchased for 12,00,000 and payment was\nmade in Rs 100 shares at a 20% premium. Securities\nPremium Reserve A/c will be", "options": {"A": "Debited by 2,00,000", "B": "Credited by 2,00,000 C. Credited by 1,80,000 D. Debited by 1,80,000"}, "correctAnswer": "B", "explanation": "Credited by 2,00,000\nPurchase price = Rs 12,00,000. Total price of share\n(including premium) = Rs 120. Number of shares =\n12,00,000 / 120 = 10,000.\nAmount credited to Securities Premium Reserve A/c = 20\nx 10,000 = Rs 2,00,000.\nJournal entry:\nBuilding A/c Dr. 12,00,000\nTo Share Capital A/c 10,00,000\nTo Securities Premium Reserve A/c 2,00,000\nHence, Option B is the correct answer. All other options\nare incorrect.\nChapter 11 | Accounting Transactions for Share Capital", "page": 7}, {"id": 26, "qnum": 26, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Relitech Ltd forfeited 30 shares of Rs 10 each fully called\nup for non-payment of allotment money of Rs 3 per share\nand call money of Rs 4 per share. These shares are\nreissued for Rs 8 fully paid up. What amount will be\ntransferred to the capital reserve account?", "options": {"A": "Rs 60", "B": "Rs 300", "C": "Rs 30", "D": "Rs 90"}, "correctAnswer": "C", "explanation": "Rs 30\nA) Entry for share forfeiture:\nShare Capital A/c Dr. Rs 300 (30 x 10)\nTo Share Forfeiture A/c Rs 90 (30 x 3)\nTo Calls-in-Arrear A/c Rs 210 (30 x 7)\nB) Entry for reissue of shares:\nBank A/c Dr. Rs 240 (30 x 8)\nShare Forfeiture A/c Dr. Rs 60 (30 x 2)\nTo Share Capital A/c Rs 300 (30 x 10)\nC) Entry for transfer to Capital Reserve:\nShare Forfeiture A/c Dr. Rs 30 (90 - 60)\nTo Capital Reserve A/c Rs 30\nHence, Option C is the correct answer. All other options\nare incorrect.", "page": 8}, {"id": 27, "qnum": 27, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "If a share of Rs 10 on which Rs 9 is called-up and Rs 6 is\npaid is forfeited, the share capital account will be debited\nwith ______.", "options": {"A": "Rs 9", "B": "Rs 10", "C": "Rs 6", "D": "Rs 1"}, "correctAnswer": "A", "explanation": "Rs 9\nShares are issued at a face value against which a certain\namount is called up. The called-up amount is credited to\nthe share capital account. Once the shares are forfeited, a\nreversal entry needs to be passed in the books of account\nby debiting the share capital account by the amount of\ncalled up amount. Hence, Option A is the correct answer.\nAll other options are incorrect.", "page": 8}, {"id": 28, "qnum": 28, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following journal entry will be recorded for the\namount of calls received in advance?", "options": {"A": "Calls-In-Advance A/c Dr To Bank A/c", "B": "Bank A/c Dr To Interest on Calls in Advance A/c", "C": "Interest on Calls in Advance A/c Dr To Bank A/c", "D": "Bank A/c Dr To Calls-In-Advance A/c"}, "correctAnswer": "D", "explanation": "Bank A/c Dr To Calls-In-Advance\nA/c\nSometimes some shareholders pay a part or whole of the\namount of the calls not yet made. The amount so received\nfrom the shareholders is known as \"Calls in Advance\".\nThe amount received in advance is a liability of the\ncompany and should be credited to 'Call-in Advance\nAccount'.\nThe amount received will be adjusted towards the\npayment of calls as and when they become due. Table F\nof the comparties act provides for the payment of interest\non calls in advance at a rate not exceeding 12% per\nannum. The following journal entry is recorded for the\namount of calls received in advance: Bank A/C Dr. To\nCalls - in - Advance A/C\nHence, Option D is the correct answer. All other options\nare incorrect.", "page": 8}, {"id": 29, "qnum": 29, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company offered 2,00,000 shares for subscription to the\npublic, but the applications were received for 1,90,000\nshares only. The allotment will be confirmed to ______\nshares.", "options": {"A": "2,00,000", "B": "1,90,000", "C": "10,000", "D": "0"}, "correctAnswer": "B", "explanation": "1,90,000\nCompany offered 2,00,000 shares for subscription to the\npublic but the applications were received for 1,90,000\nshares, only. In such a situation, the allotment will be\nconfirmed to 1,90,000 shares and entries shall be made\naccordingly. However, it must be ensured that the\ncompany has received the minimum subscription (not less\nthan 90% of the offer) otherwise the procedure for the\nissue of shares cannot proceed further and the company\nwill have to refund the entire subscription amount\nreceived.\nHence, Option B is the correct answer. All other options\nare incorrect.\nChapter 11 | Accounting Transactions for Share Capital", "page": 8}, {"id": 30, "qnum": 30, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Under issue of shares for consideration other than cash,\nthe number of shares to be issued to the vendor will be\ncalculated as", "options": {"A": "Issue Price/Amount Payable", "B": "Amount Payable/ Issue Price C. Issue Price/ No. of Shares D. No. of Shares/Issue Price"}, "correctAnswer": "B", "explanation": "Amount Payable/ Issue Price\nThere are instances where a company enters into an\narrangement with the vendors from whom it has\npurchased assets, whereby the latter agrees to accept,the\npayment in the form of fully paid shares of the company\nissued to them. Normally, no such cash is received for the\nissue of shares. These shares can also be issued either at\npar, at a premium or at discount, and the number of\nshares to be issued will depend upon the price at which\nthe shares are issued and the amount payable to the\nvendor. The number of shares to be issued to the vendor\nwill be calculated as follows: No. of shares to be issued =\nAmount Payable/Issue Price.\nHence, Option B is the correct answer. All other options\nare irrelevant.\nAdditional Information: Rahul Limited purchased a building\nfrom Handa Limited for Rs 5,40,000, with payment by\nissue of shares of Rs 100 each. The number of shares is\ncalculated in the following situations:\n(a) When shares are issued at par, i.e. Rs 100: Number of\nshares = Amount payable / Issue price = Rs 5,40,000 / Rs\n100 = 5,400 shares.\n(b) When shares are issued at a premium of 20%, i.e. Rs\n120 (100 + 20): Number of shares = Rs 5,40,000 / Rs 120\n= 4,500 shares.", "page": 9}, {"id": 31, "qnum": 31, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding types of\naccounts and identify the correct match:\n1. Share Application Account represents the amount\nreceived from applicants before allotment.\n2. Share Capital Account represents the ownership\ninterest of shareholders in the company.\n3. Securities Premium Account represents the excess\namount received over face value.\n4. Calls in Arrears Account represents unpaid called-up\ncapital by shareholders. Classify each of the above into\nthe correct nature of account: Personal Account Real\nAccount Nominal Account", "options": {"A": "Personal, Personal, Personal, Personal", "B": "Personal, Personal, Nominal, Personal", "C": "Personal, Real, Personal, Nominal", "D": "Real, Personal, Personal, Nominal"}, "correctAnswer": "A", "explanation": "Personal, Personal, Personal,\nPersonal\nAll the given accounts Share Application, Share Capital,\nSecurities Premium, and Calls in Arrears represent\namounts due to or from persons (shareholders). Hence,\nthey are classified as Personal Accounts.\nEven though some may appear like capital or reserve\naccounts, their underlying nature relates to claims and\nobligations involving persons, which makes them personal\nin account ing classification.", "page": 9}, {"id": 32, "qnum": 32, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statement is/are incorrect?\n1. SEBI prescribes that application money should not be\nless than 50% of the issue price.\n2. Section 53 of the Comparties Act 2013 does not allow\nthe issue of shares at discount.\n3. Shares cannot be issued to promoters.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "C", "explanation": "1 and 3\nSEBI prescribes that application money should not be less\nthan 25% of the issue price. Hence, Statement 1 is\nincorrect. Section 53 of the Comparties Act 2013 does not\nallow the issue of shares at discount. However, Section 53\nallows the issue of shares at a discount, when they are\nissued as Sweat Equity Shares. Hence, Statement 2 is\ncorrect. Company can issue shares to promoters for their\nservices rendered to the company. From an account ing\npoint of view, it is 'incorporation costs' or 'formation\nexpenses'. Hence, Statement 3 is incorrect.\nTherefore, Option C is the correct answer. All other\noptions are incorrect.\nChapter 11 | Accounting Transactions for Share Capital", "page": 9}, {"id": 33, "qnum": 33, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statement is/are correct?\n1. Calls-in-Arrears is the amount not called up by the\ncompany.\n2. Calls-in-Advance is the amount called up by the\ncompany.\n3. Capital Reserve is created out of capital profits.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 3"}, "correctAnswer": "D", "explanation": "only 3\nComparison of calls in arrears and calls in advance:\nMeaning: Calls in arrears are non-payment of the amount\ndue on allotment/calls by one or more shareholders. Calls\nin advance are prepayment of uncalled amounts on\nshares by one or more shareholders.\nNature of balance: Arrears show a debit balance; advance\nshows a credit balance.\nBalance sheet: Arrears are always deducted from\ncalled-up capital to arrive at paid-up capital, irrespective of\naccounting treatment. Advance is shown on the liabilities\nside.\nMaximum interest under Table F: The company can\ncharge 10% on arrears for the intervening period. It is\nrequired to pay 12% on advances from the date paid to\nthe date appropriated.\nInstalment: For arrears, the company has called the\ninstalment. For advance, the company has not yet called\nthe instalment.\nAuthority under articles: For arrears, no question of\nauthority under articles arises. The company accepts calls\nin advance provided its articles of association authorize it.\nStatements 1 and 2 are incorrect.\nA capital reserve is created from capital profit earned\nthrough sales of capital assets such as the sale of fixed\nassets, and profit on the sale of shares. The special\nproperty of capital reserve is that these are permanently\ninvested and cannot be used for any other purpose apart\nfrom which it is created. Hence, Statement 3 is correct.\nTherefore, Option D is the correct answer. All other\noptions are incorrect.", "page": 10}, {"id": 34, "qnum": 34, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company issued 50,000 shares of Rs 10 for subscription\nto the general public. It received 60,000 share\napplications. Which situation is highlighted in the above\nstatement?", "options": {"A": "oversubscription", "B": "under subscription", "C": "minimum subscription D. maximum subscription"}, "correctAnswer": "A", "explanation": "oversubscription\nThere are instances when applications for more shares of\na company are received than the number offered to the\npublic for subscription. This usually happens in respect of\nshares issue of well-managed and financially strong\ncomparties and is said to be a case of 'Over Subscription'.\nIn such a condition, three alternatives are available to the\ndirectors to deal with the situation: they can accept some\napplications in full and totally reject the others; they can\nmake a pro-rata allotment to all; and they can adopt a\ncombination of the above two alternatives which happens\nto be the most common course adopted in practice.\nHence, Option A is the correct answer. All other options\nare incorrect.", "page": 10}, {"id": 35, "qnum": 35, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "ABC Ltd., a growing startup, decided to raise capital by\nissuing 50,000 equity shares of Rs 10 each to the public.\nDue to moderate market response and limited investor\nconfidence, the company received applications for only\n44,000 shares. The management is now analyzing the\noutcome of the issue to understand the nature of\nsubscription and its implications on capital raising. Based\non the above situation, identify the correct classification of\nsubscription:", "options": {"A": "over subscription", "B": "under subscription", "C": "minimum subscription D. maximum subscription"}, "correctAnswer": "B", "explanation": "under subscription\nIssued shares = 50,000 Applications received = 44,000\nSince the number of shares applied for is less than the\nnumber of shares issued, the company has not received\nfull subscription. This situation is known as Under\nSubscription, where demand is lower than supply.\nChapter 11 | Accounting Transactions for Share Capital", "page": 10}, {"id": 36, "qnum": 36, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A shareholder of XYZ Ltd. failed to pay the final call\nmoney on his shares even after repeated reminders. The\ncompany, as per its Articles of Association, decided to\ntake action against the shareholder. Consider the\nfollowing statements regarding forfeiture of shares:\n1. Shares can be forfeited only when there is non-payment\nof call money.\n2. Forfeited shares can later be reissued by the company.\n3. Forfeiture leads to cancellation of membership of the\ndefaulting shareholder.\n4. Shares pledged as security can be forfeited by the\ncompany for loan default.", "options": {"A": "1, 2 and 3", "B": "1 and 4", "C": "2 and 3 only", "D": "1, 2, 3 and 4"}, "correctAnswer": "A", "explanation": "1, 2 and 3\nShares are forfeited only when a shareholder fails to pay\ncall money, so statement 1 is correct. After forfeiture, the\ncompany has the right to reissue those shares, which\nmakes statement 2 correct. Also, once shares are\nforfeited, the shareholder loses his membership in the\ncompany, so statement 3 is correct. However, shares that\nare pledged as security for a loan are not related to\nforfeiture by the company; they are governed by\nagreements with the bank, so statement 4 is incorrect.", "page": 11}, {"id": 37, "qnum": 37, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company issued 15,000 equity shares of Rs. 10 each\npayable as follows: Application: Rs. 3 Allotment: Rs. 1 1st\nCall: Rs. 4 2nd & Final Call: Rs. 2 A shareholder holding\n500 shares failed to pay both 1st call and final call money.\nHis shares were forfeited and later reissued at Rs. 9 per\nshare. Calculate the amount to be transferred to Capital\nReserve.", "options": {"A": "3,000", "B": "1,500", "C": "2.000", "D": "5,000"}, "correctAnswer": "B", "explanation": "1,500\nThe shareholder paid application (Rs. 3) and allotment\n(Rs. 1), so total received per share = Rs. 4.\nFor 500 shares, amount received = 500 * 4 = Rs. 2,000.\nUnpaid amount = 1st call (Rs. 4) + final call (Rs. 2) = Rs. 6\nper share. Shares were reissued at Rs. 9, so discount on\nreissue = Rs. 1 per share (since face value is Rs. 10).\nTotal discount = 500 * 1 = Rs. 500. Capital Reserve =\nAmount forfeited - Discount on reissue = 2,000 - 500 = Rs.\n1,500.", "page": 11}, {"id": 38, "qnum": 38, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "In a share of Rs 50, on which Rs 30 has been paid, is\nforfeited, it can be issued at a minimum price of ______.", "options": {"A": "Rs 20 per share", "B": "Rs 30 per share", "C": "Rs 50 per share D. Rs 40 per share"}, "correctAnswer": "A", "explanation": "Rs 20 per share\nReissue of shares is merely a sale of Forfeited Shares\nand not an allotment of shares. The forfeited shares can\nbe reissued as per the provisions of the Articles of the\ncompany. The Re-issue price of forfeited shares must be\nat least equal to the difference between the paid-up value\nof Re-issued Shares and the Amount Forfeited on\nRe-issue Shares. In other words, the Re-issue price must\nnot be less than the amount unpaid on Forfeited Shares.\nTherefore, the difference between paid up value of\nreissued shares and the amount forfeited =Rs. 50 - 30 =\nRs. 20.\nHence, Option A is the correct answer. All other options\nare incorrect.", "page": 11}, {"id": 39, "qnum": 39, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "700 shares of Rs 10 each were reissued as Rs 9 paid up\nfor Rs 7 per share. Entry for reissue will be:", "options": {"A": "Bank A/c Dr.; To Share Capital; To Share Forfeiture", "B": "Bank A/c Dr.; Share Forfeiture A/c Dr.; To Share Capital", "C": "Bank A/c Dr.; To Share Capital", "D": "Bank A/c Dr.; Share Discount A/c Dr.; To Share Capital A/c"}, "correctAnswer": "B", "explanation": "Bank A/c Dr.; Share Forfeiture A/c\nDr.; To Share Capital\n700 shares of Rs 10 each were reissued as Rs 9 paid up\nfor Rs 7 per share. The correct journal entry is:\nBank A/c Dr. 4,900 (7 x 700)\nShare Forfeiture A/c Dr. 1,400 (2 x 700)\nTo Share Capital A/c 6,300\nHence, Option B is the correct answer. All other options\nare incorrect.", "page": 11}, {"id": 40, "qnum": 40, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Discount Allowed on re-issue of forfeited shares is debited\nto", "options": {"A": "Share Capital A/c", "B": "Share Forfeiture A/c C. Statement of Profit and Loss D. General Reserve A/c"}, "correctAnswer": "B", "explanation": "Share Forfeiture A/c\nWhen the shares forfeited are reissued at discount, Bank\naccount is debited by the amount received and Share\ncapital account is credited by the paid-up amount. The\namount of discount allowed is debited to Share Forfeited\nAccount.\nHence, Option B is the correct answer. All other options\nare incorrect.\nChapter 11 | Accounting Transactions for Share Capital", "page": 11}, {"id": 41, "qnum": 41, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following situations and identify the correct\nmatch:\n1. A shareholder fails to pay call money and the company\ncancels his shares.\n2. A shareholder voluntarily returns shares to the company\nfor cancellation.\n3. The company buys back its preference shares as per\nterms of issue.\n4. Shares are transferred from one investor to another in\nthe stock market.", "options": {"A": "Forfeiture, Surrender, Redemption, Transfer", "B": "Surrender, Forfeiture, Transfer, Redemption", "C": "Forfeiture, Redemption, Surrender, Transfer", "D": "Transfer, Surrender, Redemption, Forfeiture"}, "correctAnswer": "A", "explanation": "Forfeiture, Surrender, Redemption,\nTransfer\nWhen a shareholder fails to pay call money and shares\nare cancelled, it is called forfeiture. When shares are\nvoluntarily returned by the shareholder, it is known as\nsurrender. When a company repays preference share\ncapital, it is called redemption. Lastly, when shares move\nfrom one investor to another, it is a transfer of shares.", "page": 12}, {"id": 42, "qnum": 42, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Shares can be issued", "options": {"A": "for cash only", "B": "for credit only", "C": "for consideration other than cash only", "D": "for cash or consideration other than cash"}, "correctAnswer": "D", "explanation": "for cash or consideration other\nthan cash\nThere are 2 generally two means of the issue of shares:\nFor Cash For Consideration Other than Cash In case of\nissue of shares for cash, the company provides the shares\nto the investor in exchange of cash as consideration. It is\nthe most general means of the issue of shares. Such kind\nof issuing is done for the general public. The Company\ncalls such total cash consideration in certain parts or\ninstallments. When an asset is acquired by a company,\nthe payment of asset price can be made by the issue of\nshares or in cash to the vendor. Moreover, when shares\nare given against the purchase price, it is known as 'Issue\nof shares for consideration other than cash. In this case,\nshares are not open to the general public.\nHence, Option D is the correct answer. All other options\nare incorrect.", "page": 12}, {"id": 43, "qnum": 43, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding different\ntypes of share capital:\n1. Nominal Capital represents the maximum amount of\ncapital a company is authorized to raise.\n2. Issued Capital is the portion of nominal capital that is\noffered to the public for subscription.\n3. Paid-up Capital is the amount that the company has\nactually received from shareholders.\n4. Reserve Capital is the part of uncalled capital that can\nbe called only at the time of winding up. Identify the\ncorrect match for Nominal Capital:", "options": {"A": "Authorised Capital", "B": "Issued Capital", "C": "Paid Up Capital D. Reserve Capital"}, "correctAnswer": "A", "explanation": "Authorised Capital\nNominal Capital is also known as Authorised Capital,\nwhich represents the maximum capital a company is\nlegally allowed to raise as per its Memorandum. Issued\nCapital is only a part of this amount offered to the public,\nwhile Paid-up Capital is the amount actually received from\nshareholders. Reserve Capital refers to uncalled capital\nused only during winding up.", "page": 12}, {"id": 44, "qnum": 44, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "When a fixed asset is acquired in exchange for shares or\nother securities in the enterprise, it is usually recorded at", "options": {"A": "fair market value of the asset", "B": "fair market value of the securities issued", "C": "Cost of share", "D": "Both A and B"}, "correctAnswer": "D", "explanation": "Both A and B\nWhen a fixed asset is acquired in exchange for shares or\nother securities in the enterprise, it is usually recorded at\nits fair market value, or the fair market value of the\nsecurities issued, whichever is more clearly evident.\nHence, Option D is the correct answer. All other options\nare incorrect.\nChapter 11 | Accounting Transactions for Share Capital", "page": 12}, {"id": 45, "qnum": 45, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "______ is a company that has only one person as a\nmember.", "options": {"A": "Public Company", "B": "One Person Company", "C": "Private Company D. Both A and B"}, "correctAnswer": "B", "explanation": "One Person Company\nOne person company has only one person as its member.\nHe is the only shareholder of the company. But his\nliabilities don't include his personal belongings. OPC is\ncounted as a separate legal entity with its own assets and\nliabilities. The shareholder is not under any legal\nobligation to repay debts of the company. Such kind of\ncompany is formed when there is only one founder or\npromoter of the business.\nHence, Option B is the correct answer.\nAdditional Information: A public company is an\norganization that is allowed to offer its enrolled securities\nto the overall population. It is an organization with\nsecurities (debt and equity) claimed and exchanged by the\noverall population through general society capital markets.\nShares of company are straightforwardly exchanged and\nbroadly conveyed. Hence, Option A is incorrect. A\nprivately owned company is not the same as a public\ncompany in that its stock is not traded as on public\nexchanges like the New York Stock Exchange, American\nStock Exchange, and so forth. Rather, shares of privately\nowned company are offered, possessed and exchanged\nsecretly among intrigued financial specialists. Hence,\nOption C is incorrect.", "page": 13}, {"id": 46, "qnum": 46, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following journal entry implies the amount of\nCalls-in-Advance received?", "options": {"A": "Bank A/c Dr To Calls-In-Advance", "B": "Calls-In-Advance Dr To Bank A/c C. Calls-In-Arrears Dr. To Bank D. Bank Dr. To Calls-In-Arrears"}, "correctAnswer": "A", "explanation": "Bank A/c Dr To Calls-In-Advance\nExcess Money received by the company which has been\ncalled up is known as calls in advance. If authorized by its\nArticles, A Company may accept calls in advance from its\nshareholders. When a company receives such an amount,\nit needs to credit it to the calls-in-advance account. The\ncompany treats calls-in-advance as a debt of until it\nmakes the calls. The amount already paid is adjusted.\nCalls-in-advance may also arise when the number of\nshares allotted to a person is much smaller than the\nnumber applied by him and the terms of the issue allow\nthe company to retain the amount received in excess of\napplication and allotment money. The following journal\nentry is recorded for the amount of calls received in\nadvance. Bank A/C Dr. To Calls in Advance A/c(Amount\nreceived on call in advance)\nOn the due date of the calls, the amount of 'Calls in\nAdvance' is adjusted by the following entry : Calls in\nAdvance A/c Dr. To Particular Call A/c(Calls in advance\nadjusted with the call money due)\nThe balance in 'Calls in Advance' account is shown as a\nseparate item under the title Equity and Liabilities in the\ncompany's balance sheet under the head 'current\nliabilities', as sub-head 'others current liabilities'. It is not\nadded to the amount of paid-up capital.\nHence, Option A is the correct answer. All other options\nare incorrect.", "page": 13}, {"id": 47, "qnum": 47, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Supra Ltd. forfeited 15 equity shares of Rs 10 each on\nwhich the shareholder had already paid Rs 3 per share.\nLater, all the forfeited shares were reissued at Rs 9 per\nshare as fully called-up. The balance in the Share\nForfeiture Account was transferred to Capital Reserve.\nHow much amount will be transferred to Capital Reserve?", "options": {"A": "15", "B": "45", "C": "45", "D": "30"}, "correctAnswer": "D", "explanation": "30\nAt the time of forfeiture, the company retains the amount\nalready paid by the shareholder. Since Rs 3 per share\nwas paid on 15 shares, the Share Forfeiture Account is\ncredited with Rs 45. These shares are later reissued at Rs\n9 as fully called-up, meaning a discount of Rs 1 per share\nis allowed. The total discount equals Rs 15 and is\nadjusted against the forfeiture balance. After deducting\nthe discount, the remaining Rs 30 represents a capital\ngain and is transferred to Capital Reserve.\nChapter 11 | Accounting Transactions for Share Capital", "page": 13}, {"id": 48, "qnum": 48, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Euphoria Ltd. reissued 2,000 shares which were forfeited\nby crediting share forfeited by credited share forfeiture\naccount by Rs. 3000. These shares were reissued at Rs.\n9 Per share (Face value being Rs.10). The amount\ntransferred to capital reserve will be.", "options": {"A": "1000", "B": "2000", "C": "2500", "D": "1500"}, "correctAnswer": "A", "explanation": "1000\nBank A/c Dr.(2,000 x 9) 18,000\nShare forfeiture A/c Dr. 2000 To Share Capital A/c (2,000\nx 10) 20,000\n(Being forfeited shares re-issued)\nShare Forfeiture A/c Dr. 1000\nTo Capital Reserve 1000 (balance in share forfeiture\naccount transferred to capital reserve)\nHence, Option A is the correct answer. All other options\nare incorrect.", "page": 14}, {"id": 49, "qnum": 49, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Mogamboi Ltd forfeited 20 shares of Rs 10 each, Rs. 8\ncalled up, on which X paid application and allotment\nmoney of Rs. 2 and Rs. 3 respectively. These shares were\nre-issued to Y at 6 fully paid. What was the balance in the\nshare forfeiture account before shares were re- issued?", "options": {"A": "60", "B": "100", "C": "40", "D": "20"}, "correctAnswer": "B", "explanation": "100\nThe share forfeiture account contains the balance of\nmoney paid on the shares forfeited. Number of shares =\n20 Money paid on shares = 2+3 = 5 Money unpaid on\nshares = (8-5) = 3\nBalance in shares forfeiture account before shares were\nre-issued = 20 x 5 = 100\nHence, Option B is the correct answer. All other options\nare incorrect.", "page": 14}, {"id": 50, "qnum": 50, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "10,000 equity shares of Rs. 10 each were issued to the\npublic at a premium of Rs. 2 per share. Applications were\nreceived for 12,000 shares. The amount of securities\npremium account will be", "options": {"A": "1,20,000", "B": "1,00,000", "C": "20,000", "D": "60,000"}, "correctAnswer": "C", "explanation": "20,000\nNumber of equity shares issued = 10,000 Amount of\npremium = Rs 2 Amount of securities premium = 10,000 x\n2 = 20,000", "page": 14}];
+    const STORE_KEY = 'visionias_state_accountancy_chapter_11_accounting_transactions_for_share_capital_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_097_accountancy_chapter_11_accounting_transact", "title": "Accountancy Chapter 11 Accounting Transactions for Share Capital", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Accountancy_Chapter_11_Accounting_Transactions_for_Share_Capital.pdf", "href": "../pdfs/f42/Accountancy_Chapter_11_Accounting_Transactions_for_Share_Capital.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

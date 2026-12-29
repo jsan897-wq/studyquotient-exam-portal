@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 12 Mines Act 1952 Tests</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Chapter 12 Mines Act 1952 Tests</h1>
+          <p>72 EPFO Questions • 72 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Chapter 12 Mines Act 1952 Tests", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to The Mines Act, 1952, consider the\nfollowing statements:\n1. The primary objective of the Act is to regulate the\nhealth, safety, and welfare of workers employed in mines\nacross India.\n2. The Act does not apply to any excavation where\noperations for the purpose of searching for or obtaining\nminerals are being carried on if less than twenty persons\nare employed\n3. The enforcement authority responsible for ensuring the\ncompliance of safety provisions under this Act is the\nDirectorate General of Mines Safety (DGMS).\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "[Not visible in screenshot]"}, "correctAnswer": "C", "explanation": "1 and 3 only\nStatement 1 is correct because the foundational objective\nof The Mines Act: 1952 is to consolidate and amend the\nlaw relating to the regulation of labor: safety, health, and\nwelfare conditions in all categories of mines (coal:\nmetalliferous, and oil fields).\nStatement 2 is incorrect because Section 3 provides\nspecific, conditional exemptions (such as certain open-\ncast workings or prospecting excavations based on depth\nand employment), but it does not state a blanket rule that\nthe entire Act ceases to apply simply if less than twenty\npersons are employed in any general mineral excavation.\nStatement 3 is correct because the Directorate General of\nMines Safety (DGMS), under the Ministry of Labour and\nEmployment, acts as the primary regulatory body to\nenforce the statutory provisions of this Act.", "page": 1}, {"id": 2, "qnum": 2, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the definitions under Section 2 of The\nMines Act, 1952, consider the following statements:\n1. An adult is defined as a person who has completed his\nseventeenth year\n2. A person is said to be \"employed\" in a mine if they work\nunder appointment by the owner, agent, or manager,\nwhether for wages or not.\n3. The term \"agent\" refers only to a person formally\nappointed in writing to manage the financial accounts of\nthe mine.\nWhich of the statements given above is/are correct?", "options": {"A": "2 only", "B": "1 and 3 only", "C": "1 and 2 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "2 only\nStatement 1 is incorrect because Section 2(1)(b) defines\nan \"adult\" as a person who has completed his eighteenth\nyear: not seventeenth.\nStatement 2 is correct because Section 2(1)(h) explicitly\ncovers anyone working as a manager or under an\nappointment by the owner, agent: or manager: with or\nwithout wages, in mining or incidental operations.\nStatement 3 is incorrect because Section 2(1)(c) defines\nan \"agent\" broadly as any person: whether appointed as\nsuch or not, who acts on behalf of the owner and takes\npart in the management: control, supervision, or direction\nof the mine.", "page": 1}, {"id": 3, "qnum": 3, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 5 and Section 6 of The Mines\nAct, 1952, consider the following statements:\n1. The Central Government appoints the Chief Inspector\nof Mines for all territories to which the Act extends.\n2. A person can be appointed as an Inspector even if they\nhold a direct or indirect financial interest in any mine within\nthe local area.\n3. The functions of an Inspector include making\nexaminations and inquiries to ascertain whether the\nprovisions of this Act are observed.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "1 and 3 only\nStatement 1 is correct because Section 5(1) empowers\nthe Central Government to appoint a Chief Inspector of\nMines via notification in the Official Gazette.\nStatement 2 is incorrect because Section 5(5) explicitly\nbars any person from being appointed or continuing as\nChief Inspector or an Inspector if they possess a direct or\nIndirect financial interest in any mine or mining property.\nStatement 3 is correct because Section 6 outlines that the\nfunctions of inspectors Involve executing the statutory\nduties of entry: examination: and conducting necessary\nInquiries into safety and operational standards.\nChapter 12 | Mines Act, 1952", "page": 1}, {"id": 4, "qnum": 4, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the powers under Section 7 and Section\n8 of The Mines Act, 1952, consider the following\nstatements:\n1. An Inspector has the power to enter, inspect, and\nexamine any mine at any time during the day or night,\nprovided they do not unreasonably impede operations.\n2. A Special Officer, when authorized, possesses the\npower to enter a mine specifically for the purpose of\nsurveying, leveling, and measuring.\n3. Both Inspectors and Special Officers must provide a\nthree-day advance written notice to the mine manager\nbefore exercising their entry powers.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "[Not visible in screenshot]"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct because Section 7 grants broad\npowers to an Inspector to enter, inspect, and examine any\nmine to ensure legal compliances are strictly met.\nStatement 2 is correct because Section 8 allows the Chief\nInspector or an Inspector to authorize a Special Officer to\nenter a mine to survey: level: or take measurements for\nstatutory evaluation.\nStatement 3 is incorrect because entry powers for surprise\ninspections and emergency surveys are critical to safety\nenforcement; hence: no such mandatory three-day\nadvance notice restriction exists under these sections to\ncripple surprise checks.", "page": 2}, {"id": 5, "qnum": 5, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 9A of The Mines Act, 1952,\nconsider the following statements:\n1. The Chief Inspector or an authorized medical officer\nhas the right to conduct an occupational health survey of\nthe persons employed in any mine.\n2. The owner, agent, and manager are absolved from\nproviding any facilities or medical examinations during\nsuch a survey.\n3. The period spent by a worker undergoing a medical\nexamination during a survey under Section 9A must be\ntreated as working time.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "[Not visible in screenshot]"}, "correctAnswer": "B", "explanation": "1 and 3 only\nStatement 1 is correct because Section 9A(1) empowers\nthe Chief Inspector or specific medical personnel to carry\nout occupational health surveys to assess workplace\nsafety impacts on health-\nStatement 2 is incorrect because the law strictly requires\nthe management to provide all reasonable facilities and\ncooperate with the survey team.\nStatement 3 is correct because Section 9A(3) explicitly\nmandates that time spent by an employee in such\nexaminations is to be counted as duty hours: ensuring\nthey receive their standard wages.\nChapter 12 | Mines Act, 1952", "page": 2}, {"id": 6, "qnum": 6, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 11 and Section 12 of The Mines\nAct, 1952, consider the following statements:\n1. Certifying Surgeons are appointed by the Central\nGovernment to carry out regular examinations of fitness\nfor employment.\n2. The Central Government constitutes a Committee to\nhandle matters referred to it, which includes\nrepresentatives of mine owners and persons employed in\nmines.\n3. A Certifying Surgeon can permanently delegate all their\nlegal powers to any private practitioner chosen by a mine\nmanager.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "[Not visible in screenshot]"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct because Section 11 permits the\nappointment of qualified medical practitioners as\nCertifying Surgeons to discharge duties relating to the\nexamination of young workers and hazardous operations.\nStatement 2 is correct because Section 12 mandates the\ncomposition of a statutory Committee representing\ninterest groups (owners and workers) to resolve specific\ntechnical and safety contentions.\nStatement 3 is incorrect because statutory powers granted\nto a Certifying Surgeon under Section 11 are non-\ndelegable to unauthorized private entities at the whims of\na mine manager.", "page": 3}, {"id": 7, "qnum": 7, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 13 and Section 16 of The Mines\nAct, 1952, consider the following statements:\n1. The Committee can act as a court of inquiry when\nspecifically directed by the Central Government to\ninvestigate safety anomalies.\n2. The owner of a mine must give a notice of mining\noperations to the Chief Inspector at least one month\nbefore commencement.\n3. If mining operations are suspended for a period\nexceeding 60 days, no fresh notice is required before\nresuming work.\nWhich of the statements given above are correct?", "options": {"A": "1 and 3 only", "B": "2 and 3 only", "C": "1 and 2 only", "D": "[Not visible in screenshot]"}, "correctAnswer": "C", "explanation": "1 and 2 only\nStatement 1 is correct because Section 13 specifies the\nanalytical, advisory, and investigative functions of the\nCommittee.\nStatement 2 is correct because Section 16(1) states that\nbefore commencing any mining operations, the owner:\nagent, or manager must submit a written notice to the\nChief Inspector: the Controller of the Indian Bureau of\nMines, and the District Magistrate at least one month prior.\nStatement 3 is incorrect because provisions dictate that\nresumption after prolonged discontinuance (typically\nexceeding 60 days) requires a notice of resumption to\nensure the inspectors can evaluate safety conditions post-\nlayoff.\nChapter 12 | Mines Act, 1952", "page": 3}, {"id": 8, "qnum": 8, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 17 and Section 19 of The Mines\nAct, 1952, consider the following statements:\n1. Every mine must be under a sole, qualified manager\nwho possesses the prescribed qualifications.\n2. The owner or agent of a mine can legally act as the\nmanager without possessing any statutory qualifications\nunder any circumstances.\n3. The Act mandates that cool and wholesome drinking\nwater must be provided at conveniently situated points in\nevery mine.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "1 and 3 only\nStatement 1 is correct because Section 17 mandates that\nevery mine must be managed by a qualified manager who\nis responsible for the overall control, direction,\nmanagement, and open-ended safety of the mine.\nStatement 2 is incorrect because the owner or agent\ncannot substitute themselves as a manager unless they\nsatisfy the educational and statutory certificate conditions\nprescribed under the regulations.\nStatement 3 is correct because Section 19 sets up basic\nbasic welfare conditions: specifying that a sufficient supply\nof cool and wholesome drinking water must be maintained\nat all times.", "page": 4}, {"id": 9, "qnum": 9, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 20 and Section 21 of The Mines\nAct, 1952, consider the following statements:\n1. Separate latrine and urinal accommodations for males\nand females must be maintained in every mine.\n2. First-aid boxes or cupboards must be provided and kept\nequipped during all working hours.\n3. A mine employing more than 50 persons must provide a\nfully equipped first-aid room with a dedicated doctor.\nWhich of the statements given above is/are correct?", "options": {"A": "1 and 2 only", "B": "2 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct because Section 20 mandates a\nsufficient number of latrines and urinals, separately\nconstructed and maintained for male and female workers.\nStatement 2 is correct because Section 21(1) makes the\nmaintenance of readily accessible first-aid boxes\nmandatory during all working shifts.\nStatement 3 is incorrect because the requirement for a\nseparate first-aid room with specialized medical staff kicks\nin if the number of persons employed exceeds 150, not\n50.", "page": 4}, {"id": 10, "qnum": 10, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 23 of The Mines Act, 1952,\nconsider the following statements:\n1. When a fatal accident occurs in a mine, notice must be\nsent to the prescribed authorities within 24 hours.\n2. The notice of an accident must be sent exclusively to\nthe local police station, and not to the Chief Inspector.\n3. If an accident causes serious bodily injury, the\nmanagement must enter the details in a prescribed\nregister.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "1 and 3 only\nStatement 1 is correct because Section 23 mandates\nimmediate reporting: within the prescribed timeline (24\nhours for fatal/serious incidents): to the Chief Inspector\nand other designated authorities.\nStatement 2 is incorrect because the statutory obligation\nunder Section 23 primarily directs reporting to the Chief\nInspector of Mines and the Regional Inspector, not\nexclusively to the local police station.\nStatement 3 is correct because a standard log and\nregister of all minor: serious, and critical injuries must be\ndiligently kept up to date by the mine manager.", "page": 4}, {"id": 11, "qnum": 11, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 28 and Section 29 of The Mines\nAct, 1952, consider the following statements:\n1. No person shall be allowed to work in a mine for more\nthan six days in any one week\n2. An exempted worker who is deprived of a weekly day of\nrest must be allowed compensatory days of rest within the\nsame month or the two consecutive months immediately\nfollowing.\n3. Compensatory days of rest can be permanently\nsubstituted by giving double cash incentives without\ngranting any actual leave.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct because Section 28 mandates a\nmaximum of 6 working days a week: ensuring at least one\nfull day of rest.\nStatement 2 is correct because Section 29 explicitly\ndirects that if anyone IS required to work on a rest day due\nto operational exemptions, they must receive\ncompensatory rest within that month or the subsequent\ntwo months.\nStatement 3 is incorrect because the physical right to rest\ncannot be fully liquidated Into a cash-only settlement;\ncompensatory leave must actually be granted to prevent\noccupational fatigue.\nChapter 12 | Mines Act, 1952", "page": 4}, {"id": 12, "qnum": 12, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the hours of work above ground and\nbelow ground under The Mines Act, 1952, consider the\nfollowing statements:\n1. NO adult employed above ground shall be allowed to\nwork for more than 48 hours in any week or more than 9\nhours in any day.\n2. No person employed below ground shall be allowed to\nwork for more than 48 hours in any week or more than 8\nhours in any day.\n3. The daily hours of work for workers above ground can\nbe extended up to 12 hours every day without any weekly\ncap.\nWhich of the statements given above are correct?", "options": {"A": "1 and 3 only", "B": "1 and 2 only", "C": "2 and 3 only", "D": "[Not visible in screenshot]"}, "correctAnswer": "B", "explanation": "1 and 2 only\nStatement 1 is correct because Section 30 strictly bounds\nabove-ground adult labor to 48 hours a week and 9 hours\na day.\nStatement 2 is correct because Section 31 tightens the\nunderground daily limit to 8 hours due to harsher\noperational environments, keeping the weekly cap at 48\nhours.\nStatement 3 is incorrect because daily limits are statutory\nfixtures; they cannot be arbitrarily scaled up to 12 hours a\nday without violating both daily and weekly protective\nlimits.", "page": 5}, {"id": 13, "qnum": 13, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 33 and Section 35 of The Mines\nAct, 1952, consider the following statements:\n1. A person working overtime is entitled to wages at the\nrate of twice his ordinary rate of wages.\n2. \"Ordinary rate of wages\" includes basic wages,\ndearness allowance, and the cash equivalent of any basic\nfood concessions, but excludes bonus.\n3. Including overtime, a worker can be allowed to work for\nup to 14 hours in any single day.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct because Section 33 provides for an\novertime payment rate that is double (2x) the ordinary rate\nof wages for any work carried out beyond regular daily or\nweekly hours.\nStatement 2 is correct because the calculation of the\nordinary rate of wages under Section 33 explicitly\naggregates basic pay: DA- and essential\nuniform/concessional updates while isolating erratic\nincentives like bonuses.\nStatement 3 is incorrect because Section 35 enforces a\nhard statutory absolute maximum ceiling stating that no\nperson employed in a mine shall be required or allowed to\nwork for more than 10 hours in any day: inclusive of\novertime.", "page": 5}, {"id": 14, "qnum": 14, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 34 and Section 36 of The Mines\nAct, 1952, consider the following statements:\n1. Section 34 prohibits a person from working in a mine if\nthey have already been working in another mine on the\nsame day.\n2. Every mine must display a notice showing the shifts and\nhours of work for different categories of employees.\n3. Shift timings can be altered by the manager at a\nmoment's notice without updating the displayed notice\nboard.\nWhich of the statements given above are correct?", "options": {"A": "1 and 3 only", "B": "2 and 3 only", "C": "1 and 2 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "1 and 2 only\nStatement 1 is correct because Section 34 strictly forbids\ndual employment on the same calendar day across\nmultiple mines to prevent severe exhaustion and\naccidents.\nStatement 2 is correct because Section 36 mandates the\nclear display of operational notices regarding shift\ndivisions and exact work durations.\nStatement 3 is incorrect because any shift alteration must\nbe pre-notified and properly logged on the statutory notice\nboards before the changes can take effect.\nChapter 12 | Mines Act, 1952", "page": 5}, {"id": 15, "qnum": 15, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 40 and Section 46 of The Mines\nAct, 1952, consider the following statements:\n1. No person below 18 years of age is allowed to be\nemployed in any mine or part thereof.\n2. Women are strictly prohibited from working in any part\nof a mine which is below ground.\n3. Women can be employed above ground during any\nshift, including late-night hours between 10 PM and 5 AM.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct because after the amendments, the\nabsolute minimum age for entry and employment within\nmine premises is fixed at 18 years.\nStatement 2 is correct because Section 46(1)(a) imposes\nan absolute legal ban on the employment of women in any\nunderground operations.\nStatement 3 is incorrect because Section 46(1)(b) limits\nabove-ground employment of women to daytime hours:\nspecifically between 6 AM and 7 PM.", "page": 6}, {"id": 16, "qnum": 16, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 52 of The Mines Act, 1952,\nconsider the following statements:\n1. For an employee working below ground, the rate of\nannual leave with wages earned is one day for every 15\ndays of work performed.\n2. For any other employee (above ground), the rate is one\nday for every 20 days of work performed.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1 is correct and statement 2 is correct because\nSection 52(1) creates a clear distinction between\nunderground and surface staff. Underground staff earn\nleave faster (1 day per 15 days worked) due to tougher\nworking conditions compared to surface staff (1 day per\n20 days worked).", "page": 6}, {"id": 17, "qnum": 17, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 54 of The Mines Act, 1952,\nconsider the following statements:\n1. Any person who has been allowed leave for not less\nthan four days shall be paid their wages due for the period\nof leave before their leave begins.\n2. This advance payment is entirely optional and depends\nsolely on the discretion of the mine manager.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct and statement 2 is incorrect\nbecause Section 54 explicitly makes it a legal mandate\n(not a managerial choice) to pay wages in advance if the\ngranted leave duration is at least four days.", "page": 6}, {"id": 18, "qnum": 18, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 71 of The Mines Act, 1952,\nconsider the following statements:\n1. If the owner, agent, or manager of a mine changes, a\nreport must be sent to the Chief Inspector within the\nprescribed time.\n2. Failure to report a change in ownership details carries\nno penalty under this Act.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct and statement 2 is incorrect\nbecause Section 71 requires timely reporting of any\nmanagement or ownership changes to keep statutory\nliability records clear, and ignoring this rule attracts legal\npenalties under the penal provisions of the Act.\nChapter 12 | Mines Act, 1952", "page": 6}, {"id": 19, "qnum": 19, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to The Mines Act, 1952, consider the\nfollowing statements:\n1. The Act defines a 'day* as a period of twenty-four hours\nbeginning at midnight.\n2. The Chief Inspector can legally act as a member of the\nstatutory Committee constituted under Section 12.\n3. Every mine must maintain a separate facility for housing\ninfant children of female workers if more than 50 women\nare employed.\nHow many of the above statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two\nStatement 1 is correct because Section 2(1)(f) explicitly\ndefines a day as a 24-hour period starting exactly at\nmidnight.\nStatement 2 is correct because the composition rules\nunder Section 12 allow the Chief Inspector to be part of\nthe committee to provide technical guidance.\nStatement 3 is incorrect because while the Act and its\nrules contain provisions for creches: the threshold and\nspecific details depend on general rules that are not set as\na blanket 50-women rule in Section 21.", "page": 7}, {"id": 20, "qnum": 20, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the statutory working hour restrictions\nunder The Mines Act, 1952, consider the following\nstatements:\n1. The total number of hours an adult worker can work\nabove ground in a week can exceed 60 hours under\nregular conditions.\n2. Rest intervals must be arranged so that no worker has\nto work for more than five hours before having an interval\nof at least half an hour.\n3. Shift timings that cross midnight must count the rest day\nas a full 24-hour break starting when the shift actually\nends.\nHow many of the above statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "[Not visible in screenshot]"}, "correctAnswer": "B", "explanation": "Only two\nStatement 1 is incorrect because the standard weekly cap\nis 48 hours, and regular schedules cannot arbitrarily go\nbeyond 60 hours.\nStatement 2 is correct because the Act ensures that\nworkers are not overworked by mandating a 30-minute\nrest break after every 5 hours of work.\nStatement 3 is correct because for shifts crossing\nmidnight, the subsequent 24-hour rest period must start\nright when the shift ends to ensure a full day's rest.", "page": 7}, {"id": 21, "qnum": 21, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the enforcement powers under The\nMines Act, 1952, consider the following statements:\n1. An Inspector can seize any register or document related\nto the mine if they suspect an offence has been\ncommitted.\n2. The Chief Inspector has the power to stop work in any\nmine or part of a mine if they find an immediate danger to\nhuman life.\n3. An Inspector's direct order to stop work due to safety\nviolations can be instantly cancelled by a local municipal\ncorporation.\nHow many of the above statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "[Not visible in screenshot]"}, "correctAnswer": "B", "explanation": "Only two\nStatement 1 is correct because Sections 7 and 22 grant\nInspectors the power to inspect records and seize\nevidence during investigations.\nStatement 2 is correct because Section 22 gives the Chief\nInspector the power to issue prohibition orders and stop\noperations if a mine is found to be unsafe\nStatement 3 is incorrect because a local municipal\ncorporation has no jurisdiction over mine safety and\ncannot cancel an order issued by the Chief Inspector", "page": 7}, {"id": 22, "qnum": 22, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the definitions and applications under\nThe Mines Act, 1952, consider the following statements:\n1. A \"mine\" includes all boring, boreholes, oil wells, and\nopen-cast workings within its premises.\n2. The term \"owner\" includes a person who merely\nreceives a royalty or rent from a mine without having any\nmanagement control.\n3. Offices of the mine located within the mine premises\nare excluded from the provisions of this Act.\nHow many of the above statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "A", "explanation": "Only one\nStatement 1 is correct because Section 2(1)(j) provides a\nwide definition of a mine that explicitly includes boreholes:\noil wells, and open-cast workings.\nStatement 2 is incorrect because the definition of an\nowner explicitly excludes anyone who just receives a\nroyalty or rent and has no active interest or control over\nthe mine's management.\nStatement 3 is incorrect because Section 2(1)(h)(v)\nexplicitly includes mine offices within the premises under\nthe scope of the Act.\nChapter 12 | Mines Act, 1952", "page": 7}, {"id": 23, "qnum": 23, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to corporate liability and the judgment in\nChief Inspector of Mines v. Lala Karam Chand Thapar\n(1961), consider the following statements:\n1. The case arose from a tragic mining disaster at the\nAmlabad Colliery that caused massive loss of life.\n2. The Supreme Court established that regulations framed\nunder an old, repealed Act lose all legal validity the\nmoment a new Act is passed.\n3. The ruling ensures that directors can be held\ncollectively liable for safety failures under Section 76 of\nThe Mines Act, 1952.\nHow many of the above statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "[Not visible in screenshot]"}, "correctAnswer": "B", "explanation": "Only two\nStatement 1 is correct because the case was triggered by\na major accident at the Amlabad Colliery in 1955 that\nkilled 52 people due to negligence.\nStatement 2 is incorrect because the Supreme Court\nactually ruled that old regulations remain valid under the\nnew Act (using Section 24 of the General Clauses Act) to\navoid a legal vacuum.\nStatement 3 is correct because the judgment confirmed\nthat all directors can be prosecuted, establishing collective\ncorporate liability.", "page": 8}, {"id": 24, "qnum": 24, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 3 of The Mines Act, 1952,\nconsider the following statements:\n1. The Act does not apply to excavations made for\nprospecting purposes, provided the depth does not\nexceed six meters.\n2. Any open-cast working is completely exempt from all\nprovisions of the Act, regardless of its depth or the number\nof workers employed.\n3. The Central Government can withdraw any exemption\ngranted to a mine if it feels safety is being compromised.\nSelect the incorrect option using the code given below:", "options": {"A": "1 and 2 only", "B": "2 only", "C": "1 and 3 only", "D": "2 and 3 only"}, "correctAnswer": "B", "explanation": "2 only\nStatement 1 is correct because Section 3 sets specific\nlimits (like a 6-meter depth limit for certain excavations) to\nexempt simple prospecting work from heavy regulations.\nStatement 2 is incorrect because open-cast mines are\nonly exempt under specific conditions regarding depth and\nemployment. Large-scale open-cast mines are fully bound\nby the Act.\nStatement 3 is correct because the Central Government\nkeeps the absolute power to cancel any exemption to\nprotect workers' safety", "page": 8}, {"id": 25, "qnum": 25, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to working hours under The Mines Act,\n1952, consider the following statements:\n1. An adult worker working above ground can be legally\nrequired to work for 11 hours every day as part of their\nregular shift.\n2. The maximum weekly working hours for both\nunderground and surface workers is fixed at 48 hours.\n3. A worker is entitled to a weekly holiday, ensuring they\ndo not work more than six consecutive days without a\nbreak.\nSelect the incorrect option using the code given below:", "options": {"A": "1 only", "B": "2 and 3 only", "C": "1 and 2 only", "D": "3 only"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is incorrect because Section 30 caps the\ndaily working hours for surface workers at 9 hours. A\nregular shift can never be set at 11 hours.\nStatement 2 is correct because both Section 30 and\nSection 31 set the standard weekly working limit at 48\nhours.\nStatement 3 is correct because Section 28 guarantees a\nweekly day of rest, prohibiting anyone from working more\nthan six days in a week.", "page": 8}, {"id": 26, "qnum": 26, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to mine management under Section 17 of\nThe Mines Act, 1952, consider the following statements:\n1. A single individual can simultaneously act as the\nmanager for ten large, separate mines spread across\ndifferent states without any special permission.\n2. The manager is responsible for the overall day-to-day\ncontrol, direction, and safety of the mine.\n3. If a mine operates without a qualified manager, the\nowner or agent can be held legally liable for violating the\nAct.\nSelect the incorrect option using the code given below:", "options": {"A": "2 and 3 only", "B": "1 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "1 only\nStatement 1 is incorrect because a manager is generally\nexpected to manage only one mine to ensure proper\nsafety supervision. Managing multiple mines requires\nspecific permissions and must comply with strict distance\nand size limits.\nStatement 2 is correct because Section 17 makes the\nmanager the primary person responsible for supervising\ndaily operations and safety.\nStatement 3 is correct because failing to appoint a\nqualified manager is a direct violation of the law: making\nthe owner and agent liable for prosecution.\nChapter 12 | Mines Act, 1952", "page": 8}, {"id": 27, "qnum": 27, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 46 of The Mines Act, 1952,\nconsider the following statements:\n1. Women can be permitted to work in underground\nextraction faces if they are provided with safety helmets\nand personal guards.\n2. Above-ground employment for women is restricted to\ndaytime hours between 6 AM and 7 PM.\n3. The rules governing women's employment can be\nrelaxed by a local inspector without the Central\nGovernment's approval.\nSelect the incorrect option using the code given below:", "options": {"A": "2 only", "B": "1 and 2 only", "C": "1 and 3 only", "D": "2 and 3 only"}, "correctAnswer": "C", "explanation": "1 and 3 only\nStatement 1 is incorrect because Section 46(1)(a) places\na complete ban on employing women underground: with\nno exceptions for safety gear or guards.\nStatement 2 is correct because Section 46(1)(b) restricts\nabove-ground work for women to the hours between 6 AM\nand 7 PM for safety and welfare reasons.\nStatement 3 is incorrect because these protective clauses\nare statutory laws that cannot be changed or relaxed by a\nlocal Inspector on their own.", "page": 9}, {"id": 28, "qnum": 28, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to accident reporting and liability under The\nMines Act, 1952, consider the following statements:\n1. If a serious accident happens, the mine management is\nallowed to wait up to one month before reporting it to the\nChief Inspector.\n2. According to the Supreme Court's ruling in the Lala\nKaram Chand Thapar case, all directors of a company can\nbe prosecuted for safety failures at a mine owned by that\ncompany.\n3. Liquidators or external financial agents who have no\nrole in managing the mine are always the first individuals\nto be jailed for on-site operational accidents.\nSelect the incorrect option using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "[Not visible in screenshot]"}, "correctAnswer": "C", "explanation": "1 and 3 only\nStatement 1 is incorrect because Section 23 requires\nserious accidents to be reported within 24 hours. Waiting\nfor a month is a serious legal violation.\nStatement 2 is correct because the landmark 1961\njudgment confirmed that \"any one of the directors\" means\nall or any of them can be prosecuted: establishing\ncollective liability.\nStatement 3 is incorrect because criminal liability targets\nthose who actually control and manage the mine (owners:\nagents, directors, and managers): not external financial\nagents or liquidators who have no role in operations.", "page": 9}, {"id": 29, "qnum": 29, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the functions of a Certifying Surgeon\nunder Section 11 of The Mines Act, 1952, consider the\nfollowing statements:\n1. They are responsible for checking the health status of\nworkers engaged in hazardous or dangerous operations\nwithin the mine.\n2. A Certifying Surgeon is primarily an employee of the\nmine owner and must follow the owner's instructions\nregarding worker health certifications.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct and statement 2 is incorrect\nbecause Section 11 defines the role of Certifying\nSurgeons: setting them up as independent medical\nprofessionals appointed by the state to monitor\noccupational health, meaning they act as an impartial\nprotective layer and are not employees bound to follow the\ninstructions of the mine owners.", "page": 9}, {"id": 30, "qnum": 30, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 12 of The Mines Act, 1952,\nconsider the following statements:\n1. The Committee has the power to recover its operational\nexpenses directly by seizing and auctioning minerals from\nnearby mines.\n2. The Committee acts as an advisory body to help the\nCentral Government draft and refine mining safety\nregulations.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "B", "explanation": "2 only\nStatement 1 is incorrect and statement 2 is correct\nbecause Section 12 regulates the statutory Committees:\npositioning them strictly as high-level advisory bodies to\nassist the Central Government with technical updates and\ndispute resolution, without giving them any standalone\nexecutive powers to seize or auction minerals to fund\noperations.\nChapter 12 | Mines Act, 1952", "page": 9}, {"id": 31, "qnum": 1, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Mines Act, 1952, an \"Adult\" is defined as a\nperson who has completed ______ year of age.", "options": {"A": "16th", "B": "17th", "C": "18th", "D": "21st"}, "correctAnswer": "C", "explanation": "18th\nAs per the Mines Act, 1952, an \"Adult\" is explicitly defined\nas a person who has completed their 18th year of\nage-This age criterion is set to ensure compliance with\nlabor laws and safeguard individuals below 18 from\nworking in hazardous conditions.", "page": 10}, {"id": 32, "qnum": 2, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Mines Act, 1952, \"Reportable Injury\" refers to\nan injury that is not serious but leads to enforced absence\nfrom work for a period of at least ______ hours or more.", "options": {"A": "48", "B": "72", "C": "96", "D": "120"}, "correctAnswer": "B", "explanation": "72\nAs per the Mines Act, 1952, \"Reportable Injury\" is defined\nas any Injury, other than a serious bodily Injury: that\nresults in the enforced absence of the injured person from\nwork for 72 hours or more.", "page": 10}, {"id": 33, "qnum": 3, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "The Mines Act, 1952, does not apply to certain cases.\nWhich of the following statements under the Act is/are\ncorrect?\n1. The Act does not apply to mines where excavation is\nconducted only for prospecting purposes, provided the\nexcavation does not exceed a depth of 6 meters.\n2. Mines engaged in extracting materials like kankar,\nmurrum, and building stone are exempted, provided the\nworkings do not extend below superjacent ground.\n3. In open cast workings, the Act applies if the depth of\nexcavation exceeds 6 meters or more than 20 persons are\nemployed on any one day.", "options": {"A": "Only 1 and 2", "B": "Only 2 and 3", "C": "Only 1 and 3", "D": "All of the above"}, "correctAnswer": "A", "explanation": "Only 1 and 2\nStatement 1 is correct: The Act exempts mines where\nexcavation is done solely for prospecting purposes, and\nthe depth of excavation does not exceed 6 meters (or 15\nmeters for coal).\nStatement 2 is correct: Mines extracting materials such as\nkankar, murrum: and building stone are exempted:\nprovided the workings do not extend below the\nsuperjacent ground.\nStatement 3 is incorrect: In open cast workings: the Act\napplies if the excavation depth exceeds 6 meters or more\nthan 50 persons are employed on any one day.", "page": 10}, {"id": 34, "qnum": 4, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the Mines Act, 1952, which of the following\nstatements regarding the Chief Inspector and Inspectors\nis/are correct?\n1. The Central Government appoints the Chief Inspector\nof Mines and subordinate Inspectors who possess the\nprescribed qualifications.\n2. A person interested, directly or indirectly, in any mine or\nmining rights in India cannot be appointed as Chief\nInspector or Inspector.\n3. District magistrates can perform the duties of Inspectors\nunder orders from the Chief secretary.\n4. The Chief Inspector and all Inspectors are considered\npublic servants under the Indian Penal Code.", "options": {"A": "Only 1, 2, and 3", "B": "Only 2, 3, and 4", "C": "Only 1, 2, and 4 D. [Not visible in screenshot]"}, "correctAnswer": "C", "explanation": "Only 1, 2, and 4\nStatement 1 is correct: The Central Government appoints\nthe Chief Inspector of Mines and subordinate Inspectors\nwho meet the prescribed qualifications, as stated in the\nAct.\nStatement 2 is correct: The Act prohibits the appointment\nof individuals as Chief Inspector or Inspectors if they have\nany direct or indirect interest in mines or mining rights in\nIndia.\nStatement 3 is Incorrect: District magistrates are\nempowered to perform the duties of Inspectors: provided\nthey act under the general or special orders of the Central\nGovernment\n. Statement 4 is correct: The Chief Inspector and all\nInspectors are deemed public servants under the Indian\nPenal Code for the purposes of the Act.\nChapter 12 | Mines Act, 1952", "page": 10}, {"id": 35, "qnum": 5, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the Mines Act, 1952, which of the following\nstatements regarding the powers of a Special Officer to\nenter, measure, and survey mines is/are correct?\n1. A person in the service of the Government, duly\nauthorized by the Chief Inspector or an Inspector, may\nenter a mine at any time, day or night.\n2. The purpose of entering the mine is to conduct activities\nlike surveying, leveling, or measuring.\n3. The officer must provide at least 7 days' notice to the\nmanager of the mine before entering.", "options": {"A": "Only 1 and 2", "B": "Only 2 and 3", "C": "Only 1 and 3", "D": "All of the above"}, "correctAnswer": "A", "explanation": "Only 1 and 2\nStatement 1 is correct: Any Government official duly\nauthorized by the Chief Inspector or an Inspector is\npermitted to enter a mine at any time: whether by day or\nnight.\nStatement 2 is correct: The purpose of entering the mine\nincludes surveying: leveling, or measuring.\nStatement 3 is incorrect: The Act specifies that not less\nthan 3 days' notice must be provided to the manager of\nthe mine, not 7 days as stated.", "page": 11}, {"id": 36, "qnum": 6, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the Mines Act, 1952, which of the following\nstatements regarding facilities for an occupational health\nsurvey is/are correct?\n1. The Chief Inspector or an Inspector can conduct an\noccupational health survey at any time during normal\nworking hours or by day or night, with prior written notice\nto the manager, agent, or owner of the mine.\n2. Any person found medically unfit during the\noccupational health survey is entitled to medical treatment\nat the cost of the owner, agent, or manager, but without\nfull wages during the treatment period.\n3. If a person is declared medically unfit after treatment\nand the unfitness is ascribable to mine employment, the\nowner, agent, or manager must provide alternative\nemployment for which the person is medically fit.", "options": {"A": "Only 1 and 2", "B": "Only 1 and 3", "C": "Only 2 and 3", "D": "[Not visible in screenshot]"}, "correctAnswer": "B", "explanation": "Only 1 and 3\nStatement 1 is correct: The Act allows the Chief Inspector\nor an Inspector to undertake occupational health surveys\nat any time during the mine's normal working hours or by\nday or night: provided prior written notice is given.\nStatement 2 is incorrect: Any person found medically unfit\nis entitled to medical treatment at the cost of the owner:\nagent, or manager with full wages during the treatment\nperiod: not without wages.\nStatement 3 is correct: The Act mandates that if unfitness\nis directly ascribable to mine employment: the owner:\nagent: or manager must provide suitable alternative\nemployment in the mine.", "page": 11}, {"id": 37, "qnum": 7, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the Mines Act, 1952, which of the following\nstatements regarding the composition of the Committee\nconstituted by the Central Government is/are correct?\n1. The Chairman of the Committee must be a person in\ngovernment service, other than the Chief Inspector or an\nInspector, appointed by the Central Government.\n2. The Committee includes two representatives of miners\nand two representatives of mine owners, both appointed\nby the Central Government.\n3. Two qualified mining engineers directly employed in the\nmining industry are included in the Committee.", "options": {"A": "Only 1 and 2", "B": "Only 1 and 3", "C": "Only 2 and 3", "D": "All of the above"}, "correctAnswer": "A", "explanation": "Only 1 and 2\nStatement 1 is correct: The Act specifies that the\nChairman of the Committee must be a government\nservant, appointed by the Central Government, and\ncannot be the Chief Inspector or an Inspector.\nStatement 2 is correct: The Committee includes two\nrepresentatives of miners and two representatives of mine\nowners: all appointed by the Central Government: to\nensure balanced representation.\nStatement 3 is incorrect: The Committee includes two\nqualified mining engineers not directly employed the\nmining industry: not those who are directly employed.", "page": 11}, {"id": 38, "qnum": 8, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Mines Act, 1952, which of the following is a\nfunction of the Committees constituted by the Central\nGovernment?", "options": {"A": "Conduct inspections of mines regularly", "B": "Make recommendations on proposals for rules and regulations under the Act", "C": "Approve the appointment of the Chief Inspector of Mines", "D": "Issue notices and orders directly to mine owners"}, "correctAnswer": "B", "explanation": "The Committees' functions include.\nConsidering proposals for making rules and regulations\nunder the Act and providing recommendations to the\nCentral Government.\nInquiring into accidents or other matters referred to them\nby the Central Government and submitting reports.\nHearing and deciding appeals or objections against\nnotices or orders under the Act as prescribed.\nChapter 12 | Mines Act, 1952", "page": 11}, {"id": 39, "qnum": 9, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Mines Act, 1952, who must be notified in writing\nbefore the commencement of any mining operation, and\nwhat is the required notice period?", "options": {"A": "Chief Inspector, Indian Bureau of Mines, and district magistrate; one month notice", "B": "Chief Inspector and Ministry of Mines; two weeks notice", "C": "Indian Bureau of Mines and Ministry of Mines; one month notice", "D": "District magistrate and Ministry of Mines; two weeks notice"}, "correctAnswer": "A", "explanation": "Notice Requirements\nThe owner: agent, or manager of a mine must provide\nwritten notice to the Chief Inspector: the Controller, Indian\nBureau of Mines, and the district magistrate in the district\nwhere the mine is located.\nThe notice must be given at least one month before the\ncommencement of any mining operation.", "page": 12}, {"id": 40, "qnum": 10, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the Mines Act, 1952, which of the following\nstatements regarding provisions for drinking water and\nconservancy facilities in mines is/are correct?\n1. Mines must provide a sufficient supply of cool and\nwholesome drinking water at conveniently situated points,\nlegibly marked as 'DRINKING WATER' in a language\nunderstood by the majority of employees.\n2. Drinking water points must not be within 3 meters of\nany washing place, urinal, or latrine unless approved in\nwriting by the Chief Inspector\n3. Latrines and urinals must be provided separately for\nmales and females, adequately lighted, ventilated, and\nmaintained in a clean and sanitary condition.", "options": {"A": "Only 1 and 2", "B": "Only 1 and 3", "C": "Only 2 and 3", "D": "[Not visible in screenshot]"}, "correctAnswer": "B", "explanation": "Only 1 and 3\nStatement 1 is correct: Mines must provide a sufficient\nsupply of cool and wholesome drinking water at suitable\npoints, clearly marked as 'DRINKING WATER' in a\nlanguage understood by most employees: as per the Act.\nStatement 2 is incorrect: Drinking water points must not be\nsituated within 6 meters of any washing place, urinal: or\nlatrine unless approved by the Chief Inspector, not 3\nmeters as stated.\nStatement 3 is correct: The Act mandates that latrines and\nurinals be provided separately for males and females, and\nthey must be adequately lighted: ventilated: and\nmaintained in a clean and sanitary condition at all times.", "page": 12}, {"id": 41, "qnum": 11, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Mines Act, 1952, a first-aid room must be\nprovided in mines where the number of employees\nexceeds ______ persons.", "options": {"A": "100", "B": "120", "C": "150", "D": "200"}, "correctAnswer": "C", "explanation": "150\nThe Act mandates that in every mine where more than\n150 persons are employed: a first-aid room must be\nprovided. The first-aid room should be of a prescribed\nsize, equipped with appropriate medical facilities: and\nstaffed with trained medical and nursing personnel as\nrequired.", "page": 12}, {"id": 42, "qnum": 12, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Mines Act, 1952, if a person employed in a\nmine is deprived of their weekly days of rest,\ncompensatory days of rest must be provided within\n______ months following the month in which they were\ndue.", "options": {"A": "1", "B": "2", "C": "3", "D": "4"}, "correctAnswer": "B", "explanation": "2\nAs per the Mines Act: 1952: if an employee in a mine is\ndeprived of their weekly days of rest, they must be allowed\ncompensatory days of rest equal in number to the days\nmissed. These compensatory days must be provided\neither within the month when the rest days were due or\nwithin the two months immediately following that month.\nChapter 12 | Mines Act, 1952", "page": 12}, {"id": 43, "qnum": 13, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the Mines Act, 1952, which of the following\nstatements regarding hours of work for adults employed\nabove ground is/are correct?\n1. NO adult working above ground in a mine shall work\nmore than 48 hours in a week or 9 hours in a day unless\nallowed by the Chief Inspector for shift changes.\n2. The spread-over period of work, including rest intervals,\nmust not exceed 12 hours a day but can be extended up\nto 14 hours with the Chief Inspector's approval.\n3. Adults belonging to two or more shifts can work the\nsame job above ground simultaneously if their rest\nintervals differ", "options": {"A": "Only 1 and 2", "B": "Only 2 and 3", "C": "Only 1 and 3", "D": "[Not visible in screenshot]"}, "correctAnswer": "A", "explanation": "Only 1 and 2\nStatement 1 is correct: The Act specifies that no adult\nworking above ground in a mine can be required or\nallowed to work more than 48 hours per week or 9 hours\nper day, except to facilitate shift changes with prior\napproval from the Chief Inspector.\nStatement 2 is correct: The spread-over period of work:\nincluding rest intervals, should not exceed 12 hours a day.\nHowever: with the Chief Inspector's approval: it can be\nextended up to 14 hours.\nStatement 3 is incorrect: Adults belonging to two or more\nshifts cannot perform the same kind of work\nsimultaneously above ground: even if their rest intervals\ndiffer. They must belong to separate shifts for the\nprovision to apply", "page": 13}, {"id": 44, "qnum": 14, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Mines Act, 1952, the daily working hours limit\nfor adults employed below ground in a mine is ______\nhours.", "options": {"A": "7", "B": "8", "C": "9", "D": "10"}, "correctAnswer": "B", "explanation": "8\nThe Act specifies that no adult employed below ground in\na mine shall be allowed to work for more than 8 hours in\nany day or 48 hours in any week-The daily maximum\nhours can be exceeded only to facilitate shift changes,\nsubject to prior approval from the Chief Inspector.", "page": 13}, {"id": 45, "qnum": 15, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the Mines Act, 1952, which of the following\nstatements regarding overtime work in mines is/are\ncorrect?\n1. A person working above ground for more than 9 hours\nin a day or below ground for more than 8 hours in a day is\nentitled to overtime wages.\n2. Overtime wages must be paid at the ordinary rate of\nwages for the period of overtime work.\n3. The calculation of overtime is done on a weekly basis\nonly, regardless of the daily overtime hours.", "options": {"A": "Only 1 and 2", "B": "Only 2 and 3", "C": "Only 1", "D": "All of the above"}, "correctAnswer": "C", "explanation": "Only 1\nStatement 1 is correct: The Act specifies that a person\nworking above ground for more than 9 hours or below\nground for more than 8 hours in a day is eligible for\novertime wages. Similarly: work exceeding 48 hours in a\nweek qualifies for overtime.\nStatement 2 is Incorrect: The rate of overtime wages must\nbe twice the ordinary rate of wages, ensuring fair\ncompensation for additional work.\nStatement 3 is incorrect: The calculation of overtime is\ndone on a daily or weekly basis, whichever is more\nfavorable to the worker: not just on a weekly basis.", "page": 13}, {"id": 46, "qnum": 16, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Mines Act, 1952, no person shall be required or\nallowed to work in a mine if they have already been\nworking in another mine within the preceding ______\nhours.", "options": {"A": "8", "B": "10", "C": "12", "D": "14"}, "correctAnswer": "C", "explanation": "12\nAs per the Mines Act: 1952: no individual can be required\nor permitted to work in a mine if they have already worked\nin another mine within the preceding 12 hours. This\nprovision ensures adequate rest periods for mine workers,\nsafeguarding their health and well-being.\nChapter 12 | Mines Act, 1952", "page": 13}, {"id": 47, "qnum": 17, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the Mines Act, 1952, which of the following\nstatements regarding the employment of persons below\n18 years of age in mines is/are correct?\n1. Persons below 18 years of age are strictly prohibited\nfrom working in any mine or part thereof.\n2. Apprentices and trainees aged 16 years or above may\nwork in a mine under proper supervision without requiring\nprior approval.", "options": {"A": "Only 1", "B": "only 2", "C": "Both 1 and 2", "D": "None of the above"}, "correctAnswer": "A", "explanation": "Only 1\nStatement 1 is correct: The Act explicitly prohibits the\nemployment of persons below 18 years of age in any mine\nor part thereof, ensuring their safety and compliance with\nlabor laws.\nStatement 2 is incorrect: While apprentices and trainees\naged 16 years or above may work in a mine under proper\nsupervision, prior approval is required for trainees other\nthan apprentices.", "page": 14}, {"id": 48, "qnum": 18, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the Mines Act, 1952, which of the following\nstatements regarding the employment of women in mines\nis/are incorrect?\n1. Women are prohibited from working in any part of a\nmine located below ground.\n2. Women are allowed to work in mines above ground\nbetween 6 A.M. and 7 P.M.\n3. Women can work below ground in a mine if prior\napproval from the Chief Inspector is obtained.", "options": {"A": "Only 1 and 2", "B": "Only 1", "C": "only 2", "D": "only 3"}, "correctAnswer": "D", "explanation": "only 3\nStatement 1 is correct: The Mines Act, 1952, explicitly\nprohibits the employment of women in any pan of a mine\nlocated below ground to ensure their safety.\nStatement 2 is correct: Women are allowed to work in\nmines above ground, but their working hours are restricted\nto 6 A.M. to 7 P.M.\nStatement 3 is incorrect. There is no provision under the\nAct that allows women to work below ground: even with\nprior approval from the Chief Inspector.", "page": 14}, {"id": 49, "qnum": 19, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Mines Act, 1952, every woman employed in a\nmine above ground must be allowed an interval of at least\n______ hours between the termination of one day's\nemployment and the commencement of the next.", "options": {"A": "9", "B": "10", "C": "11", "D": "12"}, "correctAnswer": "C", "explanation": "11\nThe Act mandates that every woman employed in a mine\nabove ground must be given an Interval of not less than\n11 hours between the end of one day's work and the start\nof the next.\nThe Central Government may vary the hours of\nemployment above ground of women in respect of any\nmine or class or description of mine, so however that no\nemployment of any woman between the hours of 10 P.M.\nand 5 A.M. is permitted thereby.", "page": 14}, {"id": 50, "qnum": 20, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the Mines Act, 1952, which of the following\nstatements regarding annual leave with wages is/are\ncorrect?\n1. A person employed below ground in a mine earns one\nday of leave for every 18 days of work performed.\n2. A person employed above ground in a mine earns one\nday of leave for every 20 days of work performed.\n3. A person employed below ground must have at least\n240 attendances in a calendar year to qualify for annual\nleave.", "options": {"A": "Only 1 and 2", "B": "only 2", "C": "Only 1 and 3", "D": "All of the above"}, "correctAnswer": "B", "explanation": "only 2\nStatement 1 is Incorrect: For a person employed below\nground, leave is calculated at the rate of one day for every\n15 days of work performed.\nStatement 2 is correct: For a person employed above\nground: leave is calculated at the rate of one day for every\n20 days of work performed.\nStatement 3 is incorrect. A person employed below\nground must have at least 190 attendances in a calendar\nyear, not 240: to complete a calendar year's service and\nqualify for annual leave. The 240 attendances criterion\napplies to persons employed above ground.\nChapter 12 | Mines Act, 1952", "page": 14}, {"id": 51, "qnum": 21, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the Mines Act, 1952, which of the following\nstatements regarding leave entitlement for employees\nwho begin their service after the first day of January is/are\ncorrect?\n1. A person employed below ground in a mine must attend\nat least one-half of the total working days during the\nremaining calendar year to be entitled to leave with wages\nin the subsequent calendar year\n2. A person employed above ground in a mine must\nattend at least two-thirds of the total working days during\nthe remaining calendar year to be entitled to leave with\nwages in the subsequent calendar year\n3. Both above ground and below ground employees have\nthe same attendance requirement for leave entitlement.", "options": {"A": "Only 1 and 2", "B": "Only 2 and 3", "C": "Only 1 and 3", "D": "All of the above"}, "correctAnswer": "A", "explanation": "Only 1 and 2\nStatement 1 is correct: A person employed below ground\nmust attend at least one-half of the total number of\nworking days during the remaining calendar year to qualify\nfor leave in the next year.\nStatement 2 is correct: A person employed above ground\nmust attend at least two-thirds of the total number of\nworking days during the remaining calendar year to qualify\nfor leave in the next year.\nStatement 3 is incorrect: The attendance requirements\ndiffer; below ground employees require one-half of the\ntotal days: whereas above ground employees require\ntwo-thirds of the total days.", "page": 15}, {"id": 52, "qnum": 22, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Mines Act, 1952, the owner, agent, or manager\nof a mine must report the result of court proceedings taken\nagainst an employee for an offence under the Act to the\nChief Inspector within ______ days from the date of the\njudgment or order.", "options": {"A": "15", "B": "21", "C": "30", "D": "45"}, "correctAnswer": "B", "explanation": "21\nAs per the Mines Act, 1952, if the owner, agent: or\nmanager of a mine takes proceedings under the Act\nagainst any employee for an offence, they are required to\nreport the result of the judgment or court order to the Chief\nInspector within 21 days.\nChapter 12 | Mines Act, 1952", "page": 15}, {"id": 53, "qnum": 1, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the provisions of the Mines Act, 1952, Adult means\na person who has completed his:", "options": {"A": "16th year", "B": "15th year", "C": "18th year", "D": "21st year"}, "correctAnswer": "C", "explanation": "18th year\n\"Adult\" means a person who has completed his eighteenth\nyear.", "page": 16}, {"id": 54, "qnum": 2, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the provisions of the Mines Act, 1952, reportable\ninjury means any injury other than a serious bodily injury\nwhich involves, or in all probability will involve, the\nenforced absence of the injured person from work for a\nperiod of :", "options": {"A": "24 hours or more", "B": "48 hours or more", "C": "72 hours or more D. 90 hours or more"}, "correctAnswer": "C", "explanation": "72 hours or more\n\"reportable injury\" means any Injury other than a serious\nbodily injury which involves, or in all probability will\ninvolve: the enforced absence of the injured person from\nwork for a period of seventy-two hours or more.\nHence, option C is the correct.", "page": 16}, {"id": 55, "qnum": 3, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nprovisions of the Mines Act exemptions:\n1. The Act does not apply to mines used only for\nprospecting, provided no more than 20 people work there\non any day.\n2. The Act does not apply if the excavation depth does not\nexceed 10 metres (or 20 metres for coal).\n3. The Act does not apply if the excavation does not go\nbelow the surrounding ground level.\nWhich of the above statements is/are correct?", "options": {"A": "Only 1 and 3", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Only 1 and 3\nThe provisions of this Mines Act do not apply to:\nMines used only for prospecting (searching for minerals)\nand not for extracting minerals for use or sale, provided\nthat: No more than 20 people work there on any day The\nexcavation depth does not exceed 6 metres (or 15 metres\nfor coal). The excavation does not go below the\nsurrounding ground level.", "page": 16}, {"id": 56, "qnum": 4, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Mines Act, 1952, a Special officer may enter\nthe mine for the purpose of surveying, leveling or\nmeasuring after giving not less than how many days'\nnotice to the manager of such mine?", "options": {"A": "2", "B": "3", "C": "5", "D": "10"}, "correctAnswer": "B", "explanation": "3\nPowers of special officer to enter,measure, etc. - Any\nperson in the service of the Government duly authorised in\nthis behalf by a special order in writing of the Chief\nInspector or of an Inspector may, for the purpose of\nsurveying, leveling or measuring any mine [or any output\ntherefrom], after giving not less than three days' notice to\nthe manager of such mine, enter the mine and may\nsurvey: level or measure the mine or any part thereof [or\nany output therefrom] at any time by day or night:", "page": 16}, {"id": 57, "qnum": 5, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Mines Act, 1952, after being medically unfit,\nwhere such person decides to leave his employment in\nthe mine, he shall be paid by the owner, agent and\nmanager a lump sum amount by way of", "options": {"A": "Medical compensation", "B": "Fitness compensation C. Disability allowance D. Disability compensation"}, "correctAnswer": "D", "explanation": "Disability compensation\nWhere such person decides to leave his employment in\nthe mine, he shall be paid by the owner: agent and\nmanager a lump sum amount by way of disability\ncompensation determined in accordance with the rates\nprescribed in this behalf.", "page": 16}, {"id": 58, "qnum": 6, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Mines Act, 1952, the owner, agent or manager\nof a mine shall give how many months of notice to the\nChief Inspector, the Controller, the Indian Bureau of Mines\nand the district magistrate of the district before the\ncommencement of any mining operation?", "options": {"A": "1 month", "B": "3 months", "C": "6 months", "D": "2 months"}, "correctAnswer": "A", "explanation": "1 month\nNotice to be given of mining operations.\nThe owner, agent or manager of a mine shall: before the\ncommencement of any mining operation: give to the Chief\nInspector, the Controller, Indian Bureau of Mines and the\ndistrict magistrate of the district in which the mine is\nsituate: notice in writing in such form and containing such\nparticulars relating to the mine as may be prescribed. Any\nnotice given shall be so given as to reach the persons\nconcerned at least 1 month before the commencement of\nany mining operation.\nChapter 12 | Mines Act, 1952", "page": 16}, {"id": 59, "qnum": 7, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Mines Act, 1952, no drinking water points shall\nbe situated within ______ meters of any washing place\nurinal or latrine", "options": {"A": "10", "B": "15", "C": "7", "D": "6"}, "correctAnswer": "D", "explanation": "6\nDrinking Water\n1. In every mine effective arrangements shall be made to\nprovide and maintain at suitable points conveniently\nsituated a sufficient supply of cool and wholesome\ndrinking water for all persons employed therein.\n2. All such points shall be legibly marked ' 'DRINKING\nWATER\" in a language understood by a majority of the\npersons employed in the mine.\n3. No such point shall be situated within 6 meters of any\nwashing place: urinal, or latrine unless a shorter distance\nis approved in writing by the Chief Inspector.", "page": 17}, {"id": 60, "qnum": 8, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Mines Act, 1952, first aid rooms shall be\nprovided where in every mine wherein minimum how\nmany persons are employed?", "options": {"A": "50", "B": "100", "C": "150", "D": "200"}, "correctAnswer": "C", "explanation": "150\nIn every mine wherein more than one hundred and fifty\npersons are employed, there shall be provided and\nmaintained a first-aid room of such size with such\nequipment and in the charge of such medical and nursing\nstaff as may be prescribed.", "page": 17}, {"id": 61, "qnum": 9, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Mines Act, 1952, notice of accidents shall be\nposted on a special notice board for how many days from\nthe date of such posting?", "options": {"A": "10", "B": "15", "C": "14", "D": "21"}, "correctAnswer": "C", "explanation": "14\nOption C 14 days IS correct, as notices of accidents must\nbe kept on the special notice board for not less than\nfourteen days from the date of posting.", "page": 17}, {"id": 62, "qnum": 10, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Mines Act, 1952, Where a notice given relates\nto an accident causing loss of life, the authority shall make\nan inquire into the occurrence within how many months of\nthe receipt of the notice?", "options": {"A": "2", "B": "3", "C": "6", "D": "9"}, "correctAnswer": "A", "explanation": "2\nWhere a notice given relates to an accident causing loss\nof life, the authority shall make an Inquire into the\noccurrence within 2 months of the receipt of the notice\nand: if the authority is not the Inspector, he shall cause the\nInspector to make an inquiry within the said period.", "page": 17}, {"id": 63, "qnum": 11, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Mines Act, 1952, The Central Government may\ndirect that accidents which cause bodily injury resulting in\nthe enforced absence from work of the person injured for\na period exceeding how many hours shall be entered in a\nregister?", "options": {"A": "12", "B": "24", "C": "36", "D": "48"}, "correctAnswer": "B", "explanation": "24\nThe Central Government may, by notification in the Official\nGazette, direct that accidents which cause bodily injury\nresulting in the enforced absence from work of the person\ninjured for a period exceeding twenty-four hours shall be\nentered in a register.", "page": 17}, {"id": 64, "qnum": 12, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Mines Act, 1952, no adult employed above\nground in a mine shall be required or allowed to work for\nmore than ______ hours in any week", "options": {"A": "40", "B": "54", "C": "48", "D": "60"}, "correctAnswer": "C", "explanation": "48\nHours of work above ground - No adult employed above\nground in a mine shall be required or allowed to work for\nmore than forty- eight hours in any week or for more than\nnine hours in any day:\nProvided that, subject to the previous approval of the\nChief Inspector: the daily maximum hours specified in this\nsub-section may be exceeded in order to facilitate the\nchange of shifts.", "page": 17}, {"id": 65, "qnum": 13, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the provisions of the Mines Act, 1952, The\nperiods of work of any adult shall be so arranged that,\nalong with his interval for rest, they shall not in any day\nspread over more than twelve hours, and that he shall not\nwork for more than five hours continuously before he has\nhad an interval for rest of at least:", "options": {"A": "1 hour", "B": "15 minutes", "C": "2 hours", "D": "half an hour"}, "correctAnswer": "D", "explanation": "half an hour\nHours of work above ground -\nThe periods of work of any such adult shall be so\narranged that: along with his interval for rest, they shall not\nin any day spread over more than twelve hours: and that\nhe shall not work for more than five hours continuously\nbefore he has had an interval for rest of at least half an\nhour:\nProvided that the Chief Inspector may: for reasons to be\nrecorded in writing and subject to such conditions as he\nmay deem fit to impose: permit the spread-over to extend\nover a period not exceeding fourteen hours in any day.\nChapter 12 | Mines Act, 1952", "page": 17}, {"id": 66, "qnum": 14, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the provisions of the Mines Act, 1952, who of\nthe following has the authority to permit the spread-over to\nextend over a period not exceeding fourteen hours in any\nday?", "options": {"A": "Central Government", "B": "State Government", "C": "Chief Inspector D. Manager of the Mine"}, "correctAnswer": "C", "explanation": "Chief Inspector\nChief Inspector may: for reasons to be recorded writing\nand subject to such conditions as he may deem fit to\nimpose: permit the spread-over to extend over a period\nnot exceeding 14 hours in any day.", "page": 18}, {"id": 67, "qnum": 15, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the provisions of the Mines Act, 1952, no\nperson shall be required or allowed to work in a mine if he\nhas already been working in any other mine within the\npreceding:", "options": {"A": "10 hours", "B": "12 hours", "C": "15 hours", "D": "24 hours"}, "correctAnswer": "B", "explanation": "12 hours\nProhibition of employment of certain persons - No person\nshall be required or allowed to work in a mine if he has\nalready been working in any other mine within the\npreceding 12 hours.", "page": 18}, {"id": 68, "qnum": 16, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the provisions of the Mines Act, 1952, No\nwoman shall be employed in any mine above ground\nexcept between the hours of:", "options": {"A": "6A.M. and 7 P.M", "B": "5A.M. and 7 P.M", "C": "6A.M. and 8 P.M D. 7 A.M. and 7 P.M"}, "correctAnswer": "A", "explanation": "6A.M. and 7 P.M\nEmployment of women - (1)No woman shall,\nnotwithstanding anything contained in any other law, be\nemployed -\nin any pan of a mine which is below ground;\nin any mine above ground except between the hours of 6\nA.M. and 7 P.M.", "page": 18}, {"id": 69, "qnum": 17, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the provisions of the Mines Act, 1952, every\nwoman employed in a mine above ground shall be\nallowed an interval of not less than ______ hours between\nthe termination of employment on any one day and the\ncommencement of the next period of employment.", "options": {"A": "10", "B": "15", "C": "12", "D": "11"}, "correctAnswer": "D", "explanation": "11\nEvery woman employed in a mine above ground shall be\nallowed an interval of not less than eleven hours between\nthe termination of employment on any one day and the\ncommencement of the next period of employment.", "page": 18}, {"id": 70, "qnum": 18, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the provisions of the Mines Act, 1952, a\ncalendar year's service shall be deemed to have been\ncompleted in the case of a person employed below ground\nin a mine, if he has during the calendar year put in not less\nthan:", "options": {"A": "180 attendances at the mine", "B": "190 attendances at the mine C. 170 attendances at the mine D. 240 attendances at the mine"}, "correctAnswer": "B", "explanation": "190 attendances at the mine\nIn the case of a person employed below ground in a mine,\nif he has during the calendar year put in not less than one\nhundred and ninety attendances at the mine; and", "page": 18}, {"id": 71, "qnum": 19, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the provisions of the Mines Act, 1952, any\nleave not taken by a person to which he is entitled in any\none calendar year shall be added to the leave to be\nallowed to him during the succeeding calendar year\nsubject to not at any one time exceed:", "options": {"A": "30 days", "B": "15 days", "C": "25 days", "D": "40 days"}, "correctAnswer": "A", "explanation": "30 days\nAny leave not taken by a person to which he is entitled in\nany one calendar year shall be added to the leave to be\nallowed to him during the succeeding calendar year:\nProvided that the total number of days of leave which may\nbe accumulated by any such person shall not at any one\ntime exceed thirty days in all:", "page": 18}, {"id": 72, "qnum": 20, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the provisions of the Mines Act, 1952, any\nperson employed in a mine who has been allowed leave\nfor not less than ______ days, shall, before his leave\nbegins, be paid the wages due for the period of the leave\nallowed.", "options": {"A": "3", "B": "4", "C": "5", "D": "7"}, "correctAnswer": "B", "explanation": "4\nPayment in advance in certain cases - Any person\nemployed in a mine who has been allowed leave for not\nless than four days, shall, before his leave begins, be paid\nthe wages due for the period of the leave allowed.", "page": 18}];
+    const STORE_KEY = 'visionias_state_chapter_12_mines_act_1952_tests_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_086_chapter_12_mines_act_1952_tests_quiz", "title": "Chapter 12 Mines Act 1952 Tests", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Chapter_12_Mines_Act_1952_Tests.pdf", "href": "../pdfs/f38/Chapter_12_Mines_Act_1952_Tests.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

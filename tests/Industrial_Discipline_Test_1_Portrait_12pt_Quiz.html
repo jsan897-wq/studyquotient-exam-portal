@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industrial Discipline Test 1 Portrait 12pt</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Industrial Discipline Test 1 Portrait 12pt</h1>
+          <p>36 EPFO Questions • 36 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Industrial Discipline Test 1 Portrait 12pt", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the concept and nature of \"Industrial\nDiscipline\" in an organization:\n1. Discipline in an industry implies a state of\norderly conduct where employees align their\nbehavior with organizational rules and\nregulations.\n2. The modern approach to industrial discipline\nemphasizes a purely punitive and deterrent\nmechanism to rectify behavioral deviations.\n3. Industrial discipline is a dynamic concept\nthat involves both self-discipline (positive\ndiscipline) and enforced discipline (negative\ndiscipline).\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: Industrial discipline\nfundamentally denotes an environment where\nemployees willingly adhere to organizational standards,\npolicies, and behavioral norms to achieve\norganizational goals.\n• Statement 2 is incorrect: The contemporary\napproach to industrial discipline is constructive,\ncorrective, and educational, rather than purely\nretributive or punitive.\n• Statement 3 is correct: Industrial discipline is\ndual-natured, encompassing positive discipline\n(self-motivation and voluntary cooperation) and\nnegative discipline (statutory rules, penalties, and\ndeterrence).\nHence, Option C is the correct answer.", "page": 1}, {"id": 2, "qnum": 2, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the core philosophy of\nIndustrial Relations (IR) regarding Industrial\nDiscipline and Grievance Procedures, consider\nthe following statements:\n1. Absence of a well-defined disciplinary\nprocedure directly contributes to an increase in\nemployee grievances and industrial unrest.\n2. While discipline regulates employee conduct\ntoward management's expectations, a\ngrievance procedure provides a structured\nchannel for employees to voice dissatisfaction\nagainst management actions.\n3. Standardized disciplinary policies undermine\nthe collective bargaining power of trade unions\nby individualizing employee issues.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 only", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "• Statements 1 and 2 are correct: Discipline\nand grievance procedures form two complementary\nsides of organizational justice. Discipline ensures\nadherence to rules, whereas grievance redressal allows\nemployees to air concerns without fear. A lack of\ntransparent disciplinary procedures invariably fuels\ngrievances.\n• Statement 3 is incorrect: Standardized disciplinary\nframeworks (e.g., Certified Standing Orders) are often\nnegotiated with trade unions and provide institutional\nsafeguards against arbitrary managerial victimisation,\nreinforcing rather than undermining collective\nbargaining.\nHence, Option B is the correct answer.\nChapter 6: Industrial Discipline & Grievance — Quiz 1 • 36 Questions | Marks: 90.0\nFont Size 12 Edition • Full Solutions", "page": 1}, {"id": 3, "qnum": 3, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following can be classified\nas primary objectives of establishing a robust\nsystem of \"Industrial Discipline\" within a\nmanufacturing enterprise?\n1. To foster a sense of mutual trust and respect\nbetween management and workers.\n2. To provide a mechanism to summarily\ndismiss non-performing assets without legal\novertones.\n3. To improve organizational productivity,\nefficiency, and quality of output by minimizing\nworkplace disruption.\n4. To ensure compliance with industrial\nemployment legislation, such as the Standing\nOrders.\nSelect the correct answer using the code given\nbelow: (+2.5/-0)", "options": {"A": "1, 2 and 3 only", "B": "1, 3 and 4 only", "C": "2 and 4 only", "D": "1, 2, 3 and 4"}, "correctAnswer": "B", "explanation": "• Objectives 1, 3, and 4 are valid:\nEstablishing discipline aims to build mutual respect,\nstreamline manufacturing workflows, ensure safety, and\ncomply with labor legislation.\n• Objective 2 is invalid: Industrial discipline is not an\nautocratic tool to bypass the Principles of Natural\nJustice or summarily terminate workers without due\ndomestic inquiry.\nHence, Option B is the correct answer.", "page": 2}, {"id": 4, "qnum": 4, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the \"Hot Cargo\" or \"Hot Stove Rule\"\nproposed by Douglas McGregor in the context\nof maintaining discipline:\n1. The rule implies that disciplinary action\nshould be immediate, consistent, and\nimpersonal.\n2. It emphasizes providing a clear, advance\nwarning before any disciplinary action is taken.\n3. The punishment is directed against the act\ncommitted, not against the individual\npersonally.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "• All statements are correct: Douglas\nMcGregor's \"Hot Stove Rule\" provides an effective\nanalogy for administering discipline. Like touching a\nred-hot stove:\n1. Advance Warning: You know the stove is hot before\ntouching it.\n2. Immediate Response: The burn happens\nimmediately upon contact.\n3. Consistency: Every time it is touched, it burns.\n4. Impersonality: It burns anyone who touches it\nregardless of status or personality.\nHence, Option D is the correct answer.\nChapter 6: Industrial Discipline & Grievance — Quiz 1 • 36 Questions | Marks: 90.0\nFont Size 12 Edition • Full Solutions", "page": 2}, {"id": 5, "qnum": 5, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements\naccurately describe the \"Negative\" approach to\nindustrial discipline?\n1. It relies primarily on fear, penalties,\ndemotions, and termination to ensure\ncompliance.\n2. It fosters a long-term sense of organizational\ncommitment and self-motivation among\nworkers.\n3. It creates an atmosphere of defensive\ncompliance where workers do just enough to\navoid punishment.\nSelect the correct answer using the code given\nbelow: (+2.5/-0)", "options": {"A": "1 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "• Statements 1 and 3 are correct: Negative\ndiscipline is authoritarian and relies on punitive\nmeasures (fear of fines, suspension, dismissal), leading\nto mere minimum compliance to escape punishment.\n• Statement 2 is incorrect: Negative discipline erodes\nemployee morale, stifles creativity, and harms long-term\norganizational commitment.\nHence, Option B is the correct answer.", "page": 3}, {"id": 6, "qnum": 6, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the \"Positive\" approach to discipline\nin labor relations:\n1. It shifts the focus from \"punishment\" to\n\"correction\" and \"self-control.\"\n2. It treats rules as guidelines for constructive\nbehavior rather than tools for catching\nwrongdoers.\n3. It is also known as \"discipline without\npunishment.\"\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "• All statements are correct: Positive\ndiscipline (often termed \"discipline without punishment\")\ntreats employees as mature adults. It uses counseling,\npositive reinforcement, and self-evaluation to\nencourage voluntary adherence to workplace\nstandards.\nHence, Option D is the correct answer.", "page": 3}, {"id": 7, "qnum": 7, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "In the context of Industrial Relations, a\nwell-defined disciplinary procedure serves\nwhich of the following objective?\n1. To ensure uniform and fair treatment of all\nemployees irrespective of their status.\n2. To prevent arbitrary and vindictive actions by\nlower-level supervisors.\n3. To legally protect the management against\nclaims of violating the Principles of Natural\nJustice.\nSelect the correct answer using the code given\nbelow: (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "• All statements are correct: Formulating an\nobjective disciplinary process ensures uniform justice,\nprevents supervisor bias or favoritism, and provides\ndocumentary compliance with Natural Justice,\nprotecting against legal challenges in labor tribunals.\nHence, Option D is the correct answer.\nChapter 6: Industrial Discipline & Grievance — Quiz 1 • 36 Questions | Marks: 90.0\nFont Size 12 Edition • Full Solutions", "page": 3}, {"id": 8, "qnum": 8, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the Evolution of Industrial Discipline\nin India:\n1. Historically, during the colonial era,\ndiscipline was heavily leaning toward a\nmaster-servant, punitive approach.\n2. Post-independence, the Code of Discipline\n(1958) voluntarily bound both employers and\nunions to maintain industrial peace and avoid\nunilateral actions.\n3. The Code of Discipline carries strict, legally\nbinding penal provisions directly enforceable\nunder the Indian Penal Code (IPC).\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "• Statements 1 and 2 are correct: Colonial\nindustrial discipline operated under strict master-servant\ncommon law. The tripartite Code of Discipline adopted\nat the 16th Indian Labour Conference (1958) introduced\nvoluntary moral obligations.\n• Statement 3 is incorrect: The Code of Discipline is a\nvoluntary moral agreement and lacks statutory penal\nbacking under the IPC or Industrial Disputes Act.\nHence, Option A is the correct answer.", "page": 4}, {"id": 9, "qnum": 9, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the core characteristics\nof an effective disciplinary policy, consider the\nfollowing statements:\n1. Rules must be clearly communicated and\nunderstood by everyone in the organization.\n2. The severity of the disciplinary action must\nalways be directly proportional to the gravity of\nthe misconduct.\n3. The policy should allow for a line of appeal to\na higher authority if an employee feels\nwronged.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "• All statements are correct:\n• An effective disciplinary policy requires clear\ncommunication so employees know what is expected\n(Statement 1).\n• It must follow the principle of proportionality, where\nminor offenses receive minor corrections (like verbal\nwarnings) and major offenses receive severe actions\n(like termination) (Statement 2).\n• Finally, it must incorporate an appeals system to\nguarantee fairness (Statement 3).\nHence, Option D is the correct answer.\nChapter 6: Industrial Discipline & Grievance — Quiz 1 • 36 Questions | Marks: 90.0\nFont Size 12 Edition • Full Solutions", "page": 4}, {"id": 10, "qnum": 10, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the socio-psychological dimension\nof Industrial Discipline:\n1. Discipline is entirely an individual trait and is\nunaffected by the informal group dynamics\nwithin a factory or office.\n2. Poorly defined roles, lack of communication,\nand inconsistent leadership are major\nstructural causes of organizational indiscipline.\n3. A fair grievance redressal procedure acts as\na preventive safety valve for keeping\nindiscipline in check.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "• Statement 1 is incorrect: Discipline is\nprofoundly affected by informal group dynamics and\npeer pressure. If a work group normalizes taking long\nbreaks or breaking safety rules, individual behaviors\nshift accordingly.\n• Statements 2 and 3 are correct: Structural flaws like\nvague instructions or unfair supervisory styles breed\nindiscipline, while an effective grievance system\nprevents small frustrations from boiling over into major\nacts of misconduct.\nHence, Option B is the correct answer.", "page": 5}, {"id": 11, "qnum": 11, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the core nature and philosophy of\nindustrial discipline in an organization:\n1. It is primarily a spontaneous, self-directed\nforce that causes workers to willingly\ncooperate with management goals rather than a\npurely punitive mechanism.\n2. In a modern industrial setup, discipline is\ntreated as a static condition of absolute\nobedience rather than an evolving, dynamic\ntool for organizational order.\n3. True industrial discipline combines both\npositive motivation (rewards/incentives) and\nnegative constraints (punishments) to achieve\nharmony.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: Modern human\nresource and industrial relations philosophy views\ndiscipline not just as fear-based compliance, but as a\nspontaneous, self-regulated willingness to work\ntogether toward common goals.\n• Statement 2 is incorrect: Industrial discipline is not a\nstatic condition or mere blind obedience. It is an\nevolving, dynamic behavioral process that adapts to\nchanging workplace environments, democratic norms,\nand labor expectations.\n• Statement 3 is correct: Discipline operates on a dual\nspectrum. Positive discipline uses recognition and\npositive reinforcement, while negative discipline\ninvolves warnings, suspensions, or penalties to correct\nerrant behavior.\nHence, Option C is the correct answer.\nChapter 6: Industrial Discipline & Grievance — Quiz 1 • 36 Questions | Marks: 90.0\nFont Size 12 Edition • Full Solutions", "page": 5}, {"id": 12, "qnum": 12, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the connection between Industrial\nDiscipline and Industrial Democracy:\n1. Strict adherence to rigid, top-down discipline\nleaves no room for industrial democracy.\n2. In a democratic industrial setup, workers are\nactively consulted and involved in framing the\nrules and regulations governing their conduct.\n3. Joint Management Councils and Works\nCommittees can play a proactive role in\nminimizing disciplinary issues.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "• Statement 1 is incorrect: Industrial\ndemocracy and discipline are not mutually exclusive.\nTrue discipline thrives in a democratic setup because\nworkers are more likely to respect and abide by rules\nthey helped create.\n• Statements 2 and 3 are correct: Involving workers in\nframing codes of conduct or using bipartisan bodies like\nWorks Committees encourages voluntary compliance\nand fosters a sense of joint responsibility for keeping\norder.\nHence, Option B is the correct answer.", "page": 6}, {"id": 13, "qnum": 13, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "According to standard industrial relations\nprinciples, a successful and fair disciplinary\nframework must possess certain attributes.\nConsider the following statements:\n1. The disciplinary policy should be flexible\nenough to treat different individuals differently\nfor the exact same offense to maintain\nmanagerial discretion.\n2. Rules must be framed in consultation with\nemployees or their representative trade unions\nto ensure better compliance.\n3. A fair system must adhere to the principles\nof natural justice, ensuring no man is\ncondemned unheard.\nHow many of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "• Statement 1 is incorrect: One of the vital\nprerequisites of discipline is consistency. If different\nemployees are given different treatments or penalties\nfor the exact same offense under similar circumstances,\nit leads to allegations of favoritism, nepotism, and\nultimately destroys labor-management trust.\n• Statement 2 is correct: When workers are involved in\nthe rulemaking process (participative management),\nthey are much more likely to accept and respect those\nrules voluntarily.\n• Statement 3 is correct: Natural justice (audi alteram\npartem) is the core legal and moral pillar of any\ndisciplinary proceeding. Every employee must be given\na fair opportunity to explain their stance before any\naction is taken.\nHence, Option B is the correct answer.\nChapter 6: Industrial Discipline & Grievance — Quiz 1 • 36 Questions | Marks: 90.0\nFont Size 12 Edition • Full Solutions", "page": 6}, {"id": 14, "qnum": 14, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following objectives within\nan industrial setup:\n1. To secure consistent coordination and\ncooperation among a diverse workforce.\n2. To give an unbridled, absolute right to\nmanagement to punish workers without\nadministrative checks.\n3. To improve organizational performance by\nreducing instances of absenteeism,\nnegligence, and insubordination.\nHow many of the above are valid objectives of\nmaintaining industrial discipline? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "• Objectives 1 and 3 are valid: The\nfundamental goals of discipline are ensuring smooth\noperations, safety, optimal production, and curbing\nnegative behavioral traits like chronic absenteeism or\ndeliberate insubordination.\n• Objective 2 is invalid: Industrial discipline is not\nintended to grant unchecked autocratic powers to\nmanagement. In modern labor law, discipline is\nregulated by standing orders, judicial precedents, and\nstatutory acts to protect workers from arbitrary or\nmalicious victimization by employers.\nHence, Option B is the correct answer.", "page": 7}, {"id": 15, "qnum": 15, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding workplace indiscipline:\n1. Universal and rigid enforcement of rules\nwithout grievance redressal channels often\nserves as a primary organizational cause of\nindiscipline.\n2. \"Go-slow\" and \"Pen-down\" tactics are legally\nprotected forms of protest and cannot be\nstructurally categorized as industrial\nindiscipline.\n3. Psychological frustration arising from\nmonotonous work and lack of upward mobility\nis a recognized individual cause of indiscipline.\nSelect the correct answer using the code given\nbelow: (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: When an\norganization enforces rules rigidly without offering any\nchannel for workers to air their genuine grievances, it\ncreates structural frustration that manifests as\nindiscipline.\n• Statement 2 is incorrect: \"Go-slow\" and \"Pen-down\"\ntactics are deliberate reductions in productivity or\nrefusal to perform duties while occupying the\nworkplace. They are classified as forms of industrial\nmisconduct/indiscipline and are not unconditionally\nprotected.\n• Statement 3 is correct: Individual/psychological\nfactors, such as job boredom, feeling stuck in a\ndead-end job, or low job satisfaction, directly lead to\nbehavioral deviations like absenteeism and\ninsubordination.\nHence, Option C is the correct answer.\nChapter 6: Industrial Discipline & Grievance — Quiz 1 • 36 Questions | Marks: 90.0\nFont Size 12 Edition • Full Solutions", "page": 7}, {"id": 16, "qnum": 16, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the legal framework of\n\"Misconduct\" in Indian industrial relations,\nconsider the following statements:\n1. An act of an employee can be treated as\nmisconduct even if it is committed outside the\nfactory premises, provided it has a rational\nnexus with the employment.\n2. In the absence of Certified Standing Orders,\nan employer possesses an absolute,\nunrestricted customary right to define any\nbehavior as major misconduct on the spot.\n3. Gross negligence that compromises the\nphysical safety of the plant can be treated as\nmajor misconduct even if it is a first-time\noffense.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "• Statement 1 is correct: Judicial precedents\nestablish that if an employee assaults a supervisor\noutside the factory gate over a workplace dispute, it\npossesses a \"rational nexus\" to employment and\nconstitutes misconduct.\n• Statement 2 is incorrect: Employers do not have\nabsolute, arbitrary power. In the absence of specific\nstanding orders, courts rely on standard model standing\norders or common-law principles of reasonable\nbehavior to determine misconduct.\n• Statement 3 is correct: While minor negligence\nrequires a habit to become major, gross negligence\n(like leaving a high-pressure valve open, risking an\nexplosion) is so severe that a single instance is enough\nto constitute major misconduct.\nHence, Option B is the correct answer.", "page": 8}, {"id": 17, "qnum": 17, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Under standard industrial practices and\nModel Standing Orders, which of the following\noffenses are generally classified as Major\nMisconduct?\n1. Engaging in unauthorized money-lending or\nprivate business within the factory premises.\n2. Habitual late attendance or leaving the\nworkstation before the scheduled time without\npermission.\n3. Willful slowing down of work or inciting\nothers to engage in a go-slow.\n4. Conviction by a criminal court for an offense\ninvolving moral turpitude.\nSelect the correct answer using the code given\nbelow: (+2.5/-0)", "options": {"A": "1, 2 and 3 only", "B": "1, 3 and 4 only", "C": "2 and 4 only", "D": "1, 2, 3 and 4"}, "correctAnswer": "B", "explanation": "• Statements 1, 3, and 4 are major\nmisconducts: Commercial activities inside a plant,\ndeliberate sabotage of production (go-slow), and\ncriminal conviction involving moral turpitude are severe\nviolations that damage the core integrity of the\nemployment contract.\n• Statement 2 is minor misconduct: Occasional late\nattendance or minor absence is treated as minor\nmisconduct. It only upgrades to major misconduct if it\nbecomes habitual after repeated warnings.\nHence, Option B is the correct answer.\nChapter 6: Industrial Discipline & Grievance — Quiz 1 • 36 Questions | Marks: 90.0\nFont Size 12 Edition • Full Solutions", "page": 8}, {"id": 18, "qnum": 18, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The modern management framework\nadvocates for a \"Constructive Approach\" to\nhandling indiscipline. Consider the following\nstatements regarding this approach:\n1. It treats the disciplinary process as an\neducational and corrective tool rather than a\npurely retributive mechanism.\n2. It mandates that the heaviest possible\npenalty must be levied for a first minor offense\nto set an uncompromised standard of\ncompliance.\n3. It relies heavily on progressive discipline,\nutilizing a sequenced escalation from oral\nwarnings to formal suspension.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "• Statements 1 and 3 are correct: The\nconstructive approach aims to salvage and reform the\nworker. It uses Progressive Discipline—giving the\nemployee fair warnings and coaching to correct\nbehavior before resorting to termination.\n• Statement 2 is incorrect: Levying the maximum\npenalty for a minor first-time offense violates the\nprinciple of proportionality and belongs to the strict,\npunitive/autocratic approach, not the constructive\napproach.\nHence, Option C is the correct answer.", "page": 9}, {"id": 19, "qnum": 19, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the application of the \"Hot Stove\nRule\" in handling workplace indiscipline:\n1. Impersonally: The rule states that discipline\nmust be directed against the act committed, not\nthe personality or status of the individual.\n2. With Immediacy: The disciplinary impact or\nfeedback must occur close to the infraction so\nthe connection between the error and the\nconsequence is clear.\n3. With Flexibility: The rule recommends\naltering the degree of discipline based on the\npast political influence or union designation of\nthe worker.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "• Statements 1 and 2 are correct:\nMcGregor's rule draws an analogy to touching a hot\nstove. The burn is immediate, and it is impersonal (it\nburns anyone who touches it, regardless of who they\nare).\n• Statement 3 is incorrect: The Hot Stove Rule\nexplicitly rejects political or personal flexibility. It\ndemands absolute consistency—if the stove is touched,\nthe consequences must be uniform, predictable, and\nunbiased.\nHence, Option A is the correct answer.\nChapter 6: Industrial Discipline & Grievance — Quiz 1 • 36 Questions | Marks: 90.0\nFont Size 12 Edition • Full Solutions", "page": 9}, {"id": 20, "qnum": 20, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The Principles of Natural Justice are\nfundamental to handling industrial discipline\nlegally. Consider the following statements:\n1. The rule against bias (Nemo judex in causa\nsua) means a manager who witnessed the\nalleged misconduct cannot act as the sole\nInquiry Officer.\n2. The right to a fair hearing (Audi alteram\npartem) is satisfied merely by serving a charge\nsheet, even if the worker is denied the right to\ncross-examine management witnesses.\n3. Any disciplinary punishment awarded in\nabsolute violation of natural justice is void ab\ninitio (void from the beginning) under Indian\nlabor jurisprudence.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: An inquiry officer\nmust be an impartial third party. If a manager is a\nwitness or has a personal stake in the incident, they\ncannot act as the judge.\n• Statement 2 is incorrect: A fair hearing is not a mere\npaper formality. The worker must be given the charge\nsheet, allowed to file a reply, present their own\nwitnesses, and cross-examine the management's\nwitnesses.\n• Statement 3 is correct: Labor courts routinely strike\ndown terminations if the domestic inquiry violated\nnatural justice, ordering reinstatement with back wages\nbecause procedural fairness is a fundamental right.\nHence, Option C is the correct answer.", "page": 10}, {"id": 21, "qnum": 21, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following are recognized\nessential principles or prerequisites for\ndesigning a sound code of discipline in an\nindustrial enterprise?\n1. Rules must be framed unilaterally by\nmanagement to prevent union interference in\nexecutive control.\n2. The code must clearly define what acts\nconstitute minor and major infractions along\nwith their corresponding penalties.\n3. Disciplinary actions must be backed by a\nclear internal appeals procedure to a higher\nmanagement authority.\nSelect the correct answer using the code given\nbelow: (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "• Statement 1 is incorrect: To ensure\nlegitimacy and compliance, rules should ideally be\nframed in consultation with workers' representatives or\nunions (as seen in India's voluntary Code of Discipline,\n1958). Unilateral imposition breeds resistance.\n• Statements 2 and 3 are correct: Transparency\n(knowing what is wrong and what the penalty is) and the\nright to appeal to a higher authority against a\nsupervisor's bias are basic pillars of a fair disciplinary\nframework.\nHence, Option B is the correct answer.\nChapter 6: Industrial Discipline & Grievance — Quiz 1 • 36 Questions | Marks: 90.0\nFont Size 12 Edition • Full Solutions", "page": 10}, {"id": 22, "qnum": 22, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the principles of human\nrelations and constructive discipline, consider\nthe following statements regarding how a\nmanager should handle a behavioral infraction:\n1. A formal reprimand or warning must always\nbe administered in private to protect the\nself-esteem of the employee.\n2. The manager must focus the accusation on\nthe individual's inherent personality traits\nrather than their specific performance or\nobjective actions.\n3. Once the disciplinary action is finalized and\nexecuted, the manager must treat the employee\nnormally to allow for behavioral rehabilitation.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "• Statements 1 and 3 are correct: Public\nreprimands humiliate employees and create wider\nindustrial unrest. Discipline should be private, and once\ncompleted, the supervisor must let go of past prejudices\nto give the employee a clean slate.\n• Statement 2 is incorrect: The focus should always\nbe objective and behavioral (e.g., \"You did not use\nsafety goggles on Tuesday\") rather than an attack on\ncharacter or personality (e.g., \"You are naturally\nirresponsible and clumsy\").\nHence, Option C is the correct answer.", "page": 11}, {"id": 23, "qnum": 23, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the external and systemic\nenvironmental causes of indiscipline:\n1. Multiplicity of trade unions and intense\ninter-union rivalry within a single plant often\nresults in competitive indiscipline among\nworkers.\n2. National economic conditions, such as high\ninflation combined with stagnant real wages,\nstructurally weaken workplace discipline.\n3. Management's adoption of an overly\npaternalistic and sympathetic leadership style\nis universally cited as the chief cause of\nmilitant indiscipline.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: When multiple\nunions vie for dominance in one factory, they often\nincite workers to commit acts of indiscipline (strikes,\nslogans) simply to showcase their power over rival\nunions.\n• Statement 2 is correct: Economic pressures outside\nthe factory (high cost of living, eroding purchasing\npower) create immense mental stress and frustration,\nmaking workers highly reactive and prone to\ninsubordination.\n• Statement 3 is incorrect: Paternalistic management\ncan sometimes lead to casual behavior, but it is rarely\nthe cause of militant indiscipline. Militant indiscipline is\ntypically triggered by autocratic management,\nvictimization, or outside political agitation.\nHence, Option A is the correct answer.\nChapter 6: Industrial Discipline & Grievance — Quiz 1 • 36 Questions | Marks: 90.0\nFont Size 12 Edition • Full Solutions", "page": 11}, {"id": 24, "qnum": 24, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "When major misconduct is reported,\nmanagement must follow a strict legal\nsequence to handle the indiscipline. Arrange\nthe following steps in their correct\nchronological order:\n1. Issuance of a formal Charge Sheet stating\nthe specific violations.\n2. Conducting a Domestic Inquiry by an\nimpartial Inquiry Officer.\n3. Submission of an initial\nExplanation/Show-Cause reply by the worker.\n4. Passing of the final Disciplinary Order (e.g.,\nfine, suspension, or dismissal).\nSelect the correct answer using the code given\nbelow: (+2.5/-0)", "options": {"A": "1 – 3 – 2 – 4", "B": "3 – 1 – 2 – 4", "C": "1 – 2 – 3 – 4", "D": "3 – 2 – 1 – 4"}, "correctAnswer": "A", "explanation": "• Correct Chronological Sequence:\n1. Charge Sheet: Management formally documents and\ncommunicates the charges to the employee.\n2. Explanation/Show-Cause Reply: The worker is given\na set timeframe to explain why disciplinary action\nshould not be initiated against them.\n3. Domestic Inquiry: If the worker's explanation is\nunsatisfactory, management sets up a formal domestic\ninquiry to examine witnesses and evidence.\n4. Final Order: Based on the inquiry report and findings,\nthe disciplinary authority takes a final decision and\nissues the order.\nHence, Option A is the correct answer.", "page": 12}, {"id": 25, "qnum": 25, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "In handling sub-clinical or minor forms of\nindiscipline (such as sudden performance\ndrops or passive resistance), managers often\nchoose between Clinical Counseling\nTechniques and Punitive Sanctions. Consider\nthe following statements:\n1. The clinical technique assumes that minor\nindiscipline is frequently a symptom of deeper\npsychological, familial, or environmental\nfrustrations rather than deliberate malice.\n2. Unlike punitive actions, which focus\nexclusively on past rule violations, counseling\ntechniques are forward-looking and focus on\nmodifying future behavioral patterns.\n3. Industrial jurisprudence dictates that a\nmanager must apply punitive actions\nimmediately for every minor behavioral\ndeviation, completely barring the use of\ncounseling techniques.\nHow many of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "• Statements 1 and 2 are correct: The\nhumanistic/clinical technique treats the employee as a\ncomplex human being. It attempts to diagnose the root\ncause of an employee's sudden behavioral change\n(e.g., stress, domestic trouble, or burnout) and works\ncollaboratively to correct it, focusing on long-term\nbehavioral transformation rather than retroactively\npunishing a past mistake.\n• Statement 3 is incorrect: Managers are highly\nencouraged to use counseling, mentoring, and verbal\ncoaching as the first line of defense for minor\ninfractions. Jumping straight to formal punitive\nsanctions for trivial deviations creates a culture of fear,\ntanks employee morale, and clogs the industrial\nrelations machinery unnecessarily.\nHence, Option B is the correct answer.\nChapter 6: Industrial Discipline & Grievance — Quiz 1 • 36 Questions | Marks: 90.0\nFont Size 12 Edition • Full Solutions", "page": 12}, {"id": 26, "qnum": 26, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "When a manager is forced to utilize the\ntechnique of Negative Discipline (reprimands,\nsuspensions, fines) to handle structural\ninsubordination, certain operational guidelines\nmust be followed. Consider the following rules\nof engagement:\n1. The Privacy Rule: The disciplinary reprimand\nshould always be delivered in a private setting\nto protect the employee's self-esteem and\nprevent public humiliation.\n2. The Objectivity Rule: The manager's\nlanguage must focus strictly on the specific\nnon-compliant behavior rather than launching a\nsubjective attack on the employee's personality\nor character.\n3. The Finality Rule: Once the disciplinary\naction is finalized and the penalty is served, the\nsupervisor should maintain a permanent state\nof heightened surveillance and alienation\ntoward that worker to prevent future lapses.\nHow many of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "• Statements 1 and 2 are correct: For\nnegative discipline to remain constructive, it must be\nexecuted professionally. Reprimanding in private\nprevents public shaming and hostility (Statement 1).\nFocusing on the objective act (e.g., \"The safety report\nwas not filed on Tuesday\") instead of labeling the\nperson (e.g., \"You are completely irresponsible\")\nprevents ego-defensive reactions and fosters actual\nbehavioral change (Statement 2).\n• Statement 3 is incorrect: A fundamental rule of\neffective discipline is to restore normal working relations\nonce the penalty is served. Keeping the worker under\npermanent suspicion or socially isolating them creates a\ntoxic cycle of resentment, which almost always triggers\nfurther acts of defensive indiscipline.\nHence, Option B is the correct answer.", "page": 13}, {"id": 27, "qnum": 27, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the standard steps in a domestic\ndisciplinary inquiry in an industrial\nestablishment:\n1. The issuance of a charge-sheet must\nprecede any preliminary investigation to\nmaintain the impartiality of the inquiry.\n2. An employee under suspension pending a\ndomestic inquiry is legally entitled to a\nsubsistence allowance under industrial law.\n3. The report of the Inquiry Officer is binding on\nthe disciplinary authority regarding the final\nquantum of punishment.\nWhich of the statements given above is/are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "• Statement 1 is incorrect: A preliminary\ninvestigation is often conducted before issuing a formal\ncharge-sheet to determine if a prima facie case exists\nagainst the employee.\n• Statement 2 is correct: During a period of\nsuspension pending inquiry, an employee is entitled to\nreceive a subsistence allowance (usually 50% for the\nfirst 90 days, increasing if the delay is not attributable to\nthe workman).\n• Statement 3 is incorrect: The Inquiry Officer's report\nis only a finding of facts and advisory in nature. The\nfinal disciplinary authority has the right to agree or\ndisagree with the findings and holds the sole power to\ndecide the ultimate punishment.\nHence, Option B is the correct answer.\nChapter 6: Industrial Discipline & Grievance — Quiz 1 • 36 Questions | Marks: 90.0\nFont Size 12 Edition • Full Solutions", "page": 13}, {"id": 28, "qnum": 28, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to major and minor\npunishments in industrial discipline, consider\nthe following statements:\n1. \"Suspension as a punishment\" is distinct\nfrom \"suspension pending inquiry,\" as the\nformer cuts off the employer-employee\nrelationship entirely.\n2. Dismissal involves the termination of service\nwith a permanent disqualification from future\nemployment in the organization, unlike\ndischarge.\n3. Both oral warnings and written reprimands\nmust follow a formal domestic inquiry under\nthe Principles of Natural Justice.\nWhich of the statements given above is/are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 3 only", "B": "2 only", "C": "1 and 2 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "• Statement 1 is incorrect: Neither form of\nsuspension terminates the employer-employee\nrelationship; it merely suspends the contract of service\ntemporarily.\n• Statement 2 is correct: Dismissal is a severe punitive\naction for grave misconduct that creates a bar for future\nemployment, whereas a discharge is a termination that\nusually does not carry the same stigma or legal\ndisqualification.\n• Statement 3 is incorrect: Minor punishments like\nverbal warnings or simple written warnings do not\nrequire a full-fledged, formal domestic inquiry, though\nthe employee should still be given a basic opportunity to\nexplain their side.\nHence, Option B is the correct answer.", "page": 14}, {"id": 29, "qnum": 29, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The Code of Discipline in Industry was\nevolved at the 15th Indian Labour Conference.\nConsider the following statements regarding its\nmandates:\n1. It prohibits both managements and unions\nfrom taking any unilateral action in connection\nwith any industrial matter.\n2. It mandates that no strike or lockout can be\ndeclared without giving a minimum of 7 days'\nnotice to the other party.\n3. It binds both parties to utilize the existing\nmachinery for the settlement of disputes with\nthe utmost promptness.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "• Statements 1 and 3 are correct: The Code\nemphasizes mutual negotiation, avoiding unilateral\nactions, and utilizing settlement machinery promptly.\n• Statement 2 is incorrect: The Code of Discipline\nexplicitly states that no strike or lockout shall be\ndeclared without giving notice as per the statutory\nrequirements (which is typically 14 days for public utility\nservices under industrial laws), not a flat 7 days.\nHence, Option C is the correct answer.\nChapter 6: Industrial Discipline & Grievance — Quiz 1 • 36 Questions | Marks: 90.0\nFont Size 12 Edition • Full Solutions", "page": 14}, {"id": 30, "qnum": 30, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "In industrial relations, individual feelings\nof unease are classified progressively.\nConsider the following statements:\n1. A dissatisfaction is a state of emotional\nunease that remains unexpressed to the\nmanagement.\n2. A complaint arises when an employee\nformally submits their dissatisfaction in writing\nto the top management.\n3. A grievance is a formal complaint that arises\nspecifically out of the misinterpretation or\nviolation of company policies, contracts, or\nstatutory provisions.\nWhich of the statements given above is/are\ncorrect? (+2.5/-0)", "options": {"A": "1 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "• Statement 1 is correct: Dissatisfaction is a\nraw, internal feeling of discontent that has not yet been\nspoken or written down.\n• Statement 2 is incorrect: A complaint is when\ndissatisfaction is brought to the attention of the\nimmediate supervisor or management—it does not\nhave to be submitted directly to top management or be\nstrictly in writing at the initial stage.\n• Statement 3 is correct: A grievance is a more\nstructured, formal complaint relating to employment\nterms, alleging unfairness or breach of agreements.\nHence, Option B is the correct answer.", "page": 15}, {"id": 31, "qnum": 31, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Managements utilize both formal and\ninformal channels to unearth hidden employee\ngrievances. Consider the following pairs:\n1. Exit Interview: Identifying systemic\norganizational issues from departing\nemployees.\n2. Gripe Boxes: Anonymous physical or digital\ndrops allowing workers to voice complaints\nwithout fear of retaliation.\n3. Open Door Policy: A rigid, step-by-step\nhierarchical ladder where grievances move\nstrictly through supervisors.\nWhich of the pairs given above are correctly\nmatched? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "• Pairs 1 and 2 are correctly matched: Exit\ninterviews provide honest feedback from resigning\nemployees, and gripe boxes protect anonymity.\n• Pair 3 is incorrectly matched: An \"Open Door\nPolicy\" is completely democratic and non-hierarchical. It\nallows any employee to bypass intermediate\nsupervisors and directly walk into the office of higher\nmanagement to state their grievance.\nHence, Option A is the correct answer.\nChapter 6: Industrial Discipline & Grievance — Quiz 1 • 36 Questions | Marks: 90.0\nFont Size 12 Edition • Full Solutions", "page": 15}, {"id": 32, "qnum": 32, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the features of an effective grievance\nhandling procedure:\n1. Conformity with Statutory Provisions: The\nprocedure must be designed in compliance\nwith prevailing laws like the Industrial\nEmployment (Standing Orders) Act.\n2. Multi-Stage Structure: A good procedure\nshould resolve all grievances at the highest\nlevel (MD/CEO) in the very first step to ensure\nauthoritative decisions.\n3. Time-Bound Execution: Every stage of the\ngrievance movement must have a pre-defined,\nstrict time limit for resolution.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "• Statements 1 and 3 are correct:\nProcedures must align with local labor laws and operate\nquickly within strict timeframes to prevent dissatisfaction\nfrom turning into industrial warfare.\n• Statement 2 is incorrect: The fundamental principle\nof a grievance procedure is that it should be settled at\nthe lowest possible level (usually the immediate line\nsupervisor). Only unresolved issues should escalate to\nhigher management stages.\nHence, Option C is the correct answer.", "page": 16}, {"id": 33, "qnum": 33, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to industrial discipline,\nconsider the following statements regarding\nmisconduct and penalties:\n1. Minor misconducts like occasional\nlate-coming can be penalized with fines,\nsubject to limits set by the Payment of Wages\nAct.\n2. Major misconducts involving theft, sabotage,\nor sexual harassment can result in immediate\ntermination without any notice or notice pay.\n3. Fines can be recovered from an employee's\nwages in installments spreading across any\nindefinite duration as decided by management.\nWhich of the statements given above is/are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "• Statements 1 and 2 are correct: Late\nattendance is minor misconduct where fines can apply.\nSerious breaches like theft or fraud bypass regular\nnotice periods due to the gravity of the misconduct.\n• Statement 3 is incorrect: Under labor statutes (like\nthe Payment of Wages Act), there are strict limits on\nfines (e.g., cannot exceed 3% of wages in a wage\nperiod) and they cannot be recovered in long, indefinite\ninstallments; they must usually be recovered within 60\ndays from the day the misconduct was committed.\nHence, Option A is the correct answer.\nChapter 6: Industrial Discipline & Grievance — Quiz 1 • 36 Questions | Marks: 90.0\nFont Size 12 Edition • Full Solutions", "page": 16}, {"id": 34, "qnum": 34, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the structural steps and timelines\nprescribed under the Model Grievance\nProcedure in Indian industrial units:\n1. An aggrieved employee must first present\nthe grievance verbally to the departmental\nhead, who has to answer within 48 hours.\n2. If the worker is unsatisfied with the\ndepartmental head's decision, they can\napproach the departmental representative, who\nmust give an answer within 3 days.\n3. If the dispute reaches the Grievance\nCommittee, it must submit its\nrecommendations to the manager within 7\ndays.\n4. The final appeal against the manager's\ndecision can be made to the management for\nrevision, and the management must\ncommunicate its decision within 14 days.\nHow many of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "Only three", "D": "All four"}, "correctAnswer": "B", "explanation": "• Statement 1 is incorrect: Under the Model\nGrievance Procedure, the employee must first present\nthe grievance verbally to the Shop-Floor Supervisor (not\nthe departmental head), who has 48 hours to provide an\nanswer.\n• Statement 2 is correct: If unsatisfied with the\nsupervisor's response, the worker can approach the\nDepartmental Head/Representative, who is mandated\nto resolve or reply to the issue within 3 days.\n• Statement 3 is correct: If the matter is still\nunresolved, it is referred to the bipartite Grievance\nCommittee, which must frame its recommendations and\nsubmit them to the manager within 7 days.\n• Statement 4 is incorrect: If the manager's decision\n(which must come within 3 days of the committee's\nreport) is rejected by the worker, they can appeal to the\nmanagement for a revision. The management has 7\ndays (not 14 days) to communicate its final decision.\nHence, Option B is the correct answer.", "page": 17}, {"id": 35, "qnum": 35, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The Second National Commission on\nLabour (2002) made vital suggestions\nregarding workplace grievance handling.\nEvaluate the following statements:\n1. The Second National Commission on Labour\nrecommended that every industrial\nestablishment employing 20 or more workers\nmust have a choosingly elected Grievance\nRedressal Committee.\n2. The Commission suggested that the\nGrievance Redressal Committee must have\nequal representation from both the\nmanagement and the workers.\n3. In line with modern labor welfare reforms, the\nCommission recommended a statutory limit of\n60 days for resolving an individual grievance at\nthe committee stage.\nHow many of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "A", "explanation": "• Statement 1 is incorrect: The Second\nNational Commission on Labour recommended setting\nup a statutory Grievance Redressal Committee for\nestablishments employing 20 or more workers (which\neventually heavily influenced Section 9C of the\nIndustrial Disputes Act and the newer Industrial\nRelations Code). However, workers' representatives are\nchosen through recognized unions or consensus, not\npurely open standalone elections.\n• Statement 2 is correct: A core tenet of the SNCL\nrecommendation was ensuring strict bipartite parity,\nmeaning the committee must have equal representation\nfrom both the employers' side and the employees' side.\n• Statement 3 is incorrect: The SNCL highlighted the\nneed for swift internal justice, recommending that the\ncommittee complete its proceedings and give a decision\nwithin 30 days (not 60 days) from the date the\ngrievance was filed.\nHence, Option A is the correct answer.\nChapter 6: Industrial Discipline & Grievance — Quiz 1 • 36 Questions | Marks: 90.0\nFont Size 12 Edition • Full Solutions", "page": 17}, {"id": 36, "qnum": 36, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following fundamental\nprinciples explicitly govern the design and\nexecution of the Model Grievance Procedure in\nIndian Industrial Relations?\n1. Conformity with Existing Statutes: The\nmachinery must not violate or bypass any\nprevailing labor laws or collective bargaining\nagreements.\n2. Multi-source Entry: A grievance must be\nallowed to enter the machinery at multiple\nhierarchical levels simultaneously to ensure\nspeed.\n3. Voluntary Arbitrator Provision: If internal\nsteps fail, the procedure must inherently\nprovide a mechanism to mutually appoint an\narbitrator.\nSelect the correct answer using the options\nbelow: (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "• Principle 1 is correct: Any standard Model\nGrievance Procedure must be designed in total\nconformity with existing statutory acts (like the Industrial\nEmployment Standing Orders Act). It cannot strip away\nrights already promised by law or collective pacts.\n• Principle 2 is incorrect: A defining feature of a\nwell-structured grievance procedure is a single,\nwell-defined channel of entry. Allowing multi-source,\nsimultaneous entry creates massive administrative\nchaos, conflicting orders, and bypasses immediate\nsupervisors, violating the principle of handling disputes\nat the lowest level possible.\n• Principle 3 is correct: The Model Grievance\nProcedure outlines that if management and the\nworker/union cannot reach an agreement through the\ninternal steps, the final step is a mutual agreement to\nrefer the dispute to voluntary arbitration.\nHence, Option B is the correct answer.\nChapter 6: Industrial Discipline & Grievance — Quiz 1 • 36 Questions | Marks: 90.0\nFont Size 12 Edition • Full Solutions", "page": 18}];
+    const STORE_KEY = 'visionias_state_industrial_discipline_test_1_portrait_12pt_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_024_industrial_discipline_test_1_portrait_12pt", "title": "Industrial Discipline Test 1 Portrait 12pt", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Industrial_Discipline_Test_1_Portrait_12pt.pdf", "href": "../pdfs/f15/Industrial_Discipline_Test_1_Portrait_12pt.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

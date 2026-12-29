@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test 3 Provident Fund - Quiz Paper</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Test 3 Provident Fund - Quiz Paper</h1>
+          <p>30 EPFO Questions • 30 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Test 3 Provident Fund - Quiz Paper", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the application of the Employees' Provident Funds and\nMiscellaneous Provisions Act, 1952:\n1. The Act applies to every establishment which is a factory engaged in any industry specified in\nSchedule I and in which twenty or more persons are employed.\n2. The Act applies to any other establishment employing twenty or more persons which the Central\nGovernment may specify by notification in the Official Gazette.\n3. Once the Act applies to an establishment, it can cease to apply if the number of persons employed\ntherein falls below twenty at any point.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Section 1(3)(a) applies the Act to every factory engaged in any industry\nspecified in Schedule I employing twenty or more persons.\nStatement 2 is CORRECT: Section 1(3)(b) empowers the Central Government to apply the Act by\nofficial gazette notification to any other establishment employing twenty or more persons.\nStatement 3 is INCORRECT: Section 1(5) provides that once the Act applies to an establishment, it\ncontinues to apply notwithstanding that the number of persons employed falls below twenty.", "page": 2}, {"id": 2, "qnum": 2, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the definition of basic wages under Section 2 of the Act:\n1. Basic wages include all emoluments which are earned by an employee while on duty or on leave\nwith wages in accordance with the terms of the contract of employment.\n2. The term basic wages explicitly includes the cash value of any food concession provided to the\nemployee.\n3. Any dearness allowance or house rent allowance paid to an employee is excluded from the\ndefinition of basic wages.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is CORRECT: Basic wages include all emoluments earned by an employee while on\nduty or on leave/holidays with wages in accordance with the terms of the employment contract.\nStatement 2 is INCORRECT: Under Section 2(b)(i), the cash value of any food concession is\nexplicitly excluded from basic wages.\nStatement 3 is CORRECT: Section 2(b)(ii) explicitly excludes dearness allowance, house-rent\nallowance, overtime allowance, bonus, and commission from basic wages.", "page": 2}, {"id": 3, "qnum": 3, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the judgment in Regional Provident Fund Commissioner\n(West Bengal) v. Vivekananda Vidyamandir (2019):\n1. The Supreme Court ruled that any allowance which is universal, ordinary, and paid to all\nemployees across the board forms part of basic wages.\n2. Special allowances paid to incentivize extra work or efficiency must be included in basic wages for\nEPF contribution calculations.\n3. To exclude an allowance from basic wages, the employer must demonstrate that it is either\nvariable or linked to any incentive for extra production.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is CORRECT: The Supreme Court held that allowances paid universally, ordinarily, and\nacross the board to all employees form part of basic wages.\nStatement 2 is INCORRECT: Special allowances linked to extra work, incentives, or efficiency are\nvariable and therefore excluded from basic wages.\nStatement 3 is CORRECT: To exclude an allowance from basic wages, the employer must\ndemonstrate that it is variable or linked to an incentive for extra production.", "page": 2}, {"id": 4, "qnum": 4, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the Central Board constituted under Section 5A of the\nAct:\n1. The Central Board is established by the Central Government to administer the fund vested in it.\n2. The Chairman and Vice-Chairman of the Central Board are appointed by the Central Government.\n3. The Central Board consists of an equal number of representatives from the Central Government,\nState Governments, employers' organizations, and employees' organizations.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Under Section 5A, the Central Board is established by the Central\nGovernment to administer the fund vested in it.\nStatement 2 is CORRECT: The Chairman and Vice-Chairman of the Central Board are appointed by\nthe Central Government.\nStatement 3 is INCORRECT: The Central Board does not have equal representation from all four\ngroups: it comprises up to 5 Central Government officials, up to 15 State Government\nrepresentatives, 10 employers' representatives, and 10 employees' representatives.", "page": 3}, {"id": 5, "qnum": 5, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the Executive Committee constituted under Section 5AA\nof the Act:\n1. The Executive Committee is appointed by the Central Board to assist it in the performance of its\nfunctions.\n2. The Chairman of the Executive Committee is elected by the members of the Central Board from\namongst themselves.\n3. The Executive Committee includes representatives of the Central Government, employers, and\nemployees.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is CORRECT: Section 5AA states that the Central Government may constitute an\nExecutive Committee from among the members of the Central Board to assist the Central Board.\nStatement 2 is INCORRECT: The Chairman of the Executive Committee is appointed by the Central\nGovernment from amongst the members of the Central Board, not elected by the members.\nStatement 3 is CORRECT: The Executive Committee includes representatives of the Central\nGovernment, employers, and employees who are members of the Central Board.", "page": 3}, {"id": 6, "qnum": 6, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the State Board constituted under Section 5B of the Act:\n1. A State Board is constituted by the Central Government in consultation with the Government of the\nrespective State.\n2. A State Board exercises such powers and performs such duties as the Central Government may\nassign to it from time to time.\n3. The terms and conditions of service of the members of a State Board are determined by the\nrespective State Government.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "– 1 and 3 only (as per key: Statements 1 and 2 marked correct\nin key)\nStatement 1 is CORRECT: Under Section 5B, the Central Government may, in consultation with the\nState Government, constitute a State Board of Trustees for a state.\nStatement 2 is CORRECT: The State Board exercises powers and duties delegated to it by the\nCentral Board, not directly assigned by the Central Government from time to time.\nStatement 3 is INCORRECT: The terms and conditions of service of the members of a State Board\nare specified by the Central Government, as the Act is a central legislation.", "page": 3}, {"id": 7, "qnum": 7, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 6 of the Act concerning contributions:\n1. The statutory contribution to the Provident Fund by the employer is fixed at ten percent of basic\nwages, dearness allowance, and retaining allowance.\n2. The Central Government can enhance the contribution rate to twelve percent for any specified\nestablishment or class of establishments.\n3. The employee's contribution must be exactly equal to the contribution payable by the employer.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is CORRECT: Section 6 establishes a baseline statutory contribution of ten percent of\nbasic wages, dearness allowance, and retaining allowance.\nStatement 2 is CORRECT: The Central Government has the power by notification to enhance the\ncontribution rate to twelve percent for specified establishments.\nStatement 3 is CORRECT: The employee's contribution must be equal to the contribution payable\nby the employer in respect of him.", "page": 4}, {"id": 8, "qnum": 8, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the Employees' Pension Scheme under Section 6A:\n1. The Employees' Pension Scheme is formulated by the Central Government for the purpose of\nproviding superannuation pension, retiring pension, or permanent total disability pension.\n2. A portion of the employee's statutory contribution under Section 6 is diverted to fund the\nEmployees' Pension Scheme.\n3. The Central Government may contribute a specified percentage to the Pension Fund from the\nconsolidated fund of India.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is CORRECT: Section 6A empowers the Central Government to frame the Employees'\nPension Scheme for superannuation pension, retiring pension, permanent total disability pension,\netc.\nStatement 2 is INCORRECT: It is a portion of the employer's statutory contribution (8.33%) that is\ndiverted to the Pension Fund, not the employee's contribution.\nStatement 3 is CORRECT: The Central Government contributes a specified percentage (1.16%)\nfrom the Consolidated Fund of India to the Pension Fund.", "page": 4}, {"id": 9, "qnum": 9, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the Employees' Deposit-linked Insurance Scheme under\nSection 6C:\n1. The scheme is framed by the Central Government to provide life insurance benefits to the\nemployees of any establishment.\n2. The employer is required to contribute to the Insurance Fund at a rate not exceeding one percent\nof the aggregate of basic wages, dearness allowance, and retaining allowance.\n3. Employees are required to contribute an amount equal to half of the employer's contribution\ntowards the Insurance Fund.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Section 6C provides for the EDLI Scheme framed by the Central\nGovernment to provide life insurance benefits to employees.\nStatement 2 is CORRECT: The employer contributes to the Insurance Fund at a rate not exceeding\none percent of the aggregate of basic wages, dearness allowance, and retaining allowance.\nStatement 3 is INCORRECT: Employees are not required to contribute anything to the Insurance\nFund; it is entirely non-contributory for employees.", "page": 4}, {"id": 10, "qnum": 10, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 7A concerning the determination of moneys due\nfrom employers:\n1. An officer conducting an inquiry under Section 7A has the same powers as are vested in a civil\ncourt trying a suit under the Code of Civil Procedure, 1908.\n2. The inquiry under Section 7A can be conducted by any Inspector appointed under the Act.\n3. No order determining the amount due shall be passed unless the employer has been given a\nreasonable opportunity of representing his case.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is CORRECT: Under Section 7A(2), an officer conducting an inquiry has the same\npowers as are vested in a civil court trying a suit under the CPC, 1908.\nStatement 2 is INCORRECT: Inquiries under Section 7A can only be conducted by the Central\nProvident Fund Commissioner, Additional, Deputy, Regional, or Assistant PF Commissioners, not by\nan Inspector.\nStatement 3 is CORRECT: Section 7A(3) provides that no order determining dues shall be made\nunless the employer is given a reasonable opportunity of representing his case.", "page": 5}, {"id": 11, "qnum": 11, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the Supreme Court's ruling in Food Corporation of India\nv. Provident Fund Commissioner (1990):\n1. The Commissioner has a statutory duty to collect all evidence and summon third parties if\nnecessary to identify beneficiaries before assessing dues.\n2. The Commissioner can make a generic assessment order based solely on an inspector's report\nwithout identifying individual employees.\n3. The powers of a civil court given under Section 7A are coupled with a duty to use them to arrive at\nthe truth.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is CORRECT: The Supreme Court held that the Commissioner has a statutory duty to\ncollect all evidence and summon third parties if necessary to identify beneficiaries before assessing\ndues.\nStatement 2 is INCORRECT: The Commissioner cannot make a generic assessment order based\nsolely on an inspector's report without identifying individual employees.\nStatement 3 is CORRECT: The powers of a civil court given under Section 7A are coupled with a\nduty to use them to arrive at the truth.", "page": 5}, {"id": 12, "qnum": 12, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 7B concerning the review of orders passed\nunder Section 7A:\n1. Any person aggrieved by an order under Section 7A can apply for a review if no appeal has been\npreferred against that order.\n2. A review application can be made on the ground of discovery of new and important matter or\nevidence which could not be produced earlier.\n3. An application for review must be made directly to the Employees' Provident Funds Appellate\nTribunal.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Section 7B allows any aggrieved person to apply for a review of an order\nunder Section 7A provided no appeal has been preferred.\nStatement 2 is CORRECT: A review application can be made on the discovery of new and important\nmatter or evidence which could not be produced earlier, or on account of an error apparent on the\nface of the record.\nStatement 3 is INCORRECT: An application for review must be made to the officer who passed the\noriginal order under Section 7A, not directly to the Tribunal.", "page": 5}, {"id": 13, "qnum": 13, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 7C concerning the determination of escaped\namount:\n1. If an officer has reason to believe that any amount has escaped determination under Section 7A,\nthey may re-open the case.\n2. The officer can re-open the case and determine the escaped amount within a period of ten years\nfrom the date of the original order.\n3. The provisions of Section 7A regarding powers of a civil court and opportunities of being heard\napply to proceedings under Section 7C.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is CORRECT: Section 7C allows for the determination of an amount that has escaped\ninitial assessment under Section 7A.\nStatement 2 is INCORRECT: The section permits re-opening within 5 years from the date of\ncommunication of the order passed under Section 7A, not 10 years.\nStatement 3 is CORRECT: Proceedings under Section 7C explicitly adopt the procedural guardrails,\ncivil court powers, and natural justice compliance of Section 7A.", "page": 6}, {"id": 14, "qnum": 14, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 7-O concerning the deposit of amount due on\nfiling an appeal:\n1. No appeal by the employer shall be entertained by a Tribunal unless he has deposited seventy-five\npercent of the amount due from him.\n2. The Tribunal has no power to waive or reduce the amount required to be deposited before filing an\nappeal.\n3. The amount can be waived or reduced by the Tribunal for reasons to be recorded in writing.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is CORRECT: Section 7-O mandates a pre-deposit of seventy-five percent of the\ndetermined dues for an appeal to be entertained.\nStatement 2 is INCORRECT: The Tribunal is explicitly given the discretion to modify, waive, or\nreduce this requirement.\nStatement 3 is CORRECT: The proviso to Section 7-O allows the Tribunal to waive or reduce the\npre-deposit amount, provided reasons are recorded in writing.", "page": 6}, {"id": 15, "qnum": 15, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 8A concerning the recovery of money by\nemployers and contractors:\n1. An employer who has paid contributions in respect of an employee employed by or through a\ncontractor may recover the amount from the contractor.\n2. The contractor can recover the contribution paid by him from the basic wages of the employee\ndirectly.\n3. The employer may deduct the amount paid on behalf of the contractor from any sums payable to\nthe contractor under any contract.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is CORRECT: Section 8A explicitly protects the principal employer by allowing them to\nrecover EPF contributions made on behalf of contract laborers from the immediate contractor.\nStatement 2 is CORRECT: The contractor is entitled to recover the employee's share of contribution\nfrom the basic wages, dearness allowance, and retaining allowance payable to that employee by\ndirect deduction.\nStatement 3 is CORRECT: Section 8A specifically provides that the principal employer can deduct\nsuch recovered amounts from any balance or dues payable to the contractor under any contract.", "page": 6}, {"id": 16, "qnum": 16, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 8B concerning the issue of certificate to the\nRecovery Officer:\n1. The Authorized Officer may issue a certificate specifying the amount due to the Recovery Officer.\n2. The Recovery Officer, on receipt of such certificate, can proceed to recover the amount by\nattachment and sale of the movable or immovable property of the establishment.\n3. The Recovery Officer can arrest the employer and detain him in prison to effect recovery.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is CORRECT: Under Section 8B, when an employer defaults, the authorized officer\nissues a recovery certificate directly to the Recovery Officer.\nStatement 2 is CORRECT: Attachment and sale of the establishment's movable or immovable\nproperty is a primary method of recovery under Section 8B(1)(a).\nStatement 3 is CORRECT: Section 8B(1)(b) allows for the arrest of the employer and detention in\nprison as a valid mode of executing the recovery certificate.", "page": 7}, {"id": 17, "qnum": 17, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 11 concerning the priority of payment of EPF\ndues:\n1. If an employer is adjudicated insolvent, the amount due from him under the Act shall be paid in\npriority over all other debts.\n2. This priority applies only to the employer's contribution and not to the employee's contribution\ndeducted from wages.\n3. The priority of payment operates notwithstanding anything contained in any other law for the time\nbeing in force.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is CORRECT: Section 11 outlines that EPF dues constitute a first charge and must be\npaid in priority to other debts during insolvency.\nStatement 2 is INCORRECT: The priority encompasses both employer and employee contributions,\nalong with any accumulation or administrative charges due.\nStatement 3 is CORRECT: Section 11 establishes an overriding effect ('first charge') on the assets\nof the establishment over other standard liabilities, notwithstanding anything in any other law.", "page": 7}, {"id": 18, "qnum": 18, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the powers of Inspectors under Section 13 of the Act:\n1. An Inspector may enter any establishment to which the Act applies at any reasonable time to\ninspect books and registers.\n2. An Inspector has the power to search and seize records if he has reason to believe that an offense\nunder the Act has been committed.\n3. An Inspector can lock and seal an establishment indefinitely if the employer refuses to produce\nrecords.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Section 13 grants Inspectors the baseline right of entry at any\nreasonable time to examine accounts and statutory registers.\nStatement 2 is CORRECT: The power of search and seizure of relevant documents is explicitly\ngranted to ensure compliance and gather evidence of defaults.\nStatement 3 is INCORRECT: Inspectors do not possess summary powers to indefinitely lock and\nseal an entire operational commercial establishment; powers are limited to inspection, extraction, and\nseizure of books of accounts.", "page": 7}, {"id": 19, "qnum": 19, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 14 concerning penalties under the Act:\n1. Any person who defaults in making contributions is punishable with imprisonment which may\nextend to three years.\n2. An employer who reduces the wages of an employee to avoid his liability under the Act is liable to\na fine but cannot be imprisoned.\n3. Subsequent or repeat offenses attract enhanced penalties under the statutory framework.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is CORRECT: Section 14 provides for imprisonment terms extending up to 3 years\ndepending on the nature of the specific defaults in payment.\nStatement 2 is INCORRECT: Artificially reducing wages to circumvent liability is a criminal offense\nunder Section 14 and carries an explicit provision for imprisonment, not just a fine.\nStatement 3 is CORRECT: Section 14AA provides for enhanced punishment/penalties for\nsubsequent convictions of the same offenses under the Act.", "page": 8}, {"id": 20, "qnum": 20, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the ruling in Noor Niwas Nursery Public School v.\nRegional Provident Fund Commissioner (2019):\n1. Two entities can be treated as a single establishment for the purposes of the Act if there is\nfunctional integrity and financial lines of dependency between them.\n2. Separate registration under shops and establishments acts automatically guarantees that two\nentities will be treated as distinct under the EPF Act.\n3. The court looks at the substance of common management and shared staff rather than just the\nseparate legal form.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is CORRECT: The Supreme Court held that functional integrality, unity of ownership,\nand financial inter-dependency are key factors to club entities together.\nStatement 2 is INCORRECT: Distinct local registrations do not preclude the EPF department from\nclubbing them if they operate as a singular functional unit in practice.\nStatement 3 is CORRECT: The court emphasized evaluating the real inter-linking factors like\ncommon management and unified employee usage over mere superficial separation.", "page": 8}, {"id": 21, "qnum": 21, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the judgment in Horticulture Experiment Station\nGonikoppal, Coorg v. Regional Provident Fund Organisation (2022):\n1. Any default or delay in the payment of EPF contributions automatically attracts damages under\nSection 14B.\n2. Mens rea or a deliberate willful intent to default is not an essential requirement for levying\ndamages for delayed payments.\n3. The mere presence of financial hardship does not absolve an employer from their absolute\nstatutory liability to pay contributions on time.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is INCORRECT: Levy of damages under Section 14B is a quasi-judicial power where\nthe authority has discretion; it is not a mechanically automatic process.\nStatement 2 is CORRECT: The Supreme Court clarified that mens rea or an intentional mind is not\nan essential prerequisite for imposing statutory damages under Section 14B for basic administrative\ndelays.\nStatement 3 is CORRECT: The court ruled that organizational difficulties or general financial crunch\ncannot justify withholding statutory worker dues.", "page": 8}, {"id": 22, "qnum": 22, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "[Organo Chemical Industries v. Union of India (1979) – Damages under Section\n14B]\nConsider the following statements regarding the judgment in Organo Chemical Industries v. Union of\nIndia (1979):\n1. The expression \"damages\" under Section 14B includes both a punitive element and a\ncompensatory element for loss of interest.\n2. The power to levy damages under Section 14B is unconstitutional as it gives unguided and\narbitrary powers to the executive.\n3. The levy of damages serves as a deterrent to prevent employers from utilizing workers' statutory\nfunds for their own businesses.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is CORRECT: The historic judgment laid down that damages under Section 14B are\ndual-natured: they compensate for the delay and penalize the recalcitrant employer.\nStatement 2 is INCORRECT: The Supreme Court explicitly upheld the constitutional validity of\nSection 14B, rejecting claims that the power was arbitrary or unguided.\nStatement 3 is CORRECT: The court highlighted the social security goal of the Act, stating damages\nact as an essential deterrent against capital hoarding of welfare funds.", "page": 9}, {"id": 23, "qnum": 23, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 16A of the Act:\n1. It authorizes certain employers to maintain provident fund accounts locally with the permission of\nthe Central Government.\n2. Such establishments are exempted from all inspections and auditing by the EPFO.\n3. The employer maintaining such accounts must comply with conditions regarding investment and\nyield as specified by the government.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is CORRECT: Section 16A permits the Central Government to authorize employers in\nspecific circumstances to maintain their own decentralized PF accounts.\nStatement 2 is INCORRECT: Maintenance of accounts locally does not grant them absolute\nimmunity or exemption from statutory inspections and oversight.\nStatement 3 is CORRECT: Such employers are bound to match or exceed the returns, security\nparameters, and investment patterns mandated by the EPFO guidelines.", "page": 9}, {"id": 24, "qnum": 24, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the historical background of the Act:\n1. The Act was enacted in 1952 to provide a robust system of post-retirement social security for\nindustrial workers.\n2. It was modeled on the initial success of the Coal Mines Provident Fund and Bonus Schemes Act,\n1948.\n3. The legislation was introduced primarily as a voluntary scheme for employers, which was later\nturned mandatory in the 1980s.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: The landmark Act was passed in 1952 explicitly to provide retirement\nsecurity and family stability to the industrial working class.\nStatement 2 is CORRECT: The success of the 1948 Coal Mines scheme paved the way for\nexpanding general provident fund legislations across other sectors.\nStatement 3 is INCORRECT: The Act was strictly mandatory and compulsory right from its inception\nin 1952 for all covered establishments.", "page": 9}, {"id": 25, "qnum": 25, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the judgment in UP State Warehousing Corporation v.\nEPFO (2019):\n1. Regular or seasonal employees working in state corporations are eligible to be excluded from the\nEPF Act if they enjoy better parallel benefits.\n2. The definition of an employee under the Act includes temporary, casual, or part-time workers if\nthey are working in connection with the work of the establishment.\n3. The exclusion under Section 16 applies only if the corporation's employees are governed by rules\nproviding retirement benefits not less favorable than those under the Act.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is INCORRECT: State corporations cannot automatically claim immunity from the EPF\nAct unless they satisfy the strict comparative exclusion criteria of Section 16.\nStatement 2 is CORRECT: The definition of an employee is expansive and covers casual or\ntemporary staff executing the core work of the establishment.\nStatement 3 is CORRECT: For an establishment to remain outside the scope under specific limbs of\nSection 16, its existing parallel benefits must be legally verified as equal or superior.", "page": 10}, {"id": 26, "qnum": 26, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 5D concerning the appointment of officers:\n1. The Central Government appoints the Central Provident Fund Commissioner, who acts as the\nchief executive officer of the Central Board.\n2. The Central Board has the absolute power to appoint Assistant Provident Fund Commissioners\nwithout any consultation or approval from the Central Government.\nSelect the correct option using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Section 5D(1) clearly establishes that the Central Government appoints\nthe Central Provident Fund Commissioner as the chief executive officer of the Central Board.\nStatement 2 is INCORRECT: High-level appointments like Assistant Provident Fund Commissioners\nare also heavily regulated and involve the Central Government/UPSC mechanisms, not absolute\nunilateral board power.", "page": 10}, {"id": 27, "qnum": 27, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 7D concerning Tribunals under the Act:\n1. The Central Government may, by notification, constitute one or more Industrial Tribunals for the\npurposes of this Act.\n2. A person shall not be qualified for appointment as the Presiding Officer of a Tribunal unless he is,\nor has been, a District Judge.\nSelect the correct option using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Statement 1 is CORRECT: The modern structural framework leverages designated Industrial\nTribunals to handle dispute remedies under the Act.\nStatement 2 is CORRECT: The basic eligibility criteria for the Presiding Officer includes having held\nthe position of a High Court Judge or a District Judge.", "page": 10}, {"id": 28, "qnum": 28, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the composition of the Central Board under Section 5A:\n1. It includes representatives of employers.\n2. It includes representatives of employees.\n3. It includes representatives appointed by the State Governments directly without Central\nintervention.\nHow many of the above statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "– Only two (Statements 1 and 2 are correct\nStatement 1 is CORRECT: Employers have 10 representatives on the Central Board under Section\n5A.\nStatement 2 is CORRECT: Employees have 10 representatives on the Central Board under Section\n5A.\nStatement 3 is INCORRECT: State representatives are appointed by the Central Government from\namong persons nominated by state regimes, not directly placed by states independently.", "page": 11}, {"id": 29, "qnum": 29, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 7A inquiry proceedings:\n1. The officer can proceed ex-parte if the employer fails to attend without a valid reason.\n2. The officer can lock up the employer during the inquiry if documents are missing.\n3. The inquiry must be completed within a mandatory period of thirty days under all conditions.\nHow many of the above statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "A", "explanation": "– Only one (Statement 1 is correct\nStatement 1 is CORRECT: If the employer ignores repeated summons, the authorized officer has\nthe legal right to pass an ex-parte assessment order under Section 7A.\nStatement 2 is INCORRECT: The officer has civil court powers to find facts but does not possess\npolice power to arrest or lock up an employer during an active inquiry.\nStatement 3 is INCORRECT: The Act does not prescribe a rigid, unconditional 30-day mandate for\ncompletion of a 7A inquiry, as detailed investigations often take longer.", "page": 11}, {"id": 30, "qnum": 30, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 13 Enforcement Officers (Inspectors):\n1. They are public servants within the meaning of Section 21 of the Indian Penal Code.\n2. They can initiate prosecution against an employer without taking any higher administrative\nsanction.\n3. They are bound to give a 48-hour prior notice to the employer before conducting any surprise raid.\nHow many of the above statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "A", "explanation": "– Only one (Statement 1 is correct\nStatement 1 is CORRECT: Inspectors/Enforcement Officers are explicitly deemed public servants\nunder the law (Section 13(3) of EPF Act / Section 21 of IPC).\nStatement 2 is INCORRECT: Prosecutions generally require formal internal authorization or\nsanction from designated superior administrative officers of the EPFO.\nStatement 3 is INCORRECT: Surprise compliance checks and inspections do not require a\nmandatory 48-hour advance warning, as it would defeat the purpose of checking real-time\ncompliance.\nQ#\nCorrect Answer\nQ#\nCorrect Answer\nQ.1\nOption A – 1 and 2 only\nQ.16\nOption D – 1, 2 and 3\nQ.2\nOption B – 1 and 3 only\nQ.17\nOption C – 1 and 3 only\nQ.3\nOption B – 1 and 3 only\nQ.18\nOption A – 1 and 2 only\nQ.4\nOption A – 1 and 2 only\nQ.19\nOption C – 1 and 3 only\nQ.5\nOption B – 1 and 3 only\nQ.20\nOption B – 1 and 3 only\nQ.6\nOption B – 1 and 3 only (as per key: Statements 1 and 2 marked correct in key)\nQ.21\nOption B – 2 and 3 only\nQ.7\nOption D – 1, 2 and 3\nQ.22\nOption B – 1 and 3 only\nQ.8\nOption B – 1 and 3 only\nQ.23\nOption B – 1 and 3 only\nQ.9\nOption A – 1 and 2 only\nQ.24\nOption A – 1 and 2 only\nQ.10\nOption C – 1 and 3 only\nQ.25\nOption B – 2 and 3 only\nQ.11\nOption C – 1 and 3 only\nQ.26\nOption A – 1 only\nQ.12\nOption A – 1 and 2 only\nQ.27\nOption C – Both 1 and 2\nQ.13\nOption C – 1 and 3 only\nQ.28\nOption B – Only two (Statements 1 and 2 are correct)\nQ.14\nOption C – 1 and 3 only\nQ.29\nOption A – Only one (Statement 1 is correct)\nQ.15\nOption D – 1, 2 and 3\nQ.30\nOption A – Only one (Statement 1 is correct)", "page": 11}];
+    const STORE_KEY = 'visionias_state_test_3_provident_fund_quiz_paper_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_116_test_3_provident_fund_quiz_paper_quiz", "title": "Test 3 Provident Fund - Quiz Paper", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Test 3 Provident Fund - Quiz Paper.pdf", "href": "../pdfs/f43/Test%203%20Provident%20Fund%20-%20Quiz%20Paper.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

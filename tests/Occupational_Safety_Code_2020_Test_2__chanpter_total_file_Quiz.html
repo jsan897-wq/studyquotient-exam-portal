@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Occupational Safety Code 2020 Test 2 (2    labour code 4 chanpter total file)</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Occupational Safety Code 2020 Test 2 (2    labour code 4 chanpter total file)</h1>
+          <p>30 EPFO Questions • 30 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Occupational Safety Code 2020 Test 2 (2    labour code 4 chanpter total file)", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "13s 5 43s Consider the following statements\nregarding the registration of establishments under The\nOccupational Safety, Health and Working Conditions\nCode, 2020: 1 Every establishment employing 10 or\nmore employees must apply for registration within 60\ndays\nof\nits\nexistence.\n2Establishments\nalready\nregistered under any Central Act must register afresh\non the new electronic portal within 30 days. 3Eor a\nregistered establishment, the employer must intimate\nany change in particulars electronically within 30 days\nto the Registering Officer.", "options": {"A": "Which of the statements given above are correct?", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1 and 3 only"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: Section 3 mandates that every\nestablishment employmg 10 or\nmore employees must apply for registration within 60 days\nof its existence.\n• Statement 2 is incorrect: Establishments already registered\nunder any Central Act do not\nneed to register again but must simply intimate their\nregistration details to the\nRegistermg Officer.\n• Statement 3 is correct: Any change in the particulars of a\nregistered establishment must\nbe intimated electronically within 30 days to the Registering\nOfficer.\nlence, Option C is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 1}, {"id": 2, "qnum": 2, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "26s 6 With reference to the duties of employers\nunder The Occupational Safety, Health and Working\nConditions\nCode,\n2020,\nconsider\nthe\nfollowing\nstatements: 1 The issuance of an appointment letter is\nmandatory for all employees under the Code.\n2Employers are required to provide annual health\ncheck-ups to all employees completely free of cost.\n3Employers must ensure that the workplace is entirely\nfree from hazards that are likely to cause injury or\ndisease.", "options": {"A": "Which of the statements given above are correct?", "B": "1 and 2 only", "C": "1 and 3 only", "D": "2 and 3 only"}, "correctAnswer": "D", "explanation": "• Statement 1 is correct: Section 6 of the Code mandates\nthat every employer must issue\n6\nan appointment letter to all employees.\n• Statement 2 is incorrect: It is a statutory duty of the\nemployer to provide annual health\ncheck-ups free of cost to the prescribed categories of\nemployees.\n11\n• Statement 3 is correct: Employers are responsible for\nensuring that the workplace is\nfree from hazards likely to cause Injury or occupational\ndisease to the employees.\n16\nlence, Option D is the correct answer.\n21\n26\nCORRECT,\nNOT ANSH", "page": 1}, {"id": 3, "qnum": 3, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "32s 6 Consider the following statements regarding\nSafety Committees and Safety Officers under The\nOccupational Safety, Health and Working Conditions\nCode, 2020: 1 Every establishment must constitute a\nSafety Committee consisting of representatives of both\nthe employer and the workers. 2The appointment of\nSafety Officers is mandatory for factories employing\n100 or more workers. 31n building and other\nconstruction works, Safety Officers must be appointed\nif the establishment employs 250 or more workers.", "options": {"A": "Which of the statements given above are correct?", "B": "1 and 2 only", "C": "1 and 3 only", "D": "2 and 3 only"}, "correctAnswer": "B", "explanation": "• Statement 1 is correct: Under Section 22, the appropriate\ngovernment may requtre any\nestablishment to constitute a Safety Committee with equal\nrepresentation of employers\nand workers.\n• Statement 2 is incorrect: The text specifies that safety\nofficers are mandatory in mmes\nemploying 100 or more workers: not factories generally at\nthat scale under these baseline\nrules.\n• Statement 3 is correct: In establishments carrymg out\nbuilding and other construction\nworks employing 250 or more workers, the employer shall\nappoint the prescribed\nnumber of safety officers.\nlence, Option B is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH\nOSH Code, 2020 — Test 2 • Solutions & Explanations\nFont Size 10 Edition\nLABOUR LAWS: OCCUPATIONAL SAFETY, HEALTH & WORKING CONDITIONS CODE, 2020 — TEST\n2 (EXPLANATIONS)", "page": 1}, {"id": 4, "qnum": 4, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "4 40s With reference to workplace facilities under\nThe\nOccupational\nSafety,\nHealth\nand\nWorking\nConditions\nCode,\n2020,\nconsider\nthe\nfollowing\nstatements: IA mandatory canteen facility must be\nprovided by the employer if 100 or more workers are\nemployed. 2An ambulance room is mandatory in every\nmine and construction site wherein more than 500\nworkers are ordinarily employed. 3Separate toilet\nfacilities must be provided for male, female, and\ntransgender workers.", "options": {"A": "Which of the statements given above are correct?", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1 and 3 only OSH Code, 2020 — Test 2 • 30 Questions | Marks: 75 Font Size 10 Edition • Question Paper LABOUR LAWS: OCCUPATIONAL SAFETY, HEALTH & WORKING CONDITIONS CODE, 2020 — TEST 2"}, "correctAnswer": "D", "explanation": "• Statement 1 is correct: Under Section 24, a canteen is\nrequired to be provided if 100 or\nmore workers are employed.\n• Statement 2 is correct: Establishments must provide an\nambulance room in every mme\nand building or other construction work wherein more than\n500 workers are ordinarily\nemployed.\n• Statement 3 is correct: Section 23 mandates the provision\nof separate toilet facilities for\nmale: female: and transgender workers to mamtain hygiene\nand privacy\nlence, Option D is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 1}, {"id": 5, "qnum": 5, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "32s 9 Consider the following statements regarding\nthe maintenance of registers and records under The\nOccupational Safety, Health and Working Conditions\nCode, 2020: 1 Employers must maintain a common\nRegister of Employees and a Register of Attendance-\ncum-muster roll. 2Dangerous occurrences must be\nexplicitly recorded in a prescribed register. 3Registers\ncan only be maintained in physical form to prevent\nelectronic tampering. Which of the statements given\nabove are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Employers must maintain various\nregisters, Including the\nRegister of Employees and Register of Attendance-cum-\nmuster roll.\n• Statement 2 is correct: Section 33 mandates keeping a\nrecord of dangerous occurrences\nalong with wages: overtime: and deductions.\n• Statement 3 is incorrect: The Code specifically allows\nregisters to be maintamed\nelectronically or m any other prescribed format to promote\ndigital compliance.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 2}, {"id": 6, "qnum": 6, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "23s 9 With reference to reporting accidents and\ndiseases under The Occupational Safety, Health and\nWorking Conditions Code, 2020, consider the following\nstatements: 1 Any accident resulting in death must be\nreported to the prescribed authorities. 2An injury that\nprevents a worker from working for 24 hours or more\nrequires an official accident notification. 31f a worker\ncontracts a disease listed in the Third Schedule, the\nemployer must notify the prescribed authorities.", "options": {"A": "Which of the statements given above are correct?", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1 and 3 only"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: Employers must notify prescribed\nauthorities of any accident\n6\ncausing death or serious bodily injury.\n• Statement 2 is incorrect: An accident must be reported if it\nprevents work for 4S hours\nor more, not 24 hours.\n11\n• Statement 3 is correct: Under Section 12, if any worker\ncontracts a disease specified in\nthe Third Schedule: it must be notified to the authorities in\nthe prescribed form.\n16\nlence, Option C is the correct answer.\n21\n26\nCORRECT,\nNOT ANSH", "page": 2}, {"id": 7, "qnum": 7, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "29s 8 Consider the following statements regarding\nthe employment of women under The Occupational\nSafety, Health and Working Conditions Code, 2020: 1\nWomen are explicitly permitted to work in all\nestablishments and across all types of work. 21f women\nare employed before 6:00 a.m. or after 7:00 p.m., the\nemployer must obtain their formal consent. 3Employers\ncan employ women in hazardous operations without\nany additional safeguards if the women give their\nconsent.", "options": {"A": "Which of the statements given above are correct?", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1 and 3 only"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Section 43 explicitly states that\nwomen shall be entitled to be\nemployed in all establishments for all types of work.\n• Statement 2 is correct: For night shifts (before 6:00 a.m.\nand after 7:00 p.m.), prior\nconsent from the woman worker is a mandatory\nprerequisite.\n• Statement 3 is incorrect: Section 44 dictates that the\nemployer must provide adequate\nsafety safeguards prior to employmg women in hazardous\nor dangerous operations.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH\nOSH Code, 2020 — Test 2 • Solutions & Explanations\nFont Size 10 Edition\nLABOUR LAWS: OCCUPATIONAL SAFETY, HEALTH & WORKING CONDITIONS CODE, 2020 — TEST 2\n(EXPLANATIONS)", "page": 2}, {"id": 8, "qnum": 8, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "37s 5 With reference to the contract labour\nregulations under The Occupational Safety, Health and\nWorking Conditions Code, 2020, consider the following\nstatements: 1 These provisions apply to every\nestablishment employing 50 or more contract workers.\n2A contractor must obtain a specific licence, which\nremains valid for a period of 5 years. 31f a contractor\nfails to pay wages, the principal employer is legally\nabsolved from any wage liability. Which of the\nstatements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3 OSH Code, 2020 — Test 2 • 30 Questions | Marks: 75 Font Size 10 Edition • Question Paper LABOUR LAWS: OCCUPATIONAL SAFETY, HEALTH & WORKING CONDITIONS CODE, 2020 — TEST 2"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Contract labour provisions apply to\nestablishments or\ncontractors employing 50 or more contract workers on any\nday of the preceding 12\nmonths.\n• Statement 2 is correct: Under Section 48: a licence granted\nto a contractor is valid for a\nfixed duration of 5 years.\n• Statement 3 is incorrect: Section 55 ensures that if a\ncontractor fails to pay wages or\nmakes short payments, the principal employer becomes\nliable to clear those dues.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 2}, {"id": 9, "qnum": 9, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "3 42s Consider the following statements regarding\nInter-State Migrant Workers under The Occupational\nSafety, Health and Working Conditions Code, 2020: 1\nThe\nspecial\nprovisions\napply\nto\nestablishments\nemploying 10 or more inter-state migrant workers.\n2Employers are required to pay a lump-sum journey\nallowance to these workers once a year. 3The journey\nallowance must cover to-and-fro travel fare between\nthe place of employment and the worker's native place.", "options": {"A": "Which of the statements given above are correct?", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1 and 3 only"}, "correctAnswer": "D", "explanation": "• Statement 1 is correct: These special provisions are\ntriggered when 10 or more inter-\nstate migrant workers are or were employed on any day of\nthe preceding 12 months.\n• Statement 2 is correct: Under Section 61: employers must\npay a lump-sum journey\nallowance once every year.\n• Statement 3 is correct: The allovcance is legally mandated\nto cover the to-and-fro travel\nfare between the workplace and the worker's native place.\nlence, Option D is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 3}, {"id": 10, "qnum": 10, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "28s 9 With reference to health and safety standards\nin mines under The Occupational Safety, Health and\nWorking Conditions Code, 2020, consider the following\nstatements: 1 Every mine must be under the control of\na sole manager possessing prescribed qualifications.\n2The appointment of a Welfare Officer is mandatory\nfor every mine employing 250 or more workers. 3Mine\nemployers must undertake medical examinations of\nworkers only at the time of retirement.", "options": {"A": "Which of the statements given above are correct?", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1 and 3 only"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Section 67 stipulates that every\nmme must operate under the\nexclusive control of a sole manager who holds the requtred\nqualifications.\n• Statement 2 is correct: A Welfare Officer must be\nappointed by the employer in every\nmine that employs 250 or more workers.\n• Statement 3 is incorrect: Employers are requtred to\nconduct medical exammations both\nbefore employment and at periodic intervals thereafter: not\njust at retirement.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 3}, {"id": 11, "qnum": 11, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "os 4 41s Consider the following statements\nregarding the protection of Building or Other\nConstruction Workers (BoCW) under The Occupational\nSafety, Health and Working Conditions Code, 2020: 1\nEmployers\nmust\nprovide\nfree\ntemporary\nliving\naccommodation to all building workers at or near the\nworksite. 21f the construction is carried out through a\ncontractor, the contractor must bear the ultimate\nexpense\nof\nthe\naccommodation\nwithout\nreimbursement. 3The land obtained for temporary\naccommodation must be restored to its original state\nafter use.", "options": {"A": "Which of the statements given above are correct?", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1 and 3 only"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: Employers are legally bound to\nprovide free temporary living\naccommodation to construction workers near the worksite.\n• Statement 2 is incorrect: Vnder Section 24: the principal\nemployer is responsible for\npay-mg or reimbursing the expenses incurred by the\ncontractor for providing such\naccommodation.\n• Statement 3 is correct: The Code requtres the removal of\ntemporary structures and the\nfull restoration of the land obtained from local authorities\nafter use.\nlence, Option C is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH\nOSH Code, 2020 — Test 2 • Solutions & Explanations\nFont Size 10 Edition\nLABOUR LAWS: OCCUPATIONAL SAFETY, HEALTH & WORKING CONDITIONS CODE, 2020 — TEST\n2 (EXPLANATIONS)", "page": 3}, {"id": 12, "qnum": 12, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "os 8 36s With reference to restrictions on\nemployment in construction operations under The\nOccupational Safety, Health and Working Conditions\nCode, 2020, consider the following statements: 1\nPersons with known hearing impairment cannot be\nemployed in operations posing a high risk of accidents.\n2Defective vision is a ground for restriction in specific\nhazardous\nbuilding\noperations.\n3A\ntendency\nto\ngiddiness restricts a person from being employed in\nrisky construction activities.", "options": {"A": "Which of the statements given above are correct?", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1 and 3 only OSH Code, 2020 — Test 2 • 30 Questions | Marks: 75 Font Size 10 Edition • Question Paper LABOUR LAWS: OCCUPATIONAL SAFETY, HEALTH & WORKING CONDITIONS CODE, 2020 — TEST 2"}, "correctAnswer": "D", "explanation": "• Statement 1 is correct: Section 7S prohibits employmg\nIndividuals with known hearing\n6\nImpairment in construction operations where it could cause\naccidents.\n• Statement 2 is correct: Defective vrsion disqualifies a\nperson from bemg deployed in\nspecific construction activities that present an acute risk of\naccidents.\n11\n• Statement 3 is correct: Individuals suffering from a\ntendency to giddiness are restricted\nfrom such work to protect their safety and that of others.\n16\nlence, Option D is the correct answer.\n21\n26\nCORRECT,\nNOT ANSH", "page": 3}, {"id": 13, "qnum": 13, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "os 27s 8 Consider the following statements\nregarding the list of Notifiable Diseases under\nAnnexure 4 of The Occupational Safety, Health and\nWorking Conditions Code, 2020: 1 Lead poisoning,\nincluding poisoning by lead tetraethyl, is a listed\nnotifiable disease. 2Anthrax and Silicosis are explicitly\ncovered under the Third Schedule. 3Common seasonal\ninfluenza is classified as a hazardous occupational\ndisease under this schedule. Which of the statements\ngiven above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "and 3"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Lead poisonmg and lead-tetra-\nethyle poisoning are explicitly\nlisted as items 1 and 2 in the Third Schedule.\n• Statement 2 is correct: Anthrax (item 11) and Silicosis\n(item 12) are both included in\nthe list of notifiable occupational diseases.\n• Statement 3 is incorrect: The Third Schedule focuses\nstrictly on toxic chemical\npoisonmgs and specialized occupational diseases: not\ncommon infectious seasonal\nillnesses.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 4}, {"id": 14, "qnum": 14, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "os 52s 4 With reference to chemical-induced\npoisonings listed in the Third Schedule of The\nOccupational Safety, Health and Working Conditions\nCode, 2020, consider the following statements: 1\nPhosphorus, Mercury, and Manganese poisonings are\nnotifiable diseases. 2Benzene poisoning and poisoning\nby nitrous fumes are excluded from the Third Schedule.\n3Carbon bisulphide poisoning is explicitly included as a\nnotifiable disease. Which of the statements given\nabove are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1,2 and 3"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: Phosphorus (item 3): Mercury (item\n4): and Manganese (item 5)\npoisonings are all listed as notifiable.\n• Statement 2 is incorrect: Benzene poisonmg (item 9) and\nnitrous fumes poisoning\n(item 7) are explicitly included, not excluded.\n• Statement 3 is correct: Carbon bisulphide potsoning is\nincluded under item S of the\nThird Schedule.\nlence, Option C is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 4}, {"id": 15, "qnum": 15, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "os 52s 4 Consider the following statements\nregarding physical and environmental hazards listed in\nthe Third Schedule of The Occupational Safety, Health\nand Working Conditions Code, 2020: 1 Pathological\nmanifestations due to X-rays or radioactive substances\nare notifiable. 2Noise-induced hearing loss caused by\nexposure to high noise levels is an explicitly listed\ncondition. 3Byssinosis and Asbestosis are respiratory\noccupational diseases included in the schedule. Which\nof the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "and 3"}, "correctAnswer": "D", "explanation": "• Statement 1 is correct: Item 14 covers pathological\nmanifestations due to radium:\nradioactive substances: or X-rays.\n• Statement 2 is correct: Noise-induced hearing loss from\nchronic exposure to extreme\ndecibels is explicitly listed under item 22.\n• Statement 3 is correct: Byssinosis (item 19) and Asbestosis\n(item 20) are both specified\nas notifiable respiratory conditions.\nlence, Option D is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH\nOSH Code, 2020 — Test 2 • Solutions & Explanations\nFont Size 10 Edition\nLABOUR LAWS: OCCUPATIONAL SAFETY, HEALTH & WORKING CONDITIONS CODE, 2020 — TEST\n2 (EXPLANATIONS)", "page": 4}, {"id": 16, "qnum": 16, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "os 26s 9 Consider the following statements\nregarding the electronic facilitation of common licences\nunder The Occupational Safety, Health and Working\nConditions Code, 2020: IA single common electronic\nlicence can be obtained for a factory, contract labour\nengagement, and beedi and cigar work simultaneously.\n2The application for this common licence must be\nsubmitted physically to the State Secretariat. Which of\nthe statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2 OSH Code, 2020 — Test 2 • 30 Questions | Marks: 75 Font Size 10 Edition • Question Paper LABOUR LAWS: OCCUPATIONAL SAFETY, HEALTH & WORKING CONDITIONS CODE, 2020 — TEST 2"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Section 119 introduces a single\nelectronic common licence for a\nfactory, industrial premises for beedi and cigar work: or\nengagmg contract labour.\n• Statement 2 is incorrect: The application process is\ncompletely digitalized and must be\nfiled electronically on the portal prescribed by the\nappropriate government.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 4}, {"id": 17, "qnum": 17, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "os 8 18s With reference to creche facilities under The\nOccupational Safety, Health and Working Conditions\nCode, 2020, consider the following statements: 1 Every\nestablishment employing more than 50 workers must\nprovide a creche for children below six years of age.\n2Employers are strictly barred from pooling resources\nor using shared common creche facilities. Which of the\nstatements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Under Section 24: a créche must be\nprovided for children below\nsix years in establishments with more than 50 workers.\n• Statement 2 is incorrect: The Code explicitly permits\nemployers to offer this facility\nthrough shared: common, or pooled arrangements with\nprivate entities, NGOs: or other\nestablishments.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 5}, {"id": 18, "qnum": 18, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "os 35s 6 Consider the following statements\nregarding the spatial welfare facilities required under\nThe\nOccupational\nSafety,\nHealth\nand\nWorking\nConditions Code, 2020: IAdequate shelters or rest\nrooms along with a lunchroom must be provided in\nevery mine wherein more than 50 workers are\nordinarily employed. 2Transgender workers must be\nprovided with separate bathing and toilet facilities\nalongside male and female workers. Which of the\nstatements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: Section 24 requtres separate\nshelters, rest rooms: and a\nlunchroom m mmes where more than 50 workers are\nordinarily employed.\n• Statement 2 is correct: Sections 23 and 24 mandate clean,\nseparate toilet and bathing\nfacilities for male: female, and transgender employees.\nlence, Option C is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 5}, {"id": 19, "qnum": 19, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "os 8 19s With reference to contract labour supply\nacross multiple states under The Occupational Safety,\nHealth and Working Conditions Code, 2020, consider\nthe following statements: IA contractor operating\nacross multiple states must apply for separate regional\nlicences from each individual State Government. 2A\nsingle pan-India licence can be obtained from the\ndesignated\nauthority\nnotified\nby\nthe\nCentral\nGovernment. Which of the statements given above\nis/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "B", "explanation": "• Statement 1 is incorrect: The Code removes the\nrequirement of multiple regional\nlicences for multi-state contractors to enhance the ease of\ndoing busmess.\n• Statement 2 is correct: Section 47 enables a contractor\nengaged in contract work across\nmultiple states to obtain a single centralized licence from\nthe authority notified by the\nCentral Government.\nlence, Option B is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH\nOSH Code, 2020 — Test 2 • Solutions & Explanations\nFont Size 10 Edition\nLABOUR LAWS: OCCUPATIONAL SAFETY, HEALTH & WORKING CONDITIONS CODE, 2020 — TEST\n2 (EXPLANATIONS)", "page": 5}, {"id": 20, "qnum": 20, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "os 24s 6 Consider the following statements\nregarding the reporting of dangerous occurrences\nunder The Occupational Safety, Health and Working\nConditions Code, 2020: IA dangerous occurrence must\nonly be reported if it causes severe physical injury or\ndisability to at least five workers. 2Employers are\nrequired to report any specified dangerous occurrence\nregardless of whether it causes injury or not. Which of\nthe statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2 OSH Code, 2020 — Test 2 • 30 Questions | Marks: 75 Font Size 10 Edition • Question Paper LABOUR LAWS: OCCUPATIONAL SAFETY, HEALTH & WORKING CONDITIONS CODE, 2020 — TEST 2"}, "correctAnswer": "B", "explanation": "• Statement 1 is incorrect: The requirement to report a\ndangerous occurrence IS\nindependent of the number of Injuries sustamed.\n• Statement 2 is correct: Under Section 11 : any specified\ndangerous occurrence must be\nnotified to the authorities whether or not it causes any\nInjury or disability.\nlence, Option B is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 5}, {"id": 21, "qnum": 21, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "os 8 43s With reference to the protection of\npregnant women under The Occupational Safety,\nHealth and Working Conditions Code, 2020, consider\nthe following statements: 1 The employment of\npregnant women can be legally prohibited or restricted\nin manufacturing processes involving serious risks of\npoisoning or disease. 2Pregnant women are completely\nexempted from all safety regulations under the Code to\nminimize\ncorporate\ncompliance.\nWhich\nof\nthe\nstatements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Section 82 states that the\nemployment of pregnant women in\noperations involving serious risks of bodily Injury:\npoisonmg: or disease may be\nrestricted or prohibited.\n• Statement 2 is incorrect: Pregnant women are protected\nby specific health and safety\nregulations to shield them from workplace hazards, rather\nthan being exempted from\nprotections.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 6}, {"id": 22, "qnum": 22, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "os 4 38s Consider the following statements\nregarding specific skin and blood disorders listed in the\nThird Schedule of The Occupational Safety, Health and\nWorking\nConditions\nCode,\n2020:\n1\nPrimary\nepitheliomatous cancer of the skin due to industrial\ncompounds is a notifiable disease. 2Toxic anaemia and\ntoxic jaundice caused by poisonous substances are\nincluded in the Third Schedule. Which of the\nstatements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: Primary epitheliomatous cancer of\nthe skin is a recognized\nnotifiable occupational condition under item 15.\n• Statement 2 is correct: Toxic anaemia (item 16) and toxic\njaundice (item 17) due to\nharmful chemical substances are explicitly included in the\nschedule.\nlence, Option C is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 6}, {"id": 23, "qnum": 23, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "os 35s 3 With reference to pulmonary and\nrespiratory conditions under the Third Schedule of The\nOccupational Safety, Health and Working Conditions\nCode, 2020, consider the following statements: 1 Coal\nminers' pneumoconiosis is explicitly categorized as a\nnotifiable occupational disease. 2Chronic occupational\nasthma caused by agricultural soil dust is the first listed\nitem in the schedule. Which of the statements given\nabove is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Coal mmers' pneumoconiosis is an\nexplicitly listed occupational\ndisease under item 25 of the Third Schedule.\n• Statement 2 is incorrect: The first item in the Third\nSchedule is lead poisonmg, not\nagricultural occupational asthma.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH\nOSH Code, 2020 — Test 2 • Solutions & Explanations\nFont Size 10 Edition\nLABOUR LAWS: OCCUPATIONAL SAFETY, HEALTH & WORKING CONDITIONS CODE, 2020 — TEST\n2 (EXPLANATIONS)", "page": 6}, {"id": 24, "qnum": 24, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "os 24s 3 Consider the following statements\nregarding industrial chemical poisonings under the\nThird Schedule of The Occupational Safety, Health and\nWorking Conditions Code, 2020: 1 Phosgene poisoning\nand Isocyanates poisoning are included in the list of\nnotifiable diseases. 2Beryllium poisoning and Carbon\nmonoxide poisoning are excluded from this schedule.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2 OSH Code, 2020 — Test 2 • 30 Questions | Marks: 75 Font Size 10 Edition • Question Paper LABOUR LAWS: OCCUPATIONAL SAFETY, HEALTH & WORKING CONDITIONS CODE, 2020 — TEST 2"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Beryllium, Carbon monoxide,\nPhosgene, and Isocyanates\npoisonings are all listed as notifiable occupational health\nhazards (items 23, 24, 26, and\n28).\n• Statement 2 is incorrect: These compound poisonmgs are\nexplicitly included in the\nschedule to safeguard industrial workers.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 6}, {"id": 25, "qnum": 25, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "os 21s 4 With reference to renal and organ diseases\nunder the Third Schedule of The Occupational Safety,\nHealth and Working Conditions Code, 2020, consider\nthe following statements: 1 Toxic nephritis caused by\nexposure to hazardous heavy metals or chemicals is a\nnotifiable disease. 2Chrome ulceration resulting from\nindustrial exposure to chromium compounds is\nexcluded from the Third Schedule. Which of the\nstatements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Toxic nephritis is explicitly listed as\nthe last entry (item 29) in\nthe Third Schedule of notifiable diseases.\n• Statement 2 is incorrect: Chrome ulceration or its sequelae\nis explicitly included as\nitem 10 in the Third Schedule.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 7}, {"id": 26, "qnum": 26, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "os 27s 6 Consider the following statements\nregarding\nbasic\nstructural\nreforms\nunder\nThe\nOccupational Safety, Health and Working Conditions\nCode, 2020: 1 The Code consolidates and simplifies 13\nCentral Labour laws into a single comprehensive\nlegislation. 21t mandates a uniform electronic filing\nmechanism for all annual returns. 3The provisions of\nthe\nCode\napply\nto\nall\ntypes\nof\ncommercial\nestablishments regardless of the number of workers.", "options": {"A": "How many of the above statements are correct?", "B": "Only one", "C": "Only two", "D": "All three"}, "correctAnswer": "B", "explanation": "• Statement 1 is correct: The Code amalgams and\nrationalizes 13 foundational Central\nLabour Acts (like the Factories Act, Mines Act- and Contract\nLabour Act) into one code.\n• Statement 2 is correct: Section 33 simplifies reporting by\nmandating that unified annual\nreturns be filed electronically.\n• Statement 3 is incorrect: The Code generally establishes a\nthreshold: applymg to\nvarious\nestablishments\nlike\nfactories,\ndocks,\nand\nconstruction setups employing 10 or\nmore workers. Therefore, it does not apply to every small\nestablishment with fewer\nworkers unless specifically notified.\nlence, Option B is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 7}, {"id": 27, "qnum": 27, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "os 32s 5 Consider the following statements\nregarding the legal obligations of a Principal Employer\nunder The Occupational Safety, Health and Working\nConditions Code, 2020: 1 The Principal Employer is\nresponsible for providing baseline welfare facilities like\ncleanliness, ventilation, and drinking water if the\ncontractor fails to do so. 2The primary liability to pay\ncontract workers regular wages rests with the Principal\nEmployer from day one. 31f a contractor makes a short\npayment of wages, the Principal Employer is legally\nbound to clear the unpaid balance.", "options": {"A": "How many of the above statements are correct?", "B": "Only one", "C": "Only two", "D": "All three"}, "correctAnswer": "B", "explanation": "• Statement 1 is correct: Section 53 makes the Principal\nEmployer responsible for\nensuring that the health, safety: and welfare facilities under\nSections 23 and 24 are\navailable to contract labour.\n• Statement 2 is incorrect: The primary responsibility to\ndisburse wages lies with the\ncontractor; the Principal Employer's liability is a secondary\nfallback triggered only upon\nthe contractor's default.\n• Statement 3 is correct: Under Section 55, if the contractor\nfails to pay wages within the\nprescribed period or makes a short payment: the Principal\nEmployer is liable to pay the\nbalance.\nlence, Option B is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH\nOSH Code, 2020 — Test 2 • Solutions & Explanations\nFont Size 10 Edition\nLABOUR LAWS: OCCUPATIONAL SAFETY, HEALTH & WORKING CONDITIONS CODE, 2020 — TEST\n2 (EXPLANATIONS)", "page": 7}, {"id": 28, "qnum": 28, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "os 30s 6 Consider the following statements\nregarding workplace health infrastructure under The\nOccupational Safety, Health and Working Conditions\nCode, 2020: IAn ambulance room must be maintained\nat all worksites employing more than 100 workers.\n2Eree periodic medical examinations are a statutory\nright for specified categories of factory and mine\nworkers. 3Lockers and separate washing facilities must\nbe provided for workers to store personal clothing.", "options": {"A": "How many of the above statements are correct?", "B": "Only one", "C": "Only two", "D": "All three OSH Code, 2020 — Test 2 • 30 Questions | Marks: 75 Font Size 10 Edition • Question Paper LABOUR LAWS: OCCUPATIONAL SAFETY, HEALTH & WORKING CONDITIONS CODE, 2020 — TEST 2"}, "correctAnswer": "B", "explanation": "• Statement 1 is incorrect: An ambulance room is\nmandatory in mmes and building\nconstruction works where more than 500 workers are\nordinarily employed: not 100.\n• Statement 2 is correct: Employers must arrange periodic\nand pre-employment medical\ncheck-ups free of cost for workers in dangerous operations\nand mines.\n• Statement 3 is correct: Section 24 mandates that\nemployers provide welfare amenities:\nincluding washing facilities: sitting arrangements: and\nlocker rooms.\nlence, Option B is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 7}, {"id": 29, "qnum": 29, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "os 20s 4 Consider the following statements\nregarding chemical poisonings listed in the Third\nSchedule of The Occupational Safety, Health and\nWorking Conditions Code, 2020: 1 Arsenic poisoning\nand its direct sequelae are included in the list of\nnotifiable diseases. 2Benzene poisoning, including its\nnitro or amido derivatives, is a listed notifiable disease.\n3Poisoning by halogens or halogen derivatives of\naliphatic hydrocarbons is recognized under this\nschedule. How many of the above statements are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: Arsentc potsonmg or its sequelae\nis listed as item 6 in the Third\nSchedule.\n• Statement 2 is correct: Benzene poisonmg and its\nhomologues or Illtro amido\nderivatives are covered under item 9.\n• Statement 3 is correct: Item 13 explicitly covers poisonmg\nby halogens or halogen\nderivatives of the hydrocarbons of the aliphatic serzes.\nlence, Option C is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 8}, {"id": 30, "qnum": 30, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "os 48s Consider the following statements regarding\noccupational cancers and skin disorders under the\nThird Schedule of The Occupational Safety, Health and\nWorking Conditions Code, 2020: 1 General occupational\ncancer resulting from industrial processes is a notifiable\ndisease. 20il acne or dermatitis caused by mineral oils\nand compounds is listed in the schedule. 30ccupational\ndermatitis caused by direct contact with paints is\nclassified into primary irritants and allergic sensitizers.\nHow many of the above statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None OSH Code, 2020 — Test 2 • 30 Questions | Marks: 75 Font Size 10 Edition • Question Paper"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: Occupational cancer is explicitly\nlisted under item 27 of the\nThird Schedule.\n• Statement 2 is correct: Oil acne or dermatitis due to\nmineral oils is a recognized\nnotifiable condition under item IS.\n• Statement 3 is correct: Item 21 explicitly includes contact\ndermatitis caused by\nchemicals and pamts, noting its sub-types as prtmary\nirritants and allergic sensitizers.\nlence, Option C is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH\nOSH Code, 2020 — Test 2 • Solutions & Explanations\nFont Size 10 Edition", "page": 8}];
+    const STORE_KEY = 'visionias_state_occupational_safety_code_2020_test_2__chanpter_total_file_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_076_occupational_safety_code_2020_test_2_chanp", "title": "Occupational Safety Code 2020 Test 2 (2    labour code 4 chanpter total file)", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Occupational_Safety_Code_2020_Test_2.pdf", "href": "../pdfs/f33/Occupational_Safety_Code_2020_Test_2.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accountancy Chapter 5 Trial Balance</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Accountancy Chapter 5 Trial Balance</h1>
+          <p>30 EPFO Questions • 30 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Accountancy Chapter 5 Trial Balance", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "In the context of preparation and objectives of a Trial\nBalance, fill in the blanks with appropriate terms. A Trial\nBalance is generally prepared at the ______ of the\naccounting period. In a Trial Balance, the aggregate of\ndebit balances must be ______ to the aggregate of credit\nbalances. However, a Trial Balance does not detect\n______ types of errors.", "options": {"A": "Beginning, greater than, clerical", "B": "End, equal, all C. End, equal, arithmetical D. End, unequal, all"}, "correctAnswer": "B", "explanation": "End, equal, all\nA Trial Balance is prepared at the end of the accounting\nperiod after posting all transactions to the Ledger\nAccounts. Its primary objective is to verify the arithmetical\naccuracy of the books of account. Under the Double Entry\nSystem, the total of Debit Balances must always be equal\nto the total of Credit Balances. This equality ensures that\nthe accounting equation remains balanced. However, a\nTrial Balance does not detect all errors. Errors such as\nErrors of Omission, Errors of Principle, and Compensating\nErrors may not affect the agreement of the Trial Balance\nand therefore remain undetected.", "page": 1}, {"id": 2, "qnum": 2, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are correct?\n1. Trial Balance states to ascertain the arithmetical\naccuracy of the ledger accounts.\n2. Trial Balance does not help in locating errors.\n3. Trial Balance helps in the preparation of the financial\nstatements.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "C", "explanation": "1 and 3\nThe purpose of preparing a trial balance is to ascertain\nwhether all debits and credit are properly recorded in the\nledger or not and that all accounts have been correctly\nbalanced. When the totals of all the debit balances and\ncredit balances in the trial balance are equal, it is\nassumed that the posting and balancing of accounts are\narithmetically correct. Hence, Statement 1 is correct.\nHowever, the tallying of theirial balance is not conclusive\nproof of the accuracy of the accounts. It only ensures that\nall debits and the corresponding credits have been\nproperly recorded in the ledger. When a trial balance does\nnot tally (that is, the totals of debit and credit columns are\nnot equal), we know that at least one error has occurred.\nSo, trial balance helps to locate some errors. The error (or\nerrors) may have occurred at one of those stages in the\naccounting process:\nTotalling of subsidiary books, Posting of journal entries in\nthe ledger, Calculating account balances, Carrying\naccount balances to the trial balance, and Totaling the trial\nbalance columns. It may be noted that accounting\naccuracy is not ensured even if the totals of debit and\ncredit balances are equal because some errors do not\naffect the equality of debits and credits. For example, the\nbook-keeper may debit a correct amount in the wrong\naccount while making the journal entry or in posting a\njournal entry to the ledger. This error would cause two\naccounts to have incorrect balances but the trial balance\nwould tally. Another error is to record an equal debit and\ncredit of an incorrect amount. This error would give the\ntwo accounts incorrect balances but would not create\nunequal debits and credits. As a result, the fact that the\ntrial balance has been tallied does not imply that all entries\nin the books of original record (journal, cash book, etc.)\nhave been recorded and posted correctly.\nHowever, equal totals do suggest that several types of\nerrors probably have not occurred. Hence, Statement 2 is\nincorrect. Trial Balance is considered as the connecting\nlink between accounting records and the preparation of\nfinancial statements. Hence, Statement 3 is correct. For\npreparing a financial statement, one need not refer to the\nledger. In fact, the availability of a tallied trial balance is\nthe first step in the preparation of financial statements. All\nrevenue and expense accounts appearing in the trial\nbalance are transferred to the trading and profit and loss\naccount and all liabilities, capital, and assets accounts are\ntransferred to the balance sheet.\nChapter 5 | Trial Balance", "page": 1}, {"id": 3, "qnum": 3, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is incorrect?", "options": {"A": "Trial Balance can be prepared in two ways.", "B": "Under totals method, the total of each side in the ledger (debit and credit) is ascertained separately and shown in the trial balance in the respective columns.", "C": "Under the balances method, a trial balance is prepared by showing the balances of all ledger accounts and totaling up debit and credit columns.", "D": "Totals-cum Balances method is a combination of the totals method and the balances method."}, "correctAnswer": "A", "explanation": "Trial Balance can be prepared in\ntwo ways.\nA trial balance can be prepared in the following three\nways. Hence, Option A is incorrect and is the correct\nanswer. Totals Method: Under this method, the total of\neach side in the ledger (debit and credit) is ascertained\nseparately and shown in the trial balance in the respective\ncolumns. The total of a debit column of the trial balance\nshould agree with the total of the credit column in theirial\nbalance because the accounts are based on a double\nentry system. However, this method is not widely used in\npractice, as it does not help in assuming the accuracy of\nbalances of various accounts and preparation of the\nfinancial statements. Balances Method: This is the most\nwidely used method in practice. Under this method, a trial\nbalance is prepared by showing the balances of all ledger\naccounts and then totaling up the debit and credit columns\nof the trial balance to assure their correctness. Account\nbalances are used because the balance summarises the\nnet effect of all transactions relating to an account and\nhelps in preparing the financial statements. It may be\nnoted that in the trial balance, normally in place of\nbalances in individual accounts of the debtors, a figure of\nsundry debtors is shown, and in place of individual\naccounts of creditors, a figure of sundry creditors is\nshown. Totals - cum-balances Method: This method is a\ncombination of the totals method and the balances\nmethod. Under this method, four columns for amount are\nprepared. Two columns for writing the debit and credit\ntotals of various accounts and two columns for writing the\ndebit and credit balances of these accounts. However, this\nmethod is also not used in practice because it is\ntime-consuming and hardly serves any additional or\nspecial purpose. All other options are correct statements.\nTherefore, Option A is the correct answer.", "page": 2}, {"id": 4, "qnum": 4, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is incorrect?", "options": {"A": "As per the Balances Method Assets Will have a debit balance.", "B": "As per the Balances Method Capital Will have a debit balance.", "C": "As per the Balances Method Revenue Will have a credit balance.", "D": "As per the Balances Method Expense Will have a debit balance."}, "correctAnswer": "B", "explanation": "Capital has a credit balance. Hence, Option B is incorrect\nand is the correct answer.\nAdditional Information: Balances Method: This is the most\nwidely used method in practice. Under this method, a trial\nbalance is prepared by showing the balances of all ledger\naccounts and then totaling up the debit and credit columns\nof the trial balance to assure their correctness. Account\nbalances are used because the balance summarises the\nnet effect of all transactions relating to an account and\nhelps in preparing the financial statements. It may be\nnoted that in the trial balance, normally in place of\nbalances in individual accounts of the debtors, a figure of\nsundry debtors is shown, and in place of individual\naccounts of creditors, a figure of sundry creditors is\nshown.\nTrial balance table - Debit balances: Land and Buildings;\nPlant and Machinery; Equipment; Furniture and Fixtures;\nCash in Hand; Cash at Bank; Debtors; Bills Receivable;\nStock of Raw Materials; Stock of Finished Goods;\nPurchases; Carriage Inwards; Carriage Outwards; Sales\nReturn; Interest Paid; Salaries; Drawings.\nCredit balances: Capital; Sales; Purchases Return;\nCommission/Discount Received; Long Term Loan; Bills\nPayable; Creditors; Advances from Customers.\nThe source table also includes an L.F. column and equal\ndebit/credit totals (xxx).\nChapter 5 | Trial Balance", "page": 2}, {"id": 5, "qnum": 5, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is correct?", "options": {"A": "Errors of Commission are the errors that are committed due to the wrong posting of transactions.", "B": "Errors of Commission are the errors that are committed due to the wrong totaling or wrong balancing of the accounts", "C": "Errors of Commission are the errors that are committed due to the wrong casting of the subsidiary books.", "D": "All of the above"}, "correctAnswer": "D", "explanation": "All of the above\nErrors of Commission arise due to incorrect recording,\nposting, or calculation of transactions. These errors occur\neven though the transaction is recorded, but it is recorded\nincorrectly in some manner. Such errors may include\nwrong posting of transactions, wrong totaling or balancing\nof accounts, wrong casting of subsidiary books, or\nincorrect recording of amounts in the books of original\nentry. Since the transaction is not omitted but wrongly\nentered, it falls under the category of commission errors.\nThese errors may or may not affect the agreement of the\nTrial Balance, depending on the nature of the mistake. For\nexample, wrong posting on both debit and credit sides\nmay still keep the Trial Balance in agreement.", "page": 3}, {"id": 6, "qnum": 6, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is correct?", "options": {"A": "Errors of Omission are of three types.", "B": "Errors of Principle impact the trial balance.", "C": "Trial Balance will not be balanced in case of complete omission.", "D": "Trial Balance will not be balanced in case of partial omission."}, "correctAnswer": "D", "explanation": "Errors of Omission occur when a transaction is either\nwholly or partially omitted from the books of account.\nThese errors are broadly classified into Complete\nOmission and Partial Omission, not three types. Hence\nstatement A is incorrect. Statement B is incorrect because\nErrors of Principle do not affect the agreement of the Trial\nBalance. These errors arise when a transaction is\nrecorded in violation of accounting principles, such as\ntreating capital expenditure as revenue expenditure, but\nthe debit and credit aspects remain equal. Statement C is\nincorrect. In case of Complete Omission, the transaction is\nentirely omitted from the books. Since neither debit nor\ncredit is recorded, the Trial Balance will still agree.\nStatement D is correct. In case of Partial Omission, only\none aspect of the transaction is recorded. This disturbs\nthe equality of debit and credit totals, and therefore the\nTrial Balance will not balance.", "page": 3}, {"id": 7, "qnum": 7, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are correct?\n1. Trial Balance is a link between the ledger and final\naccounts.\n2. Accounts having zero balance are also considered\nwhile preparing a trial balance.\n3. A trial balance is a statement and not an account.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 3"}, "correctAnswer": "C", "explanation": "1 and 3\nTrial balance is a connecting link between the accounting\nrecords and the preparation of financial statements. The\navailability of a tallied trial balance is the first step in the\npreparation of financial statements, as it contains the\nbalances of all the accounts. All revenue and expenses\naccounts, which appear in the trial balance are transferred\nto the trading and profit and loss account, and all liabilities,\ncapital, and assets accounts are transferred to the\nbalance sheet. Hence, statement 1 is correct. Accounts\nhaving no balance or zero balance are not considered\nwhile preparing the trial balance. Hence, statement 2 is\nincorrect. Trial Balance is not an account. It is a statement\nthat shows the names and balances of all the accounts in\nthe Ledger and Cash Book of an enterprise at any given\ndate. Hence, statement 3 is correct.", "page": 3}, {"id": 8, "qnum": 8, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are incorrect?\n1. Trial Balance does not facilitate the preparation of\nfinancial statements.\n2. The balances of all liabilities accounts are placed in the\ncredit column of the trial balance.\n3. Closing stock will never appear in the trial balance.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "Only 1"}, "correctAnswer": "C", "explanation": "1 and 3\nTrial Balance helps in preparing the financial statements\nby making available the balances of all the accounts at\none place. So, Trial Balance facilitates the preparation of\nfinancial statements. Hence, Statement 1 is incorrect. The\nbalances of all liabilities accounts are placed in the credit\ncolumn of the trial balance. Hence, Statement 2 is correct.\nWhen cost of goods sold or gross profit is given in the trial\nbalance, the closing stock will appear in the trial balance.\nHence, Statement 3 is incorrect.\nTherefore, Option C is the correct answer.\nAdditional Information: Debit Balances: Assets, Drawings,\nDebtors, Expenses, Losses. Credit Balances: Liabilities,\nCapital, Creditors, Incomes, and Gains.\nChapter 5 | Trial Balance", "page": 3}, {"id": 9, "qnum": 9, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "What will be the effect on Trial Balance if Rs 5,000 is\nreceived as rent and correctly entered in the cash account\nbut not posted to the rent account?", "options": {"A": "The debit side of the trial balance will exceed by Rs 5,000.", "B": "The debit side of the trial balance will decrease by Rs 5,000.", "C": "The credit side of the trial balance will exceed by Rs 5,000.", "D": "The credit side and debit side will be equal."}, "correctAnswer": "A", "explanation": "When Rs 5000 is received as rent, the correct journal\nentry should be: Cash Account Dr Rs 5000 To Rent\nAccount Rs 5000 In the given case, the amount has been\ncorrectly entered in the Cash Account, which means the\nDebit Side has increased by Rs 5000. However, it has not\nbeen posted to the Rent Account, which should have been\ncredited. This results in only one aspect of the transaction\nbeing recorded. Such an error is a case of Partial\nOmission, where one side of the entry is omitted. As a\nresult, the Debit Side of the Trial Balance will exceed the\nCredit Side by Rs 5000, because the debit entry is\nrecorded but the corresponding credit entry is missing.", "page": 4}, {"id": 10, "qnum": 10, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Rajrup Traders is preparing the trial balance and it has\nmaintained all the books of accounts properly. What is the\nbest method to prepare the trial balance?", "options": {"A": "Totals Method", "B": "Balances Method", "C": "Totals cum Balances Method D. Complete Method"}, "correctAnswer": "B", "explanation": "Balances Method\nA Trial Balance can be prepared by three recognized\nmethods namely Totals Method, Balances Method, and\nTotals cum Balances Method. Among these, the most\nwidely accepted and practical method is the Balances\nMethod. Under the Balances Method, only the closing\nbalances of ledger accounts are taken into consideration.\nThis method is preferred because it presents the net\nposition of each account and is directly useful for\npreparing the Final Accounts. It avoids unnecessary\ndetailing of total debits and credits and ensures clarity and\nefficiency in presentation. The Totals Method merely lists\ntotal debits and credits of each ledger account, which is\nless meaningful for financial statement preparation. The\nTotals cum Balances Method combines both but is\ngenerally not preferred due to its complexity and\nredundancy.\nTherefore, when books are properly maintained, the most\nappropriate method is the Balances Method.", "page": 4}, {"id": 11, "qnum": 11, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "S R Enterprises has prepared its Trial Balance and found\nthat the debit and credit totals do not agree. As a first\ncorrective step, the two columns of the Trial Balance\nshould be ______ again. If the discrepancy still persists,\nthe ______ accounts should be checked and balanced\nonce more. In case the difference cannot be immediately\nlocated, a ______ account may be opened temporarily to\nproceed with the preparation of final accounts.", "options": {"A": "totaled, ledger, suspense", "B": "balanced, cash, capital C. reconciled, bank, reserve D. audited, personal, provision"}, "correctAnswer": "A", "explanation": "totaled, ledger, suspense\nWhen the Trial Balance does not agree, the first step is to\nrecheck the totaling of both debit and credit columns.\nArithmetical mistakes in addition are common and must be\nrectified before proceeding further. If the totals still do not\nmatch, the next step is to verify whether all Ledger\nAccounts have been correctly posted and balanced.\nErrors may arise due to incorrect posting, omission, or\nwrong balancing of ledger accounts. If, after thorough\nverification, the difference cannot be located immediately,\na Suspense Account may be created. The difference in\nthe Trial Balance is temporarily transferred to this account\nso that preparation of Final Accounts is not delayed. Once\nthe error is identified, the Suspense Account is adjusted\nand closed. This systematic approach ensures\ncompliance with the Double Entry System and maintains\naccounting continuity.", "page": 4}, {"id": 12, "qnum": 12, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Mr Suresh is preparing the trial balance of his trading firm\nfor the year ended 31 March 2026. The ledger shows the\nfollowing balances: Land Rs 12,00,000, Bank Loan Rs\n5,00,000, Salary Expense Rs 2,40,000, and Sales Rs\n18,00,000. While arranging the trial balance, he recalls\nthat assets and expenses usually have debit balances,\nwhereas liabilities and incomes generally have credit\nbalances. However, he wants to confirm the correct\nplacement before finalizing the statement. Based on the\nrules of accounting, ______ and ______ will be placed in\nthe debit column of the trial balance.", "options": {"A": "Land and Salary Expense", "B": "Bank Loan and Sales C. Land and Sales D. Salary Expense and Bank Loan"}, "correctAnswer": "A", "explanation": "Land and Salary Expense\nA trial balance is prepared to check the arithmetical\naccuracy of ledger accounts. Accounts are classified\naccording to their normal balances. Assets and expenses\ncarry debit balances, while liabilities, capital, and incomes\ncarry credit balances. Land is a fixed asset and therefore\nhas a debit balance. Salary Expense is an expense\naccount, and expenses also have debit balances because\nthey reduce profit. Bank Loan represents a liability and\ncarries a credit balance. Sales is an income account and\nalso carries a credit balance. Hence, only Land and Salary\nExpense will appear in the debit column of the trial\nbalance.\nChapter 5 | Trial Balance", "page": 4}, {"id": 13, "qnum": 13, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following accounts will be placed in the credit\ncolumn of the trial balance?", "options": {"A": "Commission Received", "B": "Sales Return", "C": "Interest Paid D. Stock"}, "correctAnswer": "A", "explanation": "Commission Received\nDebit Balances: Assets, Drawings, Debtors, Expenses,\nLosses. Credit Balances: Liabilities, Capital, Creditors,\nIncomes, and Gains. Commission Received is an income.\nHence, it will have a credit balance. Hence, Option A is\nthe correct answer. Additional Information\nTrial balance table - Debit balances: Land and Buildings;\nPlant and Machinery; Equipment; Furniture and Fixtures;\nCash in Hand; Cash at Bank; Debtors; Bills Receivable;\nStock of Raw Materials; Stock of Finished Goods;\nPurchases; Carriage Inwards; Carriage Outwards; Sales\nReturn; Interest Paid; Salaries; Drawings.\nCredit balances: Capital; Sales; Purchases Return;\nCommission/Discount Received; Long Term Loan; Bills\nPayable; Creditors; Advances from Customers.\nThe source table also includes an L.F. column and equal\ndebit/credit totals (xxx).\nAll other options will have a debit balance.", "page": 5}, {"id": 14, "qnum": 14, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "During the preparation of final accounts of Zenith Traders\nfor the year ended 31 March 2026, the accountant noticed\nthat Purchase of furniture amounting to Rs 90,000 was\nwrongly debited to Purchases Account. Simultaneously,\nSales Return of Rs 90,000 was omitted from the books.\nDespite these mistakes, the trial balance totals agreed. On\nfurther review, it was observed that the excess debit\ncaused by wrong classification was offset by the omission\nof another debit entry of equal amount. In accounting\nterminology, when one error neutralizes the effect of\nanother and the trial balance still tallies, such an error is\nknown as a ______, it does not affect the ______ of trial\nbalance, and it is usually detected during ______.", "options": {"A": "Error of Commission, agreement, journal posting", "B": "Error of Principle, disagreement, trial balance preparation", "C": "Compensating Error, agreement, detailed audit", "D": "Error of Omission, agreement, ledger balancing"}, "correctAnswer": "C", "explanation": "Compensating Error, agreement,\ndetailed audit\nA Compensating Error occurs when two or more errors\ncancel each other in such a way that the trial balance still\nagrees. Since the debit and credit impact is equal, the\nagreement of the trial balance is not disturbed. These\nerrors are difficult to trace because the totals match,\ncreating a false sense of accuracy. Such errors are\ngenerally identified during a detailed audit or thorough\nexamination of accounts, not merely by preparing the trial\nbalance. In the given case, the wrong debit of furniture to\nPurchases increased expenses, while omission of Sales\nReturn prevented a debit entry of equal amount. The net\neffect kept the trial balance totals equal. Therefore, it\nrepresents a compensating error that does not affect trial\nbalance agreement and is usually detected during detailed\naudit.\nChapter 5 | Trial Balance", "page": 5}, {"id": 15, "qnum": 15, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Bright Manufacturing Ltd purchased new machinery for Rs\n12,00,000 during the financial year ended 31 March 2026.\nInstead of capitalizing the machinery under Plant and\nMachinery, the accountant debited the Purchases\nAccount. As a result, the total of the trial balance still\nagreed because both debit and credit aspects were\nrecorded. However, the profit for the year was understated\nand the value of fixed assets was not correctly reflected in\nthe Balance Sheet. The auditor pointed out that the\nmistake involved incorrect classification of a capital\nexpenditure as revenue expenditure. Such a mistake is\nclassified as a ______, it violates the ______ concept, and\nit does not necessarily affect the ______ of the trial\nbalance.", "options": {"A": "Error of Principle, capital and revenue distinction, agreement", "B": "Error of Commission, dual aspect concept, agreement", "C": "Compensating Error, money measurement concept, disagreement", "D": "Error of Omission, going concern concept, disagreement"}, "correctAnswer": "A", "explanation": "An Error of Principle occurs when an accounting entry\nviolates fundamental accounting principles. In this case,\npurchase of machinery is a capital expenditure because it\nprovides long term benefit. Recording it as Purchases\ntreats it as revenue expenditure, which violates the capital\nand revenue distinction principle. Even though the\nclassification is wrong, both debit and credit aspects are\nrecorded, so the trial balance still agrees. However, profit\nbecomes understated and assets are undervalued. Such\nerrors affect the correctness of financial statements but\nmay not disturb the agreement of the trial balance.\nTherefore, this is an error of principle that violates capital\nand revenue distinction and does not affect trial balance\nagreement.", "page": 6}, {"id": 16, "qnum": 16, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are incorrect?\n1. Error of recording arises when a transaction is\nincorrectly recorded in the books of original entry.\n2. Error of Casting is also known as the error of totalling.\n3. Error in Carrying forward is a type of error of omission.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 3"}, "correctAnswer": "D", "explanation": "only 3\nErrors of Commission are those errors that arise due to\nwrong recording, wrong posting, wrong carrying forward,\nwrong casting (totalling) of subsidiary books, wrong\nbalancing, etc.\nErrors of Commission may be classified as follows: Error\nof Recording: It arises when a transaction is incorrectly\nrecorded in the books of original entry. Hence, Statement\n1 is correct. Error of Casting: The process of totalling the\ntransactions at the end of the period is called casting. If\nthere is an error in totalling, it is called an error of casting\nor totalling. Hence, Statement 2 is correct. Error in\nCarrying Forward: It arises if a mistake is committed in\ncarrying forward a total of one page to the next page.\nHence, Statement 3 is incorrect.", "page": 6}, {"id": 17, "qnum": 17, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "What will be a rectified journal entry if machinery\npurchased for Rs 40,000 has been debited to the\npurchase account?", "options": {"A": "Purchase A/c Dr 4000 To Machinery A/c 4000", "B": "Purchase A/c Dr40,000 To Machinery A/c 40,000", "C": "Machinery A/c Dr 40,000 To Cash A/C 40,000", "D": "Machinery A/c Dr. 40,000 To Purchase A/c 40,000"}, "correctAnswer": "D", "explanation": "Machinery A/c Dr. 40,000 To\nPurchase A/c 40,000\nSource note: The source screenshot shows a loading\nmessage; no explanation is available.\nChapter 5 | Trial Balance", "page": 6}, {"id": 18, "qnum": 18, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "If an accountant treats an Asset as an Expense then this\nerror is an error of ______.", "options": {"A": "Commission", "B": "Omission", "C": "Principle D. Compensating"}, "correctAnswer": "C", "explanation": "Principle\nErrors of principle are those errors that are committed at\nthe time of recording transactions against the accounting\nprinciple. Errors of principle arise due to a bookkeeper's or\nan accountant's improper understanding of accounting\nand its core principles. The common error is the treatment\nof capital expenditure as revenue expenditure (or vice\nversa).\nCapital expenditure is expenditure on purchasing fixed\nassets, whereas revenue expenditure is incurred in the\nday- to - day running of the business. In case of error of\nprinciple, there is no effect on the trial balance. This is\nbecause the amount is correctly posted on both debit and\ncredit sides but, in incorrect accounts. Since, the question\ntreats the purchase of an asset as an expense, this is an\nerror of principle. Hence, Option C is the correct answer.\nAdditional Information:\nTypes of errors (source diagram):\nErrors of Omission: Omitting an entry completely from the\nsubsidiary books - trial balance will still agree. Omitting to\npost the ledger account from the subsidiary books - trial\nbalance will not agree.\nErrors of Commission: Writing the wrong amount in the\nsubsidiary books, or posting an amount in the wrong\naccount but on the correct side - trial balance will still\nagree. Wrong casting of subsidiary books, posting the\nwrong amount in the ledger, posting on the wrong side, or\nwrong balancing of an account - trial balance will not\nagree.\nErrors of Principle: Treating revenue expenditure as\ncapital expenditure or vice versa, or treating the sale of a\nfixed asset as an ordinary sale - trial balance will still\nagree.\nCompensating Errors: Errors that cancel each other out,\ne.g., underposting of the Purchase Journal may be\ncompensated or cancelled out by undercasting of the\nSales Journal by a similar amount. Trial balance will\nagree.", "page": 7}, {"id": 19, "qnum": 19, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following:\nList I\nList II\n1. Do not affect the trial\nbalance\na. Suspense Account\n2. Affect the trial balance\nb. Errors\n3. Imaginary account\nc. Two-sided errors\n4. Unintentional mistake\nd. One-sided errors", "options": {"A": "1-c, 2-d, 3-a, 4-b", "B": "1-b, 2-d, 3-a, 4-c", "C": "1-c, 2-a, 3-d, 4-b D. 1-b, 2-a, 3-d, 4-c"}, "correctAnswer": "A", "explanation": "1-c, 2-d, 3-a, 4-b\nErrors that do not affect the trial balance are also known\nas two - sided errors. Errors which affect the trial balance\nare also known as one-sided errors. These errors are\ncommitted in one account only. A suspense account is a\ntemporary and imaginary account, which is closed later\nwhen the errors are located. Errors are Unintentional\nmistakes.", "page": 7}, {"id": 20, "qnum": 20, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "During the preparation of the trial balance of Om\nEnterprises, it was discovered that cash of Rs 2,800 paid\nto Rajni was wrongly debited to Jyoti's account as Rs\n2,000. The cash book was correctly credited with Rs\n2,800. As a result, the debit side of the trial balance was\nshort and a suspense account was opened for the\ndifference. While rectifying the error, the accountant\nobserved that Jyoti's account must be ______ with Rs\n2,000, Rajni's account must be ______ with Rs 2,800, and\nthe suspense account will be ______ with the difference of\nRs 800.", "options": {"A": "Credited, Debited, Credited", "B": "Debited, Credited, Debited C. Credited, Debited, Debited D. Debited, Debited, Credited"}, "correctAnswer": "A", "explanation": "Credited, Debited, Credited\nCash paid to Rajni Rs 2,800 should have been debited to\nRajni's account. Instead, Jyoti's account was wrongly\ndebited with Rs 2,000. Therefore, Jyoti's account must\nnow be credited with Rs 2,000 to cancel the wrong debit.\nRajni's account must be debited with Rs 2,800 to record\nthe correct payment. Since only Rs 2,000 was debited\nearlier instead of Rs 2,800, the debit side was short by Rs\n800. To make the trial balance agree earlier, suspense\naccount would have been credited with Rs 800. During\nrectification, suspense account remains credited with Rs\n800 to adjust the difference.\nChapter 5 | Trial Balance", "page": 7}, {"id": 21, "qnum": 21, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "What will be a rectified journal entry if credit purchase\nfrom John for Rs 1,11,000 was not recorded?", "options": {"A": "Purchases A/c Dr. 1,11,000; To John 1,11,000", "B": "John Dr. 1,11,000; To Purchases 1,11,000", "C": "John Dr. 1,11,000; To Sales 1,11,000", "D": "Sales Dr. 1,11,000; To John 1,11,000"}, "correctAnswer": "A", "explanation": "Purchases A/c Dr. 1,11,000; To\nJohn 1,11,000\nAs earlier no entry has been made. So the correct entry\nwill be: Purchases A/C Dr. 1,11,000\nTo John 1,11,000 (Being goods purchased from John on\ncredit not recorded, now rectified)\nHence, Option A is the correct answer. All other options\nare incorrect.", "page": 8}, {"id": 22, "qnum": 22, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is incorrect?", "options": {"A": "Compensating Error is not disclosed by a trial balance.", "B": "Rectifying entries are passed in Journal proper.", "C": "A suspense account is used to balance the trial balance.", "D": "The wrong casting of subsidiary books does not affect the trial balance."}, "correctAnswer": "D", "explanation": "Compensating Error is not disclosed by the trial balance\nas one error is nullified by another error. Rectifying entry\nmeans an entry passed to correct the error committed.\nThey are entered in Journal Proper. To make the trial\nbalance equal or balanced, the difference may be\ntransferred to the suspense account. Suspense accounts\nare used when the trial balance is out of balance or when\nthere is an unidentified transaction. Trial Balance is\naffected by the wrong casting of subsidiary books. Casting\nis the process of totaling the transactions at the end of the\nperiod.\nHence, Option D is incorrect and is the correct answer.", "page": 8}, {"id": 23, "qnum": 23, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "During the internal review of accounts of Horizon Traders\nfor the year ended 31 March 2026, it was observed that a\ncredit sale of Rs 1,50,000 made to Mr Arun was neither\nrecorded in the journal nor posted to the ledger. In another\ninstance, a purchase invoice of Rs 40,000 was recorded in\nthe journal but not posted to the supplier's account. The\ntrial balance still agreed because one transaction was\ncompletely omitted and another was partially omitted. The\nauditor explained that when a transaction is completely or\npartially left unrecorded in the books, it is classified as an\n______, it may be ______ in nature, and it does not\nnecessarily affect the ______ of the trial balance.", "options": {"A": "Error of Omission, complete or partial, agreement", "B": "Error of Commission, partial only, disagreement", "C": "Error of Principle, complete only, agreement", "D": "Compensating Error, complete or partial, disagreement"}, "correctAnswer": "A", "explanation": "Error of Omission, complete or\npartial, agreement\nAn Error of Omission occurs when a transaction is either\ncompletely or partially omitted from the books of accounts.\nA complete omission means the transaction is not\nrecorded anywhere in the journal or ledger. A partial\nomission means it is recorded in the journal but not posted\nto the ledger. In case of complete omission, the trial\nbalance will still agree because neither debit nor credit is\nrecorded. In partial omission, the trial balance may\ndisagree depending on the nature of posting. Therefore,\nsuch errors are classified as complete or partial omission\nand may not necessarily disturb the agreement of the trial\nbalance. These errors affect the accuracy of financial\nstatements but are not always detected through trial\nbalance totals alone.\nChapter 5 | Trial Balance", "page": 8}, {"id": 24, "qnum": 24, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "During the audit of Mehta Enterprises for the year ended\n31 March 2026, it was found that furniture purchased on\ncredit from Krishna for Rs 1,20,000 was mistakenly\nrecorded as Rs 12,000. The entry was passed in the\ncorrect accounts but with the wrong amount. As a result,\nboth Furniture Account and Krishna's Account were\nunderstated. The auditor advised passing a rectification\nentry to correct only the difference without disturbing the\noriginal entry. Considering that the nature of accounts was\ncorrect but the amount was wrongly recorded, the\nrectification entry will involve debiting ______ and\ncrediting ______ with Rs ______.", "options": {"A": "Krishna, Furniture Account, 1,08,000", "B": "Furniture Account, Krishna, 12,000", "C": "Furniture Account, Krishna, 1,20,000", "D": "Furniture Account, Krishna, 1,08,000"}, "correctAnswer": "D", "explanation": "Furniture Account, Krishna,\n1,08,000\nWhen an entry is recorded in the correct accounts but with\na wrong amount, rectification is made only for the\ndifference. In this case, furniture was purchased for Rs\n1,20,000 but recorded as Rs 12,000. Therefore, both\nFurniture Account and Krishna's Account were\nunderstated by Rs 1,08,000. Since Furniture is an asset, it\nshould be debited with the additional Rs 1,08,000. Krishna\nis a creditor, so his account should be credited with Rs\n1,08,000. The rectification entry therefore is Furniture\nAccount debited and Krishna credited with Rs 1,08,000.\nThis corrects the understatement without reversing the\noriginal entry.", "page": 9}, {"id": 25, "qnum": 25, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Goods were purchased from John for Rs 2,000 with no\nentry made in the purchases book. This is an example of:", "options": {"A": "Error of Omission", "B": "Error of Principle", "C": "Error of Commission D. Compensating Error"}, "correctAnswer": "A", "explanation": "Error of Omission\nSource note: The source screenshot shows a loading\nmessage; no explanation is available.", "page": 9}, {"id": 26, "qnum": 26, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Sale of old machinery recorded as sales. This is an\nexample of", "options": {"A": "Error of Principle", "B": "Error of Commission", "C": "Error of Omission D. Compensating Error"}, "correctAnswer": "A", "explanation": "Error of Principle\nSale of old machinery should not be recorded in the Sales\nAccount, because sales relate to goods dealt in by the\nbusiness. Old machinery is a Fixed Asset, and its disposal\nshould be recorded by crediting the Machinery Account\nand recognizing any Profit or Loss on Sale of Asset. When\nthe sale of machinery is incorrectly recorded as sales,\nthere is a violation of the Accounting Principle of Proper\nClassification. Although the debit and credit aspects may\nhave been recorded, the nature of the account used is\nincorrect. This type of mistake is classified as an Error of\nPrinciple. Errors of Principle do not generally affect the\nagreement of the Trial Balance, because the double entry\nis complete, but the accounts are wrongly classified.", "page": 9}, {"id": 27, "qnum": 27, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are correct?\n1. Trial Balance will agree in case of partial omission.\n2. Suspense account is opened on a permanent basis.\n3. Error of principle does not affect the trial balance.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 3"}, "correctAnswer": "D", "explanation": "only 3\nStatement 1 is incorrect. In case of Partial Omission, only\none aspect of the transaction is recorded. This disturbs\nthe equality of Debit and Credit totals and therefore the\nTrial Balance will not agree. Statement 2 is incorrect. A\nSuspense Account is opened on a temporary basis when\nthe Trial Balance does not agree and the error cannot be\nimmediately located. Once the error is identified and\nrectified, the Suspense Account is closed.\nTherefore, it is not a permanent account. Statement 3 is\ncorrect. An Error of Principle arises when a transaction is\nrecorded in violation of accounting principles, such as\nmisclassifying capital expenditure as revenue expenditure.\nSince both debit and credit aspects are recorded, the Trial\nBalance is not affected.\nChapter 5 | Trial Balance", "page": 9}, {"id": 28, "qnum": 28, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "What will be debited in the rectification entry if the Rent\npaid Rs. 2,000 was wrongly shown as payment to the\nlandlord in the cash book?", "options": {"A": "Rent A/c", "B": "Expenses A/c", "C": "Landlord A/c D. Payment A/c"}, "correctAnswer": "A", "explanation": "Rent A/c\nThe effect of wrong posting has been :\nLandlord's A/c 2.000\nTo Cash A/c 2.000\nCorrect effect should have been :\nRent A/C 2.000\nTo Cash A/C 2.000\nLandlord's account has been wrongly debited instead of\nRent account.\nHence. rectification entry will be :\nRent A/C 2.000\nTo Landlord's A/C 2.000\nHence, from the image we can ascertain that Rent A/c will\nbe debited. Hence, Option A is the correct answer. All\nother options are irrelevant.", "page": 10}, {"id": 29, "qnum": 29, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is incorrect?", "options": {"A": "All the errors can be rectified from the suspense account.", "B": "Suspense Account is used to rectify those errors which have been located before the preparation of trial balance.", "C": "Nil balance in Suspense Accounts is the proof of absence of one-sided errors in the books of accounts.", "D": "Both A and B"}, "correctAnswer": "D", "explanation": "Both A and B\nStatement A is incorrect. All errors cannot be rectified\nthrough the Suspense Account. Only those errors which\ncause disagreement in the Trial Balance, such as one\nsided posting or arithmetical mistakes, are temporarily\nadjusted through the Suspense Account. Errors like Errors\nof Principle or Complete Omission do not affect the Trial\nBalance and therefore do not require rectification through\nSuspense Account. Statement B is also incorrect. The\nSuspense Account is opened when errors are not located\nbefore the preparation of the Trial Balance and the totals\ndo not agree. It is not used for errors that have already\nbeen identified before preparing the Trial Balance.\nStatement C is correct. A Nil balance in Suspense\nAccount after rectification indicates that all one sided\nerrors affecting the Trial Balance have been corrected.\nStatement D is correct. Once all errors are identified and\nrectified, the Suspense Account is closed or disposed off,\nmeaning it should not carry any balance.", "page": 10}, {"id": 30, "qnum": 30, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "What will be a rectified journal entry if sales returns from\nMegha Rs 1,600 were posted to her account as Rs 1,000?", "options": {"A": "Suspense A/c Dr 1600 To Megha 1600", "B": "Megha Dr1600 To Suspense A/c 1600 C. Suspense A/c Dr 600 To Megha 600 D. Suspense A/c Dr 1000 To Megha 1000"}, "correctAnswer": "C", "explanation": "Suspense A/c Dr 600 To Megha 600\nThis error results in short credit in Megha's Account.\nWrong Entry: Sales Return A/c Dr. 1,600\nTo Megha 1,000 Correct Entry: Sales Return A/c Dr. 1,600\nTo Megha 1,600 Rectification Entry: Suspense A/c Dr. 600\nTo Megha 600\nHence, Option C is the correct answer. All other options\nare incorrect.", "page": 10}];
+    const STORE_KEY = 'visionias_state_accountancy_chapter_5_trial_balance_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_111_accountancy_chapter_5_trial_balance_quiz", "title": "Accountancy Chapter 5 Trial Balance", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Accountancy_Chapter_5_Trial_Balance.pdf", "href": "../pdfs/f42/Accountancy_Chapter_5_Trial_Balance.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

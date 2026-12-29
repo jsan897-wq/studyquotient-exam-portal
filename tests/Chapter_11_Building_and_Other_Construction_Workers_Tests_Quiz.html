@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 11 Building and Other Construction Workers Tests</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Chapter 11 Building and Other Construction Workers Tests</h1>
+          <p>59 EPFO Questions • 59 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Chapter 11 Building and Other Construction Workers Tests", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers Act,\n1996, consider the following statements regarding its\napplicability:\n1. The Act applies to any establishment that employs ten\nor more building workers in any building or other\nconstruction work\n2. The employment threshold of ten workers must be met\non every single day of the current calendar year.\n3. It explicitly excludes any building or construction work to\nwhich the provisions of the Factories Act, 1948 apply.\nWhich of the statements given above is/are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "1 and 3 only\nStatement 1 is correct: As per Section 1(4): the Act\napplies to every establishment which employs, or had\nemployed on any day of the preceding twelve months, ten\nor more building workers.\nStatement 2 is incorrect: The threshold of ten or more\nbuilding workers needs to be met on \"any day of the\npreceding twelve months,\" not necessarily every single\nday of the current calendar year.\nStatement 3 is correct: As per Section 2(1)(d), the\ndefinition of building or other construction work explicitly\nexcludes work to which the provisions of the Factories Act,\n1948 or the Mines Act, 1952 apply.\nSection B is the correct answer.", "page": 1}, {"id": 2, "qnum": 2, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "In the context of the Building and Other Construction\nWorkers Act, 1996, consider the statements regarding the\nCentral Advisory Committee:\n1. The Committee is chaired by the Union Minister of\nLabour and Employment as an ex-officio member.\n2. It includes the Director General of Inspection appointed\nunder this Act as an ex-officio member.\n3. The number of members nominated to represent the\nemployers and building workers must be equal.\nWhich of the statements given above is/are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "2 and 3 only\nStatement 1 is incorrect: Section 3(2)(a) states that the\nChairperson is to be appointed by the Central\nGovernment: and it is not an ex-officio position\nmandatorily held by the Union Minister\nStatement 2 is correct: Section 3(2)(b) specifies that the\nDirector General is a member: ex-officio.\nStatement 3 is correct: Section 3(3) mandates that the\nnumber of persons nominated to represent the employers\nand the building workers shall be equal to ensure\nbalanced tripartite representation.", "page": 1}, {"id": 3, "qnum": 3, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers Act,\n1996, consider the following statements regarding the\nregistration of establishments:\n1. Every employer must apply for registration within sixty\ndays from the date of the commencement of the Act or the\nestablishment's work.\n2. The registering officer has the power to extend the\nregistration application window up to an additional thirty\ndays if sufficient cause is shown.\n3. Any change in the ownership or management of the\nregistered establishment must be reported within thirty\ndays of such change.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "1 and 2 only", "C": "2 and 3 only", "D": "[Not visible in screenshot]"}, "correctAnswer": "B", "explanation": "1 and 2 only\nStatement 1 is correct: Under Section 7(1), the statutory\ntimeframe given to an employer to apply for registration is\nsixty days.\nStatement 2 is correct: The proviso to Section 7(1) grants\nthe registering officer discretion to extend this window by a\nperiod not exceeding thirty days if satisfied that the\nemployer was prevented by sufficient cause.\nStatement 3 is incorrect: Any change in ownership,\nmanagement, or particulars must be intimated within\nfifteen days, not thirty days, as per the relevant\nregistration rules framed under the Act.\nHence, Option B is the correct answer.\nChapter 11 | Building and Other Construction Workers Act, 1996", "page": 1}, {"id": 4, "qnum": 4, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the revocation of registration under the Building\nand Other Construction Workers Act, 1996, consider the\nfollowing statements:\n1. The registering officer can revoke a registration if it was\nobtained by misrepresentation or fraud.\n2. Registration can be revoked if the employer has failed\nto comply with any condition of registration.\n3. A registration cannot be revoked without giving the\nemployer an opportunity to show cause.\nWhich of the statements given above is/are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "1, 2 and 3\nStatement 1 is correct: Section 8(l)(a) provides that if the\nregistration has been obtained by misrepresentation or\nfraud, it is liable to be revoked.\nStatement 2 is correct: Section 8(l)(b) allows for\nrevocation if the establishment has failed to comply with\nany condition of registration or violated the provisions of\nthe Act.\nStatement 3 is correct: The proviso to Section 8 explicitly\nsafeguards natural justice by mandating that a reasonable\nopportunity of being heard (show-cause notice) must be\ngranted before passing a revocation order.", "page": 2}, {"id": 5, "qnum": 5, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the appellate mechanism under Section\n9 of the Building and Other Construction Workers Act,\n1996, consider the following statements:\n1. An appeal against an order of a registering officer must\nbe filed within thirty days from the date on which the order\nis communicated.\n2. The appellate officer has no authority to entertain an\nappeal after the expiry of thirty days under any\ncircumstances.\n3. The appellate officer must dispose of the appeal after\ngiving the appellant a reasonable opportunity of being\nheard.\nWhich of the statements given above is/are correct?", "options": {"A": "1 and 3 only", "B": "2 and 3 only", "C": "1 only", "D": "[Not visible in screenshot]"}, "correctAnswer": "A", "explanation": "1 and 3 only\nStatement 1 is correct: Section 9(1) stipulates that any\nperson aggrieved by an order of the registering officer\nmay prefer an appeal within thirty days.\nStatement 2 is incorrect: The proviso to Section 9(1)\nallows the appellate officer to entertain an appeal after\nthirty days if the appellant was prevented by sufficient\ncause from filing it in time.\nStatement 3 is correct: Section 9(2) explicitly commands\nthat the appellate officer shall pass orders only after giving\nthe parties a reasonable opportunity of being heard.", "page": 2}, {"id": 6, "qnum": 6, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers Act,\n1996, consider the following statements regarding the\ncriteria to become a beneficiary of the welfare fund:\n1. The worker must be between eighteen and sixty years\nof age.\n2. The worker must have been engaged in building or\nconstruction work for not less than ninety days during the\npreceding twelve months.\n3. Self-employed construction workers are completely\nbarred from registering as beneficiaries.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "1 and 2 only\nStatement 1 is correct: Section 11 sets the age\nparameters for eligibility between eighteen and sixty years\nof age.\nStatement 2 is correct: It is a core statutory requirement\nthat the applicant must have worked for at least ninety\ndays in the preceding twelve months to qualify.\nStatement 3 is incorrect: The Act encompasses building\nworkers broadly; self-employed workers who contribute to\nconstruction activities are eligible to register as long as\nthey satisfy the age and days-worked criteria.", "page": 2}, {"id": 7, "qnum": 7, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "In relation to the identity cards issued to beneficiaries\nunder the Building and Other Construction Workers Act,\n1996, consider the following statements:\n1. The identity card is issued by the State Welfare Board\ncontaining the photograph and details of the worker\n2. If an employer engages a registered worker, the\nemployer must enter the details of the work performed in\nthat identity card.\n3. A worker must surrender the identity card immediately\nupon changing their employer.\nWhich of the statements given above is/are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only\nSource note: The explanation was still loading in the\nsource screenshot and is unavailable.\nChapter 11 | Building and Other Construction Workers Act, 1996", "page": 2}, {"id": 8, "qnum": 8, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the cessation\nof a worker as a beneficiary under the Building and Other\nConstruction Workers Act, 1996:\n1. A building worker ceases to be a beneficiary when they\nattain the age of sixty years.\n2. A worker ceases to be a beneficiary if they have not\nbeen engaged in construction work for at least ninety days\nin a year.\n3. If a worker is unable to find work due to a permanent\ndisability, their membership is immediately terminated.\nWhich of the statements given above is/are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct: Section 14(1) outlines that a\nworker ceases to be a beneficiary upon attaining sixty\nyears of age (the retirement threshold for the fund).\nStatement 2 is correct: Section 14(1) also specifies that\nnon-engagement in construction work for a minimum of\nninety days a year results in cessation of beneficiary\nstatus.\nStatement 3 is incorrect: Under the proviso to Section\n14(1), if the non-engagement is due to illness or\ninvoluntary unemployment caused by an accident during\nemployment: that period is excluded, and benefits are\nprotected.", "page": 3}, {"id": 9, "qnum": 9, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers Act,\n1996, consider the following statements regarding the\nState Welfare Boards:\n1. The Board is a body corporate having perpetual\nsuccession and a common seal.\n2. The Board must consist of a chairperson nominated by\nthe Central Government.\n3. The Board is responsible for providing financial\nassistance to beneficiaries in case of accident or sickness.\nWhich of the statements given above is/are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "1 and 3 only\nStatement 1 is correct: Section 18(2) explicitly defines the\nState Welfare Board as a body corporate with perpetual\nsuccession, capable of suing and being sued.\nStatement 2 is incorrect: As per Section 18(3)(a), the\nChairperson of the State Board is nominated by the State\nGovernment, not the Central Government.\nStatement 3 is correct: Section 22 delineates the welfare\nfunctions, highlighting that providing financial assistance,\nmedical expenses, and accident relief form the core\nresponsibilities of the Board.", "page": 3}, {"id": 10, "qnum": 10, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the Welfare Fund under Section 24 of the\nBuilding and Other Construction Workers Act, 1996,\nconsider the following statements:\n1. All contributions made by the beneficiaries are credited\ndirectly to this Fund.\n2. Grants and loans made by the Central Government are\nalso credited to this Fund.\n3. The Fund can be utilized to pay salaries and\nallowances of the members of the Central Advisory\nCommittee.\nWhich of the statements given above is/are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct: Section 24(1)(a) specifies that all\ncontributions of beneficiaries form part of the Fund.\nStatement 2 is correct: Section 24(1)(b) states that grants,\nloans, and subsidies given by governments are credited to\nthe Fund.\nStatement 3 is incorrect: The Fund belongs to the State\nWelfare Board for the welfare of building workers.\nAdministrative costs of the Central Advisory Committee\nare borne by the Central Government's budget, not the\nworkers' welfare fund.", "page": 3}, {"id": 11, "qnum": 11, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers Act,\n1996, consider the following statements regarding working\nhours and overtime:\n1. The standard hours constituting a normal working day\nare fixed by the appropriate government.\n2. The Act mandates that every worker must be given at\nleast one day of rest in every period of seven days.\n3. Overtime wages must be paid at a rate equal to one\nand a half times the ordinary rate of wages.\nWhich of the statements given above is/are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct: Section 28(1)(a) empowers the\nappropriate government to fix the hours of work which\nshall constitute a normal working day.\nStatement 2 is correct: Section 28(1)(b) provides for a\nweekly day of rest (one day in every seven days) which\nmust be allowed to all workers.\nStatement 3 is incorrect: Section 29 explicitly mandates\nthat where a worker is required to work overtime: they\nshall be entitled to wages at twice the ordinary rate of\nwages, not one and a half times.\nChapter 11 | Building and Other Construction Workers Act, 1996", "page": 3}, {"id": 12, "qnum": 12, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to safety provisions under the Building and\nOther Construction Workers Act, 1996, consider the\nfollowing statements:\n1. A Safety Committee must be constituted in every\nestablishment where five hundred or more building\nworkers are ordinarily employed.\n2. The Safety Committee must have an equal\nrepresentation of employers and workers.\n3. Every establishment employing one hundred or more\nworkers must appoint a dedicated Safety Officer.\nWhich of the statements given above is/are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct: Section 38(1) mandates that a\nSafety Committee is required in establishments where five\nhundred or more building workers are employed.\nStatement 2 is correct: Section 38(1) also requires that the\nnumber of worker representatives on this committee shall\nnot be less than the number of employer representatives\n(ensuring equal or greater representation).\nStatement 3 is incorrect: The statutory requirement to\nappoint a Safety Officer under Section 38(2) applies\nspecifically to establishments where five hundred or more\nbuilding workers are employed, alongside the committee\nrequirement.", "page": 4}, {"id": 13, "qnum": 13, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding welfare facilities provided under the Building\nand Other Construction Workers Act, 1996, consider the\nfollowing statements:\n1. Latrines and urinals must be provided within the\nprecincts of every place where building work is carried out.\n2. A creche must be provided where more than fifty female\nbuilding workers are ordinarily employed\n3. Canteens must be provided in every establishment\nemploying not less than two hundred and fifty workers.\nWhich of the statements given above is/are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct: Section 33 mandates the provision\nof sufficient latrine and urinal accommodation at\naccessible places during work hours.\nStatement 2 is correct: Section 35 states that in every\nworkplace where more than fifty female building workers\nare ordinarily employed, a creche for children under six\nyears must be provided.\nStatement 3 is incorrect: As per Section 37, the statutory\nrequirement for providing a canteen applies to\nestablishments employing two hundred or more building\nworkers: not 250.", "page": 4}, {"id": 14, "qnum": 14, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers Act,\n1996, consider the following statements regarding\nenforcement machinery:\n1. The Central Government appoints the Director General\nof Inspection who holds jurisdiction nationwide over all\nestablishments.\n2. The State Government appoints a Chief Inspector who\nexercises jurisdiction within the territorial limits of that\nState.\n3. An Inspector appointed under this Act can enter any\npremises at any reasonable time to examine registers and\ntake evidence.\nWhich of the statements given above is/are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "[Not visible in screenshot]"}, "correctAnswer": "B", "explanation": "2 and 3 only\nStatement 1 is incorrect: Under Section 42(1), the Central\nGovernment appoints a Director General of Inspection,\nbut their jurisdiction is restricted to establishments for\nwhich the Central Government is the appropriate\ngovernment (e.g., central public works: railways).\nStatement 2 is correct: Section 42(2) empowers the State\nGovernment to appoint a Chief Inspector for\nestablishments under the State's domain.\nStatement 3 is correct: Section 43 gives vast powers to\nInspectors to enter, Inspect, examine documents, and\nrecord statements to ensure compliance.", "page": 4}, {"id": 15, "qnum": 15, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "In relation to the notice of commencement under the\nBuilding and Other Construction Workers Act, 1996,\nconsider the following statements:\n1. The employer must send a written notice to the\nInspector at least thirty days before the commencement of\nany building work.\n2. The notice must contain details regarding the nature of\nthe work and the estimated date of completion.\n3. No such notice is required if the construction work is\ncompleted within a duration of less than fifteen days.\nWhich of the statements given above is/are correct?", "options": {"A": "1 and 2 only", "B": "2 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "2 only\nStatement 1 is incorrect: Section 46(1) states that the\nemployer must send the notice at least fifteen days: not\nthirty days, before the commencement of work.\nStatement 2 is correct: Section 46(1) outlines that the\nnotice must carry vital details including the location, nature\nof work, and estimated duration.\nStatement 3 is incorrect: There is no blanket automatic\nexemption based on 15 days; any work falling within the\nscope of the Act requires notification to the authorities to\nmonitor safety from day one.\nChapter 11 | Building and Other Construction Workers Act, 1996", "page": 4}, {"id": 16, "qnum": 16, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers Act,\n1996, consider the following statements:\n1. The definition of a building worker includes any person\nengaged in skilled, semi-skilled, manual, supervisory, or\ntechnical work.\n2. It explicitly includes persons who are employed mainly\nin a managerial or administrative capacity\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: Section 2(1)(e) defines a building\nworker as anyone doing skilled, semi-skilled: unskilled,\nmanual, supervisory, technical, or clerical work\nStatement 2 is incorrect: The definition explicitly excludes\nany person who is employed mainly in a managerial or\nadministrative capacity.", "page": 5}, {"id": 17, "qnum": 17, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers Act,\n1996, consider the following statements regarding the\nState Advisory Committee:\n1. The State Advisory Committee is constituted by the\nCentral Government in consultation with the respective\nState.\n2. The number of members on the State Advisory\nCommittee cannot exceed eleven, excluding the\nchairperson.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "D", "explanation": "Neither 1 nor 2\nStatement 1 is incorrect: Section 4(1) mandates that the\nState Advisory Committee is constituted by the State\nGovernment, not the Central Government.\nStatement 2 is incorrect: As per Section 4(2), the\ncomposition limit for the State Advisory Committee is\ndefined by rules, but standard provisions allow up to a\ndifferent constitutional mix where the total number of\nmembers must not exceed eleven in certain contexts: but\nspecifically, it varies based on state rules and cannot\nexceed a fixed count inclusive of certain members", "page": 5}, {"id": 18, "qnum": 18, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers Act,\n1996, consider the following statements regarding Expert\nCommittees:\n1. The appropriate government may constitute expert\ncommittees to advise on the framing of safety rules and\nregulations.\n2. The members of an Expert Committee must be entirely\nchosen from among the sitting members of the legislature.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: Section 5(1) empowers the\nappropriate government to constitute Expert Committees\nto advise on safety and health standards.\nStatement 2 is incorrect: Members of Expert Committees\nare chosen based on their technical expertise and\nprofessional standing in industrial safety and engineering,\nnot from the legislature.", "page": 5}, {"id": 19, "qnum": 19, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "In the context of the Building and Other Construction\nWorkers Act, 1996, consider the following statements:\n1. If an establishment is not registered under this Act, the\nemployer is legally barred from employing building\nworkers for construction work\n2. Non-registration results in the immediate forfeiture of all\nassets owned by the establishment.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: Section 10 explicitly mandates that\nno employer of an establishment to which the Act applies\nshall employ building workers unless the establishment\nhas been duly registered.\nStatement 2 is incorrect: Non-registration attracts penal\nprovisions (fines and imprisonment): but not immediate\nforfeiture of assets.\nChapter 11 | Building and Other Construction Workers Act, 1996", "page": 5}, {"id": 20, "qnum": 20, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the financial system under the Building and\nOther Construction Workers Act, 1996, consider the\nfollowing statements:\n1. Building workers must pay a periodic registration fee\nand contribution to the welfare fund until they reach the\nage of sixty.\n2. The State Board has the absolute power to waive\nworker contributions if the state budget has a surplus.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: Under Section 16, a registered\nbeneficiary is required to pay a monthly contribution until\nthey reach the age of sixty years.\nStatement 2 is incorrect: While Section 16 allows for\nexemptions under specific economic distress parameters\n(like if a worker is unable to pay due to poverty): the Board\ncannot arbitrarily waive it based on generic state budget\nsurpluses.", "page": 6}, {"id": 21, "qnum": 21, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers Act,\n1996, consider the following statements regarding the\nconsequences of non-payment:\n1. If a beneficiary fails to pay their contribution for a\ncontinuous period of one year, they automatically cease to\nbe a beneficiary.\n2. A worker whose membership is terminated due to\nnon-payment can never be readmitted to the fund under\nany condition.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: Section 17 states that continuous\nnon-payment of contributions for one year results in the\nautomatic cessation of beneficiary status.\nStatement 2 is incorrect: The proviso to Section 17\npermits readmission if the worker pays the arrears:\nprovided the Board is satisfied that the non-payment was\ndue to justifiable reasons.", "page": 6}, {"id": 22, "qnum": 22, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers Act,\n1996, consider the following statements regarding the\nadministration of the Board:\n1. The Secretary of the State Welfare Board is appointed\nby the Board itself through an internal election process.\n2. The terms and conditions of service of the Secretary\nare determined exclusively by the State Government.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "B", "explanation": "2 only\nStatement 1 is incorrect: Under Section 19(1), the\nSecretary of the Board is appointed by the State\nGovernment: not via an internal election by the Board\nmembers.\nStatement 2 is correct: Section 19(2) explicitly vests the\npower to determine salaries, allowances, and service\nconditions of the Secretary in the State Government.", "page": 6}, {"id": 23, "qnum": 23, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the meetings of the Board under the Building\nand Other Construction Workers Act, 1996, consider the\nfollowing statements:\n1. The Board must meet at such times and places as may\nbe prescribed by rules.\n2. In the absence of the Chairperson, the members\npresent cannot conduct any business and must adjourn\nimmediately.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: Section 20(1) states that the Board\nshall meet at times and places determined by its\nprocedural rules.\nStatement 2 is incorrect: Section 20(2) specifies that if the\nChairperson is absent: the members present can choose\none among themselves to preside over the meeting.\nChapter 11 | Building and Other Construction Workers Act, 1996", "page": 6}, {"id": 24, "qnum": 24, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers Act,\n1996, consider the following statements regarding the\nprohibition of employment:\n1. The Act completely prohibits the employment of any\nperson who is a deaf person in any construction activity.\n2. No person can be employed in an operation that\ninvolves risk to their safety unless they are dynamically\ntrained.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "B", "explanation": "2 only\nStatement 1 is incorrect: Section 31 does not institute a\nblanket ban on deaf individuals; it bars persons with\ndefective vision or hearing only from specific hazardous\noperations (like operating cranes or winches) where such\na defect could cause direct danger.\nStatement 2 is correct: Section 31 explicitly aims to ensure\nthat no Individual is exposed to hazardous maneuvers\nwithout proper physical capability and safety preparation.", "page": 7}, {"id": 25, "qnum": 25, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers Act,\n1996, consider the following statements:\n1. Temporary accommodation must be provided by the\nemployer for all building workers at or near the\nconstruction site.\n2. The cost of running and maintaining such\naccommodation can be deducted directly from the daily\nwages of the workers.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: Section 34(1) mandates the\nemployer to provide free-of-charge temporary\naccommodation within or near the worksite.\nStatement 2 is incorrect: Section 34 explicitly states these\nfacilities must be free of cost, meaning no wage\ndeductions can be executed for housing.", "page": 7}, {"id": 26, "qnum": 26, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers Act,\n1996, consider the following statements regarding welfare\namenities:\n1. Clean and wholesome drinking water must be provided\nat all construction sites.\n2. First-aid facilities must be provided and be readily\naccessible during all working hours.\n3. Every construction site must house an emergency\nhospital with an operating theater.\nHow many of the above statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two\nStatement 1 is correct: Section 32 mandates the provision\nof drinking water at convenient points.\nStatement 2 is correct: Section 36 requires the\nmaintenance of prescribed first-aid appliances at\nworkplaces.\nStatement 3 is incorrect: The Act requires basic medical\naccess or a first-aid room depending on Size: but does not\nmandate a full hospital with an operating theater.", "page": 7}, {"id": 27, "qnum": 27, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers Act,\n1996, consider the following statements regarding\nworkplace accidents:\n1. The employer must give notice of any accident that\ncauses death or serious bodily injury to the prescribed\nauthority.\n2. The notice of accident must be sent within a timeframe\nof twelve months from the occurrence.\n3. The authority, upon receiving notice, can conduct an\ninquiry into the causes of the accident.\nHow many of the above statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two\nStatement 1 is correct: Section 39 mandates reporting of\naccidents causing death or serious bodily injury.\nStatement 2 is incorrect: Notice must be sent immediately\nor within hours as prescribed by rules, not twelve months.\nStatement 3 is correct: The Inspectorate has the explicit\nlegal power to investigate and inquire into industrial\nmishaps.\nChapter 11 | Building and Other Construction Workers Act, 1996", "page": 7}, {"id": 28, "qnum": 28, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers Act,\n1996, consider the following statements regarding the\npowers of Inspectors:\n1. An Inspector can seize or take copies of any register or\ndocument related to employment.\n2. An Inspector can order the immediate stoppage of\nconstruction work if they perceive imminent danger to\nworkers' lives.\n3. An Inspector can fine an employer on the spot without\nany judicial intervention.\nHow many of the above statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two\nStatement 1 is correct: Under Section 43, Inspectors have\nthe power to seize or copy documents for evidence.\nStatement 2 is correct: In cases of imminent danger to\nsafety: Inspectors can issue prohibitory orders to halt\ndangerous operations.\nStatement 3 is incorrect: Fines and penalties require a\nformal prosecution filed before a competent Magistrate;\nInspectors cannot levy spot fines.", "page": 8}, {"id": 29, "qnum": 29, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers Act,\n1996, consider the following statements regarding the\nresponsibilities of employers:\n1. Every employer is responsible for maintaining the\nworkplace in a safe condition.\n2. The employer must ensure compliance with all\nstandards regarding toxic gases and dust.\n3. The employer can shift their core statutory safety\nresponsibilities entirely onto the sub-contractors via\nprivate agreements.\nHow many of the above statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two\nStatement 1 is correct: Section 44 places the prime\nresponsibility for safety directly on the employer.\nStatement 2 is correct: Employers must comply with rules\nregarding atmospheric health hazards at construction\nspots.\nStatement 3 is incorrect: Statutory liabilities under labor\nwelfare laws cannot be contracted away through private\nindemnities.", "page": 8}, {"id": 30, "qnum": 30, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers Act,\n1996, consider the following statements regarding the\nappellate mechanism under Section 51 :\n1. Any person aggrieved by an order of an Inspector can\nprefer an appeal to the appellate authority.\n2. The appeal must be filed within a strict window of thirty\ndays from the date of the order\n3. The appellate authority's order can be summarily\nmodified by the local Police Station.\nHow many of the above statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two\nStatement 1 is correct: Section 51 provides an\nadministrative appeal path against orders issued by\nInspectors.\nStatement 2 is correct: The statutory limit to file this\nappeal is thirty days.\nStatement 3 is incorrect: Police stations have no\njurisdiction over administrative or statutory appeals under\nlabor laws.\nChapter 11 | Building and Other Construction Workers Act, 1996", "page": 8}, {"id": 31, "qnum": 1, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the provisions of the Building and Other\nConstruction Workers (Regulation of Employment and\nConditions of Service) Act 1996, employment of how\nmany female construction workers make it mandatory for\nproviding creche facilities?", "options": {"A": "More than twenty", "B": "More than thirty", "C": "More than forty D. More than fifty"}, "correctAnswer": "D", "explanation": "More than fifty\nCreches - (1) In every place wherein: more than fifty\nfemale building workers are ordinarily employed: there\nshall be provided and maintained a suitable room or\nrooms for the use of children under the age of six years of\nsuch female workers.", "page": 9}, {"id": 32, "qnum": 2, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Which one of the following is NOT a statutory provision\nunder the Building and Other Construction Workers\n(Regulation of Employment and Conditions of Service) Act\n1996?", "options": {"A": "Drinking water", "B": "Accommodation", "C": "Latrines and urinals D. Rest rooms and lunch rooms"}, "correctAnswer": "D", "explanation": "Rest rooms and lunch rooms\nThere is no statutory provision regarding the rest rooms\nand lunch rooms under the Act.", "page": 9}, {"id": 33, "qnum": 3, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the provisions of the Building and Other\nConstruction Workers (Regulation of Employment and\nConditions of Service) Act 1996, the employer of an\nestablishment has to appoint a Safety Officer if there are:", "options": {"A": "five hundred or more building workers", "B": "two hundred and fifty or more building workers", "C": "three hundred or more building workers", "D": "one hundred or more building workers"}, "correctAnswer": "A", "explanation": "five hundred or more building\nworkers\nSafety Committee and safety officers. - In every\nestablishment wherein five hundred or more building\nworkers are ordinarily employed, the employer shall also\nappoint a safety officer who shall possess such\nqualifications and perform such duties as may be\nprescribed.", "page": 9}, {"id": 34, "qnum": 4, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the provisions of the Building and Other\nConstruction Workers (Regulation of Employment and\nConditions of Service) Act 1996, a building worker who\nhas been registered as a beneficiary can contribute to the\nFund created under the Act till he attains the age of:", "options": {"A": "Sixty two years", "B": "Sixty years", "C": "Fifty eight years D. Sixty five years"}, "correctAnswer": "B", "explanation": "Sixty years\nRegistration of building workers as beneficiaries\nEvery building worker who has completed eighteen years\nof age, but has not completed sixty years of age: and who\nhas been engaged in any building or other construction\nwork for not less than ninety days during the preceding\ntwelve months shall be eligible for registration as a\nbeneficiary under this Act.", "page": 9}, {"id": 35, "qnum": 5, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "'Safety committee' is mandatory under the Building and\nother Construction Workers (Regulation of Employment\nand Conditions of Services) Act, 1996, if a prescribed\nminimum number of building workers are ordinarily\nemployed. What is this minimum number?", "options": {"A": "One hundred", "B": "Two hundreds", "C": "Four hundreds D. Five hundreds"}, "correctAnswer": "D", "explanation": "Five hundreds\nSafety Committee and safety In every establishment\nwherein five hundred or more building workers are\nordinarily employed: the employer shall constitute a Safety\nCommittee consisting of such number of representatives\nof the employer and the building workers as may be\nprescribed by the State Government:\nProvided that the number of persons representing the\nworkers: shall, in no case, be less than the persons\nrepresenting the employer.", "page": 9}, {"id": 36, "qnum": 6, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is / are included in the definition of\n\"building or other construction work\" under the Building\nand other Construction Workers (Regulation of\nEmployment and Conditions of Services) Act, 1996?\n1. Construction and alteration\n2. Demolition\n3. Mining and quarrying\n4. Plantation\nSelect the correct answer using the code given below:", "options": {"A": "1 and 3", "B": "1 and 2", "C": "1 only", "D": "[Not visible in screenshot]"}, "correctAnswer": "B", "explanation": "1 and 2\nMining, quarrying, and Plantation are not included in the\ndefinition.\nChapter 11 | Building and Other Construction Workers Act, 1996", "page": 9}, {"id": 37, "qnum": 7, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and other Construction Workers\n(Regulation of Employment and Conditions of Services)\nAct, 1996, who among the following is appointed as an\nex-officio member to the State Building and other\nConstruction Workers Advisory Committee?", "options": {"A": "Secretary, Labour and Employment", "B": "The Chief Inspector C. Joint Labour Commissioner D. Deputy Labour Commissioner"}, "correctAnswer": "B", "explanation": "The Chief Inspector\nState Advisory Committee - the Chief Inspector - member,\nex officio;", "page": 10}, {"id": 38, "qnum": 8, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and other Construction Workers\n(Regulation of Employment and Conditions of Services)\nAct, 1996, in order to be eligible for registration as\nbeneficiary of the Building and other Construction Workers\nWelfare Fund, a worker must have been engaged in\nbuilding and other construction work during the preceding\n12 months for at least:", "options": {"A": "30 days", "B": "60 days", "C": "90 days", "D": "180 days"}, "correctAnswer": "C", "explanation": "90 days\nRegistration of building workers as beneficiaries- -\nEvery building worker who has completed eighteen years\nof age, but has not completed sixty years of age: and who\nhas been engaged in any building or other construction\nwork for not less than ninety days during the preceding\ntwelve months shall be eligible for registration as a\nbeneficiary under this Act.", "page": 10}, {"id": 39, "qnum": 9, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "The provision for constituting an 'Expert Committee' finds\nplace under which one among the following legislations?", "options": {"A": "The Child and Adolescent Labour (Prohibition and Regulation) Act, 1986", "B": "The Contract Labour (Regulation and Abolition) Act, 1970", "C": "The Building and Other Construction Workers (Regulation of Employment and Conditions of Service) Act, 1996", "D": "The Inter-State Migrant Workmen (Regulation of Employment and Conditions of Service) Act, 1979"}, "correctAnswer": "C", "explanation": "The Building and Other Construction Workers (Regulation\nof Employment and Conditions of Service) Act, 1996\nThe appropriate Government may constitute one or more\nexpert committees consisting of persons specially\nqualified in building or other construction work for advising\nthat Government for making rules under this Act.\nThe members of the expert committee shall be paid such\nfees and allowances for attending the meetings of the\ncommittee as may be prescribed:\nProvided that no fee or allowances shall be payable to a\nmember who is an officer of Government or of any body\ncorporate established by or under any law for the time\nbeing in force.", "page": 10}, {"id": 40, "qnum": 10, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the The Building and Other Construction Workers\n(Regulation of Employment and Conditions of Service)\nAct, 1996, who of the following shall not be included in the\ndefinition of building worker?", "options": {"A": "a person being employed in a supervisory capacity drawing wages exceeding 2000 rupees per month", "B": "a person being employed in a supervisory capacity drawing wages exceeding 1000 rupees per month", "C": "a person being employed in a supervisory capacity drawing wages exceeding 1600 rupees per month", "D": "a person being employed in a supervisory capacity drawing wages exceeding 1800 rupees per month"}, "correctAnswer": "C", "explanation": "\"Building worker\" means a person who is employed to do\nany skilled: semi-skilled or unskilled, manual: supervisory:\ntechnical or clerical work for hire or reward, whether the\nterms of employment be expressed or implied: in\nconnection with any building or other construction work\nbut does not include any such person -\nwho is employed mainly in a managerial or administrative\ncapacity; or\nwho, being employed in a supervisory capacity, draws\nwages exceeding one thousand six hundred rupees per\nmensem or exercises: either by the nature of the duties\nattached to the office or by reason of the powers vested in\nhim: functions mainly of a managerial nature.\nChapter 11 | Building and Other Construction Workers Act, 1996", "page": 10}, {"id": 41, "qnum": 11, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Building and Other Construction Workers\n(Regulation of Employment and Conditions of Service)\nAct, 1996, any change occurs in the ownership or\nmanagement or other prescribed particulars in respect of\nsuch establishment, the particulars regarding such change\nshall be intimated by the employer to the registering officer\nwithin:", "options": {"A": "60 days of such change", "B": "45 days of such change C. 30 days of such change D. 90 days of such change"}, "correctAnswer": "C", "explanation": "30 days of such change\nWhere, after the registration of an establishment under\nthis section, any change occurs the ownership or\nmanagement or other prescribed particulars in respect of\nsuch establishment: the particulars regarding such change\nshall be intimated by the employer to the registering officer\nwithin thirty days of such change in such form as may be\nprescribed.", "page": 11}, {"id": 42, "qnum": 12, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers\n(Regulation of Employment and Conditions of Service)\nAct, 1996, identity cards to every beneficiary shall be\ngiven by which of the following?", "options": {"A": "Building and Other Construction Workers' Welfare Board", "B": "Chief Inspector", "C": "Employer", "D": "State Government"}, "correctAnswer": "A", "explanation": "Building and Other Construction\nWorkers' Welfare Board\nIdentity cards\nThe Board shall give to every beneficiary an identity card\nwith his photograph duly affixed thereon and with enough\nspace for entering the details of the building or other\nconstruction work done by him.\nEvery employer shall enter in the identity card the details\nof the building or other construction work done by the\nbeneficiary and authenticate the same and return it to the\nbeneficiary.\nA beneficiary who has been issued an identity card under\nthis Act shall produce the same whenever demanded by\nany officer of Government or the Board, any inspector or\nany other authority for inspection.", "page": 11}, {"id": 43, "qnum": 13, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers\n(Regulation of Employment and Conditions of Service)\nAct, 1996, a building worker who has been registered as a\nbeneficiary under this Act shall cease to be as such when\nhe attains the age of:", "options": {"A": "58 years", "B": "60 years", "C": "62 years", "D": "55 years"}, "correctAnswer": "B", "explanation": "60 years\nCessation as a beneficiary -\nA building worker who has been registered as a\nbeneficiary under this Act shall cease to be as such when\nhe attains the age of sixty years or when he is not\nengaged in building or other construction work for not less\nthan ninety days in a year:\nProvided that in computing the period of ninety days under\nthis sub-section: there shall be excluded any period of\nabsence from the building or other construction work due\nto any personal Injury caused to the building worker by\naccident arising out of and in the course of his\nemployment.", "page": 11}, {"id": 44, "qnum": 14, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers\n(Regulation of Employment and Conditions of Service)\nAct, 1996, the contribution of building workers may be\nwaived by the Board maximum for the period of:", "options": {"A": "1 month", "B": "2 months", "C": "3 months", "D": "6 months"}, "correctAnswer": "C", "explanation": "3 months\nContribution of building workers -\nA building worker who has been registered as a\nbeneficiary under this Act shall, until he attains the age of\nsixty years, contribute to the Fund at such rate per\nmensem- as may be specified by the State Government:\nby notification in the Official Gazette and different rates of\ncontribution may be specified for different classes of\nbuilding workers:\nProvided that the Board may, if satisfied that a beneficiary\nis unable to pay his contribution due to any financial\nhardship, waive the payment of contribution for a period\nnot exceeding three months at a time.\nHence, option C is correct answer.", "page": 11}, {"id": 45, "qnum": 15, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers\n(Regulation of Employment and Conditions of Service)\nAct, 1996, a beneficiary has not paid his contribution shall\ncease to be a beneficiary, if he fails to pay for a\ncontinuous period of not less than:", "options": {"A": "1 year", "B": "2 years", "C": "3 years", "D": "5 years"}, "correctAnswer": "A", "explanation": "1 year\nEffect of non-payment of contribution. - When a\nbeneficiary has not paid his contribution for a continuous\nperiod of not less than one year, he shall cease to be a\nbeneficiary:\nChapter 11 | Building and Other Construction Workers Act, 1996", "page": 11}, {"id": 46, "qnum": 16, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers\n(Regulation of Employment and Conditions of Service)\nAct, 1996, what is the limit imposed on the Board\nregarding salaries, allowances and other remuneration to\nits members, officers and other employees and for\nmeeting the other administrative expenses?", "options": {"A": "15 per cent of its total expenses during that financial year", "B": "10 per cent of its total expenses during that financial year", "C": "5 per cent of its total expenses during that financial year", "D": "12 per cent of its total expenses during that financial year"}, "correctAnswer": "C", "explanation": "5 per cent of its total expenses\nduring that financial year\nBuilding and Other Construction Workers' Welfare Fund\nand its application. -\nNo Board shall, in any financial year: incur expenses\ntowards salaries, allowances and other remuneration to its\nmembers, officers and other employees and for meeting\nthe other administrative expenses exceeding five per cent.\nof its total expenses during that financial year.\nHence, option C is correct answer.", "page": 12}, {"id": 47, "qnum": 17, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers\n(Regulation of Employment and Conditions of Service)\nAct, 1996, how much wages for overtime to be provided to\nthe workers when they are required to work on any day in\nexcess of the number of hours constituting a normal\nworking day?", "options": {"A": "twice of the ordinary rate of wages", "B": "1.5 times of the ordinary wages", "C": "thrice of the ordinary rate of wages", "D": "Four times of the ordinary wages"}, "correctAnswer": "A", "explanation": "twice of the ordinary rate of wages\nWages for overtime work -\nWhere any building worker is required to work on any day\nin excess of the number of hours constituting a normal\nworking day, he shall be entitled to wages at the rate of\ntwice his ordinary rate of wages.\nFor the purposes of this section: \"ordinary rates of wages\"\nmeans the basic wages plus such allowances as the\nworker is for the time being entitled to but does not include\nany bonus.", "page": 12}, {"id": 48, "qnum": 18, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers\n(Regulation of Employment and Conditions of Service)\nAct, 1996, drinking water facility shall not be situated\nwithin ______ metres of any washing place, urinal or\nlatrine.", "options": {"A": "10", "B": "5", "C": "8", "D": "6"}, "correctAnswer": "D", "explanation": "6\nDrinking The employer shall make in every place where\nbuilding or other construction work is in progress: effective\narrangements to provide and maintain at suitable points\nconveniently situated for all persons employed therein, a\nsufficient supply of wholesome drinking water.\n'All such points shall be legibly marked \"Drinking Water\" in\na language understood by a majority of the persons\nemployed in such place and no such point shall be\nsituated within 6 metres of any washing place, urinal or\nlatrine.", "page": 12}, {"id": 49, "qnum": 19, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Building and Other Construction Workers\n(Regulation of Employment and Conditions of Service)\nAct, 1996, a creche facility shall be provided by the\nemployer for the use of the children under the age of:", "options": {"A": "5 years", "B": "2 years", "C": "1 year", "D": "6 years"}, "correctAnswer": "D", "explanation": "6 years\nCreches -\n(1) In every place wherein, more than fifty female building\nworkers are ordinarily employed: there shall be provided\nand maintained a suitable room or rooms for the use of\nchildren under the age of six years of such female\nworkers.", "page": 12}, {"id": 50, "qnum": 20, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the provisions of the Building and Other\nConstruction Workers (Regulation of Employment and\nConditions of Service) Act 1996, employment of how\nmany building workers make it mandatory for providing\ncanteen facilities?", "options": {"A": "100", "B": "250", "C": "150", "D": "200"}, "correctAnswer": "B", "explanation": "250\nCanteens, etc. - The appropriate Government may: by\nrules, require the employer\nto provide and maintain in every place wherein not less\nthan two hundred and fifty building workers are ordinarily\nemployed: a canteen for the use of the workers;\nto provide such other welfare measures for the benefit of\nbuilding workers as may be prescribed.\nChapter 11 | Building and Other Construction Workers Act, 1996", "page": 12}, {"id": 51, "qnum": 1, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "What is the primary objective of the Building and Other\nConstruction Workers (Regulation of Employment and\nConditions of Service) Act, 1996?", "options": {"A": "To regulate the wages of construction workers", "B": "To ensure the safety, health, and welfare of building and construction workers", "C": "To provide housing facilities for construction workers", "D": "To manage employment contracts in the construction industry"}, "correctAnswer": "B", "explanation": "The Act aims to regulate the employment and conditions\nof service of building and other construction workers and\nto ensure their safety, health, and welfare measures.", "page": 13}, {"id": 52, "qnum": 2, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Building and Other Construction Workers\n(Regulation of Employment and Conditions of Service)\nAct, 1996, the Act applies to establishments employing\n______ building workers on any day of the preceding\ntwelve months.", "options": {"A": "Five or more", "B": "Ten or more", "C": "Fifteen or more D. Twenty or more"}, "correctAnswer": "B", "explanation": "Ten or more\nThe Act applies to every establishment that employs, or\nhad employed: ten or more building workers on any day of\nthe preceding twelve months.", "page": 13}, {"id": 53, "qnum": 3, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Building and Other Construction Workers\n(Regulation of Employment and Conditions of Service)\nAct, 1996, \"Building or Other Construction Work\" includes\nall of the following activities except:", "options": {"A": "Construction of roads and railways", "B": "Generation, transmission, and distribution of power", "C": "Work covered under the Factories Act, 1948", "D": "Maintenance of bridges and pipelines"}, "correctAnswer": "C", "explanation": "Work covered under the Factories\nAct, 1948\nThe definition of \"Building or Other Construction Work\"\nunder the Act explicitly excludes work that falls under the\nprovisions of the Factories Act: 1948: or the Mines Act:\n1952.", "page": 13}, {"id": 54, "qnum": 4, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Building and Other Construction Workers\n(Regulation of Employment and Conditions of Service)\nAct, 1996, consider the following statements regarding the\ndefinition of a 'Building Worker\":\n1. A \"Building Worker \" includes persons employed in\nskilled, semi-skilled, unskilled, supervisory, technical, or\nclerical work in connection with any building or other\nconstruction work.\n2. A person employed in a managerial or administrative\ncapacity is not considered a \"Building Worker.\"\n3. A person employed in a supervisory capacity and\nearning wages exceeding Rs. 1600 per month is\nconsidered a \"Building Worker:\nWhich of the above statements is/are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "[Not visible in screenshot]"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1: Correct. A \"Building Worker\" includes\npersons employed in skilled: semi-skilled: unskilled:\nsupervisory, technical, or clerical work connected with\nconstruction work for hire or reward.\nStatement 2: Correct. The definition explicitly excludes\npersons employed mainly in a managerial or\nadministrative capacity.\nStatement 3: Incorrect. A person employed in a\nsupervisory capacity and earning wages exceeding Rs.\n1600 per month, or who exercises managerial functions: is\nexplicitly excluded from the definition of a \"Building\nWorker. \"", "page": 13}, {"id": 55, "qnum": 5, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Building and Other Construction Workers\n(Regulation of Employment and Conditions of Service)\nAct, 1996, which of the following is excluded from the\ndefinition of an \"Establishment\"?", "options": {"A": "A contractor employing building workers for construction work", "B": "A firm employing building workers for construction of a commercial building", "C": "A body corporate employing workers for irrigation projects", "D": "An individual employing workers for constructing a residence costing less than Rs. 10 lakhs"}, "correctAnswer": "D", "explanation": "\"Establishment\" means any establishment belonging to, or\nunder the control of, Government: any body corporate or\nfirm: an individual or association or other body of\nindividuals which or who employs building workers in any\nbuilding or other construction work; and includes an\nestablishment belonging to a contractor: but does not\ninclude an individual who employs such workers in any\nbuilding or construction work in relation to his own\nresidence the total cost of such construction not being\nmore than rupees 10 lakhs.\nChapter 11 | Building and Other Construction Workers Act, 1996", "page": 13}, {"id": 56, "qnum": 6, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Building and Other Construction Workers\n(Regulation of Employment and Conditions of Service)\nAct, 1996, what is the primary function of the Central\nBuilding and Other Construction Workers' Advisory\nCommittee (Central Advisory Committee)?", "options": {"A": "To monitor the implementation of construction projects", "B": "To resolve disputes between employers and construction workers", "C": "To advise the Central Government on matters related to the administration of the Act", "D": "None of the above"}, "correctAnswer": "C", "explanation": "The Central Advisory Committee's primary function is to\nadvise the Central Government on matters arising out of\nthe administration of the Act that are referred to it.", "page": 14}, {"id": 57, "qnum": 7, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Building and Other Construction Workers\n(Regulation of Employment and Conditions of Service)\nAct, 1996, consider the following statements regarding the\ncomposition of the Central Advisory Committee:\n1. The Central Advisory Committee includes a chairperson\nappointed by the Central Government.\n2. It consists of three Members of Parliament, two from the\nHouse of the People and one from the Council of States.\n3. The number of members representing building workers\nmust be equal to or greater than the number of members\nrepresenting employers.\n4. The total number of other members nominated by the\nCentral Government must be exactly 13.\nWhich of the above statements is/are correct?", "options": {"A": "1, 2, and 3 only", "B": "2 and 4 only", "C": "1 and 3 only D. [Not visible in screenshot]"}, "correctAnswer": "A", "explanation": "1, 2, and 3 only\nStatement 1: Correct. The Central Advisory Committee is\nchaired by a person appointed by the Central\nGovernment.\nStatement 2: Correct. The Committee includes three\nMembers of Parliament, with two elected by the House of\nthe People and one by the Council of States\nStatement 3: Correct. The Act mandates that the number\nof members representing building workers must not be\nless than the number of members representing\nemployers.\nStatement 4: Incorrect. The total number of other\nmembers nominated by the Central Government must be\nbetween 9 and 13, not exactly 13.", "page": 14}, {"id": 58, "qnum": 8, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Building and Other Construction Workers\n(Regulation of Employment and Conditions of Service)\nAct, 1996, consider the following statements regarding the\nState Advisory Committee:\n1. The State Advisory Committee must include a\nchairperson appointed by the State Government.\n2. The Committee includes two Members of the State\nLegislature, elected from the State Legislature.\n3. The total number of other members nominated by the\nState Government must be between 7 and 11.\n4. The number of members representing building workers\ncan be less than the number of members representing\nemployers.\nWhich of the above statements is/are incorrect?", "options": {"A": "1, 2, and 3 only", "B": "Only 2 and 3", "C": "Only 1 and 4 D. [Not visible in screenshot]"}, "correctAnswer": "D", "explanation": "Statement 1: Correct. The chairperson of the State\nAdvisory Committee is appointed by the State\nGovernment.\nStatement 2: Correct. The Committee includes two\nMembers of the State Legislature: elected from the State\nLegislature.\nStatement 3: Correct. The Act specifies that the total\nnumber of other members nominated by the State\nGovernment must be between 7 and 11.\nStatement 4: Incorrect. The Act mandates that the number\nof members representing building workers must not be\nless than the number of members representing\nemployers.", "page": 14}, {"id": 59, "qnum": 9, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Building and Other Construction Workers\n(Regulation of Employment and Conditions of Service)\nAct, 1996, an appeal against an order can be filed with the\nappellate officer within how many days from the date of\ncommunication of the order?", "options": {"A": "15 days", "B": "30 days", "C": "45 days", "D": "60 days"}, "correctAnswer": "B", "explanation": "30 days\nThe Act provides that an appeal against an order must be\nfiled with the appellate officer: who is nominated by the\nappropriate Government: within 30 days from the date on\nwhich the order is communicated.", "page": 14}];
+    const STORE_KEY = 'visionias_state_chapter_11_building_and_other_construction_workers_tests_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_085_chapter_11_building_and_other_construction", "title": "Chapter 11 Building and Other Construction Workers Tests", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Chapter_11_Building_and_Other_Construction_Workers_Tests.pdf", "href": "../pdfs/f38/Chapter_11_Building_and_Other_Construction_Workers_Tests.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

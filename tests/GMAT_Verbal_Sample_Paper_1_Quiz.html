@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GMAT Verbal Sample Paper 1 - Master Quiz</title>
+  <!-- Self-Contained Offline Stylesheet (Modeled on gra_verbal_quiz.html) -->
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border: 0 solid #e2e8f0;
+    }
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    body { margin: 0; line-height: inherit; }
+    h1, h2, h3, h4, h5, h6, p { margin: 0; font-size: inherit; font-weight: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button {
+      font-family: inherit;
+      font-size: 100%;
+      font-weight: inherit;
+      line-height: inherit;
+      color: inherit;
+      margin: 0;
+      padding: 0;
+      background-color: transparent;
+      background-image: none;
+      text-transform: none;
+      cursor: pointer;
+    }
+    button:disabled { cursor: default; }
+    #prevSectionBtn:disabled, #nextSectionBtn:disabled { opacity: 0.45; cursor: not-allowed; }
+    svg { display: block; vertical-align: middle; }
+
+    /* Sentence Correction Underline styling */
+    .sc-underline {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+      text-decoration-color: #0284c7;
+    }
+    html.dark .sc-underline {
+      text-decoration-color: #38bdf8;
+    }
+
+    /* Custom Scrollbar for passage panels */
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    .passage-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Exact Feedback Color specifications */
+    .correct-choice {
+      background-color: #D1FAE5 !important;
+      border-color: #10B981 !important;
+      color: #065F46 !important;
+    }
+    .incorrect-choice {
+      background-color: #FFEDD5 !important;
+      border-color: #F97316 !important;
+      color: #9A3412 !important;
+    }
+
+    /* Layout & Display */
+    .hidden { display: none; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-6 { gap: 1.5rem; }
+
+    /* Positioning */
+    .sticky { position: sticky; }
+    .top-0 { top: 0px; }
+    .top-24 { top: 6rem; }
+    .z-40 { z-index: 40; }
+
+    /* Sizing */
+    .min-h-screen { min-height: 100vh; }
+    .w-full { width: 100%; }
+    .w-10 { width: 2.5rem; }
+    .w-6 { width: 1.5rem; }
+    .w-4 { width: 1rem; }
+    .w-3 { width: 0.75rem; }
+    .w-px { width: 1px; }
+    .h-16 { height: 4rem; }
+    .h-10 { height: 2.5rem; }
+    .h-6 { height: 1.5rem; }
+    .h-4 { height: 1rem; }
+    .h-3 { height: 0.75rem; }
+    .h-2 { height: 0.5rem; }
+    .max-w-7xl { max-width: 80rem; }
+    .max-w-4xl { max-width: 56rem; }
+    .max-w-3xl { max-width: 48rem; }
+    .max-h-48 { max-height: 12rem; }
+    .max-h-\[32rem\] { max-height: 32rem; }
+
+    /* Spacing */
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .ml-1 { margin-left: 0.25rem; }
+    .ml-2 { margin-left: 0.5rem; }
+    .mr-2 { margin-right: 0.5rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-5 { margin-top: 1.25rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .pr-3 { padding-right: 0.75rem; }
+    .space-x-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.375rem; }
+    .space-x-2 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.5rem; }
+    .space-x-3 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.75rem; }
+    .space-x-4 > :not([hidden]) ~ :not([hidden]) { margin-left: 1rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+    .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+
+    /* Typography */
+    .font-sans { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    .font-serif { font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .text-\[10px\] { font-size: 10px; line-height: 1.2; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.3; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-black { font-weight: 900; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .uppercase { text-transform: uppercase; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .text-justify { text-align: justify; }
+
+    /* Text Colors */
+    .text-white { color: #ffffff; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-800 { color: #1e293b; }
+    .text-slate-900 { color: #0f172a; }
+    .text-sky-700 { color: #0369a1; }
+    .text-sky-800 { color: #075985; }
+    .text-sky-900 { color: #0c4a6e; }
+    .text-emerald-600 { color: #059669; }
+    .text-emerald-700 { color: #047857; }
+    .text-emerald-800 { color: #065f46; }
+    .text-orange-800 { color: #9a3412; }
+    .text-amber-800 { color: #92400e; }
+
+    /* Background Colors & Gradients */
+    .bg-white { background-color: #ffffff; }
+    .bg-slate-50 { background-color: #f8fafc; }
+    .bg-slate-50\/60 { background-color: rgb(248 250 252 / 0.6); }
+    .bg-slate-50\/70 { background-color: rgb(248 250 252 / 0.7); }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .bg-slate-100\/80 { background-color: rgb(241 245 249 / 0.8); }
+    .bg-slate-200 { background-color: #e2e8f0; }
+    .bg-sky-50 { background-color: #f0f9ff; }
+    .bg-sky-100 { background-color: #e0f2fe; }
+    .bg-sky-200 { background-color: #bae6fd; }
+    .bg-sky-600 { background-color: #0284c7; }
+    .bg-sky-700 { background-color: #0369a1; }
+    .bg-emerald-50 { background-color: #ecfdf5; }
+    .bg-emerald-100 { background-color: #d1fae5; }
+    .bg-emerald-500 { background-color: #10b981; }
+    .bg-emerald-600 { background-color: #059669; }
+    .bg-orange-100 { background-color: #ffedd5; }
+    .bg-orange-500 { background-color: #f97316; }
+    .bg-amber-100 { background-color: #fef3c7; }
+    .bg-gradient-to-tr { background-image: linear-gradient(to top right, var(--grad-from, #075985), var(--grad-to, #0284c7)); }
+    .from-sky-800 { --grad-from: #075985; }
+    .to-sky-600 { --grad-to: #0284c7; }
+    .selection\:bg-sky-200::selection { background-color: #bae6fd; }
+
+    /* Borders & Dividers */
+    .border { border-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-transparent { border-color: transparent; }
+    .border-slate-100 { border-color: #f1f5f9; }
+    .border-slate-200 { border-color: #e2e8f0; }
+    .border-slate-300 { border-color: #cbd5e1; }
+    .border-sky-100 { border-color: #e0f2fe; }
+    .border-sky-300 { border-color: #7dd3fc; }
+    .border-emerald-200 { border-color: #a7f3d0; }
+    .border-emerald-400 { border-color: #34d399; }
+    .border-emerald-500 { border-color: #10b981; }
+    .border-emerald-700 { border-color: #047857; }
+    .border-orange-400 { border-color: #fb923c; }
+    .border-orange-500 { border-color: #f97316; }
+    .divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; border-bottom-width: 0px; }
+    .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #e2e8f0; }
+
+    /* Radius, Shadows, Overflow & Transitions */
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-full { border-radius: 9999px; }
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+    .shadow-sky-800\/20 { box-shadow: 0 4px 6px -1px rgb(7 89 133 / 0.2), 0 2px 4px -2px rgb(7 89 133 / 0.2); }
+    .opacity-60 { opacity: 0.6; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .duration-200 { transition-duration: 200ms; }
+    .duration-300 { transition-duration: 300ms; }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-default { cursor: default; }
+
+    /* Hover States */
+    .hover\:bg-slate-50:hover { background-color: #f8fafc; }
+    .hover\:bg-slate-100:hover { background-color: #f1f5f9; }
+    .hover\:bg-slate-200:hover { background-color: #e2e8f0; }
+    .hover\:bg-sky-50\/50:hover { background-color: rgb(240 249 255 / 0.5); }
+    .hover\:bg-sky-800:hover { background-color: #075985; }
+    .hover\:bg-emerald-700:hover { background-color: #047857; }
+    .hover\:bg-rose-50:hover { background-color: #fff1f2; }
+    .hover\:border-sky-400:hover { border-color: #38bdf8; }
+    .hover\:text-slate-600:hover { color: #475569; }
+    .hover\:text-slate-900:hover { color: #0f172a; }
+    .hover\:text-rose-600:hover { color: #e11d48; }
+
+    @media (min-width: 640px) {
+      .sm\:block { display: block; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:space-x-4 > :not([hidden]) ~ :not([hidden]) { margin-left: 1rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:flex { display: flex; }
+      .md\:flex-row { flex-direction: row; }
+      .md\:w-72 { width: 18rem; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-6 { grid-column: span 6 / span 6; }
+      .lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+      .lg\:divide-y-0 > :not([hidden]) ~ :not([hidden]) { border-top-width: 0px; border-bottom-width: 0px; }
+      .lg\:divide-x > :not([hidden]) ~ :not([hidden]) { border-left-width: 1px; border-right-width: 0px; }
+    }
+
+    /* Dark Mode Theme */
+    html.dark { color-scheme: dark; }
+    html.dark body { background-color: #0f172a; color: #e2e8f0; }
+    html.dark .passage-scroll::-webkit-scrollbar-track { background: #1e293b; }
+    html.dark .passage-scroll::-webkit-scrollbar-thumb { background: #475569; }
+    html.dark .passage-scroll::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+    html.dark .bg-white { background-color: #1e293b; }
+    html.dark .bg-slate-50 { background-color: #0f172a; }
+    html.dark .bg-slate-50\/60 { background-color: rgb(15 23 42 / 0.55); }
+    html.dark .bg-slate-50\/70 { background-color: rgb(15 23 42 / 0.7); }
+    html.dark .bg-slate-100 { background-color: #334155; }
+    html.dark .bg-slate-100\/80 { background-color: rgb(51 65 85 / 0.85); }
+    html.dark .bg-slate-200 { background-color: #475569; }
+
+    html.dark .text-slate-900 { color: #f8fafc; }
+    html.dark .text-slate-800 { color: #e2e8f0; }
+    html.dark .text-slate-700 { color: #cbd5e1; }
+    html.dark .text-slate-600 { color: #94a3b8; }
+    html.dark .text-slate-500 { color: #94a3b8; }
+    html.dark .text-slate-400 { color: #94a3b8; }
+
+    html.dark .border-slate-100 { border-color: #334155; }
+    html.dark .border-slate-200 { border-color: #334155; }
+    html.dark .border-slate-300 { border-color: #475569; }
+    html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #334155; }
+
+    html.dark .bg-sky-50 { background-color: rgb(14 165 233 / 0.15); }
+    html.dark .bg-sky-100 { background-color: rgb(14 165 233 / 0.22); }
+    html.dark .bg-sky-200 { background-color: rgb(14 165 233 / 0.32); }
+    html.dark .border-sky-100 { border-color: rgb(56 189 248 / 0.3); }
+    html.dark .border-sky-300 { border-color: rgb(56 189 248 / 0.55); }
+    html.dark .text-sky-700 { color: #38bdf8; }
+    html.dark .text-sky-800 { color: #7dd3fc; }
+    html.dark .text-sky-900 { color: #e0f2fe; }
+    html.dark .selection\:bg-sky-200::selection { background-color: #0369a1; color: #f8fafc; }
+
+    html.dark .bg-emerald-50 { background-color: rgb(16 185 129 / 0.14); }
+    html.dark .bg-emerald-100 { background-color: rgb(16 185 129 / 0.22); }
+    html.dark .border-emerald-200 { border-color: rgb(16 185 129 / 0.35); }
+    html.dark .border-emerald-400 { border-color: #10b981; }
+    html.dark .text-emerald-600 { color: #34d399; }
+    html.dark .text-emerald-700 { color: #34d399; }
+    html.dark .text-emerald-800 { color: #6ee7b7; }
+
+    html.dark .bg-orange-100 { background-color: rgb(249 115 22 / 0.2); }
+    html.dark .border-orange-400 { border-color: #f97316; }
+    html.dark .text-orange-800 { color: #fdba74; }
+
+    html.dark .bg-amber-100 { background-color: rgb(245 158 11 / 0.2); }
+    html.dark .text-amber-800 { color: #fcd34d; }
+
+    html.dark .correct-choice {
+      background-color: rgb(16 185 129 / 0.2) !important;
+      border-color: #10b981 !important;
+      color: #a7f3d0 !important;
+    }
+    html.dark .incorrect-choice {
+      background-color: rgb(249 115 22 / 0.2) !important;
+      border-color: #f97316 !important;
+      color: #fed7aa !important;
+    }
+
+    html.dark .hover\:bg-slate-50:hover { background-color: #334155; }
+    html.dark .hover\:bg-slate-100:hover { background-color: #334155; }
+    html.dark .hover\:bg-slate-200:hover { background-color: #475569; }
+    html.dark .hover\:bg-sky-50\/50:hover { background-color: rgb(14 165 233 / 0.12); }
+    html.dark .hover\:bg-rose-50:hover { background-color: rgb(244 63 94 / 0.16); }
+    html.dark .hover\:text-slate-600:hover { color: #cbd5e1; }
+    html.dark .hover\:text-slate-900:hover { color: #f8fafc; }
+    html.dark .hover\:text-rose-600:hover { color: #fda4af; }
+    html.dark .shadow-sm { box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.35); }
+  </style>
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('gmat1_quiz_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans antialiased selection:bg-sky-200">
+
+  <!-- TOP HEADER / DASHBOARD BAR -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Brand & Title -->
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-800 to-sky-600 text-white flex items-center justify-center font-black text-xs shadow-md shadow-sky-800/20">
+            GMAT
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">GMAT Verbal Reasoning Sample Paper 1</h1>
+            <p class="text-xs text-slate-500 hidden sm:block">Complete Verbal Section (75 min target) &bull; 4 Sections &bull; 41 Questions</p>
+          </div>
+        </div>
+
+        <!-- Dashboard Stats & Tools -->
+        <div class="flex items-center space-x-2 sm:space-x-4 text-sm">
+
+          <!-- Reading Timer -->
+          <div class="flex items-center bg-slate-100/80 rounded-lg px-3 py-1.5 border border-slate-200">
+            <svg class="w-4 h-4 text-slate-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timerDisplay" class="font-mono font-semibold text-slate-700 text-sm">00:00</span>
+            <button id="toggleTimerBtn" onclick="toggleTimer()" title="Play/Pause Timer" class="ml-2 text-xs bg-white hover:bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded border border-slate-300 transition">
+              Pause
+            </button>
+            <button onclick="resetTimer()" title="Reset Timer" class="ml-1 text-xs text-slate-400 hover:text-slate-600 transition">
+              &#x21bb;
+            </button>
+          </div>
+
+          <!-- Total Score Card -->
+          <div class="hidden md:flex items-center space-x-4 bg-slate-50 border border-slate-200 px-3.5 py-1.5 rounded-lg">
+            <div>
+              <span class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Answered:</span>
+              <span id="answeredCount" class="ml-1 font-bold text-slate-800">0/41</span>
+            </div>
+            <div class="h-4 w-px bg-slate-200"></div>
+            <div>
+              <span class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Verbal Score:</span>
+              <span id="scoreTracker" class="ml-1 font-bold text-emerald-700">0 pts</span>
+            </div>
+            <div class="h-4 w-px bg-slate-200"></div>
+            <div>
+              <span class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Accuracy:</span>
+              <span id="accuracyPercent" class="ml-1 font-bold text-sky-700">0%</span>
+            </div>
+          </div>
+
+          <!-- Dark Mode Toggle -->
+          <button id="themeToggleBtn" type="button" onclick="toggleDarkMode()" title="Toggle Dark Mode" aria-label="Toggle Dark Mode" class="flex items-center space-x-1.5 text-xs text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-200 transition font-medium">
+            <svg id="themeIconSun" class="w-4 h-4 hidden flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="themeIconMoon" class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+            <span id="themeToggleLabel" class="hidden sm:block">Dark</span>
+          </button>
+
+          <!-- Reset Section Answers -->
+          <button onclick="resetCurrentQuiz()" class="text-xs text-slate-600 hover:text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg border border-slate-200 transition font-medium">
+            Reset Section
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-1 flex flex-col md:flex-row gap-6">
+
+    <!-- LEFT / SIDEBAR -->
+    <aside class="w-full md:w-72 flex-shrink-0">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sticky top-24 space-y-5">
+
+        <!-- Section Selection List -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Verbal Sections</h2>
+            <span class="text-[11px] font-semibold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-100">4 Parts</span>
+          </div>
+          <nav id="sectionNav" class="space-y-1.5">
+            <!-- Dynamically populated sections -->
+          </nav>
+        </div>
+
+        <!-- Section Progress Bar -->
+        <div class="pt-2 border-t border-slate-100">
+          <div class="flex justify-between items-center text-xs font-medium text-slate-600 mb-1">
+            <span>Section Progress</span>
+            <span id="sectionProgressText" class="font-bold text-slate-800">0%</span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden border border-slate-200">
+            <div id="sectionProgressBar" class="bg-sky-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Quick Jump Question Grid -->
+        <div class="pt-2 border-t border-slate-100">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Questions in Section</h3>
+            <span id="gridRangeLabel" class="text-[11px] text-slate-400">1 &ndash; 21</span>
+          </div>
+          <div id="questionGrid" class="grid grid-cols-5 gap-1.5 max-h-48 overflow-y-auto passage-scroll pr-1">
+            <!-- Question numbers dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Feedback Color Legend -->
+        <div class="pt-3 border-t border-slate-100 text-[11px] text-slate-500 space-y-1.5">
+          <div class="flex items-center">
+            <span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-500 mr-2 inline-block"></span>
+            <span>Correct Answer (#D1FAE5)</span>
+          </div>
+          <div class="flex items-center">
+            <span class="w-3 h-3 rounded bg-orange-100 border border-orange-500 mr-2 inline-block"></span>
+            <span>Incorrect Selection (#FFEDD5)</span>
+          </div>
+          <div class="flex items-center">
+            <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 mr-2 inline-block"></span>
+            <span>Unanswered Option</span>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- RIGHT: QUESTIONS WORKSPACE -->
+    <main class="flex-1 flex flex-col space-y-6">
+
+      <!-- Current Section Title Banner -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center space-x-2 mb-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800 tracking-wide uppercase">
+              GMAT Verbal Practice
+            </span>
+            <span class="text-xs text-slate-400">Sample Paper 1</span>
+          </div>
+          <h2 id="activeSectionTitle" class="text-xl font-extrabold text-slate-900">Loading Section...</h2>
+        </div>
+        <div class="flex items-center space-x-3 text-right">
+          <div id="sectionQuestionsCount" class="text-sm font-semibold text-slate-600">
+            0 Questions
+          </div>
+          <div id="sectionScoreBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
+            0/0 Correct
+          </div>
+        </div>
+      </div>
+
+      <!-- Container where question cards are dynamically rendered -->
+      <div id="questionsContainer" class="space-y-6">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Section Bottom Navigation -->
+      <div class="bg-white rounded-xl p-4 border border-slate-200 flex items-center justify-between">
+        <button id="prevSectionBtn" onclick="navigateSection(-1)" class="px-4 py-2 text-xs font-semibold rounded-lg border border-slate-200 hover:bg-slate-50 transition text-slate-700">
+          &larr; Previous Section
+        </button>
+        <span id="sectionIndicator" class="text-xs text-slate-400 font-medium">Section 1 of 4</span>
+        <button id="nextSectionBtn" onclick="navigateSection(1)" class="px-4 py-2 text-xs font-semibold rounded-lg bg-sky-700 hover:bg-sky-800 text-white transition shadow-sm">
+          Next Section &rarr;
+        </button>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    const QUIZ_DATA = [{"id": 1, "origLabel": "Original Q1", "section": "Sentence Correction", "type": "Sentence Correction", "passage": null, "question": "John and Tim went to the bank and <<U>>he<</U>> made a deposit.", "options": {"A": "he", "B": "they", "C": "it", "D": "their", "E": "you"}, "correctAnswer": "B", "explanation": "Correct Answer: (B). Who made a deposit? You can’t tell. They is the only pronoun that creates a clear reference and agreement."}, {"id": 2, "origLabel": "Original Q2", "section": "Sentence Correction", "type": "Sentence Correction", "passage": null, "question": "Although the average Girl Scout joins the organization at age 14, <<U>>they have<</U>> <<U>>already been Brownies<</U>> for several years.", "options": {"A": "they have already been Brownies", "B": "they were Brownies", "C": "she has already been a Brownie", "D": "she had already been a Brownie", "E": "she was in the Brownies"}, "correctAnswer": "C", "explanation": "Correct Answer: (C). Use the 2/3 split. The pronoun refers to the average Girl Scout, so it should be she. Eliminate (A) and (B). One difference among the others is has vs. had. vs. was. The verb tense needs to be consistent with joins, so use has and choose (C)."}, {"id": 3, "origLabel": "Original Q3", "section": "Sentence Correction", "type": "Sentence Correction", "passage": null, "question": "In 1980, the Netherlands agreed to limit fishing in certain Atlantic Ocean beds, but in 1981, <<U>>they terminated the agreement.<</U>>", "options": {"A": "they terminated the agreement.", "B": "they decided to terminate the agreement.", "C": "it terminated the agreement.", "D": "it was terminated.", "E": "it decided the agreement was terminated."}, "correctAnswer": "C", "explanation": "Correct Answer: (C). They Netherlands is an it (as is the United States) not a they. Eliminate (A) and (B). (D) terminates the Netherlands, always a bad idea. (E) is passive, so choose the active (C)."}, {"id": 4, "origLabel": "Original Q4", "section": "Sentence Correction", "type": "Sentence Correction", "passage": null, "question": "While brokers, as a rule, are not permitted to know executive access codes, in many instances <<U>>they are widely known.<</U>>", "options": {"A": "they are widely known", "B": "they are widely known to be", "C": "they are widely known by many", "D": "the codes are able to be widely known", "E": "the codes are widely known"}, "correctAnswer": "E", "explanation": "Correct Answer: (E). Step 1: The 2/3 split shown in italics (which doesn’t happen on the real test) is they vs. the codes. You want the codes because they is ambiguous; it could refer to brokers or codes. Step 2: Eliminate (A), (B), and (C). Step 3: The difference between (D) and (E) is able to be. Codes aren’t able (only people are), so choose (E)."}, {"id": 5, "origLabel": "Original Q5", "section": "Sentence Correction", "type": "Sentence Correction", "passage": null, "question": "<<U>>Despite seeming tame and intelligent,<</U>> the state troopers had no choice but to shoot the loose Gorilla.", "options": {"A": "Despite seeming tame and intelligent", "B": "Despite a tame and intelligent appearance", "C": "Although appearing to be tame and intelligent", "D": "Although it seemed tame and intelligent", "E": "However tame and intelligent in appearance"}, "correctAnswer": "D", "explanation": "Correct Answer: (D). (A) has a misplaced modifier because it suggests that the troopers were tame and intelligent. (B), (C), and (E) change the words around a little , but they still repeat this error.(D) fixes the misplaced modifier by turning the phrase into a clause. The pronoun it is okay because the only noun it could match is the loose gorilla."}, {"id": 6, "origLabel": "Original Q6", "section": "Sentence Correction", "type": "Sentence Correction", "passage": null, "question": "The number of workers <<U>>have increased steadily<</U>> each year.", "options": {"A": "have increased steadily", "B": "steadily have increased", "C": "have been increasing steadily", "D": "has increased steadily", "E": "has steadily been going through an increase"}, "correctAnswer": "D", "explanation": "Correct Answer: (D). Subject is The number, which is singular (a number is plural). Eliminate (A), (B), and (C). (D) is shorter and simpler than (E)."}, {"id": 7, "origLabel": "Original Q7", "section": "Sentence Correction", "type": "Sentence Correction", "passage": null, "question": "The commercial airliner flew too close to the military base, an act that the army saw <<U>>as<</U>> a violation of its air space.", "options": {"A": "as", "B": "as if it was", "C": "to be", "D": "that it was", "E": "for"}, "correctAnswer": "A", "explanation": "Correct Answer: (A). The idiom is see/saw…as and only (A) gets it right."}, {"id": 8, "origLabel": "Original Q15", "section": "Sentence Correction", "type": "Sentence Correction", "passage": null, "question": "Neither my mother nor my father, <<U>>both of whom are English professors, agree<</U>> <<U>>with my contention that James Joyce’s novel Ulysses is overrated.<</U>>", "options": {"A": "Both of whom are English professors, agree with my contention that James Joyce’s novel Ulysses is overrated.", "B": "Both of whom are English professors, agrees with my contention that James Joyce’s novel Ulysses is overrated.", "C": "Both of whom are English professors, agree with my contention that Ulysses, a novel by James Joyce is overrated.", "D": "Each of whom is an English professor, agree with my contention that James Joyce’s novel Ulysses is overrated.", "E": "English professors the both of them agrees with my contention that James Joyce’s novel Ulysses is overrated."}, "correctAnswer": "B", "explanation": "Correct Answer: (B). Another common subject-verb agreement issue arises when a sentence has a compound subject. The split is agree/agrees. With neither...nor, the verb agrees with the subject closest to it, so father is the subject. Eliminate choices with plural verbs. (A), (C), and (D) are out. Choice (E) contains awkward, unidiomatic wording (English professors the both of them). (B) is the answer."}, {"id": 9, "origLabel": "Original Q16", "section": "Sentence Correction", "type": "Sentence Correction", "passage": null, "question": "A number of military personnel who served in Operation Desert Storm <<U>>has<</U>> <<U>>encountered a series of unexplainable symptoms that were attributed to<</U>> Gulf War syndrome.", "options": {"A": "has encountered a series of unexplainable symptoms that were attributed to", "B": "has unexplainably encountered a series of symptoms that have been attributed as", "C": "have encountered a series of unexplained symptoms that have been attributed as", "D": "have encountered a series of unexplainable symptoms that have been attributed to", "E": "have encountered unexplainably a series of symptoms that were attributed as"}, "correctAnswer": "D", "explanation": "Correct Answer: (D). The number/a number is an ETS favorite. A number is plural; eliminate (A) and (B). The next split is attribute...as/attribute...to. The idiom is attribute to, so (C) and (E) are out. (D) is the answer."}, {"id": 10, "origLabel": "Original Q17", "section": "Sentence Correction", "type": "Sentence Correction", "passage": null, "question": "Although Smith <<U>>once championed the charity,<</U>> he changed his mind after journalist linked its origin to a corrupt individual.", "options": {"A": "once championed the charity", "B": "had once championed the charity", "C": "has once championed the charity", "D": "was a champion of the charity", "E": "championed the charity at one time"}, "correctAnswer": "B", "explanation": "Correct Answer: (B). The tense shifts in the answer choices. Two events happened in the past, and one happened earlier than the other did (Smith championed the charity, and then he changed his mind). The past perfect tense is best to convey this meaning. (A), (C), (D), and (E) don’t use the correct tense. Choose (B)."}, {"id": 11, "origLabel": "Original Q18", "section": "Sentence Correction", "type": "Sentence Correction", "passage": null, "question": "A swarm of desert honeybees, a phenomenon seen by <<U>>few of the select scientists<</U>> <<U>>and entomologists, occur when a portion of the colony leave<</U>> the current nest to find a new home.", "options": {"A": "few of the select scientists and entomologists, occur when a portion of the colony leave", "B": "a select few scientists and entomologists, only occurs when portions of the colony leaves", "C": "very few selected scientists and entomologists, occur when portions of the colony leave", "D": "only very few selected scientists and entomologists, occurs when a portion of the colony leaves", "E": "only a select few scientists and entomologists, occurs when a portion of the colony leaves"}, "correctAnswer": "E", "explanation": "Correct Answer: (E). This example has modifier problems because only moves around in the answer choices and because of the select/selected split. Only should emphasize a select few scientists. However, it’s probably easier to work the subject-verb error first. Start with the leave/leaves or occur/occurs split. The subject, swarm, is singular. Eliminate (A) and (C) because occurs is plural. Eliminate (B) because portions does not agree with leaves. The choice between (D) and (E) comes down to meaning. Selected means a group chosen by someone, while select means a special group. (E) is better at conveying the meaning of a small group of scientists who have been lucky enough to witness the swarm."}, {"id": 12, "origLabel": "Original Q19", "section": "Sentence Correction", "type": "Sentence Correction", "passage": null, "question": "During the State of the Union address every February the president <<U>>announced the<</U>> <<U>>amount of the new programs the administration planned to create and the amounts of<</U>> <<U>>money it invested in each one.<</U>>", "options": {"A": "announced the amount of the new programs the administration planned to create and the amounts of money it invested in each one", "B": "announced the amount of the new programs the administration had created and the amount of money that was invested in each one", "C": "announces the number of the new programs the administration plans to create and the amount of money to be invested in each one", "D": "announces the amount of the new programs created by the administration and the amount of money invested in them", "E": "had announced the administration’s plans for a number of new programs and the amounts of money that were to be invested in them"}, "correctAnswer": "C", "explanation": "Correct Answer: (C). The errors are tense (announce/announces/had announced) and quantity words (amount/number). Programs are countable and should be modified by number. Eliminate (A), (B), and (D). Since the action occurs every February, it’s ongoing, and present tense is best. Eliminate (E)."}, {"id": 13, "origLabel": "Original Q20", "section": "Sentence Correction", "type": "Sentence Correction", "passage": null, "question": "Of the numerous decisions facing the Supreme Court this term, <<U>>the question of an<</U>> <<U>>individual’s right to die is for certain the more perplexing.<</U>>", "options": {"A": "the question of an individual’s right to die is for certain the more perplexing", "B": "it seems certain that the more perplexing is the question of an individual’s right to die", "C": "the question of an individual’s right to die is certainly the most perplexing", "D": "it seems certain the question of an individual’s right to die is the most perplexing", "E": "the question of an individual’s right to die is certainly the more perplexing"}, "correctAnswer": "C", "explanation": "Correct Answer: (C). There’s a comparative vs. superlative split (more/most). The sentence compares more than two things (Numerous decisions), so choose most. Eliminate (A), (B), and (E). (D) is unidiomatic and unnecessarily wordy, so (C) is the best answer."}, {"id": 14, "origLabel": "Original Q21", "section": "Sentence Correction", "type": "Sentence Correction", "passage": null, "question": "In response to losing a significant part of its market share to a competitor, the soft drink company has cut costs by withholding executive bonuses, <<U>>changed their<</U>> <<U>>advertising agency, and have<</U>> redesigned the company logo.", "options": {"A": "changed their advertising agency, and have", "B": "changing their advertising agency, as well as", "C": "has changed its advertising agency, and", "D": "and changed its advertising agency, and has", "E": "changed its advertising agency, and"}, "correctAnswer": "E", "explanation": "Correct Answer: (E). This one is tricky because withholding is a red herring. The three verbs are cut, changed, and redesigned. (A) and (B) have pronoun trouble because company is singular; therefore, the proper pronoun is it. (C) and (D) aren’t parallel. (E) is the answer."}, {"id": 15, "origLabel": "Original Q22", "section": "Sentence Correction", "type": "Sentence Correction", "passage": null, "question": "Now even directors of off- Broadway productions, desperate for actors who <<U>>are<</U>> <<U>>talented, charismatic, and aspiring<</U>> more to a solid career in the theater than to the lucrative rewards and stardom proffered by movie moguls and studios, are turning to independent casting directors for guidance in assembling their casts.", "options": {"A": "are talented, charismatic, and aspiring", "B": "are talented, who have charisma, and who are aspiring", "C": "have talent and are charismatic and aspire", "D": "are talented and have charisma, and whose aspirations are", "E": "are talented and charismatic, and who aspire"}, "correctAnswer": "E", "explanation": "Correct Answer: (E). Ideally, you want the list to have three adjectives. However, there’s no form of aspiring that fits in the sentence. You’re left looking for the answer that sucks the least. You can keep the two adjectives and refer to aspire separately. (A), (B), and (D) are not parallel, and the two and’s in (C) are redundant. For parallel construction in lists, use the “apples to apples, oranges to oranges” mnemonic."}, {"id": 16, "origLabel": "Original Q23", "section": "Sentence Correction", "type": "Sentence Correction", "passage": null, "question": "The Supreme Court can effectively rule on a case in two ways, <<U>>either by<</U>> <<U>>deciding to hear the case and handling down its judgment, or rather to simplify<</U>> <<U>>refuse<</U>> to hear the case at all.", "options": {"A": "either by deciding to hear the case and handing down its judgment, or rather to simplify refuse", "B": "either by deciding to hear the case and handing down its judgment, or by simplify refusing", "C": "by either deciding to hear the case and hand down its judgment or to simplify refuse", "D": "to hear a case and to hand down its judgment, or to refuse simply", "E": "either by deciding to hear the case and hand down its judgment, or the simple refuse"}, "correctAnswer": "B", "explanation": "Correct Answer: (B). The either/or option of deciding or refusing needs parallel construction. (A), (C), and (E) are not parallel. (E) uses the gerund form the refusing, which is not parallel to the verb deciding. (D) does not make the options clear. (B) keeps by deciding and by refusing parallel."}, {"id": 17, "origLabel": "Original Q24", "section": "Sentence Correction", "type": "Sentence Correction", "passage": null, "question": "The establishment of land trusts in New England has been praised <<U>>not<</U>> <<U>>because of its restricting overdevelopment but because it allows the inheritance by<</U>> <<U>>future generations of<</U>> the property.", "options": {"A": "not because of its restricting overdevelopment but because it allows the inheritance by future generations of", "B": "because of not only is restricting overdevelopment and also allows the inheritance by future generations of", "C": "because it does not only restrict overdevelopment, it also allows future generations for inheriting", "D": "because of not only the restrictions on over development but also because future generations can inherit", "E": "Not only because it restricts overdevelopment but also because it allows future generations to inherit"}, "correctAnswer": "E", "explanation": "Correct Answer: (E). This example serves as a lead-in to idiom errors. Not only...but also demands parallel construction. (B) and (C) don’t have the correct idiom. (A) and (D) are not parallel. (E) keeps restricts and allows parallel."}, {"id": 18, "origLabel": "Original Q25", "section": "Sentence Correction", "type": "Sentence Correction", "passage": null, "question": "Some students of literary criticism consider the theories of Blaine <<U>>to be a huge<</U>> <<U>>advance in modern critical thinking and question<</U>> the need to study the discounted theories of Rauthe and Wilson.", "options": {"A": "to be a huge advance in modern critical thinking and question", "B": "as a huge advance in modern critical thinking and question", "C": "as being a huge advance in modern critical thinking and questioned", "D": "a huge advance in modern critical thinking and question", "E": "are a huge advance in modern critical thinking and questioned"}, "correctAnswer": "D", "explanation": "Correct Answer: (D). The idiom is consider…(nothing), so eliminate everything but (D). The changing prepositions at the beginning of each answer are the giveaway."}, {"id": 19, "origLabel": "Original Q32", "section": "Sentence Correction", "type": "Sentence Correction", "passage": null, "question": "As we traveled the back roads of Arkansas, <<U>>each of us were equipped<</U>> with a canteen, a knife, and a compass.", "options": {"A": "Each of us were equipped", "B": "Equipping ourselves", "C": "Every one of were equipped", "D": "Each of us was equipped", "E": "Equipped as we are"}, "correctAnswer": "D", "explanation": "Correct Answer: (D). Each is a singular pronoun, so each…. were doesn’t agree;(A) dies. (C) has the same problem, because every is also singular.( B) and (E) create sentence fragments without a main subject/ verb arrangement."}, {"id": 20, "origLabel": "Original Q33", "section": "Sentence Correction", "type": "Sentence Correction", "passage": null, "question": "The best labor negotiators are <<U>>the ones that have the ability of settling even<</U>> the most irreconcilable stalemates.", "options": {"A": "The ones that have the ability of settling even", "B": "Them that are able even to settle", "C": "Those who have the ability to settle even", "D": "Those that are able to even settle", "E": "The ones who have the ability of even settling"}, "correctAnswer": "C", "explanation": "Correct Answer: (C). Get rid of (A) right away, because the ones is awkward. The idiom is ability to, not ability of. Use the 2/3 split and get rid of (A) and (E) .When you refer to people, it’s proper to use who, not that; eliminate (B) and (D). (D) also has a split infinitive (which we’ll also talk about later."}, {"id": 21, "origLabel": "Original Q34", "section": "Sentence Correction", "type": "Sentence Correction", "passage": null, "question": "Many small companies expand their client bases not <<U>>so much by aggressive<</U>> <<U>>marketing as by<</U>> networking and word of mouth.", "options": {"A": "So much by aggressive marketing as by", "B": "As much with marketing aggressively as with", "C": "Much by aggressive marketing that instead by", "D": "So aggressively with marketing but with", "E": "In marketing aggressively but rather in"}, "correctAnswer": "A", "explanation": "Correct Answer: (A). The idiom is not so much_____ as ______, and (A) is parallel; not so much by…as by."}, {"id": 22, "origLabel": "Original Q8", "section": "Critical Reasoning", "type": "Critical Reasoning", "passage": null, "question": "For the past five years, US consumption of eggs has decreased. The National Egg Council plans to reverse this trend by launching an advertising campaign extolling the healthful benefits of eggs. Which one of the following, if true, will provide the strongest support for the National Egg Council’s plan?", "options": {"A": "Eggs are a good source of protein.", "B": "Many former egg eaters now make omelets using egg substitutes.", "C": "Most people stopped eating eggs because they thought eggs were unhealthy.", "D": "Eggs contain unhealthy levels of cholesterol.", "E": "Eggs substitute makers launched an extensive marketing campaign six years ago."}, "correctAnswer": "C", "explanation": "Correct Answer: (C). Support for the argument are the identifying words. C: Increase egg consumption with health ads. P: None worth mentioning. A: Health is an issue for potential egg-eaters. (A) and (B) aren’t bad, but they require you to infer a connection between eggs, health, and consumers’ concerns rather than stating it outright. (C) clearly shows consumers are concerned with eggs’ health effects. (D) weakens the argument. (E) is out of scope."}, {"id": 23, "origLabel": "Original Q9", "section": "Critical Reasoning", "type": "Critical Reasoning", "passage": null, "question": "In an effort to reduce the amount of fat and the number of calories that they consume, many citizens of the United States are making significant changes in their diets. For them staying in shape and looking fit now take precedence over eating foods that are filling and that taste good. It is likely that if they maintain these new priorities with consistent regard for other health issues, the length and quality of their lives will increase significantly. Which one of the following is an assumption upon which the argument is based?", "options": {"A": "Eating foods that are filling and tastes good is inconsistent with staying in shape and looking fit.", "B": "Controlling the quality of one’s life requires more than mere dietary adjustments.", "C": "A combination of diet and exercise is necessary if one wishes to stay in shape and look fit.", "D": "Many citizens of the United States have only recently discovered the importance of diet to living a longer, healthier life.", "E": "Staying in shape and looking good are current goals for most citizens of the United States."}, "correctAnswer": "A", "explanation": "Correct Answer: (A). ID the question: Assumption is an obvious key word. Work the argument: C: If people maintain the new priorities (changes in diet), the length and quality of their lives will increase. P: People are making changes to their diets (a subsidiary conclusion) because they’d rather be fit than eat foods that are filling and taste good. Gap: better diet——longer life and changes to diet——filling, good-tasting foods. POE: (B) is irrelevant. If anything, this weakens by suggesting that changes in diet aren’t enough. (C) is irrelevant. This goes along with the general idea, but it’s not strictly necessary. In (D), the time of discovery is irrelevant. In (E), the goals of most citizens are irrelevant. You’re only interested in the people who are acting on their goals. (A) fills in the assumption needed to make the subsidiary conclusion true. If eating filling, good- tasting foods is inconsistent with staying in shape and looking fit, people who want to stay in shape and be fit are willing to give them up. They will maintain good habits and live longer, better lives."}, {"id": 24, "origLabel": "Original Q10", "section": "Critical Reasoning", "type": "Critical Reasoning", "passage": null, "question": "Singing in the Rain Umbrella Corp. plans to institute a marketing campaign in which it sells umbrellas at the exits of subway stations during rainy weather. The umbrellas will be sold at a price that is slightly higher than normal. The company thinks the sales of these higher – priced umbrellas will be greater than normal sales of umbrellas, because the purchasers of these umbrellas will be forced to buy them if they do not want to get wet. The author assumes which of the following about the purchasers of the umbrellas in predicting the sales of the umbrellas?", "options": {"A": "Customers who do not feel immediate pressure to purchase will not do so.", "B": "Normally priced umbrellas are not profitable for singing in the Rain Umbrellas Corp.", "C": "Very few people buy Singing in the Rain’s normally priced umbrellas.", "D": "Singing in the Rain Umbrellas Corp. will have to stop selling normally priced umbrellas when it starts selling higher priced umbrellas.", "E": "Most potential customers of Singing in the Rain’s higher priced umbrellas will not have acquired an umbrella previously."}, "correctAnswer": "A", "explanation": "Correct Answer: (A). ID the question: Assume is an obvious key word. Work the argument: C: Sales of umbrellas at subway exits while it’s raining will be greater than normal sales. P: People will be forced to buy umbrellas if they don’t want to get wet. A: They don’t have umbrellas with them. They are unwilling to get wet. POE: In (B), profitability of normally priced umbrellas is irrelevant. In (C), sales of normally priced umbrellas are irrelevant. (D) doesn’t deal with the issue. (E) looks good, but it’s not right. Potential customers might have umbrellas, but the issue is whether they have an umbrella with them. (A) makes the link. If it’s raining and you don’t have an umbrella, you feel the pressure to make a purchase. On some assumption questions, you may have a lot of difficulty spotting the necessary assumption due to the way the answers are worded. This is particularly true with answer choices containing negative words such as not and never. One way to check whether an answer choice is a necessary assumption is to negate, or reverse, that answer. If the negation would weaken the argument, that answer is a necessary assumption."}, {"id": 25, "origLabel": "Original Q11", "section": "Critical Reasoning", "type": "Critical Reasoning", "passage": null, "question": "A leading cement manufacture has been having problems processing manufacturing and delivery records since it expanded its operations. To solve this problem it plans to install a new platform on its central computing system which will run its tracking program five times faster than the current system does. Which one of the following castes the most serious doubt on the manufacture’s plan?", "options": {"A": "Not all computer platforms can make the company’s tracking programs run more quickly", "B": "The cost of the new computer platform will require the cement manufacture to raise prices for its products.", "C": "The cement company’s computer system does not have the capability to run the new platform and cannot be updated.", "D": "The company has been increasing the sales of cement by 1.5 percent a month for the past 18 months.", "E": "A completely new computer system could make the program run 6 times faster than it does currently."}, "correctAnswer": "C", "explanation": "Correct Answer: (C). ID the question: The keys words are casts the most doubt. Work the argument: C: The company will install the faster platform on its computer system. P: The company can’t process its records fast enough anymore. Gap: New platform——fixing current problems. A: (1) Speed won’t compromise accuracy; (2) the computer can run the program. (C) attacks assumption #2. (B) strengthens the argument; (A) is irrelevant (what if the platform the company has in mind can do the job?). (D) only addresses the company’s expansion, and (E) is irrelevant."}, {"id": 26, "origLabel": "Original Q12", "section": "Critical Reasoning", "type": "Critical Reasoning", "passage": null, "question": "Critics insist that government regulation of business has made it more difficult for American businesses to operate profitably and has destroyed their ability to compete with foreign producers of consumer goods. This argument is not compelling. Government regulation of business was never as active in this nation as it was between the years 1975 and 1985, and in those years the average net worth of American family increased more than it had in any previous decade. The author’s argument would be most seriously weakened if it were true that", "options": {"A": "80 percent of all businesses started during the decade 1975-1985 lost money in their first year.", "B": "More businesses declared bankruptcy during the period 1975-1985 than in any previous decade.", "C": "During the decade 1975-1985, America imported more consumer goods than it exported.", "D": "The increase in net worth of average American families during the years 1975-1985 was largely due to an increase in the value of residential homes.", "E": "The average interest rate charged on business and home mortgage loans was higher during the decade 1975-1985 than it had been in any previous decade."}, "correctAnswer": "D", "explanation": "Correct Answer: (D). ID the question: The key words are most seriously weakened. Work the argument: C: The idea that government regulation hinders profits is invalid. P: From 1975–1985, when government regulation was very active, the average net worth of American families rose. Gap: Business profits——families’ net worth. A: The profitability of businesses caused the average net worth of American families to rise. (D) provides an alternate reason why families were richer. (A) Is 80% better or worse than normal? Irrelevant. (B) Isn’t strong enough because it doesn’t list bankruptcies as a percentage of the whole. (C) Is out of the scope. If (E) were true, how would average net worth of families rise?"}, {"id": 27, "origLabel": "Original Q13", "section": "Critical Reasoning", "type": "Critical Reasoning", "passage": null, "question": "A recession is not caused by any economic force other than nation wide loss of confidence. If the economy is perceived as being unstable, banks are conservative in lending money, investors take fewer risks and hence economic growth is slowed. Which of the following, if true, would most strengthen the argument above.", "options": {"A": "A recession is getting effected by the response of the Federal Reserve’s setting of interest rates.", "B": "A recession can be brought on by the failure of a major bank that had been loaning money.", "C": "Slowed economic growth is not the only result of a recession.", "D": "When investors begin taking greater risks it is enough to stimulate economic growth.", "E": "It is a fallacy to assume that economic growth is necessary for economic stability."}, "correctAnswer": "D", "explanation": "Correct Answer: (D). Identify the question: The key word is strengthen. Work the argument: C: A recession is caused only by a national loss of confidence. P: If people think the economy is sluggish, they won’t invest. (D) strengthens the link between investor confidence and economic growth by stating that greater investment strengthens the economy. (A) and (B) weaken the conclusion by offering other causes for a recession. (C) is backward; we don’t care what recessions cause; we care what causes a recession. In  (E), economic stability is never mentioned."}, {"id": 28, "origLabel": "Original Q14", "section": "Critical Reasoning", "type": "Critical Reasoning", "passage": null, "question": "In an effort to increase revenues, Sky Air recently partnered with several airlines to create a joint frequent-flier program. In the new program, miles earned on all partner airlines can be combined for reward tickets valid on any airline in the partnership. Sky Air’s CEO cites a recent increase in the number of passengers on all the partner airlines as evidence that the new frequent-flier program is having the desired effect. Industry analysts doubt the CEO’s claim. Which of the following, if true, best supports the analysts’ positions?", "options": {"A": "Air travel tends to be seasonal, with more passengers traveling during warmer months and holiday periods.", "B": "The recent increase in passenger rates for all the partner airlines was predicted by the lowest rates of air travel in the last decade.", "C": "Many travelers achieved reward tickets more quickly under the new frequent-flier program and redeemed them recently for free travel.", "D": "Travelers redeemed frequent-flier rewards on Sky Air’s partners more frequently than on Sky Air.", "E": "A study of frequent-flier programs showed that they generally result in increased long-term airline revenues."}, "correctAnswer": "D", "explanation": "Correct Answer: (D). Read the question carefully. It asks you to support the analyst’s position, not the CEO’s. The analysts argue that the CEO is wrong to say that increase in passengers on partner airlines is evidence that the program is working to increase revenues. P: The joint frequent flier program allows miles earned on partner airlines to be combined for reward tickets on any airline. There’s been an increase in the number of passengers on the partner airlines. You need to show that the frequent flier plan is NOT increasing revenues for Sky Air. POE: (A) is irrelevant. (B) is irrelevant. (C) goes along the CEO’s position, not that of the analysts. (E) supports the CEO’s position. Only (D) supports the analysts’ position."}, {"id": 29, "origLabel": "Original Q26", "section": "Critical Reasoning", "type": "Critical Reasoning", "passage": null, "question": "One of the possible results of the further depletion of the ozone in the atmosphere would be a sharp increase in the demand for sunscreens. Many of the ingredients in sunscreens are natural, and the demand for these products will require strict conservation laws. This will represent the victory for those who desire greater protection for the environment. Which one of the following best states the conclusion in the passage above?", "options": {"A": "Industries that produce ozone-depleting chemicals should be encouraged to continue doing so.", "B": "Regulation of ozone-depleting chemicals should be handled on a federal level.", "C": "The natural ingredients in sunscreen products should be replaced by synthetic substitutes.", "D": "The effects of ozone depletion on the environment are not categorically negative.", "E": "The few positive effects of ozone depletion are far outweighed by the myriad negative effects."}, "correctAnswer": "D", "explanation": "Correct Answer: (D). THE Results aren’t all bad because they will require stricter conversation laws. Use POE to eliminate the other answers. (A) The author never encourages ozone depletion. Also, should is extreme.  (B) Level of government is never mentioned. Also, should is extreme. (C) Synthetics aren’t mentioned and should is extreme. (E) The relative positive/ negative balance is not mentioned and far outweighed is extreme."}, {"id": 30, "origLabel": "Original Q27", "section": "Critical Reasoning", "type": "Critical Reasoning", "passage": null, "question": "The American division of the Acme running shoe company should begin marketing running shoes with double-thick soles. Acme’s Swedish division is selling a large number of these items, and is enjoying its most profitable quarter ever. Which of the following is an assumption made by the author of the argument above?", "options": {"A": "Acme’s Brazilian division is also selling a large number of running shoes with double-thick soles.", "B": "Swedes and Americans have similar tastes in music.", "C": "Acme is the only running shoe company that manufacturers double-thick soles.", "D": "The running shoe market in America tends to follow the same trends as does the market in Sweden.", "E": "Acme has experienced financial troubles in the last three quarters."}, "correctAnswer": "D", "explanation": "Correct Answer: (D). Conclusion: The American division should sell the thick- soled shoes. Premise: The thick- soled shoes  are selling like crazy in Sweden. Assumption: Americans and Swedes have comparable tastes in shoes."}, {"id": 31, "origLabel": "Original Q28", "section": "Critical Reasoning", "type": "Critical Reasoning", "passage": null, "question": "Currently about 70 percent of all urban households recycle some portion of their garbage, 25 percent more than did ten years ago. This increase can be attributed , in part , to the fact that a larger portion of the population is now under the age of 47. Of the following, which can be most properly inferred from the passage above?", "options": {"A": "Of those who currently recycle, at least 70 percent recycle less than 25 percent of what is potentially recyclable.", "B": "Younger people are generally more conscientious about waste disposal than are older people.", "C": "People under the age of 47 are more likely to recycle than are their older counterparts.", "D": "The overall population has risen by at least 25 percent in the past ten years.", "E": "People currently over the age of 47 recycled more often ten years ago."}, "correctAnswer": "C", "explanation": "Correct Answer: (C). The second sentence connects the propensity to recycle to age. So,( c)is true. (A) We don’t know anything about the potential amount of recycling . (B) Waste disposal is too general; we only know about recycling. (D) We don’t know about overall population, only the age distribution within the population . (E) We don’t know about these people in the past."}, {"id": 32, "origLabel": "Original Q29", "section": "Critical Reasoning", "type": "Critical Reasoning", "passage": null, "question": "State colleges have lower tuitions than do private colleges because many of their operating costs are covered by federal and state funds. Which of the following inferences is best supported by the statement made above?", "options": {"A": "Private colleges have higher operating costs than do state colleges.", "B": "Many more people matriculate at state colleges than do at private colleges.", "C": "Tuition fees and operating costs are directly related.", "D": "the cost of attending state college is always more than the cost of attending private college.", "E": "If private colleges are to lower their tuitions , they must receive outside support."}, "correctAnswer": "C", "explanation": "Correct Answer: (C). State colleges can lower their tuition costs because the federal and state funds cover some of the colleges’ costs. The two must therefore be related. (A) fits with the real world, but the argument never mentions it. (B) never mentioned. (D) never mentioned , and always  is extreme.( E) might seem to make sense , but we don’t know private colleges raise their funds. If they were to lower tuition, they could make up for it firing teachers or making other cutbacks."}, {"id": 33, "origLabel": "Original Q30", "section": "Critical Reasoning", "type": "Critical Reasoning", "passage": null, "question": "Many people feel that hard work deserves a reward. However, this is not true. Hard work should be its own reward, because such work intrinsically gives the worker satisfaction when it is performed satisfactorily. The author of the argument draws his or her conclusion by", "options": {"A": "Claiming than what is commonly believed is false for that very reason.", "B": "Pointing out the inconsistencies in a counterargument.", "C": "Challenging the definition of the word “reward” as something extrinsic to a task.", "D": "Repeating a premise that was previously stated.", "E": "Allowing a counterclaim to weaken his or her argument."}, "correctAnswer": "C", "explanation": "Correct Answer: (C). The author’s impression of a reward is different from the more widely held belief. In the author’s estimation, a job well done is the reward. Extrinsic to the task means that the work isn’t enough. You need to get a prize."}, {"id": 34, "origLabel": "Original Q31", "section": "Critical Reasoning", "type": "Critical Reasoning", "passage": null, "question": "If we reduce the salaries of our employees, then profits will increase by 35 percent. Because we must increase our profits, it is clear that employee salaries must be reduced. Which of the following most closely parallels the reasoning used in the argument above?", "options": {"A": "If I eat less food, I will lose weight. Since I started skipping breakfast, I have lost ten pounds.", "B": "If I work four more hours each week, I will earn enough money to afford a new hobby. Because I would like a new hobby, I will collect coins.", "C": "If god does not exist, then there is no basis for morality. Because some actions are morally wrong, God must exist.", "D": "If there is an economic recession, then salaries will be reduced. Because salaries are not decreasing, there is not an economic recession.", "E": "If there were more commercials, the number of television watchers would decline. Because the number of television watchers should be reduced, the number of commercials should be increased."}, "correctAnswer": "E", "explanation": "Correct Answer: (E). C: Employee salaries must be reduced. P: We want to increase profits. If we reduce salaries, profits will increase. In its general form the argument says, “If A, then B. Want B, so do A.” (A), (B), and (C) don’t match. (D) might look attractive because it mentions salaries. However, don’t be drawn to answer choices that use words or topics similar to those in the question. In fact, they’re usually wrong. (E) matches. C: The number of commercials should be increased. P: The number of television watchers should be reduced. If there were more commercials, the number of television watchers would decline."}, {"id": 35, "origLabel": "RC 1 Q1", "section": "Reading Comprehension: Passage 1", "type": "Reading Comprehension", "passage": "Until recently corporate ideology in the United States has held that bigger is better. This traditional view of the primacy of big, centralized companies is now being challenged as some of the giants of American business are being out formed by a new generation of smaller, streamlined business. If it was the industrial revolutions that spawned the area of massive industrialize companies, then perhaps it is the information revolutions of the 1990s that is spawning the area of the small company. For most of this century, big companies dominated an American business scene that that seemed to thrive on its own Grandness of scale. The expansion westward, the growth of railroad and steel industries, an almost limitless supply of cheap raw materials, plus a populations boom That provided an ever increasing demand for new products (although not cheap source of labor) all coincided to encourage the growth of large companies. But rapid developments in the market place have begun to change the accepted rules of business and have under-scored the need for fast reaction times. Small companies without huge overhead and inventory, can respond quickly to a technologically advanced age in which new products and technologies can become outmoded within a year of their being brought to market. Of course, successful emerging small companies face a potential dilemma in that their very success will tend to turn them into copies of the large corporate dinosaurs they are now supplanting. To avoid this trap, small companies may look to the example of several CEOs of large corporations who have broken down their sprawling organizations into small semi-independent divisions capable of making their way into the twenty first century.", "question": "The primary purpose of the passage is to", "options": {"A": "Present evidence that resolves a contradiction in business theory", "B": "Discuss reasons why an accepted business pattern is changing", "C": "Describe a theoretical model and method whereby that model can be tested.", "D": "Argue that a traditional ideology deserve new attentions", "E": "Resolve two conflicting explanations for a phenomenon"}, "correctAnswer": "B", "explanation": "Correct Answer: (B). Make a map of the passage. There are no contradictions that are being talked about, so A is out. The passage is not testing any model hence C is out. D is a trap answer it talks about “traditional ideology” while the passage is about “corporate ideology” and traditional views. Option E is out as no conflicting explanation for a phenomenon has been discussed in the passage."}, {"id": 36, "origLabel": "RC 1 Q2", "section": "Reading Comprehension: Passage 1", "type": "Reading Comprehension", "passage": "Until recently corporate ideology in the United States has held that bigger is better. This traditional view of the primacy of big, centralized companies is now being challenged as some of the giants of American business are being out formed by a new generation of smaller, streamlined business. If it was the industrial revolutions that spawned the area of massive industrialize companies, then perhaps it is the information revolutions of the 1990s that is spawning the area of the small company. For most of this century, big companies dominated an American business scene that that seemed to thrive on its own Grandness of scale. The expansion westward, the growth of railroad and steel industries, an almost limitless supply of cheap raw materials, plus a populations boom That provided an ever increasing demand for new products (although not cheap source of labor) all coincided to encourage the growth of large companies. But rapid developments in the market place have begun to change the accepted rules of business and have under-scored the need for fast reaction times. Small companies without huge overhead and inventory, can respond quickly to a technologically advanced age in which new products and technologies can become outmoded within a year of their being brought to market. Of course, successful emerging small companies face a potential dilemma in that their very success will tend to turn them into copies of the large corporate dinosaurs they are now supplanting. To avoid this trap, small companies may look to the example of several CEOs of large corporations who have broken down their sprawling organizations into small semi-independent divisions capable of making their way into the twenty first century.", "question": "The author’s attitude toward emerging small companies is one of the", "options": {"A": "Disappointment", "B": "Optimism", "C": "Uncertainty", "D": "Criticism", "E": "Elation"}, "correctAnswer": "B", "explanation": "Correct Answer: (B). Option (E) is out as too extreme. The author’s attitude is not critical or negative hence options (A) and (D) are out. (C) is a trap answer as it uses language from the passage – dilemma ."}, {"id": 37, "origLabel": "RC 1 Q3", "section": "Reading Comprehension: Passage 1", "type": "Reading Comprehension", "passage": "Until recently corporate ideology in the United States has held that bigger is better. This traditional view of the primacy of big, centralized companies is now being challenged as some of the giants of American business are being out formed by a new generation of smaller, streamlined business. If it was the industrial revolutions that spawned the area of massive industrialize companies, then perhaps it is the information revolutions of the 1990s that is spawning the area of the small company. For most of this century, big companies dominated an American business scene that that seemed to thrive on its own Grandness of scale. The expansion westward, the growth of railroad and steel industries, an almost limitless supply of cheap raw materials, plus a populations boom That provided an ever increasing demand for new products (although not cheap source of labor) all coincided to encourage the growth of large companies. But rapid developments in the market place have begun to change the accepted rules of business and have under-scored the need for fast reaction times. Small companies without huge overhead and inventory, can respond quickly to a technologically advanced age in which new products and technologies can become outmoded within a year of their being brought to market. Of course, successful emerging small companies face a potential dilemma in that their very success will tend to turn them into copies of the large corporate dinosaurs they are now supplanting. To avoid this trap, small companies may look to the example of several CEOs of large corporations who have broken down their sprawling organizations into small semi-independent divisions capable of making their way into the twenty first century.", "question": "Which of the following best describes the organization of the first paragraph of the passage?", "options": {"A": "A conventional model is described and an alternative is introduced.", "B": "An assertion is made and general supporting example is given.", "C": "Two contradictory points of view are presented and evaluated.", "D": "A historical overview is given to explain a phenomenon.", "E": "A new theory is described and then qualified."}, "correctAnswer": "A", "explanation": "Correct Answer: (A). Option (B) is out as the author is not asserting himself. Option C is not correct as there are no evaluations being made. (D) is a trap answer as it talks about historical overview . A student would be attracted to this answer as the first paragraph talks about traditional view, gives dates and events etc.  ( E ) is again not the correct option as no new theory is being described."}, {"id": 38, "origLabel": "RC 2 Q1", "section": "Reading Comprehension: Passage 2", "type": "Reading Comprehension", "passage": "One recent example of industrial hyper growth has taken place in the recycling industry, led by the rapid expansion of the recycled paper market. Though many laws were enacted in the late 1980s to encourage (and in some cases require) the collection of waste paper for recycling, there were not, at that time, companies with sufficient capacity to recycle it all. Consequently the collected paper accumulated in storage, usually at the expense of the recycling companies, thereby adding to their overhead and squeezing their already thin profit margins. Today a different situation exists. Fifty-seven new paper mills have been built since 1991, and of these, at least twenty-nine use recycled fiber. This surge in capacity has resulted in a concurrent rise in profits. The price per Ton of waste paper has quadrupled in the past year, as have the prices of corrugated cardboard and used newsprint. Trash haulers have benefited from these conditions by combining their trash hauling and recycling operations. Recycling centers are connected both to the clients to whom they sell end- products and to those from whom they collect refuse; thus, the company gets paid twice for the same trash, once for hauling the waste and once for selling the usable material. Industry profits have increased more than tenfold during this period. As the industry has become more competitive, some haulers have chosen to rebate a portion of this money to their clients in the hopes of ensuring their loyalty.", "question": "According to the passage, which of the following is a reason for the increase in profits in the trash hauling business?", "options": {"A": "Haulers' ability to sell both services and products.", "B": "Money offered by haulers to preferred customers.", "C": "Foresight exhibited by the leaders of the industry.", "D": "Haulers' willingness to adapt technology to a changing industry.", "E": "Passage of stricter environmental legislation."}, "correctAnswer": "A", "explanation": "Correct Answer: (A). Look for the cause of increased profits for trash haulers. This is discussed in lines 16-22. (A) paraphrases the idea that the companies haul the trash (services) and sell the recycled paper (products). (B) is a trap because preferred customers is a recognizable phrase from a different part of the passage. (C), (D), and (E) are all out of scope."}, {"id": 39, "origLabel": "RC 2 Q2", "section": "Reading Comprehension: Passage 2", "type": "Reading Comprehension", "passage": "One recent example of industrial hyper growth has taken place in the recycling industry, led by the rapid expansion of the recycled paper market. Though many laws were enacted in the late 1980s to encourage (and in some cases require) the collection of waste paper for recycling, there were not, at that time, companies with sufficient capacity to recycle it all. Consequently the collected paper accumulated in storage, usually at the expense of the recycling companies, thereby adding to their overhead and squeezing their already thin profit margins. Today a different situation exists. Fifty-seven new paper mills have been built since 1991, and of these, at least twenty-nine use recycled fiber. This surge in capacity has resulted in a concurrent rise in profits. The price per Ton of waste paper has quadrupled in the past year, as have the prices of corrugated cardboard and used newsprint. Trash haulers have benefited from these conditions by combining their trash hauling and recycling operations. Recycling centers are connected both to the clients to whom they sell end- products and to those from whom they collect refuse; thus, the company gets paid twice for the same trash, once for hauling the waste and once for selling the usable material. Industry profits have increased more than tenfold during this period. As the industry has become more competitive, some haulers have chosen to rebate a portion of this money to their clients in the hopes of ensuring their loyalty.", "question": "It can be inferred from the passage that the price of waste paper", "options": {"A": "will increase steadily over the next few years", "B": "will increase as more companies get involved in the industry", "C": "is closely related to the availability of trash haulers", "D": "is not as important to trash haulers as the price they charge for hauling waste", "E": "is sometimes set by the weight of the product"}, "correctAnswer": "E", "explanation": "Correct Answer: (E). Look for the price of waste paper. It’s discussed in lines 14-16. In step 3, students will answer that prices have increased a lot. (A) and (B) come close to that, but they make predictions rather than describing the past. (C) and (D) are out of scope. (E) is true (price per ton), even though it may seem trivial."}, {"id": 40, "origLabel": "RC 2 Q3", "section": "Reading Comprehension: Passage 2", "type": "Reading Comprehension", "passage": "One recent example of industrial hyper growth has taken place in the recycling industry, led by the rapid expansion of the recycled paper market. Though many laws were enacted in the late 1980s to encourage (and in some cases require) the collection of waste paper for recycling, there were not, at that time, companies with sufficient capacity to recycle it all. Consequently the collected paper accumulated in storage, usually at the expense of the recycling companies, thereby adding to their overhead and squeezing their already thin profit margins. Today a different situation exists. Fifty-seven new paper mills have been built since 1991, and of these, at least twenty-nine use recycled fiber. This surge in capacity has resulted in a concurrent rise in profits. The price per Ton of waste paper has quadrupled in the past year, as have the prices of corrugated cardboard and used newsprint. Trash haulers have benefited from these conditions by combining their trash hauling and recycling operations. Recycling centers are connected both to the clients to whom they sell end- products and to those from whom they collect refuse; thus, the company gets paid twice for the same trash, once for hauling the waste and once for selling the usable material. Industry profits have increased more than tenfold during this period. As the industry has become more competitive, some haulers have chosen to rebate a portion of this money to their clients in the hopes of ensuring their loyalty.", "question": "The author of the passage would most likely agree with which of the following?", "options": {"A": "Competition between trash haulers and recyclers will prevent the recycled paper industry from reaching its full economic potential.", "B": "Pressure from anti-environmental groups has increased pressure on the government to oppose recycled paper initiatives.", "C": "The recycled paper industry may continue to grow at its present rate as long as the industry remains profitable.", "D": "The profit-seeking of recyclers have overshadowed environmental concerns in the recycled paper industry.", "E": "Government negligence prevented the recycled paper industry from becoming successful until the early 1990’s."}, "correctAnswer": "C", "explanation": "Correct Answer: (C). (A) says the opposite of the passage: they cooperate more than they compete. (B), (D), and (E) are all out of scope.  (C) isn’t great, but it’s probably true (you gotta love may) and consistent with the author’s description."}, {"id": 41, "origLabel": "RC 2 Q4", "section": "Reading Comprehension: Passage 2", "type": "Reading Comprehension", "passage": "One recent example of industrial hyper growth has taken place in the recycling industry, led by the rapid expansion of the recycled paper market. Though many laws were enacted in the late 1980s to encourage (and in some cases require) the collection of waste paper for recycling, there were not, at that time, companies with sufficient capacity to recycle it all. Consequently the collected paper accumulated in storage, usually at the expense of the recycling companies, thereby adding to their overhead and squeezing their already thin profit margins. Today a different situation exists. Fifty-seven new paper mills have been built since 1991, and of these, at least twenty-nine use recycled fiber. This surge in capacity has resulted in a concurrent rise in profits. The price per Ton of waste paper has quadrupled in the past year, as have the prices of corrugated cardboard and used newsprint. Trash haulers have benefited from these conditions by combining their trash hauling and recycling operations. Recycling centers are connected both to the clients to whom they sell end- products and to those from whom they collect refuse; thus, the company gets paid twice for the same trash, once for hauling the waste and once for selling the usable material. Industry profits have increased more than tenfold during this period. As the industry has become more competitive, some haulers have chosen to rebate a portion of this money to their clients in the hopes of ensuring their loyalty.", "question": "According to the passage, all of the following are results of the increase in the number of new mills using recycled finer except", "options": {"A": "The price of waste paper has risen dramatically.", "B": "Trash haulers are earning increased revenues.", "C": "Profits at recycling centers have increased more than tenfold.", "D": "The price of corrugated cardboard has risen.", "E": "Trash haulers have been forced to compete with recyclers."}, "correctAnswer": "E", "explanation": "Correct Answer: (E). With EXCEPT questions, find each of the wrong answers in the passage before you cross them off. The remaining, correct answer may either contradict the passage or just be out of scope. (A) is supported by lines 14-16. (B) is supported by lines 20-23. (C) is supported by lines 22-23. (D) is supported by lines 15-16. (E) contradicts the idea of cooperation between trash haulers and recyclers."}];
+
+    let currentSection = "";
+    let userAnswers = {};
+    let timerSeconds = 0;
+    let timerInterval = null;
+    let isTimerRunning = true;
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatQuestionHTML(text) {
+      const escaped = escapeHTML(text);
+      return escaped
+        .replace(/&lt;&lt;U&gt;&gt;/g, '<span class="sc-underline">')
+        .replace(/&lt;&lt;\/U&gt;&gt;/g, '</span>');
+    }
+
+    function initApp() {
+      updateThemeToggleUI();
+      const sections = [...new Set(QUIZ_DATA.map(q => q.section))];
+      if (sections.length > 0) currentSection = sections[0];
+      renderSectionNav(sections);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function updateThemeToggleUI() {
+      const isDark = document.documentElement.classList.contains("dark");
+      const sunIcon = document.getElementById("themeIconSun");
+      const moonIcon = document.getElementById("themeIconMoon");
+      const label = document.getElementById("themeToggleLabel");
+      if (sunIcon) sunIcon.classList.toggle("hidden", !isDark);
+      if (moonIcon) moonIcon.classList.toggle("hidden", isDark);
+      if (label) label.textContent = isDark ? "Light" : "Dark";
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      try { localStorage.setItem("gmat1_quiz_theme", isDark ? "dark" : "light"); } catch (e) {}
+      updateThemeToggleUI();
+    }
+
+    function renderSectionNav(sections) {
+      const nav = document.getElementById("sectionNav");
+      nav.innerHTML = "";
+      sections.forEach(secName => {
+        const count = QUIZ_DATA.filter(q => q.section === secName).length;
+        const answeredInSec = QUIZ_DATA.filter(q => q.section === secName && userAnswers[q.id]).length;
+        const button = document.createElement("button");
+        button.onclick = () => switchSection(secName);
+        const isActive = secName === currentSection;
+        button.className = `w-full text-left px-3 py-2.5 rounded-lg text-xs font-medium transition flex items-center justify-between ${
+          isActive
+            ? "bg-sky-50 text-sky-800 font-bold border border-sky-300 shadow-sm"
+            : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-transparent"
+        }`;
+        button.innerHTML = `
+          <span class="truncate mr-2 font-medium">${escapeHTML(secName)}</span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold ${isActive ? "bg-sky-200 text-sky-900" : "bg-slate-100 text-slate-500"}">
+            ${answeredInSec}/${count}
+          </span>
+        `;
+        nav.appendChild(button);
+      });
+
+      const currentIdx = sections.indexOf(currentSection);
+      document.getElementById("sectionIndicator").textContent = `Section ${currentIdx + 1} of ${sections.length}`;
+      document.getElementById("prevSectionBtn").disabled = currentIdx === 0;
+      document.getElementById("nextSectionBtn").disabled = currentIdx === sections.length - 1;
+    }
+
+    function switchSection(secName) {
+      currentSection = secName;
+      const sections = [...new Set(QUIZ_DATA.map(q => q.section))];
+      renderSectionNav(sections);
+      renderQuestions();
+      updateDashboard();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function navigateSection(direction) {
+      const sections = [...new Set(QUIZ_DATA.map(q => q.section))];
+      const targetIdx = sections.indexOf(currentSection) + direction;
+      if (targetIdx >= 0 && targetIdx < sections.length) switchSection(sections[targetIdx]);
+    }
+
+    function formatPassageText(text) {
+      if (!text) return "";
+      return text.split("\n\n").map(p => `<p>${escapeHTML(p)}</p>`).join("");
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      const activeTitle = document.getElementById("activeSectionTitle");
+      const countEl = document.getElementById("sectionQuestionsCount");
+      const quickGrid = document.getElementById("questionGrid");
+      const gridRange = document.getElementById("gridRangeLabel");
+
+      activeTitle.textContent = currentSection;
+      const filtered = QUIZ_DATA.filter(q => q.section === currentSection);
+      countEl.textContent = `${filtered.length} Questions`;
+      gridRange.textContent = filtered.length > 0 ? `1 \u2013 ${filtered.length}` : "0";
+
+      container.innerHTML = "";
+      quickGrid.innerHTML = "";
+
+      filtered.forEach((q, index) => {
+        const qNumber = index + 1;
+        const answerData = userAnswers[q.id];
+        const isAnswered = !!answerData;
+
+        const gridBtn = document.createElement("a");
+        gridBtn.href = `#question-${q.id}`;
+        gridBtn.textContent = qNumber;
+        let gridBtnStyle = "bg-slate-100 text-slate-600 hover:bg-slate-200 border-slate-200";
+        if (isAnswered) {
+          gridBtnStyle = answerData.isCorrect
+            ? "bg-emerald-100 text-emerald-800 border-emerald-400 font-bold"
+            : "bg-orange-100 text-orange-800 border-orange-400 font-bold";
+        }
+        gridBtn.className = `w-full text-center py-1.5 rounded text-xs border transition ${gridBtnStyle}`;
+        quickGrid.appendChild(gridBtn);
+
+        const card = document.createElement("div");
+        card.id = `question-${q.id}`;
+        card.className = "bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden transition-all duration-200";
+
+        const hasPassage = q.passage && q.passage.trim().length > 0;
+        const headerMeta = `Question ${qNumber} &bull; ${escapeHTML(q.type)} &bull; ${escapeHTML(q.origLabel)}`;
+
+        if (hasPassage) {
+          card.innerHTML = `
+            <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+              <div class="lg:col-span-6 p-5 sm:p-6 bg-slate-50/70">
+                <div class="flex items-center space-x-2 mb-3">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800 uppercase tracking-wide">
+                    Reading Passage
+                  </span>
+                  <span class="text-xs text-slate-400">Comprehension Text</span>
+                </div>
+                <div class="text-slate-700 text-xs sm:text-sm leading-relaxed font-serif max-h-[32rem] overflow-y-auto passage-scroll pr-3 text-justify space-y-3">
+                  ${formatPassageText(q.passage)}
+                </div>
+              </div>
+              <div class="lg:col-span-6 p-5 sm:p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-sky-700 uppercase tracking-wider">${headerMeta}</span>
+                    ${isAnswered ? `<span class="text-xs font-semibold px-2 py-0.5 rounded ${answerData.isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-orange-100 text-orange-800"}">${answerData.isCorrect ? "Correct (+1)" : "Incorrect (0)"}</span>` : ""}
+                  </div>
+                  <h3 class="text-sm sm:text-base font-semibold text-slate-900 mb-4 leading-snug">${formatQuestionHTML(q.question)}</h3>
+                  <div class="space-y-2.5" id="options-for-${q.id}">${renderOptionsHTML(q, answerData)}</div>
+                </div>
+                <div id="explanation-${q.id}" class="${isAnswered ? "block" : "hidden"} mt-5 pt-4 border-t border-slate-200">
+                  <div class="p-4 rounded-lg ${isAnswered && answerData.isCorrect ? "bg-emerald-50 border border-emerald-200" : "bg-slate-50 border border-slate-200"}">
+                    <div class="flex items-center space-x-1.5 mb-1 text-slate-900 font-bold text-xs uppercase tracking-wide">
+                      <svg class="w-4 h-4 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      <span>GMAT Verbal Logic &amp; Explanation</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHTML(q.explanation)}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-sky-700 uppercase tracking-wider">${headerMeta}</span>
+                ${isAnswered ? `<span class="text-xs font-semibold px-2 py-0.5 rounded ${answerData.isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-orange-100 text-orange-800"}">${answerData.isCorrect ? "Correct (+1)" : "Incorrect (0)"}</span>` : ""}
+              </div>
+              <h3 class="text-sm sm:text-base font-semibold text-slate-900 mb-4 leading-relaxed max-w-4xl">${formatQuestionHTML(q.question)}</h3>
+              <div class="space-y-2.5 max-w-3xl" id="options-for-${q.id}">${renderOptionsHTML(q, answerData)}</div>
+              <div id="explanation-${q.id}" class="${isAnswered ? "block" : "hidden"} mt-5 pt-4 border-t border-slate-200 max-w-4xl">
+                <div class="p-4 rounded-lg ${isAnswered && answerData.isCorrect ? "bg-emerald-50 border border-emerald-200" : "bg-slate-50 border border-slate-200"}">
+                  <div class="flex items-center space-x-1.5 mb-1 text-slate-900 font-bold text-xs uppercase tracking-wide">
+                    <svg class="w-4 h-4 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>GMAT Verbal Logic &amp; Explanation</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHTML(q.explanation)}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function renderOptionsHTML(q, answerData) {
+      const isAnswered = !!answerData;
+      const optionKeys = Object.keys(q.options || {});
+      return optionKeys.map(key => {
+        const optionText = q.options[key];
+        let buttonClasses = "w-full text-left p-3.5 rounded-lg border text-xs sm:text-sm transition flex items-start space-x-3 ";
+        let badgeClasses = "w-6 h-6 rounded-md flex items-center justify-center font-bold text-xs flex-shrink-0 transition ";
+        if (!isAnswered) {
+          buttonClasses += "bg-white border-slate-200 hover:border-sky-400 hover:bg-sky-50/50 cursor-pointer text-slate-700";
+          badgeClasses += "bg-slate-100 text-slate-600 border border-slate-300";
+        } else {
+          const isUserPick = answerData.selected === key;
+          const isCorrectChoice = q.correctAnswer === key;
+          if (isCorrectChoice) {
+            buttonClasses += "correct-choice font-medium cursor-default shadow-sm";
+            badgeClasses += "bg-emerald-500 text-white";
+          } else if (isUserPick && !isCorrectChoice) {
+            buttonClasses += "incorrect-choice font-medium cursor-default shadow-sm";
+            badgeClasses += "bg-orange-500 text-white";
+          } else {
+            buttonClasses += "bg-slate-50/60 border-slate-200 text-slate-400 opacity-60 cursor-default";
+            badgeClasses += "bg-slate-100 text-slate-400 border border-slate-200";
+          }
+        }
+        return `
+          <button type="button" ${isAnswered ? "disabled" : ""} onclick="handleOptionClick(${q.id}, '${key}')" class="${buttonClasses}">
+            <span class="${badgeClasses}">${escapeHTML(key)}</span>
+            <span class="flex-1 mt-0.5">${escapeHTML(optionText)}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function handleOptionClick(questionId, optionKey) {
+      const q = QUIZ_DATA.find(item => item.id === questionId);
+      if (!q || userAnswers[questionId]) return;
+      const isCorrect = optionKey === q.correctAnswer;
+      userAnswers[questionId] = { selected: optionKey, isCorrect };
+
+      const optionsContainer = document.getElementById(`options-for-${q.id}`);
+      if (optionsContainer) optionsContainer.innerHTML = renderOptionsHTML(q, userAnswers[questionId]);
+
+      const expBlock = document.getElementById(`explanation-${q.id}`);
+      if (expBlock) {
+        expBlock.classList.remove("hidden");
+        expBlock.classList.add("block");
+      }
+
+      updateDashboard();
+      const sections = [...new Set(QUIZ_DATA.map(item => item.section))];
+      renderSectionNav(sections);
+
+      const activeFiltered = QUIZ_DATA.filter(item => item.section === currentSection);
+      const qIndex = activeFiltered.findIndex(item => item.id === questionId);
+      if (qIndex !== -1) {
+        const quickGrid = document.getElementById("questionGrid");
+        if (quickGrid && quickGrid.children[qIndex]) {
+          quickGrid.children[qIndex].className = `w-full text-center py-1.5 rounded text-xs border transition font-bold ${
+            isCorrect ? "bg-emerald-100 text-emerald-800 border-emerald-400" : "bg-orange-100 text-orange-800 border-orange-400"
+          }`;
+        }
+      }
+    }
+
+    function updateDashboard() {
+      const totalQuestions = QUIZ_DATA.length;
+      const answeredKeys = Object.keys(userAnswers);
+      const answeredCount = answeredKeys.length;
+      let totalCorrect = 0;
+      answeredKeys.forEach(id => { if (userAnswers[id] && userAnswers[id].isCorrect) totalCorrect++; });
+      const accuracy = answeredCount > 0 ? Math.round((totalCorrect / answeredCount) * 100) : 0;
+
+      document.getElementById("answeredCount").textContent = `${answeredCount}/${totalQuestions}`;
+      document.getElementById("scoreTracker").textContent = `${totalCorrect} pts`;
+      document.getElementById("accuracyPercent").textContent = `${accuracy}%`;
+
+      const sectionQuestions = QUIZ_DATA.filter(q => q.section === currentSection);
+      const sectionTotal = sectionQuestions.length;
+      const sectionAnswered = sectionQuestions.filter(q => userAnswers[q.id]).length;
+      const secProgressPct = sectionTotal > 0 ? Math.round((sectionAnswered / sectionTotal) * 100) : 0;
+      let sectionCorrect = 0;
+      sectionQuestions.forEach(q => { if (userAnswers[q.id] && userAnswers[q.id].isCorrect) sectionCorrect++; });
+
+      document.getElementById("sectionProgressText").textContent = `${secProgressPct}%`;
+      document.getElementById("sectionProgressBar").style.width = `${secProgressPct}%`;
+      document.getElementById("sectionScoreBadge").textContent = `${sectionCorrect}/${sectionTotal} Correct`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const mins = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+          const secs = String(timerSeconds % 60).padStart(2, "0");
+          document.getElementById("timerDisplay").textContent = `${mins}:${secs}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      const btn = document.getElementById("toggleTimerBtn");
+      btn.textContent = isTimerRunning ? "Pause" : "Start";
+      btn.className = isTimerRunning
+        ? "ml-2 text-xs bg-white hover:bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded border border-slate-300 transition"
+        : "ml-2 text-xs bg-emerald-600 hover:bg-emerald-700 text-white px-1.5 py-0.5 rounded border border-emerald-700 transition";
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById("timerDisplay").textContent = "00:00";
+    }
+
+    function resetCurrentQuiz() {
+      if (confirm(`Do you want to reset your answers for ${currentSection}?`)) {
+        QUIZ_DATA.filter(q => q.section === currentSection).forEach(q => delete userAnswers[q.id]);
+        renderQuestions();
+        renderSectionNav([...new Set(QUIZ_DATA.map(q => q.section))]);
+        updateDashboard();
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "gmat_verbal_1", "title": "GMAT Verbal Sample Paper 1 Master Quiz", "category": "GRE & GMAT Verbal / Quant", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "GMAT-Verbal-Sample-Paper-1-with-Answers.pdf", "href": "../pdfs/f50/GMAT-Verbal-Sample-Paper-1-with-Answers.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>
+</html>

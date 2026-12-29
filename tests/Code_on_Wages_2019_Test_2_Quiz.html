@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code on Wages 2019 Test 2</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Code on Wages 2019 Test 2</h1>
+          <p>40 EPFO Questions • 40 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Code on Wages 2019 Test 2", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Nhich of the following Act is not subsumed under the\nCode on Wages, 2019?", "options": {"A": "The Equal Remuneration Act, 1976", "B": "The Minimum wages Act, 1948", "C": "The Payment of Bonus Act, 1965", "D": "The Factories Act, 1948"}, "correctAnswer": "D", "explanation": "The Code on Wages, 2019 was introduced in Lok Sabha on\nJuly 23, 2019. It seeks to regulate wage and bonus paym\nall employments where any industry, trade, business, or\nmanufacture is carried out. The Code replaces the following\nft\nlaws:\n• (i) the Payment of Wages Act, 1936,\n• (ii) the Minimum Wages Act, 1948,\n• (iii) the Payment of Bonus Act, 1965, and\n• (iv) the Equal Remuneration Act, 1976.\nTherefore, Factories Act, 1948 is not subsumed under the\nCode on Wages, 2019. Hence, D is the right answer.\nCode on Wages, 2019 — Test 2 • Solutions & Explanations\nFont Size 10 Edition", "page": 1}, {"id": 2, "qnum": 2, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Code on Wages, 2019, which of the\nfollowing shall not be included in the wages?", "options": {"A": "Basic Pay", "B": "Dearness Allowance", "C": "House Rent Allowance", "D": "Retaining Allowance"}, "correctAnswer": "C", "explanation": "As per the Code on Wages, 2019, \"Wages\" means all\nremuneration whether by way of salaries, allowances or\notherwise, expressed in terms of money or capable of being\nso expressed which would, if the terms of employment, e)\nor implied, were fulfilled, be payable to a person employed in\nrespect of his employment or of work done in such\nemployment, and includes, —\n• (i) basic pay;\n• (ii) dearness allowance; and\n• (iii) retaining allowance, if any,\nbut does not include—\n• (a) any bonus payable under any law for the time being in\nforce, which does not form part of the remuneration payable\nunder the terms of employment;\n• (b) the value of any house-accommodation, or of the\nsupply of light, water, medical attendance or other amenity\nor of\nservice excluded from the computation of wages by a\ngeneral or special order of the appropriate Government;\n• (c) any contribution paid by the employer to any pension or\nprovident fund, and the interest which may have accrued\nthereon;\n• (d) any conveyance allowance or the value of any travelling\nconcession;\n• (e) any sum paid to the employed person to defray special\nexpenses entailed on him by the nature of his employment;\n• (f) house rent allowance;\n• (g) remuneration payable under any award or settlement\nbeween the parties or order of a court or Tribunal;\n• (h) any overtime allowance\n• (i) any commission payable to the employee;\n• (j) any gratuity payable on the termination of employment;\n• (k) any retrenchment compensation or other retirement\nbenefit payable to the employee or any ex gratia payment\nmad\nhim on the termination of employment\nTherefore, house rent allowance is not included in wages.\nHence, C is the right answer", "page": 1}, {"id": 3, "qnum": 3, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Code on Wages, 2019, which of the\nfollowing fix the minimum wages?", "options": {"A": "Employer", "B": "Appropriate Government", "C": "State Advisory Board", "D": "Central Advisory Board"}, "correctAnswer": "B", "explanation": "As per the Code on Wages, 2019, Fixation of minimum wages\n— the appropriate Government shall fix the minimu\nof\nwages\npayable\nto\nemployees.\nThe\nappropriate\nGovernment shall fix a minimum rate of wages—\n• (a) for time work; or\n• (b) for piece work.\nWhere employees are employed on piece work, the\nappropriate Govemment shall fix a minimum rate of wages\nfor sec\nsuch employees a minimum rate of wages on a time work\nbasis.\nHence, B is the right answer.", "page": 1}, {"id": 4, "qnum": 4, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the provisions of the Code on Wages,\n2019, the minimum rate of wages on time work basis\ncannot be fixed in accordance which of the following\nwage period?", "options": {"A": "by the quarter", "B": "by the day", "C": "by the month", "D": "by the hour Code on Wages, 2019 — Test 2 • 40 Questions | Marks: 100 Font Size 10 Edition • Question Paper"}, "correctAnswer": "A", "explanation": "As per the Code on Wages, 2019, the minimum rate of wages\non time work basis may be fixed in accordance with any\nor more of the following wage periods, namely:—\n• (i) by the hour; or\n• (ii) by the day; or\n• (iii) by the month.\nTherefore, it cannot be fixed by the quarter. Hence, A is the\nright answer.\nCode on Wages, 2019 — Test 2 • Solutions & Explanations\nFont Size 10 Edition", "page": 1}, {"id": 5, "qnum": 5, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the provisions of the Code on Wages,\n2019, which of the following factor(s) shall be taken\ninto consideration by the appropriate Government\nwhile fixing the minimum rate of wages?", "options": {"A": "Skill of workers", "B": "Geographical area", "C": "Arduousness of work like temperature or humidity normally difficult to bear", "D": "All of the above"}, "correctAnswer": "D", "explanation": "According to the provisions of the Code on Wages, 2019, the\nappropriate Government,—\n• (a) shall primarily take into account the skill of workers\nrequired for working under the categories of unskilled,\nskilled,\nskilled and highly-skilled or geographical area or both; and\n• (b) may, in addition to such minimum rate of wages for\ncertain category of workers, take into account their\narduousne\nwork like temperature or humidity normally difficult to bear,\nhazardous occupations or processes or underground\nHence D is the right answer.", "page": 2}, {"id": 6, "qnum": 6, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the provisions of the Code on Wages, 2019,\nwhich of the following is not a component of the\nminimum wages?", "options": {"A": "A basic rate of wages", "B": "Cost of living allowance", "C": "Cash value of the concessions in respect of supplies of essential commodities at concession rates", "D": "None of the above"}, "correctAnswer": "D", "explanation": "As per the provisions of the Code on Wages, 2019,\nComponents of minimum wages —\n(1 ) Any minimum rate of wages fixed or revised by the\nappropriate Government under section 8 may consist of—\n• (a) a basic rate of wages and an allowance at a rate to be\nadjusted, at such intervals and in such manner as the\nappropriate Government may direct, to accord as nearly as\npracticable with the variation in the cost of living index nun\napplicable to such workers (hereinafter referred to as \"cost of\nliving allowance\"); or\n• (b) a basic rate of wages with or without the cost of living\nallowance, and the cash value of the concessions in resp\nsupplies of essential commodities at concession rates, where\nso authorized; or\n• (c) an all-inclusive rate allowing for the basic rate, the cost\nof living allowance and the cash value of the concessions, 1\nTherefore, all of the above are the components of the\nminimum wages. Hence, D is the right answer.", "page": 2}, {"id": 7, "qnum": 7, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the provisions of the Code on Wages, 2019,\nthrough which of the following way(s) appropriate\nGovernment can fix or revise minimum rates of wages?", "options": {"A": "Appointing committees", "B": "By notification publish its proposals for the information of persons likely to be affected thereby", "C": "Both A and B", "D": "None of the above"}, "correctAnswer": "C", "explanation": "As per the provisions of the Code on Wages, 2019, Procedure\nfor fixing and revising minimum wages —\n• (1) In fixing minimum rates of wages for the first time or in\nrevising minimum rates of wages under this Code, the apprc\nGovemment shall either—\n• (a) appoint as many committees as it considers necessary\nto hold enquiries and recommend in respect of such fixatior\nrevision, as the case may be; or\n• (b) by notification publish its proposals for the information\nof persons likely to be affected thereby and specify a date nc\nthan two months from the date of the notification on which\nthe proposals shall be taken into consideration.\nSince both A and B are correct. Hence C is the right answer.", "page": 2}, {"id": 8, "qnum": 8, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the provisions of the Code on Wages, 2019,\nthe appropriate Government shall review or revise\nminimum rates of wages ordinarily at an interval not\nexceeding how many years?", "options": {"A": "2 years", "B": "3 years", "C": "5 years", "D": "7 years Code on Wages, 2019 — Test 2 • 40 Questions | Marks: 100 Font Size 10 Edition • Question Paper"}, "correctAnswer": "C", "explanation": "As per the provisions of the Code on Wages, 2019, The\nappropriate Government shall review or revise minimum\nrates\nwages ordinarily at an interval not exceeding five years.\nHence, C is the right answer.\nCode on Wages, 2019 — Test 2 • Solutions & Explanations\nFont Size 10 Edition", "page": 2}, {"id": 9, "qnum": 9, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the provisions of the Code on Wages, 2019,\nwhich of the following shall fix the floor wage?", "options": {"A": "Central Government", "B": "Central Advisory Board", "C": "State Advisory Board", "D": "Appropriate Government"}, "correctAnswer": "A", "explanation": "As per the provisions of the Code on Wages, 2019, the\nCentral Government shall fix floor wage taking into account\nminimum living standards of a worker whereas the minimum\nrate of wages shall be fixed by the appropriate\nGovernment. Hence, A is the right answer.", "page": 3}, {"id": 10, "qnum": 10, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements with respect to\nthe Code on Wages, 2019: 1) Different floor wage may\nbe fixed for different geographical areas 2) The\nminimum rates of wages fixed by the appropriate\nGovernment shall be less than the floor wage Choose\nthe correct option using the code given below", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "None of the above"}, "correctAnswer": "A", "explanation": "As per the Code on Wages, 2019, the Central Government\nshall fix floor wage taking into account minimum living stan\nof a worker in such manner as may be prescribed:\nProvided that different floor wage may be fixed for different\ngeographical areas. Therefore, statement 1 is correct.\nThe minimum rates of wages fixed by the appropriate\nGovernment shall not be less than the floor wage and if the\nmir\nrates of wages fixed by the appropriate Govemment earlier is\nmore than the floor wage, then, the appropriate Governr\nshall not reduce such minimum rates of wages fixed by it\nearlier. Therefore, statement 2 is incorrect.\nHence, A is the right answer.", "page": 3}, {"id": 11, "qnum": 11, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Code on Wages, 2019, the Central\nGovernment may obtain the advice of which of the\nfollowing before fixing the floor wage?", "options": {"A": "State Advisory Board", "B": "Central Advisory Board", "C": "Concerned State Government", "D": "Employer"}, "correctAnswer": "B", "explanation": "As per the Code on Wages, 2019 - (Power of Central\nGovernment to fix floor wage) —(1 ) The Central Government\nfix floor wage taking into account minimum living standards\nof a worker in such manner as may be prescribed:\nProvided that different floor wage may be fixed for different\ngeographical areas.\nThe minimum rates of wages fixed by the appropriate\nGovernment under section 6 shall not be less than the floor\nwag\nif the minimum rates of wages fixed by the appropriate\nGovernment earlier is\nmore than the floor wage, then, the appropriate Government\nshall not reduce such minimum rates of wages fixed by it\nearlier.\nThe Central Government may, before fixing the floor wage,\nobtain the advice of the Central Advisory Board and co\nState Govemments.\nHence, B is the right answer.", "page": 3}, {"id": 12, "qnum": 12, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Code on Wages, 2019, If an employee\nwhose minimum rate of wages has been fixed under\nthis Code by the day Norks on any day on which he was\nemployed for a period of less than the requisite\nnumber of hours constituting a normal,vorking day, he\nshall be entitled to receive wages in respect of work\ndone on that day", "options": {"A": "as if he had worked for a full normal working day", "B": "as if he had worked for a half of normal working day", "C": "as if he had worked for a one-third of normal working day", "D": "None of the above Code on Wages, 2019 — Test 2 • 40 Questions | Marks: 100 Font Size 10 Edition • Question Paper"}, "correctAnswer": "A", "explanation": "As per the Code on Wages, 2019, Wages of employee who\nworks for less than normal working day — If an empl(\nwhose minimum rate of wages has been fixed under this\nCode by the day works on any day on which he was employe\na period of less than the requisite number of hours\nconstituting a normal working day, he shall, save as othemise\nhereinafter provided, be entitled to receive wages in respect\nof work done on that day, as if he had worked for a full no\nworking day:\nProvided that he shall not be entitled to receive wages for a\nfull normal working day, —\n• (i) in any case where his failure to work is caused by his\nunwillingness to work and not by the omission of the\nemploye\nprovide him with work; and\n• (ii) in such other cases and circumstances, as may be\nprescribed\nHence, A is the right answer.\nCode on Wages, 2019 — Test 2 • Solutions & Explanations\nFont Size 10 Edition", "page": 3}, {"id": 13, "qnum": 13, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Code on Wages, 2019, day of rest shall be\nprovided in every period of", "options": {"A": "5 days", "B": "6 days", "C": "7 days", "D": "15 days"}, "correctAnswer": "C", "explanation": "As per the Code on Wages, 2019 - Fixing hours of work for\nnormal working day —\n• (1) Where the minimum rates of wages have been fixed\nunder this Code, the appropriate Government may—\n• (a) fix the number of hours of work which shall constitute a\nnormal working day inclusive of one or more specified inter\n• (b) provide for a day of rest in every period of seven days\nwhich shall be allowed to all employees or to any specifie\nclass of employees and for the payment of remuneration in\nrespect of such days of rest.\nHence C is the right answer.", "page": 4}, {"id": 14, "qnum": 14, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the Code on Wages, 2019, payment for\nwork on a day of rest shall be at a rate not less", "options": {"A": "than the normal wage rate", "B": "than the thrice of normal wage rate", "C": "than the half of normal wage rate", "D": "than the overtime rate"}, "correctAnswer": "D", "explanation": "According to the Code on Wages, 2019 - Fixing hours of\nwork for normal working day —\n• (1) Where the minimum rates of wages have been fixed\nunder this Code, the appropriate Government may—\n• (a) fix the number of hours of work which shall constitute a\nnormal working day inclusive of one or more specified inter\n• (b) provide for a day of rest in every period of seven days\nwhich shall be allowed to all employees or to any specified c\nof employees and for the payment of remuneration in\nrespect of such days of rest;\n• (c) provide for payment for work on a day of rest at a rate\nnot less than the overtime rate.\nHence, D is the right answer.", "page": 4}, {"id": 15, "qnum": 15, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Nhat shall be the wages for overtime as per the\nCode on Wages, 2019?", "options": {"A": "Not be less than twice the normal rate of wages", "B": "Not be less than thrice the normal rate of wages", "C": "Not be less than four times of the normal rate of wages", "D": "Not be less than five times of the normal rate of wages"}, "correctAnswer": "A", "explanation": "As per the Code on Wages, 2019 - Wages for overtime work\n— Where an employee whose minimum rate of wages\nbeen fixed under this Code by the hour, by the day or by\nsuch a longer wage-period as may be prescribed, works on a\nday in excess of the number of hours constituting a normal\nworking day, the employer shall pay him for every hour or f\nof an hour so worked in excess, at the overtime rate which\nshall not be less than twice the normal rate of wages.\nHence, A is the right answer.", "page": 4}, {"id": 16, "qnum": 16, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Code on Wages, 2019, which of the\nfollowing shall be the mode of payment of wages?", "options": {"A": "Current coin", "B": "Cheque", "C": "Crediting the wages in the bank account", "D": "All of the above Code on Wages, 2019 — Test 2 • 40 Questions | Marks: 100 Font Size 10 Edition • Question Paper"}, "correctAnswer": "D", "explanation": "As per the Code on Wages, 2019 - Mode of payment of\nwages —\nAll wages shall be paid in\n1. current coin or\n2. currency notes or\n3. by cheque or\n4. by crediting the wages in the bank account of the\nemployee or\n5. by the electronic mode\nProvided that the appropriate Government may, by\nnotification, specify the industrial or other establishment, the\nemplo\nwhich shall pay to every person employed in such industrial\nor other establishment, the wages only by cheque or by\ncrediting the wages in his bank account.\nHence, D is the right answer.\nCode on Wages, 2019 — Test 2 • Solutions & Explanations\nFont Size 10 Edition", "page": 4}, {"id": 17, "qnum": 17, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Code on Wages, 2019, which of the\nfollowing cannot be the wage period?", "options": {"A": "Weekly", "B": "Fortnightly", "C": "Monthly", "D": "Quarterly"}, "correctAnswer": "D", "explanation": "As per the Code on Wages, 2019 - Fixation of wage period —\nThe employer shall fix the wage period for employees\nas daily or weekly or fortnightly or monthly subject to the\ncondition that no wage period in respect of any employ\nshall be more than a month.\nHence, D is the right answer.", "page": 5}, {"id": 18, "qnum": 18, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements with respect to\nthe time limit for payment of wages: 1) daily basis — at\nthe end of the shift 2) weekly basis — on the last\nworking day of the week, that is to say, before the\nweekly holiday 3) fortnightly basis — before the end of\nthe day after the end of the fortnight 4) monthly basis\n— before the expiry of the fifth day of the succeeding\nmonth Which of the above is/are correctly matched?", "options": {"A": "1 only", "B": "1 and 2 only", "C": "1, 2 and 3 only", "D": "1, 2, 3 and 4"}, "correctAnswer": "B", "explanation": "As per the Code on Wages, 2019 - Time limit for payment of\nwages —\n• (1) The employer shall pay or cause to be paid wages to the\nemployees, engaged on—\n• (i) daily basis, at the end of the shift (Statement 1 is correct)\n• (ii) weekly basis, on the last working day of the week, that is\nto say, before the weekly holiday (Statement 2 is correct\n• (iii) fortnightly basis, before the end of the second day after\nthe end of the fortnight (Statement 3 is incorrect)\n• (iv) monthly basis, before the expiry of the seventh day of\nthe succeeding month (Statement 4 is incorrect)\nHence, B is the right answer.", "page": 5}, {"id": 19, "qnum": 19, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Code on wages, 2019, where an employee\nhas been removed or dismissed from service, the\nwages payable to him shall be paid within how many\nworking days of his removal or dismissal?", "options": {"A": "2", "B": "3", "C": "5", "D": "7"}, "correctAnswer": "A", "explanation": "As per the Code on Wages, 2019 - Time limit for payment of\nwages —\n• (1) The employer shall pay or cause to be paid wages to the\nemployees, engaged on—\n• (i) daily basis, at the end of the shift\n• (ii) weekly basis, on the last working day of the week, that is\nto say, before the weekly holiday\n• (iii) fortnightly basis, before the end of the second day after\nthe end of the fortnight\n• (iv) monthly basis, before the expiry of the seventh day of\nthe succeeding month\nWhere an employee has been—\n• (i) removed or dismissed from service; or\n• (ii) retrenched or has resigned from service, or became\nunemployed due to closure of the establishment, the wages\npayable to him shall be paid within two working days of his\nremoval, dismissal, retrenchment or, as the case r\nbe, his resignation.\nHence, A is the right answer.\nCode on Wages, 2019 — Test 2 • Solutions & Explanations\nFont Size 10 Edition", "page": 5}, {"id": 20, "qnum": 20, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Code on wages, 2019, which of the\nfollowing deductions can be made from the wages of\nan employee?", "options": {"A": "fines imposed on him", "B": "deductions for his absence from duty", "C": "deductions for house-accommodation supplied by the employer", "D": "All of the above Code on Wages, 2019 — Test 2 • 40 Questions | Marks: 100 Font Size 10 Edition • Question Paper"}, "correctAnswer": "D", "explanation": "As per the Code on Wages, 2019 - Deductions which may be\nmade from wages— (1 ) there shall be no deductions\nthe wages of the employee, except those as are authorised\nunder this Code.\n• (a) any payment made by an employee to the employer or\nhis agent shall be deemed to be a deduction from his wage\n• (b) any loss of wages to an employee, for a good and\nsufficient cause, resulting from—\n• (i) the withholding of increment or promotion, including\nthe stoppage of an increment; or\n• (ii) the reduction to a lower post or time-scale; or\n• (iii) the suspension, shall not be deemed to be a deduction\nfrom wages in a case where the provisions made by the\nemployer for such purposes are satisfying the requirements\nspecified in the notification issued by the appropriate\nGovemment in this behalf\n• (2) Deductions from the wages of an employee shall be\nmade in accordance with the provisions of this Code, and\nmay\nmade only for the following purposes, namely:—\n• (a) fines imposed on him,\n• (b) deductions for his absence from duty;\n• (c) deductions for damage to or loss of goods expressly\nentrusted to the employee for custody; or for loss of money\nfo\nwhich he is required to account, where such damage or loss\nis directly attributable to his neglect or default;\n• (d) deductions for house-accommodation supplied by the\nemployer or by appropriate Government or any housir(\nboard set up under any law for the time being in force,\nwhether the Government or such board is the employer or\nnot,\nother authority engaged in the business of subsidising\nhouse-accommodation which may be specified in this behalf\nby\nappropriate Government by notification;\n• (e) deductions for such amenities and services supplied by\nthe employer as the appropriate Govemment or any officer\nspecified by it in this behalf may, by general or special order,\nauthorise and such deduction shall not exceed an amoun\nequivalent to the value of such amenities and services.\n• (f) deductions for recovery of—\n• (i) advances of whatever nature (including advances for\ntravelling allowance or conveyance allowance), and the inte\ndue in respect thereof, or for adjustment of overpayment of\nwages;\n• (ii) loans made from any fund constituted for the welfare of\nlabour, as may be prescribed by the appropriate Governi\nand the interest due in respect thereof.\n• (g) deductions for recovery of loans granted for house-\nbuilding or other purposes approved by the appropriate\nGovern\nand the interest due in respect thereof;\n• (h) deductions of income-tax or any other statutory levy\nlevied by the Central Government or State Govemment and\nby the employee or deductions required to be made by\norder of a court or other authority competent to make such\nordi\n• (i) deductions for subscription to, and for repayment of\nadvances from any social security fund or scheme\nconstituted t\nincluding provident fund or pension fund or health insurance\nscheme or fund known by any other name;", "page": 5}, {"id": 21, "qnum": 21, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Code on wages, 2019, the total amount of\nfine which may be imposed in any one wage-period on\nany employee shall not exceed an amount equal to\n______ of the wages payable to him in respect of that\nwage-period.", "options": {"A": "1%", "B": "2%", "C": "3%", "D": "5%"}, "correctAnswer": "C", "explanation": "As per the Code on wages, 2019, The total amount of fine\nwhich may be imposed in any one wage-period on any emp\nshall not exceed an amount equal to three per cent of the\nwages payable to him in respect of that wage-period.\nHence, C is the right answer.\nCode on Wages, 2019 — Test 2 • Solutions & Explanations\nFont Size 10 Edition", "page": 6}, {"id": 22, "qnum": 22, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Code on wages, 2019, no fine shall be\nimposed on any employee who is under the age of", "options": {"A": "12 years", "B": "14 years", "C": "15 years", "D": "18 years"}, "correctAnswer": "C", "explanation": "As per the Code on wages, 2019, The total amount of fine\nwhich may be imposed in any one wage-period on any emp\nshall not exceed an amount equal to three per cent. of the\nwages payable to him in respect of that wage-period. No fin\nshall be imposed on any employee who is under the age of\nfifteen years.\nHence, C is the right answer.", "page": 6}, {"id": 23, "qnum": 23, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Code on Wages, 2019, no fine imposed\non any employee shall be recovered from him by\ninstallments or after the from the day on which it was\nimposed. 2xpiry of", "options": {"A": "45 days", "B": "60 days", "C": "90 days", "D": "30 days"}, "correctAnswer": "C", "explanation": "As per the Code on Wages, 2019, no fine shall be imposed\non any employee save in respect of those acts and\nomissions on his part as the employer, with the previous\napproval of the appropriate Government.\n• (2) A notice specifying such acts and omissions shall be\nexhibited in such manner as may be prescribed, on the\npremi!\nwhich the employment is carried on.\n• (3) No fine shall be imposed on any employee until such\nemployee has been given an opportunity of showing cause a\nthe fine or othemise than in accordance with such procedure\nas may be prescribed for the imposition of fines\n• (4) The total amount of fine which may be imposed in any\none wage-period on any employee shall not exceed an amo\nequal to three per cent. of the wages payable to him in\nrespect of that wage-period.\n• (5) No fine shall be imposed on any employee who is under\nthe age of fifteen years.\n• (6) No fine imposed on any employee shall be recovered\nfrom him by installments or after the expiry of ninety days\nthe day on which it was imposed.\nHence, C is the right answer.", "page": 6}, {"id": 24, "qnum": 24, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the Code on Wages, 2019, the total\namount of deductions which may be made in any wage\nperiod from the wages of an employee shall not exceed\n______ of such wages.", "options": {"A": "20%", "B": "25%", "C": "30%", "D": "50% Code on Wages, 2019 — Test 2 • 40 Questions | Marks: 100 Font Size 10 Edition • Question Paper"}, "correctAnswer": "D", "explanation": "According to the Code on Wages, 2019, the total amount of\ndeductions which may be made in any wage period from t\nwages of an employee shall not exceed fifty per cent of such\nwages.\nHence, D is the right answer.", "page": 6}, {"id": 25, "qnum": 25, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the provisions of the Code on wages, 2019, if\nten or more employed persons acting in concert absent\nthemselves without due notice and without reasonable\ncause, such deduction from any such person may\ninclude such amount not exceeding his wages for as\nmay by any such terms be due to the employer in lieu\nof due notice.", "options": {"A": "5 days", "B": "7 days", "C": "8 days", "D": "10 days"}, "correctAnswer": "C", "explanation": "As per the provisions of the Code on wages, 2019 -\nDeductions for absence from duty - if ten or more employed\npe\nacting in concert absent themselves without due notice (that\nis to say without giving the notice which is required under\nterms of their contracts of employment) and without\nreasonable cause, such deduction from any such person may\nincl\nsuch amount not exceeding his wages for eight days as may\nby any such terms be due to the employer in lieu of due\nnotice.\nHence C is the right answer.\nCode on Wages, 2019 — Test 2 • Solutions & Explanations\nFont Size 10 Edition", "page": 7}, {"id": 26, "qnum": 26, "section": "Questions 26–40", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Code on Wages, 2019, what is the rate of\nan annual minimum bonus to be paid to the eligible\nemployees?", "options": {"A": "rate of five and one-third per cent of the wages earned by the employee or one hundred rupees, whichever is higher", "B": "rate of six and one-third per cent of the wages earned by the employee or one hundred rupees, whichever is higher", "C": "rate of eight and one-third per cent of the wages earned by the employee or one hundred rupees, whichever is higher", "D": "rate of eleven and one-third per cent of the wages earned by the employee or one hundred rupees, whichever is higher"}, "correctAnswer": "C", "explanation": "As per the Code on Wages, 2019 - Eligibility for bonus —\nThere shall be paid to every employee, drawing wages\nnot exceeding such amount per mensem, by the appropriate\nGovernment, by his employer, who has put in at least thir\ndays work in an accounting year, an annual minimum bonus\ncalculated at the rate of eight and one-third per cent. o\nwages earned by the employee or one hundred rupees,\nwhichever is higher whether or not the employer has any\nallocable surplus during the previous accounting year\nHence, C is the right answer.", "page": 7}, {"id": 27, "qnum": 27, "section": "Questions 26–40", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Code on Wages, 2019, if the allocable\nsurplus exceeds the amount of minimum bonus\npayable to the employees, the employer shall, in lieu of\nsuch minimum bonus, be bound to pay to every\nemployee in respect of that accounting year, bonus\nwhich shall be an amount in proportion to the wages\nearned by the employee during the accounting year,\nsubject to a maximum of ______ of such wages.", "options": {"A": "10%", "B": "20%", "C": "30%", "D": "50%"}, "correctAnswer": "B", "explanation": "As per the Code on Wages, 2019 - Eligibility for bonus - the\nallocable surplus exceeds the amount of minimum bonu\npayable to the employees, the employer shall, in lieu of such\nminimum bonus, be bound to pay to every employee in\nof that accounting year, bonus which shall be an amount in\nproportion to the wages earned by the employee during\nthe accounting year, subject to a maximum of twenty per\ncent of such wages.\nHence, B is the right answer.", "page": 7}, {"id": 28, "qnum": 28, "section": "Questions 26–40", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Code on Wages, 2019, in which of the\nfollowing cases, an employee shall be disqualified from\nreceiving bonus?", "options": {"A": "fraud", "B": "riotous or violent behaviour while on the premises of the establishment;", "C": "theft, misappropriation or sabotage of any property of the establishment", "D": "All of the above Code on Wages, 2019 — Test 2 • 40 Questions | Marks: 100 Font Size 10 Edition • Question Paper"}, "correctAnswer": "D", "explanation": "As per the Code on Wages, 2019 - Disqualification for bonus\n— an employee shall be disqualified from receiving\nunder this Code, if he is dismissed from service for—\n• (a) fraud; or\n• (b) riotous or violent behaviour while on the premises of\nthe establishment; or\n• (c) theft, misappropriation or sabotage of any property of\nthe establishment; or\n• (d) conviction for sexual harassment.\nHence, D is the right answer.", "page": 7}, {"id": 29, "qnum": 29, "section": "Questions 26–40", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Code on Wages, 2019, the bonus shall be\npaid out of the allocable surplus which shall be an\namount equal to ______ in case of a banking company\nand ______ in case of other establishment of the\navailable surplus.", "options": {"A": "50% and 67%", "B": "60% and 70%", "C": "60% and 67%", "D": "50% and 57%"}, "correctAnswer": "C", "explanation": "As per the Code on Wages, 2019 - Payment of bonus out of\nallocable surplus —\n• (1) The bonus shall be paid out of the allocable surplus\nwhich shall be an amount equal to sixty per cent in case of a\nbanking company and sixty-seven per cent in case of other\nestablishment, of the available surplus\n• (2) Audited accounts of companies shall not normally be\nquestioned.\n• (3) Where there is any dispute regarding the quantum of\nbonus, the authority notified by the appropriate Government\njurisdiction may call upon the employer to produce the\nbalance sheet before it, but the authority shall not disclose\nany\ninformation contained in the balance sheet unless agreed to\nby the employer.\nHence, C is the right answer.\nCode on Wages, 2019 — Test 2 • Solutions & Explanations\nFont Size 10 Edition", "page": 8}, {"id": 30, "qnum": 30, "section": "Questions 26–40", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Code on Wages, 2019, where for any\naccounting year, the allocable surplus exceeds the\namount of maximum oonus payable to the employees\nin the establishment, then, the excess shall, subject to a\nlimit of twenty per cent of the total salary or wage of\nthe employees employed in the establishment in that\naccounting year, be carried fomard for being set on\naccounting year to be utilised for the n the succeeding\naccounting year and so on up to and inclusive of the\npurpose of payment of bonus.", "options": {"A": "Third", "B": "Fourth", "C": "Sixth", "D": "Fifth"}, "correctAnswer": "B", "explanation": "As per the Code on Wages, 2019, Where for any accounting\nyear, the allocable surplus exceeds the amount of ma\nbonus payable to the employees in the establishment, then,\nthe excess shall, subject to a limit of twenty per cent of th\nsalary or wage of the employees employed in the\nestablishment in that accounting year, be carried fomard for\nbeing\nin the succeeding accounting year and so on up to and\ninclusive of the fourth accounting year to be utilised I\npurpose of payment of bonus in such manner as may be\nprescribed by the Central Govemment.\nHence, B is the right answer.", "page": 8}, {"id": 31, "qnum": 31, "section": "Questions 26–40", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Code on Wages, 2019, all amounts\npayable to an employee by way of bonus shall be paid\nby crediting it in the bank account of the employee by\nhis employer within a what period from the close of the\naccounting year?", "options": {"A": "Five months", "B": "Six months", "C": "Eight months", "D": "Ten months"}, "correctAnswer": "C", "explanation": "As per the Code on Wages, 2019 - Time limit for payment of\nbonus — All amounts payable to an employee by way\nbonus under this Code shall be paid by crediting it in the\nbank account of the employee by his employer within a\nperioc\neight months from the close of the accounting year.\nProvided that the appropriate Government or such authority\na\nappropriate Government may\nspecify in this behalf may, upon an application made to it by\nthe employer and for sufficient reasons, by order, extend t\nsaid period of eight months to such further period or periods\nas it thinks fit; so, however, that the total period so extend\nshall not in any case exceed two years. Hence, C is the right\nanswer.", "page": 8}, {"id": 32, "qnum": 32, "section": "Questions 26–40", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Code on Wages, 2019, where there is a\ndispute regarding payment of bonus pending before\nany authority, such from the date on which the award\nbecomes enforceable or the settlement oonus shall be\npaid, within a period of:omes into operation, in respect\nof such dispute.", "options": {"A": "1 month", "B": "2 months", "C": "3 months", "D": "6 months Code on Wages, 2019 — Test 2 • 40 Questions | Marks: 100 Font Size 10 Edition • Question Paper"}, "correctAnswer": "A", "explanation": "As per the Code on Wages, 2019, where there is a dispute\nregarding payment of bonus pending before any authority,\nbonus shall be paid, within a period of one month from the\ndate on which the award becomes enforceable or the settli\ncomes into operation, in respect of such dispute. Hence, A is\nthe right answer.", "page": 8}, {"id": 33, "qnum": 33, "section": "Questions 26–40", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Code on Wages, 2019, if there is a\ndispute for payment at the higher rate of payment of\nbonus, the employer shall of the wages earned by the\nemployee within a period of from the close of the\naccounting pay {ear", "options": {"A": "8.33%, 8 months", "B": "8.33%, 1 month", "C": "8.33%, 3 months", "D": "8.33%, 6 months"}, "correctAnswer": "A", "explanation": "As per the Code on Wages, 2019, if there is a dispute for\npayment at the higher rate of payment of bonus, the\nemployf\nshall pay 8.33% of the wages eamed by the employee within\na period of 8 months from the close of the accounting\nyear. Hence, A is the right answer.\nCode on Wages, 2019 — Test 2 • Solutions & Explanations\nFont Size 10 Edition", "page": 9}, {"id": 34, "qnum": 34, "section": "Questions 26–40", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the provisions of the Code on Wages,\n2019, how many independent members shall be\nnominated by the Central Government in Central\nAdvisory Board?", "options": {"A": "1/2 of the total members of the Board", "B": "1/3 of the total members of the Board", "C": "1/6 of the total members of the Board", "D": "1/10 of the total members of the Board"}, "correctAnswer": "B", "explanation": "As per the Code on Wages, 2019 - Central Advisory Board\nand State Advisory Boards — (1) The Central Governn\nshall constitute the Central Advisory Board which shall\nconsist of persons to be nominated by the Central\nGovernment\n• (a) representing employers;\n• (b) representing employees which shall be equal in number\nof the members representing employers\n• (c) independent persons, not exceeding one-third of the\ntotal members of the Board; and\n• (d) five representatives of such State Govemments as may\nbe nominated by the Central Govemment.\nHence, B is the right answer.", "page": 9}, {"id": 35, "qnum": 35, "section": "Questions 26–40", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the provisions of the Code on Wages,\n2019, how many members in the Central Advisory\nBoard shall be women?", "options": {"A": "1/3", "B": "1/2", "C": "1/6", "D": "1/10"}, "correctAnswer": "A", "explanation": "The Code on Wages, 2019 - Central Advisory Board and State\nAdvisory Boards.—(l) The Central Government\nshall constitute the Central Advisory Board which shall\nconsist of persons to be nominated by the Central\nGovernment\n• (a) representing employers;\n• (b) representing employees which shall be equal in number\nof the members representing employers\n• (c) independent persons, not exceeding one-third of the\ntotal members of the Board; and\n• (d) five representatives of such State Govemments as may\nbe nominated by the Central Govemment.\n• (2) One-third of the members shall be women.\nHence, A is the right answer.", "page": 9}, {"id": 36, "qnum": 36, "section": "Questions 26–40", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the provisions of the Code on Wages,\n2019, Central Advisory Board shall advise the Central\nGovernment on reference of issues relating to which of\nthe following?", "options": {"A": "Fixation or revision of minimum wages and other connected matters", "B": "Providing increasing employment opportunities for women The extent to which women may be employed in such establishments or employments as the Central Government may,", "C": "by notification, specify in this behalf", "D": "All of the above Code on Wages, 2019 — Test 2 • 40 Questions | Marks: 100 Font Size 10 Edition • Question Paper"}, "correctAnswer": "D", "explanation": "Functions of Central Advisory Board - The Central Advisory\nBoard constituted shall from time to time advise the Ce\nGovernment on reference of issues relating to—\n• (a) fixation or revision of minimum wages and other\nconnected matters;\n• (b) providing increasing employment opportunities for\nwomen;\n• (c) the extent to which women may be employed in such\nestablishments or employments as the Central Government r\nby notification, specify in this behalf; and\n• (d) any other matter relating to this Code,\nand on such advice, the Central Government may issue\ndirections to the State Government as it deems fit in respect\nc\nmatters relating to issues referred to the Board.\nHence, D is the right answer.", "page": 9}, {"id": 37, "qnum": 37, "section": "Questions 26–40", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the provisions of the Code on Wages, 2019,\nwho of the following shall pay all amounts required to\nbe paid to every employee employed?", "options": {"A": "Employer", "B": "Central Advisory Board", "C": "Central Government", "D": "State Government"}, "correctAnswer": "A", "explanation": "As per the provisions of the Code on Wages, 2019 -\nResponsibility for payment of various dues — Every employe\nshall pay all amounts required to be paid under this Code to\nevery employee employed by him:\nProvided that where such employer fails to make such\npayment in accordance with this Code, then, the company or\nfir\nassociation or any other person who is the proprietor of the\nestablishment, in which the employee is employed, shall b\nresponsible for such payment.\nHence, A is the right answer.\nCode on Wages, 2019 — Test 2 • Solutions & Explanations\nFont Size 10 Edition", "page": 10}, {"id": 38, "qnum": 38, "section": "Questions 26–40", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the provisions of the Code on Wages, 2019,\nthe authority appointed for deciding the claim under\nthe Code, while 3eciding the claim may order the\npayment of compensation in addition to the claim\ndetermined, which may extend to of the claim\ndetermined and endeavor shall be made by the\nauthority to decide the claim within a period of", "options": {"A": "5 times, 3 months", "B": "10 times, 6 months", "C": "10 times, 2 months", "D": "10 times, 3 months"}, "correctAnswer": "D", "explanation": "As per the provisions of the Code on Wages, 2019 - Claims\nunder Code and procedure —\nThe appropriate Government may, by notification, appoint\none or more authorities, not below the rank o\nGazetted Officer, to hear and determine the claims which\narises under the provisions of this Code.\nThe authority appointed, while deciding the claim under that\nsub-section, may order, having regard to tr\ncircumstances under which the claim arises, the payment of\ncompensation in addition to the claim\ndetermined, which may extend to ten times of the claim\ndetermined and endeavour shall be made by tl\nauthority to decide the claim within a period of three\nmonths.\nIf an employer fails to pay the claim determined and\ncompensation ordered to be paid, the authority sha\nissue a certificate of recovery to the Collector or District\nMagistrate of the district where the establishmc\nlocated who shall recover the same as arrears of land\nrevenue and remit the same to the authority for\npayment to the concerned employee.\nHence, D is the right answer.", "page": 10}, {"id": 39, "qnum": 39, "section": "Questions 26–40", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the provisions of the Code on Wages, 2019,\nwhich of the following may file an application before\nthe authority for 3etermination of claim?", "options": {"A": "The employee concerned", "B": "Any Trade Union registered under the Trade Unions Act, 1926 of which the employee is a member", "C": "The Inspector-cum-Facilitator", "D": "All of the above"}, "correctAnswer": "D", "explanation": "As per the provisions of the Code on Wages, 2019, Any\napplication before the authority for claim may be filed by —\n• (a) the employee concemed; or\n• (b) any Trade Union registered under the Trade Unions Act,\n1926 of which the employee is a member; or\n• (c) the Inspector-cum-Facilitator\nA single application may be filed on behalf or in respect of\nany number of employees employed in an establishment.\nHence, D is the right answer.", "page": 10}, {"id": 40, "qnum": 40, "section": "Questions 26–40", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the provisions of the Code on Wages, 2019,\nthe application for determination of claim under the\nCode may be filed from the date on which claims\narises. within a period of", "options": {"A": "1 year", "B": "2 years", "C": "3 years", "D": "5 years Code on Wages, 2019 — Test 2 • 40 Questions | Marks: 100 Font Size 10 Edition • Question Paper"}, "correctAnswer": "C", "explanation": "As per the provisions of the Code on Wages, 2019, Any\napplication before the authority for claim may be filed by —\n• (a) the employee concemed; or\n• (b) any Trade Union registered under the Trade Unions Act,\n1926 of which the employee is a member; or\n• (c) the Inspector-cum-Facilitator\nA single application may be filed on behalf or in respect of\nany number of employees employed in an establishment.\nThe application may be filed within a period of three years\nfrom the date on which claims arises. Provided that the\nauthority referred may, entertain the application after three\nyears on sufficient cause being shown by the applicant for\ndelay.\nHence, C is the right answer.\nCode on Wages, 2019 — Test 2 • Solutions & Explanations\nFont Size 10 Edition", "page": 10}];
+    const STORE_KEY = 'visionias_state_code_on_wages_2019_test_2_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_065_code_on_wages_2019_test_2_quiz", "title": "Code on Wages 2019 Test 2", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Code_on_Wages_2019_Test_2.pdf", "href": "../pdfs/f34/Code_on_Wages_2019_Test_2.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

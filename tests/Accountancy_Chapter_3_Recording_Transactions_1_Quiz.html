@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accountancy Chapter 3 Recording Transactions 1</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Accountancy Chapter 3 Recording Transactions 1</h1>
+          <p>30 EPFO Questions • 30 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Accountancy Chapter 3 Recording Transactions 1", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Business transactions must be supported by valid\ndocumentary evidence under the accounting framework.\nIn this context, documentary proof such as a ______\nissued for cash sales, an ______ issued for credit sales,\nand a ______ used for depositing cash into bank all serve\nas appropriate source documents. Which of the following\ncorrectly completes the blanks and identifies whether any\nof them is inappropriate?", "options": {"A": "Invoice, Cash Memo, Cheque; Invoice is not appropriate", "B": "Cash Memo, Invoice, Pay in slip; All are appropriate documents", "C": "Cheque, Pay in slip, Invoice; Cheque is not appropriate", "D": "Cash Memo, Pay in slip, Invoice; Pay in slip is not appropriate"}, "correctAnswer": "B", "explanation": "In accounting: every transaction must be supported by a\nsource document to ensure authenticity, verifiability, and\naudit trail. A Cash Memo is issued for cash sales and\nserves as evidence of receipt of money. An Invoice is\nissued for credit sales and records details of goods\nsupplied and amount due. A Pay in slip is used when\ndepositing cash or cheque into a bank account and acts\nas proof of banking transaction.\nAll these documents are valid and appropriate supporting\ndocuments under accounting principles.", "page": 1}, {"id": 2, "qnum": 2, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to accounting documentation and\nsupporting instruments used in recording transactions,\nconsider the following statements. Identify the correct\nstatement in relation to credit notes, debit notes, vouchers,\nand receipts.", "options": {"A": "A Credit Note is a document evidencing a debit to be raised against a party for reasons other than sale on credit.", "B": "A Debit Note is a document evidencing that credit has been granted to the named person for the reason stated therein.", "C": "A voucher containing multiple debits and one credit is termed as a Credit Voucher.", "D": "When cash or cheque is received from a customer, a receipt acknowledging the amount received is issued."}, "correctAnswer": "D", "explanation": "A Credit Note is issued by the seller to the buyer when a\nreduction in the amount receivable is required, such as in\ncase of sales return- overcharging, or allowance. It does\nnot evidence a debit raised against a party.\nA Debit Note is issued to inform the other party that their\naccount has been debited: generally in cases of purchase\nreturn or short supply. It does not indicate that credit has\nbeen granted.\nA Voucher is a supporting document for recording\ntransactions. The classification of vouchers is based on\nthe nature of transaction such as Payment Voucher:\nReceipt Voucher: or Journal Voucher, not on the number\nof debits or credits.\nWhen cash or cheque is received, a Receipt is issued as\nformal acknowledgment of money received. This is a\nstandard accounting practice.\nChapter 3 | Recording Transactions I", "page": 1}, {"id": 3, "qnum": 3, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "In the context of the Double Entry System of Accounting,\nthe rules governing debit and credit are applied differently\nto various categories of accounts. With specific reference\nto asset accounts, which of the following statements\ncorrectly describes their treatment under the traditional\nrules of debit and credit?", "options": {"A": "An increase in assets is debited and a decrease in assets is credited.", "B": "An increase in assets is credited and a decrease in assets is debited.", "C": "An increase in assets is debited but a decrease in assets is not recorded.", "D": "A decrease in assets is debited but an increase in assets is not recorded."}, "correctAnswer": "A", "explanation": "Under the Traditional Approach of Accounting: assets are\nclassified as Real Accounts. The rule applicable to real\naccounts is Debit what comes in and Credit what goes\nout. Therefore, when there is an increase in an asset: it is\nrecorded on the debit side. Conversely: when there is a\ndecrease in an asset: it is recorded on the credit side.\nThis treatment ensures that the Accounting Equation:\nwhich states that Assets equal Liabilities plus Capital,\nremains balanced at all times. Any misunderstanding of\nthis rule leads to incorrect journal entries and distortion of\nfinancial statements.", "page": 2}, {"id": 4, "qnum": 4, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "M/s Zenith Traders contributed Rs 25,000 in cash to a\nregistered charitable trust as part of its corporate social\nresponsibility initiative. The accountant must pass the\njournal entry under the double entry system. Since the\ncontribution represents a business expense and cash is\npaid immediately, identify the correct accounts to be\ndebited and credited.\nSince the payment represents an expense for the\nbusiness, the ______ Account will be debited, and as\ncash is going out of the business, the ______ Account will\nbe credited.", "options": {"A": "Donation Account; Cash Account", "B": "Cash Account; Donation Account", "C": "Purchases Account; Cash Account", "D": "Charity Fund Account; Sales Account"}, "correctAnswer": "A", "explanation": "Donation Account; Cash Account\nUnder the double entry system: every transaction affects\nat least two accounts while maintaining the accounting\nequation (Assets = Liabilities + Capital). In this case: the\nbusiness makes a cash donation. A donation is treated as\na revenue expenditure: as it does not create any long-term\nasset or future economic benefit. Therefore, the Donation\nAccount is debited because expenses increase on the\ndebit side.\nAt the same time: cash is being paid out. Since Cash is an\nasset: and assets decrease when credited, the Cash\nAccount must be credited. This ensures proper recording\nof the outflow of resources.\nThe correct journal entry is:\nDonation A/c Dr.; To Cash A/c\nThis treatment reflects both the recognition of expense\nand the reduction in cash balance accurately. Hence,\nOption A is correct.\nChapter 3 | Recording Transactions I", "page": 2}, {"id": 5, "qnum": 5, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "During an internal audit of a company, the auditor\nexamined various journal entries recorded during the year.\nHe noticed that some entries affected only two accounts,\nwhile others involved more than two accounts. He also\nobserved that each journal entry contained a brief\nexplanation describing the nature of the transaction. A\ntrainee accountant argued that compound journal entries\nmay extend across several pages and that narration is\noptional. The auditor disagreed and referred to the\nfundamental rules relating to journal entries. Based on the\nprinciples governing journal entries, which among the\nfollowing statements is correct?", "options": {"A": "A compound journal entry involves more than two accounts.", "B": "A compound journal entry does not extend to several pages.", "C": "Every journal entry is explained through narration.", "D": "All of the above"}, "correctAnswer": "D", "explanation": "All of the above\nA Simple Journal Entry is one in which only two accounts\nare affected: one debited and one credited. A Compound\nJournal Entry involves more than two accounts, either\nmultiple debits, multiple credits, or both.\nAs per proper accounting practice, a compound entry is\nrecorded together as a single transaction and does not\nextend to several pages unnecessarily. Further: every\njournal entry must contain a Narration, which briefly\nexplains the nature and purpose of the transaction.\nNarration ensures clarity: audit trail: and proper\nunderstanding of the entry\nThese principles maintain systematic recording: accuracy,\nand transparency in accounting records. Therefore, all the\ngiven statements correctly describe aspects of journal\nentries.", "page": 3}, {"id": 6, "qnum": 6, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "A newly appointed accountant in a trading firm is learning\nthe fundamentals of accounting. While reviewing journal\nentries, he observes that some transactions increase\nassets and decrease liabilities, while others affect\nexpenses and income. He becomes confused about\nwhether every debit to an asset must necessarily\ncorrespond to a credit to a liability or capital account. His\nsenior explains that the core principle of double entry\naccounting does not depend on the type of accounts\ninvolved but on the equality of total debits and credits.\nBased on the fundamental principle of double entry\naccounting, which of the following statements is correct?", "options": {"A": "All transactions that create debits to asset accounts must create credits to liability or capital accounts.", "B": "A transaction that requires a debit to a liability account requires a credit to an asset account.", "C": "Every transaction must be recorded with equal debits and equal credits.", "D": "Both A and B"}, "correctAnswer": "C", "explanation": "The foundation of the Double Entry System of Accounting\nis that every financial transaction has a dual aspect. This\nmeans each transaction affects at least two accounts. The\nessential rule is that the total amount of debits must\nalways equal the total amount of credits.\nIt is incorrect to assume that a debit to an asset must\nalways correspond to a credit to a liability or capital.\nTransactions may involve asset and expense accounts,\nliability and asset accounts: or income and capital\naccounts. The system is governed by the principle of\naccounting equation consistency, ensuring that Assets\nequal Liabilities plus Capital at all times.\nThus, the defining characteristic of double entry\naccounting is the equality of debits and credits, not the\nspecific type of accounts involved.\nChapter 3 | Recording Transactions I", "page": 3}, {"id": 7, "qnum": 7, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is correct?", "options": {"A": "An increase in liabilities is debited and a decrease in liabilities is credited.", "B": "An increase in liabilities is credited and a decrease in liabilities is debited.", "C": "An increase in liabilities is debited but a decrease in liabilities is not recorded.", "D": "A decreasing liabilities is credited but an increase in liabilities is not recorded."}, "correctAnswer": "B", "explanation": "Rules of Debit and Credit:\nAll accounts are divided into five categories for the\npurposes of recording the transactions: Asset: These are\nresources that the business owns. They refer to property\nor legal rights owned by the business: which can be\nmeasured in terms of money. Liability: These are the\nfinancial obligations of an enterprise other than the\nowner's fund or capital Capital: It is the amount invested\nby the owner in the business. It is the excess of assets\nover external liabilities. Expenses/Losses: Expense is the\ncost Incurred for generating revenue. Loss is excess of\nexpenses of a period over its revenues. Revenues/Gains:\nRevenue is the gross inflow of cash: receivables, or other\nconsideration arising in the course of ordinary activities of\nthe enterprise. Gain is a profit of an Irregular or\nnon-recurrent nature.\nTwo fundamental rules are followed to record the changes\nin these accounts: For recording changes in\nAssets/Expenses (Losses):\n\"Increase in the asset is debited: and decrease in the\nasset is credited.\"\n\"Increase in expenses/losses is debited: and decrease in\nexpenses' losses is credited.\" For recording changes in\nLiabilities and Capital/Revenues (Gains):\n\"Increase in liabilities is credited and decrease in liabilities\nis debited.\"\n\"Increase in the capital is credited and decrease in the\ncapital is debited.\"\n\"Increase in revenue/gain is credited and decrease in\nrevenue/gain is debited.\"", "page": 4}, {"id": 8, "qnum": 8, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The first column in a journal is ______.", "options": {"A": "Particulars", "B": "Serial No.", "C": "L.F.", "D": "Date"}, "correctAnswer": "D", "explanation": "Date\nFormat of a Journal:\nThe below image depicts the format of the Journal. From\nthis format, we can ascertain the correct answer is Option\nD and all other options are incorrect.\nJournal\nColumns: Date | Particulars | L.F. | Debit Amount (Rs) |\nCredit Amount (Rs)\nAdditional Information:\nDate In this column, the transaction date is written.\nParticulars. In this column, two aspects of transactions are\nrecorded, i.e., the name of the two accounts affected by\nthe transaction. Narration is also written The name of the\naccount to be debited is followed by the word 'Dr.' written\nclose to the Right-hand margin line, while the name of the\naccount to be credited preceded by the word \"To' is\nwritten in the next line, a little to the right. Narration is a\nbrief description of the transaction.\nLedger Folio (L.F.): In this column, the number of the\nLedger page is written to which the amount is posted in\nthe Ledger.\nDebit Amount: In this column, the amount debited is\nwritten.\nCredit Amount: In this column, the amount credited is\nwritten.\nNote All the columns, except the Ledger Folio column, are\ncompleted at the time of Journalising. The Ledger Folio\ncolumn is filled in at the time of posting.", "page": 4}, {"id": 9, "qnum": 9, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is incorrect?", "options": {"A": "The process of recording a transaction in a journal is known as Journalising.", "B": "The transfer of Journal Entry to a Ledger account is called Posting.", "C": "Journal reduces the possibility of an error.", "D": "In Journal, all entries are recorded in random order."}, "correctAnswer": "D", "explanation": "In Journal, all entries are recorded\nin random order.\nJournal\nIt is the primary book of accounts in which transactions\nare first recorded in chronological order.\nIt is also known as the Book of Original Entry.\nTransactions are recorded in the journal book from the\naccounting voucher that is prepared on the basis of the\nsource documents.\nChapter 3 | Recording Transactions I", "page": 4}, {"id": 10, "qnum": 10, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "What kind of account is rent paid account?", "options": {"A": "Assets", "B": "Liabilities", "C": "Income", "D": "Expense"}, "correctAnswer": "D", "explanation": "Expense\nRent paid represents a payment made for the use of\npremises for business purposes. It does not create any\nfuture economic benefit beyond the current accounting\nperiod and therefore does not qualify as an Asset. It is\nalso not an obligation payable in the future: hence it is not\na Liability. Further, it does not represent inflow of\neconomic benefits and therefore cannot be classified as\nIncome.\nUnder the Nominal Account Rule: all expenses and losses\nare debited. Rent paid is a routine business outflow\nIncurred to generate revenue and is classified as a\nRevenue Expenditure. Such expenditures are recorded in\nthe Profit and Loss Account and reduce the net profit of\nthe entity.\nTherefore: rent paid is treated as an Expense Account in\naccounting.", "page": 5}, {"id": 11, "qnum": 11, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The Right-hand side of an account is the ______ side.", "options": {"A": "Credit", "B": "Debit", "C": "Assets", "D": "Liabilities"}, "correctAnswer": "A", "explanation": "Credit\nIn the T Account format: every account is divided into two\ndistinct sides. The left side is known as the Debit Side:\nwhile the right side is known as the Credit Side. This\nclassification is fundamental to the Double Entry System\nof Accounting: where every transaction affects at least two\naccounts with equal debit and credit amounts.\nThe terms debit and credit do not imply Increase or\ndecrease by themselves. Their effect depends upon the\ntype of account Involved, such as Asset: Liability: Capital:\nIncome: or Expense. However: Irrespective of the nature\nof the account: the structural rule remains constant:\nentries recorded on the right hand side are termed as\nCredit Entries.\nThus: the right hand side of an account is always referred\nto as the Credit Side.", "page": 5}, {"id": 12, "qnum": 12, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are correct?\n1. An Account is in the form of L shape.\n2. Trial Balance is prepared from Ledger.\n3. When an entry is made in journal accounts to be\ndebited are listed first.\n4. Balancing of Accounts means the difference in the total\nof debit and credit.", "options": {"A": "1, 2 and 3", "B": "2, and 4", "C": "1,3 and 4", "D": "Only 1"}, "correctAnswer": "B", "explanation": "2, and 4\nStatement 1 is Incorrect. An account is generally\nrepresented In a T Account format, not strictly in an L\nshape The standard structure consists of two sides\nnamely Debit Side and Credit Side: forming a T shape for\nclassification of entries.\nStatement 2 is correct. A Trial Balance is prepared using\nthe balances extracted from the Ledger Accounts. It is a\nsummary statement to test the arithmetic accuracy of\npostings made in the ledger.\nStatement 3 is Incorrect. In journal entries: the account to\nbe debited is written first: but the statement says accounts\nto be debited are listed first without clarifying format. In\ncompound entries this may involve multiple accounts, and\nthe statement as framed lacks precision under formal\naccounting presentation standards.\nStatement 4 is correct. Balancing of Accounts refers to\ndetermining the difference between total debits and total\ncredits to ascertain the closing balance of an account.", "page": 5}, {"id": 13, "qnum": 13, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The ledger folio column of journal is used to:", "options": {"A": "Record the date on which amount posted to a ledger account.", "B": "Record the name of the ledger account.", "C": "Record the number of amounts posted to the ledger account.", "D": "Record the page number of the ledger account."}, "correctAnswer": "D", "explanation": "Record the page number of the\nledger account.\nLedger Folio records the page number of the ledger book\non which the relevant account appears.\nThis column is filled up at the time of posting and not at\nthe time of making a journal entry.\nWhen transactions are posted from journal to ledger: they\nare posted on a different page: just to get the reference of\nthat page number in the ledger where the transaction has\nbeen posted. Ledger Folio (LF) is mentioned against the\njournal entry.\nChapter 3 | Recording Transactions I", "page": 5}, {"id": 14, "qnum": 14, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "A manufacturing entity purchased new machinery for\nexpanding its production capacity During installation, it\nincurred wages of Rs 15000 paid to workers specifically\nfor fitting and installing the machine at the factory\npremises. The accountant is unsure whether such wages\nshould be treated as revenue expenditure or capital\nexpenditure. According to accounting principles relating to\nasset acquisition, wages paid for installation are\nconsidered part of the cost of machinery. Therefore, the\naccount that will be debited in the books is ______.\nIdentify the correct option based on proper capitalization\ntreatment.", "options": {"A": "Revenue expenditure, Wages Account", "B": "Capital cost, Machinery Account", "C": "Operating expense, Cash Account", "D": "Installation expense, Wages Account"}, "correctAnswer": "B", "explanation": "Capital cost, Machinery Account\nAny expenditure Incurred to bring an asset to its working\ncondition and intended use is treated as Capital\nExpenditure. Installation wages are not routine wages but\nare directly attributable to acquiring and making the\nmachinery operational. According to the principle of\nCapitalization of Fixed Assets: all costs such as carriage:\nfreight: installation, and related wages form part of the\nCost of Asset. Therefore, such wages are added to the\nMachinery Account and not debited to the Wages\nAccount.\nThe correct journal entry will be: Machinery Account Dr To\nCash or Bank Account\nThis ensures the machinery is recorded at its total\nacquisition cost in accordance with proper accounting\ntreatment.", "page": 6}, {"id": 15, "qnum": 15, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "A ledger account is prepared from", "options": {"A": "General", "B": "Trial Balance", "C": "Profit and Loss A/c D. None of the above"}, "correctAnswer": "D", "explanation": "None of the above\nA Ledger Account is prepared from the Journal or the\nBook of Original Entry: where transactions are first\nrecorded in chronological order. The process of\ntransferring entries from the journal to respective ledger\naccounts is known as Posting. Therefore: a ledger is not\nprepared from the Trial Balance, Profit and Loss Account:\nor Balance Sheet.\nA Trial Balance is prepared from the balances of ledger\naccounts: not the other way round. Similarly: the Profit and\nLoss Account and Balance Sheet are prepared after the\nledger accounts have been finalized and balanced. These\nare financial statements derived from ledger balances.\nSince the correct source of ledger preparation: namely the\nJournal: is not provided among the options: none of the\nlisted alternatives is correct.", "page": 6}, {"id": 16, "qnum": 16, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are incorrect?\n1. AS per the modern approach of rules of journalizing\naccounts are divided into 3 categories.\n2. In the journal, in each transaction, a brief description of\nthe transaction is given which is known as narration.\n3. Wages paid for the erection of machinery are debited to\nthe profit and loss account.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "Only 1"}, "correctAnswer": "C", "explanation": "1 and 3\nStatement 1 is Incorrect. Under the Modern Approach of\nAccounting, accounts are classified into five categories:\nnamely Assets, Liabilities, Capital, Income, and Expenses.\nThe classification into three categories namely Real:\nPersonal, and Nominal Accounts belongs to the\nTraditional Approach: not the modern approach.\nStatement 2 is correct. In the Journal: every transaction is\naccompanied by a brief explanatory note known as\nNarration. Narration enhances clarity: ensures proper\nunderstanding of the transaction, and strengthens the\naudit trail.\nStatement 3 is Incorrect. Wages paid for the erection or\ninstallation of machinery are treated as Capital\nExpenditure because they are Incurred to bring the asset\nto its working condition. Such wages are capitalized and\ndebited to the Machinery Account: not to the Profit and\nLoss Account.", "page": 6}, {"id": 17, "qnum": 17, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which document is issued at the time of Purchase\nReturn?", "options": {"A": "Debit Note", "B": "Credit Note", "C": "Supporting Voucher D. Accounting Voucher"}, "correctAnswer": "A", "explanation": "Debit Note\nDebit Note\nWhen a buyer returns the goods to the seller due to some\ndefect or some other issues, the debit note is issued by a\nbuyer to the seller as an intimation of the amount and\nquantity being returned and requesting a return of money.\nIt is sent to inform about the debit made in the account of\nthe seller along with the reasons mentioned in it.\nChapter 3 | Recording Transactions I", "page": 6}, {"id": 18, "qnum": 18, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are incorrect?\n1. Journal is also known as the Book of Final Entry\n2. Ledger is also known as the Book of Original Entry.\n3. Ledger accounts are classified into permanent and\ntemporary accounts.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "Only 1"}, "correctAnswer": "A", "explanation": "1 and 2\nStatement 1 is incorrect. A Journal is known as the Book\nof Original Entry: not the Book of Final Entry. It is the first\nplace where transactions are recorded in chronological\norder before being posted to the ledger.\nStatement 2 is Incorrect. A Ledger is known as the Book\nof Final Entry because it contains classified and\nsummarized accounts after posting from the journal. It is\nnot the Book of Original Entry.\nStatement 3 is correct. Ledger Accounts are broadly\nclassified Into Permanent Accounts and Temporary\nAccounts. Permanent accounts include assets: liabilities,\nand capital: which carry forward balances to the next\naccounting period. Temporary accounts include income\nand expense accounts: which are transferred to the Profit\nand Loss Account at the end of the period.", "page": 7}, {"id": 19, "qnum": 19, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The owner withdraws Cash and Goods from the office for\npersonal use.\nJournalize the above transaction.", "options": {"A": "The cash and sales account will be debited and the Drawings account will be credited.", "B": "The cash and purchases account will be debited and the Drawings account will be credited.", "C": "The drawings account will be debited and the cash and purchases account will be credited.", "D": "The drawings account will be debited and the cash and sales account will be credited."}, "correctAnswer": "C", "explanation": "When the owner withdraws cash and goods from the\nbusiness for personal use, it is treated as Drawings.\nDrawings represent a reduction in the owner's Capital and\nare recorded through a separate Drawings Account.\nAccording to accounting principles- drawings Increase the\nDrawings Account and reduce business assets.\nTherefore: the Drawings Account is debited. Since cash\nand goods are going out of the business: the respective\nasset accounts must be credited. Cash is an Asset\nAccount: and goods withdrawn for personal use are\ngenerally credited to the Purchases Account when goods\nare taken from purchases\nThe journal entry will be:\nDrawings Account Dr To Cash Account To Purchases\nAccount\nThis ensures correct treatment under the Double Entry\nSystem and reflects reduction in business resources due\nto personal withdrawal.", "page": 7}, {"id": 20, "qnum": 20, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are incorrect?\n1. Salary is a liability.\n2. Bank Overdraft is a liability.\n3. Furniture is an asset.\n4. Cash and Cash equivalents are assets.", "options": {"A": "1, 2 and 3", "B": "2,3 and 4", "C": "1 and 4", "D": "Only 1"}, "correctAnswer": "D", "explanation": "Only 1\nStatement 1 is Incorrect. Salary is not a liability in its\nnormal sense. It is classified as an Expense because it\nrepresents payment made for services rendered during\nthe accounting period. Only Outstanding Salary would be\ntreated as a liability, not salary in general. Statement 2 is\ncorrect. A Bank Overdraft represents an amount owed by\nthe business to the bank and is therefore classified as a\nLiability. Statement 3 is correct. Furniture provides future\neconomic benefits to the business and is therefore\nclassified as a Fixed Asset. Statement 4 is correct. Cash\nand Cash Equivalents are current resources available to\nthe business and are classified as Current Assets.", "page": 7}, {"id": 21, "qnum": 21, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "A purchase of Machine for Cash should be debited to", "options": {"A": "Cash A/c", "B": "Machinery A/c", "C": "Purchase A/c D. Drawings A/c"}, "correctAnswer": "B", "explanation": "Machinery A/c\nWhen a machine is purchased for cash, the business\nacquires a Fixed Asset. Machinery provides future\neconomic benefits and is therefore classified as a Real\nAccount under the traditional approach and as an Asset\nAccount under the modern approach.\nAccording to the rule of real accounts: Debit what comes\nin and Credit what goes out. Since machinery is coming\ninto the business: the Machinery Account is debited. At\nthe same time, cash is going out of the business: so the\nCash Account is credited.\nThe journal entry will be:\nMachinery Account Dr To Cash Account\nIt is important to note that the Purchases Account is used\nfor goods purchased for resale, not for purchase of fixed\nassets. Therefore, machinery cannot be debited to\nPurchases Account.\nChapter 3 | Recording Transactions I", "page": 7}, {"id": 22, "qnum": 22, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are incorrect?\n1. Accounts related to an individual, firm, company, or\ninstitution are called real accounts.\n2. Accounts that relate to both tangible and intangible\nassets to the firm are called personal accounts.\n3. Accounts that relate to expenses, losses, revenue, and\ngain are called nominal accounts.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "Only 1"}, "correctAnswer": "A", "explanation": "1 and 2\nStatement 1 is Incorrect. Accounts relating to an\nIndividual, firm- company: or Institution are classified as\nPersonal Accounts: not real accounts. Personal accounts\nrepresent accounts of persons and entities.\nStatement 2 is Incorrect. Accounts relating to tangible and\nintangible assets of the firm are classified as Real\nAccounts, not personal accounts. Real accounts include\nassets such as Machinery, Furniture, Cash, and Goodwill.\nStatement 3 is correct. Accounts relating to Expenses,\nLosses, Revenues, and Gains are classified as Nominal\nAccounts. These accounts are closed at the end of the\naccounting period by transferring their balances to the\nProfit and Loss Account.\nTherefore, statements 1 and 2 are incorrect.", "page": 8}, {"id": 23, "qnum": 23, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The Journal Entry to record the purchase of equipment\n(asset) for Rs 2,00,000 cash and a balance of Rs 8,00,000\ndue in 30 days include:", "options": {"A": "Equipment A/c Dr. 2,00,000; To Cash A/c 2,00,000", "B": "Equipment A/c Dr. 10,00,000; To Cash A/c 2,00,000; To Creditors A/c 8,00,000", "C": "Equipment A/c Dr. 10,00,000; To Cash A/c 2,00,000; To Debtors A/c 8,00,000", "D": "Equipment A/c Dr. 10,00,000; To Cash A/c 10,00,000"}, "correctAnswer": "B", "explanation": "When equipment is purchased, it is recorded at its total\ncost of acquisition, Irrespective of whether payment is\nmade fully in cash or partly on credit. In this case: the total\ncost of equipment is Rs 1000000: comprising Rs 200000\npaid immediately in cash and Rs 800000 payable after 30\ndays.\nSince equipment is a Fixed Asset: it is debited with the full\npurchase value. Cash is reduced by Rs 200000 and\ntherefore Cash Account is credited. The balance amount\npayable represents a liability and is credited to Creditors\nAccount: reflecting the obligation due within 30 days.\nThe correct journal entry is:\nEquipment Account Dr Rs 1000000 To Cash Account Rs\n200000 To Creditors Account Rs 800000\nThis treatment ensures compliance with the Double Entry\nSystem and proper recognition of both asset acquisition\nand liability creation.", "page": 8}, {"id": 24, "qnum": 24, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are incorrect?\n1. The rent paid to landlord is credited to Landlord\naccount.\n2. Purchase of machine for cash will be debited to\nMachine account.\n3. Expenses and Revenue accounts are always balanced.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "C", "explanation": "1 and 3\nStatement 1 is Incorrect. When rent is paid to the landlord:\nRent Account is debited because it is an Expense\nAccount. The payment reduces cash: so Cash Account is\ncredited. The Landlord Account is not credited unless\nthere is an outstanding liability being settled. Therefore,\nthe statement is incorrect.\nStatement 2 is correct. Purchase of machine for cash\nresults in acquisition of a Fixed Asset. As per the rule\nDebit what comes in, the Machine Account is debited: and\nCash Account is credited.\nStatement 3 is Incorrect. Expense and Revenue Accounts\nare classified as Nominal Accounts. They are not\nbalanced in the traditional sense. Instead: their balances\nare transferred to the Profit and Loss Account at the end\nof the accounting period. Therefore, they are closed: not\nbalanced.", "page": 8}, {"id": 25, "qnum": 25, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The business started with Cash of Rs 10,000. Furniture\nRs 4,000 and Goods Rs 6,000.\nJournalise the above transaction", "options": {"A": "The cash account, furniture account, and purchases account will be debited and the Funds account will be credited.", "B": "The cash account, and furniture account, will be debited and the Purchases account will be credited.", "C": "The cash account will be debited and the furniture account and purchases account will be credited.", "D": "None of the above"}, "correctAnswer": "D", "explanation": "None of the above\nWhen a business commences operations: the assets\nIntroduced by the owner are treated as Capital\nContribution. In this case: the business starts with Cash\nRs 10000, Furniture Rs 4000, and Goods Rs 6000. All\nthese items are Assets and therefore must be debited\nbecause assets are increasing.\nThe corresponding credit will be given to the Capital\nAccount, as it represents the owner's Investment in the\nbusiness. The correct journal entry should be:\nCash Account Dr Rs 10000 Furniture Account Dr Rs 4000\nPurchases Account Dr Rs 6000 To Capital Account Rs\n20000\nSince none of the options correctly reflect this complete\nentry with Capital Account credited and all three asset\naccounts debited properly, the correct choice is None of\nthe above.\nChapter 3 | Recording Transactions I", "page": 8}, {"id": 26, "qnum": 26, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Raman has the following assets and liabilities as on 31st\nMarch, 2017. Ascertain his capital.\nCash Rs 50,000; Bank Rs 95,000; Debtors Rs 36,000;\nCreditors Rs 44,000; Plant and machinery Rs 1,60,000;\nBuilding Rs 4,00,000; Furniture Rs 48,000; Bills receivable\nRs 1,13,000; Bills payable Rs 47,000.", "options": {"A": "Rs 8,11,000", "B": "Rs 1,50,000", "C": "Rs 8,01,000", "D": "Rs 8,00,000"}, "correctAnswer": "A", "explanation": "Rs 8,11,000\nAssets = Liabilities + Capital\nTherefore, Capital = Assets - Liabilities\nCapital = (Cash + Bank + Debtors + Plant and Machinery\n+ Building + Furniture + Bills Receivable) - (Creditors +\nBills Payable)\n= (50,000 + 95,000 + 36,000 + 1,60,000 + 4,00,000 +\n48,000 + 1,13,000) - (44,000 + 47,000)\n= 9,02,000 - 91,000\n= 8,11,000", "page": 9}, {"id": 27, "qnum": 27, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Kashyap started a business on 1st April 2016 with a\ncapital of Rs 10,000 and a loan of Rs 5,000 borrowed from\nRamesh. During 2016-17, he introduced additional capital\nof Rs 7,500 and had withdrawn Rs 2,500 for personal use.\nOn 31st March 2017, his assets were Rs 30,000.\nWhat is the status of his capital as on 31st March 2017?", "options": {"A": "25,000", "B": "20,000", "C": "27,500", "D": "30,000"}, "correctAnswer": "A", "explanation": "25,000\nClosing Capital= Closing Assets- Closing Liabilities\n= Rs 25,000", "page": 9}, {"id": 28, "qnum": 28, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Mahak commenced business on 1 April 2016 with a\ncapital of Rs 10,000 and a loan of Rs 5,000 borrowed from\nRamesh. During the year 2016 to 2017, he introduced\nadditional capital of Rs 7,500 and withdrew Rs 2,500 for\npersonal purposes. On 31 March 2017, the total assets of\nthe business amounted to Rs 30,000.\nBased on the above information, calculate:\n1. Closing Capital as on 31 March 2017\n2. Total Capital Introduced during the year, excluding\ndrawings\n3. Profit earned during the year 2016 to 2017", "options": {"A": "25,000, 17,500, 10,000", "B": "30000, 17500, 12500 C. 25000, 15000, 10000 D. 30000, 15000, 15000"}, "correctAnswer": "A", "explanation": "25,000, 17,500, 10,000\nFirst, calculate the Closing Capital using the Accounting\nEquation:\nCapital = Assets - External Liabilities\nClosing Capital = Rs 30,000 -Rs 5,000 = Rs 25,000\nNext- calculate the total capital introduced during the year,\nexcluding drawings:\nOpening Capital + Additional Capital = Rs 10,000 + Rs\n7500 = Rs 17,500\nNow, calculate the profit using:\nClosing Capital = Opening Capital + Additional Capital +\nProfit - Drawings\nRs 25,000 = Rs 10,000 + Rs 7500 + Profit - Rs 2500\nTherefore:\nProfit = Rs 10,000\nHence: the three required figures are Rs 25,000, Rs\n17,500 and Rs 10,000.", "page": 9}, {"id": 29, "qnum": 29, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "A creditor of Rs 9,500 is settled by a final payment of Rs\n9,000. How will it effect the capital?", "options": {"A": "Increase by Rs 9,500", "B": "Decrease by Rs 500 C. Increase by Rs 500 D. Decrease by Rs 9,500"}, "correctAnswer": "C", "explanation": "Increase by Rs 500\n9500-9,000 = 500.\nRs 500 is the amount of discount received (profit), that will\nbe added to the capital. So: capital will increase by Rs\n500.\nChapter 3 | Recording Transactions I", "page": 9}, {"id": 30, "qnum": 30, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "On 31 March 2017, the Balance Sheet of a sole proprietor\nshows total assets of Rs 200000 and external liabilities of\nRs 6000. During the year, the proprietor introduced\nadditional capital of Rs 20000 and withdrew Rs 12000 for\npersonal use. The business earned a profit of Rs 20000.\nThe closing capital as on 31 March 2017 is Rs ______.\nUsing the capital adjustment equation, the net increase in\ncapital during the year is Rs ______. Therefore, the\nopening capital as on 1 April 2016 is Rs ______.", "options": {"A": "194000, 28000, 166000", "B": "194000, 20000, 174000 C. 194000, 32000, 162000 D. 206000, 28000, 178000"}, "correctAnswer": "A", "explanation": "194000, 28000, 166000\nClosing capital is calculated using the accounting\nequation. Capital equals Assets minus External Liabilities.\nTherefore closing capital equals Rs 200000 minus Rs\n6000 is Rs 194000.\nNext- determine net increase in capital during the year.\nNet Increase equals Additional Capital plus Profit minus\nDrawings. Hence Rs 20000 plus Rs 20000 minus Rs\n12000 equals Rs 28000.\nThe relationship is: Closing Capital equals Opening\nCapital plus Net Increase. Therefore Opening Capital\nequals Rs 194000 minus Rs 28000 which equals Rs\n166000.\nThis method ensures that all capital affecting adjustments\nsuch as profit, additional capital and drawings are\ncorrectly Incorporated.", "page": 10}];
+    const STORE_KEY = 'visionias_state_accountancy_chapter_3_recording_transactions_1_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_109_accountancy_chapter_3_recording_transactio", "title": "Accountancy Chapter 3 Recording Transactions 1", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Accountancy_Chapter_3_Recording_Transactions_1.pdf", "href": "../pdfs/f42/Accountancy_Chapter_3_Recording_Transactions_1.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

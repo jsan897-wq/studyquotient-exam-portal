@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collective Bargaining Test 2 Portrait 12pt (Ch - 5 Collective Bargaining test 2)</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Collective Bargaining Test 2 Portrait 12pt (Ch - 5 Collective Bargaining test 2)</h1>
+          <p>33 EPFO Questions • 33 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Collective Bargaining Test 2 Portrait 12pt (Ch - 5 Collective Bargaining test 2)", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the origin and fundamental nature of\ncollective bargaining:\n1. The term 'Collective Bargaining' was first\ncoined by the famous British industrial\nrelations theorists Beatrice and Sidney Webb.\n2. It is essentially a unilateral process where\nmanagement dictates terms, and workers\ncollectively accept or reject them.\n3. The process is called 'collective' because\nworkers form a group or a union to negotiate,\nwhile 'bargaining' implies a method of reaching\nan agreement through a series of proposals\nand counter-proposals.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: The term 'Collective\nBargaining' was historically coined by Beatrice and\nSidney Webb in 1891 in their study of British trade\nunions.\nStatement 2 is incorrect: Collective bargaining is\nessentially a bipartite and mutual process, not a\nunilateral one where terms are dictated by one party.\nStatement 3 is correct: The word 'collective' signifies\nthat workers act together through representatives rather\nthan individually, and 'bargaining' refers to the\nnegotiation aspect involving offers, compromises, and\nagreements.\nHence, Option C is the correct answer.", "page": 1}, {"id": 2, "qnum": 2, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Collective bargaining exhibits several\ndistinct features. In this context, consider the\nfollowing statements:\n1. Collective bargaining is a rigid, one-time\nactivity that ceases immediately once a\ncontract is signed.\n2. It is a continuous process that extends\nbeyond the signing of an agreement to include\nits day-to-day implementation and\nadministration.\n3. It represents a democratic method in\nindustrial life as it allows workers a say in\ndetermining their conditions of employment.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: Collective\nbargaining is not a rigid or one-time activity. It does not\nstop when an agreement is signed.\nStatement 2 is correct: It is a continuous process that\ninvolves administering, interpreting, and applying the\nagreed-upon contract to daily workplace situations.\nStatement 3 is correct: It introduces industrial\ndemocracy by allowing workers to participate in setting\nthe rules.\nHence, Option B is the correct answer.\nChapter 5: Collective Bargaining — Test 2 • 33 Questions | Marks: 82.5\nFont Size 12 Edition • Full Solutions", "page": 1}, {"id": 3, "qnum": 3, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the core characteristics\nof collective bargaining, consider the following\nstatements:\n1. It is a dynamic process because the\nconcepts, scope, and implementation\nstrategies alter and grow over time.\n2. It is a bipartite process that strictly requires\nthe active, daily intervention of a third-party\narbitrator or judge to reach a conclusion.\n3. The ultimate goal of the collective bargaining\nprocess is to arrive at a mutual agreement\nrather than continuing a perpetual conflict.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: It is dynamic because\nit evolves continually, adapting to changing economic,\nsocial, and technological conditions.\nStatement 2 is incorrect: It is fundamentally a bipartite\nprocess involving two primary parties (employer and\nemployees/unions). While state guidelines frame it,\ndaily operations do not strictly require external judicial\narbitration to function.\nStatement 3 is correct: The core purpose is to replace\nindustrial warfare with a mutually binding, peaceful\ncompromise/agreement.\nHence, Option B is the correct answer.", "page": 2}, {"id": 4, "qnum": 4, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Collective bargaining offers distinct\nstrategic advantages to management. Consider\nthe following statements regarding its\nimportance for employers:\n1. It saves administrative time and costs by\nreplacing individual negotiations with a single,\ncomprehensive group negotiation.\n2. It significantly increases employee turnover\nby encouraging workers to frequently leave the\norganization for better external prospects.\n3. It provides a structured mechanism for\nmanagement to secure worker cooperation\nduring technological or organizational\nchanges.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: Dealing with a unified\nunion saves management time and overhead costs\ncompared to bargaining individually with hundreds of\nemployees.\nStatement 2 is incorrect: By providing standardized,\nfair terms, collective bargaining improves worker\nsatisfaction and actually reduces costly employee\nturnover.\nStatement 3 is correct: It allows employers to\nsmoothly introduce modernizations or structural\nchanges because the changes are ironed out\ncooperatively through negotiations rather than resisted\nblindly.\nHence, Option C is the correct answer.\nChapter 5: Collective Bargaining — Test 2 • 33 Questions | Marks: 82.5\nFont Size 12 Edition • Full Solutions", "page": 2}, {"id": 5, "qnum": 5, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding how collective bargaining impacts\nemployer stability and workplace governance:\n1. It establishes a predictable labor cost\nstructure for the duration of the agreement,\nallowing management to plan budgets and\npricing effectively.\n2. It strips management of all its inherent\ndecision-making rights, leaving the ownership\nwith no control over operational planning.\n3. It helps prevent sudden work stoppages or\nwildcat strikes by incorporating formal\ngrievance redressal paths within the\nagreement.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: It ensures predictable\nlabor costs over a fixed contract duration (e.g., 2 or 3\nyears), simplifying financial budgeting and commercial\nplanning.\nStatement 2 is incorrect: It does not strip\nmanagement of its rights; rather, it establishes\nregularized boundaries within which management\nexercises its rights fairly.\nStatement 3 is correct: Most collective bargaining\nagreements include 'no-strike' clauses during the\nvalidity period, requiring disputes to pass through formal\ngrievance channels first.\nHence, Option B is the correct answer.", "page": 3}, {"id": 6, "qnum": 6, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "From the perspective of employees and\nlabor unions, consider the following statements\nabout collective bargaining:\n1. It bridges the inherent economic inequality\nand weak bargaining power that an individual\nworker possesses relative to a large employer.\n2. It aims to secure better wage structures,\nimproved working hours, and safer working\nconditions for employees.\n3. It eliminates the need for trade unions\nentirely, as workers prefer to handle disputes\nindividually once the system is set up.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: An individual worker\nhas negligible bargaining power against a large\ncorporate employer. Grouping together balances this\npower dynamic.\nStatement 2 is correct: The classic bread-and-butter\ngoals of collective bargaining for labor include better\ncompensation, sensible hours, benefits, and safety.\nStatement 3 is incorrect: Collective bargaining\nstrengthens trade unions rather than eliminating them,\nas unions serve as the mandatory vehicle for collective\naction.\nHence, Option A is the correct answer.\nChapter 5: Collective Bargaining — Test 2 • 33 Questions | Marks: 82.5\nFont Size 12 Edition • Full Solutions", "page": 3}, {"id": 7, "qnum": 7, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the psychological and security\nbenefits of collective bargaining for workers:\n1. It provides workers with a sense of job\nsecurity and protection against arbitrary or\ndiscriminatory management actions.\n2. It enhances the self-respect and morale of\nworkers by giving them a recognized voice in\nindustrial governance.\n3. It fosters a highly competitive environment\nwhere workers must fight against each other to\nclaim individualized, secret benefits from the\nemployer.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 only", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1, 2, and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Contracts prevent\narbitrary dismissals, victimization, or favoritism,\nassuring workers of procedural justice and job safety.\nStatement 2 is correct: Being treated as an equal\npartner at the negotiating table builds workers'\nself-esteem, morale, and sense of belonging.\nStatement 3 is incorrect: Collective bargaining\npromotes solidarity, uniformity, and collective security\namong workers, rather than secretive,\nhyper-individualized internal competition.\nHence, Option B is the correct answer.", "page": 4}, {"id": 8, "qnum": 8, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "In the context of macroeconomic stability\nat the sectoral/industrial level, consider the\nfollowing statements:\n1. Collective bargaining minimizes industrial\nfriction and promotes long-term industrial\npeace.\n2. It creates an uniform labor standard across\nan entire industry, preventing unfair\ncompetition based on the exploitation of cheap\nlabor.\n3. It leads to the complete polarization of labor\nand management, ensuring that both sides\nremain permanent adversaries.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: By substituting open\nconflicts with structured negotiations, it ensures a\npeaceful, highly productive industrial ecosystem.\nStatement 2 is correct: Industry-wide agreements\ncreate a level playing field, stopping unscrupulous\nemployers from undercutting competitors by paying\nsubstandard, exploitative wages.\nStatement 3 is incorrect: Instead of polarizing the\nparties permanently, it fosters mutual understanding,\nrecognition, and co-existence between capital and\nlabor.\nHence, Option A is the correct answer.\nChapter 5: Collective Bargaining — Test 2 • 33 Questions | Marks: 82.5\nFont Size 12 Edition • Full Solutions", "page": 4}, {"id": 9, "qnum": 9, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the nationwide socio-economic\nimpacts of successful collective bargaining\nsystems:\n1. By mitigating strikes and lockouts, it ensures\nuninterrupted national production and steady\neconomic growth.\n2. It contributes to an equitable distribution of\nnational income by ensuring workers receive a\nfair share of industrial prosperity.\n3. It places an immense administrative and\nfinancial burden on the state's judicial\nmachinery by forcing every small labor issue\ninto the supreme courts.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Uninterrupted\nindustrial peace translates directly to steady\nmacroeconomic output, avoiding national waste from\nprolonged lockouts or strikes.\nStatement 2 is correct: It helps prevent extreme\nwealth gaps by allowing working-class families to claim\nan equitable share of economic gains.\nStatement 3 is incorrect: It actually relieves the\nburden on the state's judiciary and labor courts because\ndisputes are resolved voluntarily and internally by the\nparties themselves.\nHence, Option A is the correct answer.", "page": 5}, {"id": 10, "qnum": 10, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the introduction and nature of\nCollective Bargaining:\n1. The term 'Collective Bargaining' was\noriginally coined by the British economists and\nsocial reformers Beatrice and Sidney Webb.\n2. It is essentially a unilateral process where\nmanagement dictates terms after consulting\nwith the registered trade unions.\n3. The 'collective' aspect signifies that\nemployees act together through their\nrepresentatives, while the 'bargaining' aspect\ninvolves negotiation and compromise.\nHow many of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: The phrase\n'Collective Bargaining' was indeed first introduced by\nBeatrice Webb in 1891 in her work on the cooperative\nmovement, and later extensively used by both Beatrice\nand Sidney Webb in their writings on trade unionism.\nStatement 2 is incorrect: Collective bargaining is a\nbilateral or multipartite voluntary process, not a\nunilateral one. It relies on mutual discussions,\nnegotiations, and democratic give-and-take between\nmanagement and workers' representatives, rather than\narbitrary dictates by employers.\nStatement 3 is correct: As highlighted in the notes, it\ncombines two distinct concepts: 'Collective' (joint action\nvia a group/union) and 'Bargaining' (the interactive\nprocess of reaching an agreement or compromise on\nemployment terms).\nHence, Option B is the correct answer.\nChapter 5: Collective Bargaining — Test 2 • 33 Questions | Marks: 82.5\nFont Size 12 Edition • Full Solutions", "page": 5}, {"id": 11, "qnum": 11, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the importance of Collective\nBargaining for workers:\n1. It bridges the inherent bargaining power\nasymmetry between an individual worker and a\nresourceful employer through collective\nstrength.\n2. It guarantees workers an equitable share in\nthe increased productivity and prosperity of the\nenterprise.\n3. It enhances the democratic status of workers\nby giving them a direct voice in creating the\nrules that govern their working lives.\nHow many of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: An individual worker\nholds negligible leverage against a large corporation.\nJoining a collective front creates an equilibrium of\nbargaining power.\nStatement 2 is correct: Through negotiated\nagreements, workers can demand that a fair portion of\ncorporate profits and productivity gains are redistributed\nto them via higher wages, bonuses, or better welfare\nbenefits.\nStatement 3 is correct: It establishes industrial\ndemocracy, allowing workers to transition from passive\nrule-followers to active co-authors of workplace policies,\nwhich elevates their dignity and morale.\nHence, Option C is the correct answer.", "page": 6}, {"id": 12, "qnum": 12, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "How does Collective Bargaining impact\nthe industry and the nation as a whole?\n1. For Industry: It fosters industrial peace and\nminimizes costly work stoppages like strikes\nand lockouts.\n2. For Industry: It encourages a cooperative\nwork culture that naturally drives up overall\norganizational productivity and operational\nefficiency.\n3. For Nation: It aids economic stability by\npreventing frequent industrial friction, ensuring\na steady supply of goods and services.\nHow many of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "C", "explanation": "Statements 1 and 2 are correct (Industry\nperspective): By establishing mutually acceptable\nterms, collective bargaining cuts down on friction,\ndecreases the frequency of strikes/lockouts, and\ngenerates a collaborative climate that boosts\nproductivity.\nStatement 3 is correct (National perspective): On a\nmacro level, when industrial disputes are resolved\npeacefully via bargaining rather than state intervention\nor prolonged litigation, it keeps national production lines\nhumming, protects the GDP from disruptions, and\nmaintains general economic equilibrium.\nHence, Option C is the correct answer.\nChapter 5: Collective Bargaining — Test 2 • 33 Questions | Marks: 82.5\nFont Size 12 Edition • Full Solutions", "page": 6}, {"id": 13, "qnum": 13, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding decentralized levels of collective\nbargaining:\n1. Plant-level bargaining involves negotiations\nthat are limited strictly to a single physical\nlocation or manufacturing unit of a company.\n2. Enterprise-level bargaining encompasses all\nplants, subsidiaries, and branches belonging to\na single corporate entity or business group.\n3. Both plant-level and enterprise-level\nbargaining are highly centralized models that\nallow for uniform wage standards across an\nentire nation's industry.\nHow many of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Plant-level (or\nunit-level) bargaining is confined strictly to one\nmanufacturing plant or establishment, allowing the\nterms to closely match local unit realities.\nStatement 2 is correct: Enterprise-level (or\ncorporate-level) bargaining covers multiple plants or\ndivisions operated under a single corporate group or\nparent company.\nStatement 3 is incorrect: Both plant-level and\nenterprise-level bargaining are decentralized\n(micro-level) models, not centralized national models.\nIndustry-level and economy-wide bargaining represent\ncentralized models.\nHence, Option B is the correct answer (Statements 1\nand 2 are correct).", "page": 7}, {"id": 14, "qnum": 14, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Industry-Level Collective\nBargaining, consider the following statements:\n1. It involves negotiations between an\nassociation of employers within a specific\nindustry and the corresponding federation of\ntrade unions.\n2. It standardizes wages and working\nconditions across the entire sector, thereby\neliminating cut-throat labor cost competition\namong rival firms.\n3. It completely eliminates the need for any\nsubsequent plant-level or unit-level\nmodifications or grievance handling.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Industry-level (or\nsector-wide) bargaining brings together a consolidated\nemployers' association (e.g., Indian Sugar Mills\nAssociation, Indian Banks' Association) and a national\nfederation of trade unions to negotiate employment\nterms for the entire sector.\nStatement 2 is correct: A major benefit highlighted in\nindustrial relations is that it establishes an industry-wide\nfloor for wages. This structural standard floor protects\ncompliant, law-abiding employers from being undercut\nby rival firms using exploitative, low-wage labor.\nStatement 3 is incorrect: It does not eliminate local\nadjustments. Even when a sweeping industry-level\nmaster agreement is signed, individual plants, units, or\nfactories still routinely require subsequent\nsub-agreements or local modifications to accommodate\nunique local operating conditions, financial capabilities,\nand specific shop-floor grievances.\nHence, Option A is the correct answer.\nChapter 5: Collective Bargaining — Test 2 • 33 Questions | Marks: 82.5\nFont Size 12 Edition • Full Solutions", "page": 7}, {"id": 15, "qnum": 15, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding macro-level collective bargaining:\n1. National-level bargaining often involves\ntripartite elements, bringing together central\ntrade unions, apex employers' bodies, and\nstate representatives.\n2. Economy-level bargaining targets national\nmacroeconomic indicators, aiming to align\nwage growth with national productivity,\ninflation control, and employment targets.\n3. Decentralized plant-level bargaining offers\ngreater macroeconomic stability and lower\nnational inflation correlation than centralized\neconomy-level bargaining.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: National bargaining\noccurs at the apex level and frequently introduces a\ntripartite framework. It pulls in state consultation or\ndirect government participation alongside national labor\nfederations and central employers' bodies to construct\nbroad, country-wide guidelines for industrial peace.\nStatement 2 is correct: Economy-wide bargaining\nspecifically targets high-level economic indicators. It\ncoordinates negotiations at the macro level to ensure\nthat wage increases across the country run parallel with\nnational economic indices, deliberately preventing\nwage-price spirals that stoke inflation.\nStatement 3 is incorrect: Centralized economy-level\nbargaining provides superior macroeconomic stability.\nIt systematically aligns wage growth with national\nproductivity levels. Conversely, uncoordinated,\nlocalized plant bargaining can lead to highly\nfragmented, erratic, and competitive wage increases\nacross different firms, which actually triggers broader\ninflationary pressures.\nHence, Option A is the correct answer.", "page": 8}, {"id": 16, "qnum": 16, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the Pre-Bargaining\nPreparations stage of the collective bargaining\nprocess, consider the following statements:\n1. This stage is purely administrative and does\nnot require data collection regarding market\nwage trends, cost of living, or company\nprofitability.\n2. Management uses this phase to establish the\nboundaries of its bargaining zone, defining its\ninitial offer, target point, and resistance point.\n3. Trade unions utilize this period to formulate\ntheir charter of demands based on inputs\ncollected from the rank-and-file workers.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: Pre-bargaining\npreparation is an intensive, data-driven phase, not just\nan administrative formality. Both management and\ntrade unions must systematically compile extensive\neconomic metrics, cost-of-living indices, current market\nwage trends, and firm-level profitability reports to\nsubstantiate their positions during the upcoming\nnegotiations.\nStatement 2 is correct: During this window,\nmanagement maps out its strategic parameters or\nbargaining zone. This involves mapping its initial open\noffer, setting a pragmatic target settlement point, and\ndetermining a firm resistance point—the absolute\nfinancial bottom line beyond which management will\nrefuse to concede.\nStatement 3 is correct: This phase is vital for trade\nunions to achieve internal alignment. Union leadership\ngathers firsthand feedback, operational grievances, and\nexpectations directly from shop-floor (rank-and-file)\nemployees, synthesizing these into an official Charter\nof Demands to present at the negotiating table.\nHence, Option B is the correct answer.\nChapter 5: Collective Bargaining — Test 2 • 33 Questions | Marks: 82.5\nFont Size 12 Edition • Full Solutions", "page": 8}, {"id": 17, "qnum": 17, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the actual Bargaining Phase of the\ncollective bargaining process:\n1. The process typically kicks off with the\npresentation of the trade union's charter of\ndemands followed by management's\ncounter-proposals.\n2. A successful bargaining phase relies on rigid\nposturing where neither party shifts from its\ninitial opening positions.\n3. It involves a mix of problem-solving tactics,\ncompromises, and strategic concessions to\nfind an overlapping 'Zone of Possible\nAgreement' (ZOPA).\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: In standard industrial\nrelations practice, the formal negotiation phase\nconventionally opens with the trade union presenting its\ncomprehensive 'Charter of Demands.' Management\nevaluates these points and structurally responds with its\nown strategic counter-proposals to begin the debate.\nStatement 2 is incorrect: Rigid posturing stalls and\neventually defeats the purpose of negotiations. The\ncore hallmark of a successful bargaining phase is\ndynamic flexibility. Both parties must display a\nwillingness to move away from their initial, often\nextreme opening positions toward a middle ground.\nStatement 3 is correct: To successfully transition from\na dispute to a signed contract, the parties must engage\nin integrative problem-solving, trade-offs, and mutual\nconcessions. This collaborative exercise narrows down\ntheir differences until they find a Zone of Possible\nAgreement (ZOPA)—the precise structural window\nwhere the acceptable settlement ranges of both the\nemployer and the union overlap.\nHence, Option C is the correct answer.", "page": 9}, {"id": 18, "qnum": 18, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Contract Administration,\nconsider the following statements:\n1. The collective bargaining process concludes\ncompletely once the written agreement is\nsigned, leaving no further role for the\nbargaining framework.\n2. Contract administration involves interpreting\nand enforcing the clauses of the signed\ncollective agreement during its operational\ntenure.\n3. A formalized internal grievance-redressal\nprocedure is a primary tool utilized during the\ncontract administration phase to resolve\neveryday disputes over agreement clauses.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: Collective\nbargaining does not end at the signing table; it is a\ncontinuous, dynamic process. Signing the formal\nagreement simply transitions the relationship from the\nnegotiation phase to the operational phase of\nadministration, interpretation, and daily co-governance.\nStatement 2 is correct: Contract administration\nrepresents the daily execution phase of industrial\nrelations. It ensures that the agreed-upon\nprovisions—such as wage scales, working hours, and\nworkplace safety protocols—are consistently and\ncorrectly implemented by both management and\nemployees throughout the life of the contract.\nStatement 3 is correct: Because real-world workplace\nscenarios inevitably trigger differing interpretations of\nwritten clauses, a structured grievance-handling\nmechanism is fundamentally integrated into this phase.\nThis provides a peaceful, internal avenue to resolve\nroutine execution disputes without escalating to\nproduction shutdowns, strikes, or external legal\nlitigation.\nHence, Option B is the correct answer.\nChapter 5: Collective Bargaining — Test 2 • 33 Questions | Marks: 82.5\nFont Size 12 Edition • Full Solutions", "page": 9}, {"id": 19, "qnum": 19, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the Legal and Political Framework as\na prerequisite for collective bargaining:\n1. A supportive legal framework must explicitly\nrecognize the right of workers to organize and\nbargain collectively.\n2. High state interference and compulsory\ngovernment arbitration of all minor disputes\nfoster the growth of a robust, independent\ncollective bargaining ecosystem.\n3. The legislative environment should provide a\nclear, objective process for identifying and\ncertifying a single sole bargaining agent or\nrepresentative union.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: Freedom of\nassociation is the foundation of industrial democracy.\nWithout solid statutory backing or constitutional\nprotections that explicitly guarantee the right of workers\nto form unions and negotiate collectively, the process\nloses its legitimacy, and employers can simply refuse to\ncome to the table.\nStatement 2 is incorrect: Paternalistic state control or\nheavy-handed intervention actually paralyzes collective\nbargaining. When a legal system relies excessively on\ncompulsory adjudication (forcing parties into labor\ncourts or tribunals at the first sign of friction), it\ncompletely destroys the incentive for employers and\nunions to do the hard work of voluntary negotiation and\ncompromise. They prefer to take their chances before\nan external judge.\nStatement 3 is correct: A major structural bottleneck in\nindustrial relations is multiple competing unions (union\nrivalry). To prevent management from playing\nfragmented factions against one another, a progressive\nlegislative environment must establish transparent,\ndemocratic, and clear rules (such as check-off systems\nor secret ballots) to certify a sole bargaining agent that\nholds the exclusive legal mandate to sign binding\nagreements for the workforce.\nHence, Option C is the correct answer.", "page": 10}, {"id": 20, "qnum": 20, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the Attitudinal Framework\nrequired for successful collective bargaining,\nconsider the following statements:\n1. It necessitates a psychological shift from an\nadversarial 'master-servant' mindset to a\nphilosophy of mutual respect and partnership.\n2. Both management and union leadership\nmust recognize and accept the legitimacy of\neach other's institutional existence and rights.\n3. An attitude of absolute secrecy, where\nmanagement hides all operational financial\ndata from the union, is a primary prerequisite\nfor building trust.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: True collective\nbargaining cannot thrive under an authoritarian or\npaternalistic 'master-servant' paradigm. It structurally\ndemands a psychological transition toward industrial\ndemocracy, where both sides sit at the negotiating\ntable as bilateral equals.\nStatement 2 is correct: Mutual recognition is essential.\nManagement must genuinely accept the trade union as\nthe authentic, legal voice of the workforce, while the\nunion leadership must respect management's core\nprerogatives to run the enterprise efficiently, implement\nstrategic decisions, and secure a fair return on invested\ncapital.\nStatement 3 is incorrect: Information asymmetric\nposturing destroys negotiations. Trust is built on\ntransparency, not absolute secrecy. For constructive\nand realistic bargaining to take root, management must\nbe willing to share relevant financial data and company\nperformance metrics in good faith so that both parties\ncan negotiate based on objective economic realities\nrather than blind speculation.\nHence, Option A is the correct answer.\nChapter 5: Collective Bargaining — Test 2 • 33 Questions | Marks: 82.5\nFont Size 12 Edition • Full Solutions", "page": 10}, {"id": 21, "qnum": 21, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the role of trade unions as a\nprerequisite for collective bargaining:\n1. Proliferation of weak, fragmented, and\npolitically polarized rival unions within a single\nunit enhances the stability of collective\nbargaining agreements.\n2. A strong union must possess democratic\ninternal structures and a leadership that can\ncommand the loyalty and compliance of its\ngeneral membership.\n3. Financial self-sufficiency of a trade union is\ncritical to prevent it from collapsing or\ncapitulating during prolonged negotiation\nstandoffs.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: Multiplicity of\nunions and intense inter-union rivalry fundamentally\nundermine collective bargaining. This fragmentation\nleads to competitive radicalism or 'one-upmanship,'\nwhere rival unions make exaggerated, economically\nnon-viable demands to win over workers. This friction\nmakes it nearly impossible for management to identify\nor strike a stable, lasting deal with a singular\nauthoritative entity.\nStatement 2 is correct: For bargaining to yield\nsustainable results, the union must possess authentic,\ndemocratic internal structures and an authoritative\nleadership. The executive team must command enough\ninternal discipline and loyalty to ensure that once a\ncollective agreement is signed, the rank-and-file\nmembership will honor the terms and refrain from\nunauthorized wildcat strikes.\nStatement 3 is correct: A sound financial base (built\non regular membership dues rather than external\npolitical funding) is critical to maintaining a union's\noperational independence. Financial self-sufficiency\ncreates 'strike funds' or general resilience, preventing\nthe union from being easily starved out or forced to\ncapitulate prematurely during prolonged negotiation\ndeadlocks.\nHence, Option B is the correct answer.", "page": 11}, {"id": 22, "qnum": 22, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following independent\nfactors:\n1. Universal adoption of an 'unfair labor\npractices' code that penalizes victimization of\nunion members by management.\n2. Management's willingness to delegate real\nnegotiating authority to its representatives at\nthe bargaining table.\n3. The union's primary reliance on external\npolitical parties to resolve internal shop-floor\nissues rather than bilateral dialogues.\nWhich of the factors listed above serve as\ngenuine, positive prerequisites for effective\ncollective bargaining? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is a positive prerequisite:\nProtection against unfair labor practices (such as firing\nunion activists, blacklisting leaders, or creating\nmanagement-sponsored puppet unions) is structurally\ncritical. It provides workers with the psychological and\nlegal security needed to voice demands and bargain\nfreely without fear of reprisal.\nStatement 2 is a positive prerequisite: For\nnegotiations to remain credible and fluid, the\nrepresentatives sitting at the table must hold executive\nmandates. If management representatives have no real\npower to make commitments and must constantly halt\nproceedings to check with higher-ups, the process\nstalls, loses trust, and frustrates the union.\nStatement 3 is NOT a positive prerequisite: Heavy\nreliance on external political parties shifts focus away\nfrom actual shop-floor economic realities and splits\nunions along broader political ideological lines.\nAuthentic, sustainable collective bargaining relies on\ninternal worker solidarity and direct, bilateral\nproblem-solving with management rather than looking\nfor external political intervention or rescue.\nHence, Option A is the correct answer.\nChapter 5: Collective Bargaining — Test 2 • 33 Questions | Marks: 82.5\nFont Size 12 Edition • Full Solutions", "page": 11}, {"id": 23, "qnum": 23, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the different levels at which\ncollective bargaining operates:\n1. Plant-level bargaining is highly decentralized\nand allows for the customization of agreements\nto suit the specific operational and financial\nrealities of a single factory.\n2. Industry-wide bargaining involves\nnegotiations between a federation of trade\nunions and an employers' association within a\nspecific sector, leading to standardized\nworking conditions across that entire industry.\n3. Economy-level bargaining is the most\ndecentralized form of bargaining, involving\nindividual craft unions negotiating\nindependently of national confederations to\nmaximize localized market advantages.\nHow many of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Plant or unit-level\nbargaining happens at the individual factory level. Its\nprimary advantage is that the resulting agreement\ndirectly mirrors the precise financial health, productivity,\nand local conditions of that specific plant.\nStatement 2 is correct: Industry-level (or sector-wide)\nbargaining brings together industry-wide unions and\nemployer associations (e.g., banking or textile sectors\nin India). It establishes uniform wage structures and\nworking conditions across the board, reducing\ncut-throat competition based on labor exploitation.\nStatement 3 is incorrect: Economy-level (or\nmacro-level) bargaining is the most centralized form of\nbargaining, not decentralized. It typically involves\ntripartite or bipartite negotiations between national\ncentral trade unions, national employer confederations,\nand sometimes the government to align national wage\npolicies with macroeconomic goals (like controlling\ninflation or unemployment).\nHence, Option B is the correct answer.", "page": 12}, {"id": 24, "qnum": 24, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the Pre-Bargaining\nPreparations phase of the collective bargaining\nprocess, consider the following statements:\n1. This phase is purely administrative and\navoids the collection of hard data, relying\ninstead on strategic psychological posturing.\n2. It involves the selection and constitution of a\nbalanced bargaining team comprising\nrepresentatives with mixed expertise (e.g., HR,\nfinance, and operations).\n3. Both management and unions use this stage\nto define their initial demands, fallback\npositions, and non-negotiable bottom lines.\nHow many of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: The pre-bargaining\nphase relies heavily on exhaustive data collection. Both\nsides gather extensive metrics on wages, cost of living,\nproductivity indexes, industry standards, and past\ngrievance trends. Relying purely on psychological\nposturing without data leads to a failure in negotiations.\nStatement 2 is correct: Establishing a competent\nnegotiating team is an essential component of\npreparation. The team needs legal, financial, and\noperational insights to evaluate the long-term impact of\nproposed clauses.\nStatement 3 is correct: A core objective of\npre-bargaining preparation is for each party to establish\nits initial stance (the ideal target), its resistance point\n(the absolute bottom line beyond which they will walk\naway), and realistic fallback positions.\nHence, Option B is the correct answer.\nChapter 5: Collective Bargaining — Test 2 • 33 Questions | Marks: 82.5\nFont Size 12 Edition • Full Solutions", "page": 12}, {"id": 25, "qnum": 25, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the Bargaining and Contract\nAdministration phases:\n1. The actual bargaining phase is characterized\nby a step-by-step evolution from initial\ncompetitive posturing and presentation of\ndemands toward problem-solving,\ncompromise, and mutual concession.\n2. The collective bargaining process is fully\ncompleted the moment both parties sign the\nfinal written agreement document.\n3. Contract Administration involves the\nday-to-day interpretation and joint enforcement\nof the agreed-upon terms, often utilizing a\nformal grievance-redressal procedure.\nHow many of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: The negotiation or\nbargaining phase naturally moves from ritualistic,\nhigh-demand opening stances to narrowing down\ndifferences through interactive debate,\ncounter-proposals, and mutual trade-offs.\nStatement 2 is incorrect: Collective bargaining is a\ncontinuous process. Signing the contract does not end\nit; rather, it transitions into the implementation phase. A\ncontract is only as good as its execution.\nStatement 3 is correct: Contract Administration is the\nfinal, ongoing phase where the signed rules are applied\nto daily work. Disputes over what a clause means are\nhandled through the established grievance machinery,\nmaking this phase critical to maintaining workplace\nharmony during the life of the agreement.\nHence, Option B is the correct answer.", "page": 13}, {"id": 26, "qnum": 26, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding trade union dynamics as a hindrance\nto collective bargaining:\n1. The structural fragmentation of trade unions\ninto multiple political factions within a single\nindustrial unit dilutes their collective\nbargaining leverage.\n2. Inter-union rivalry often results in\ncompetitive unionism, where rival unions make\nunrealistic and exaggerated demands on\nmanagement to win over workers.\n3. The presence of multiple unions ensures that\nmanagement can easily identify a definitive\nbargaining agent with absolute democratic\nlegitimacy.\nHow many of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: When multiple unions\nexist within a single establishment, the collective\nstrength of the workforce splits. This fragmentation\nminimizes their power to negotiate effectively.\nStatement 2 is correct: To capture or retain\nmembership, rival unions often engage in\n'one-upmanship,' proposing irrational or financially\nnon-viable demands to workers, which derails objective\nnegotiations.\nStatement 3 is incorrect: On the contrary, multiple\nunions make it incredibly difficult for management to\nidentify a sole, undisputed bargaining agent. This\nambiguity leads to a standstill, as agreements signed\nwith one union are often rejected or sabotaged by rival\nfactions.\nHence, Option B is the correct answer.\nChapter 5: Collective Bargaining — Test 2 • 33 Questions | Marks: 82.5\nFont Size 12 Edition • Full Solutions", "page": 13}, {"id": 27, "qnum": 27, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to union leadership in India\nas a barrier to collective bargaining, consider\nthe following statements:\n1. The leadership of many Indian trade unions\nis dominated by professional politicians and\noutsiders who may lack a deep, practical\nunderstanding of specific shop-floor\noperational realities.\n2. Political dependency ensures that the\ncollective bargaining process is prioritized\npurely around local economic enterprise goals\nrather than national party agendas.\n3. Outsider leadership often introduces\nideological rigidity into negotiations, replacing\npragmatic compromise with political posturing.\nHow many of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: A major structural\nhurdle in India is the dominance of 'outside leadership.'\nThese leaders often lack a technical or firsthand\nunderstanding of the workers' day-to-day issues within\na specific plant.\nStatement 2 is incorrect: Political affiliation does the\nexact opposite—it forces local labor issues to take a\nbackseat. Negotiations are frequently manipulated or\nprolonged to align with the broader political motives or\nstrike calls of parent political parties.\nStatement 3 is correct: Because external leaders may\nnot suffer the direct economic consequences of a\nprolonged lockout or strike at the plant, they are often\nless willing to make practical compromises, preferring\nrigid ideological stances.\nHence, Option B is the correct answer.", "page": 14}, {"id": 28, "qnum": 28, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the legal ecosystem of industrial\nrelations in India:\n1. The Industrial Disputes Act, 1947,\ninadvertently discourages collective bargaining\nby giving the state executive the arbitrary\npower to refer disputes to compulsory\nadjudication.\n2. Under Section 18 of the Industrial Disputes\nAct, a direct bipartite settlement signed outside\nof conciliation proceedings is legally binding\non all workers of the establishment, including\nnon-union members.\n3. The absolute absence of a uniform, central\nstatutory mandate for compulsory union\nrecognition forces unions to rely on aggressive\nindustrial action rather than structured legal\nbargaining.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: The legal machinery\nunder the Industrial Disputes Act makes it easy for the\ngovernment to step in and refer disputes to tribunals\n(compulsory adjudication). This acts as a psychological\ncushion, making both parties less willing to engage in\nthe hard work of mutual concession required by true\ncollective bargaining.\nStatement 2 is incorrect: Under Section 18(1) of the\nAct, a bipartite settlement reached outside of\nconciliation proceedings is binding only on the parties to\nthe agreement (i.e., the specific members of that\nsigning union). It does not automatically bind\nnon-members or rival union members. It is a settlement\nreached during official conciliation proceedings under\nSection 18(3) that binds the entire workforce.\nStatement 3 is correct: Because central labor laws\nhistorically lacked a mandatory, uniform system to\ncertify a 'sole bargaining agent,' employers could\narbitrarily choose to ignore strong unions. This\ninstitutional gap frequently pushed trade unions toward\nstrikes and protests simply to prove their strength and\nforce management to the table.\nHence, Option C is the correct answer.\nChapter 5: Collective Bargaining — Test 2 • 33 Questions | Marks: 82.5\nFont Size 12 Edition • Full Solutions", "page": 14}, {"id": 29, "qnum": 29, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to structural fragmentation\nwithin Indian trade unions as a barrier to\ncollective bargaining, consider the following\nstatements:\n1. The low minimum membership requirement\nspecified under the Trade Unions Act, 1926,\nhistorically facilitated the multi-unionism or\nproliferation of small, weak unions within a\nsingle plant.\n2. Inter-union rivalry shifts the bargaining\ndynamic from an integrative (win-win)\nproblem-solving approach to a competitive,\nnon-viable system of exaggerated demands.\n3. Multiple unions within an enterprise enhance\ncollective bargaining efficiency by allowing\nmanagement to sign separate, customized\nagreements with different fractions of the\nworkforce.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Under the original\nprovisions of the Trade Unions Act, 1926, any 7\nworkers could form and register a trade union. This\nexceptionally low threshold led to severe fragmentation,\ngiving rise to numerous small, politically divided unions\nwithin a single workplace.\nStatement 2 is correct: To prevent their base from\nswitching to a rival group, unions often engage in\nstrategic 'one-upmanship.' They present inflated,\nnon-viable economic demands to management, which\nstalls objective, data-backed negotiations.\nStatement 3 is incorrect: Proliferation of multiple\nunions is a major roadblock, not an efficiency booster. If\nmanagement signs an agreement with one union, rival\nfactions routinely label it a 'sell-out' and call for wildcat\nstrikes, rendering the agreement unstable and\nineffective.\nHence, Option A is the correct answer.", "page": 15}, {"id": 30, "qnum": 30, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The Second National Commission on\nLabour made specific recommendations to\nclean up the process of identifying a bargaining\nagent. Consider the following statements:\n1. The 2nd NCL recommended making the\nstatutory recognition of a bargaining agent\ncompulsory for all establishments employing a\nspecified number of workers.\n2. The Commission strongly recommended the\n'Check-off system' over secret ballots as the\nprimary method to verify union membership for\ncertification.\n3. The check-off system should be executed\nautomatically for all employees by management\nwithout requiring individual written\npermissions.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: To resolve\nlong-standing disputes over whether an employer must\nrecognize a union, the 2nd NCL advised making union\nrecognition mandatory under the law based on clear\neligibility rules.\nStatement 2 is correct: The Commission favored the\nCheck-off system (where union fees are deducted\ndirectly from wages based on documentation) because\nit creates a clear, auditable trail of financial\ncommitment. This reduces the workplace tension,\nmudslinging, and short-term political posturing often\ntriggered by secret ballot elections.\nStatement 3 is incorrect: The check-off system cannot\nbe imposed arbitrarily. The 2nd NCL explicitly stated it\nmust be backed by the voluntary, written authorization\nof each individual worker, which can be altered or\nrevoked by the employee over time.\nHence, Option A is the correct answer.\nChapter 5: Collective Bargaining — Test 2 • 33 Questions | Marks: 82.5\nFont Size 12 Edition • Full Solutions", "page": 15}, {"id": 31, "qnum": 31, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to scenarios where no\nsingle trade union holds an absolute clear\nmajority, consider the 2nd NCL's\nrecommendations:\n1. The Commission recommended the\nformation of a composite 'Bargaining Council'\nto give proportional representation to different\nunions.\n2. To avoid hyper-fragmentation, a trade union\nmust clear a minimum membership threshold\n(e.g., 25%) to secure a seat on the Bargaining\nCouncil.\n3. The certified tenure of a Bargaining Council\nor sole bargaining agent should be restricted to\na single year to ensure regular democratic\naccountability.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Recognizing that\nmulti-unionism is a reality in India, the 2nd NCL\nsuggested that if no single union commands the\nabsolute majority, a joint Bargaining Council should be\nassembled so negotiations can proceed collectively.\nStatement 2 is correct: To ensure the council remains\nstable and capable of making decisions, the\nCommission recommended a minimum floor limit (e.g.,\n25% verified membership via check-off). This prevents\ntiny, fractional factions from disrupting the bargaining\nprocess.\nStatement 3 is incorrect: The 2nd NCL recommended\na fixed statutory term of 3 to 5 years for a certified\nbargaining agent or council. A short 1-year tenure\nwould keep the workplace in a state of perpetual\ncampaign mode, ruining long-term contract stability.\nHence, Option A is the correct answer.", "page": 16}, {"id": 32, "qnum": 32, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the union recognition framework\nrecommended by the Second National\nCommission on Labour (2nd NCL) and its\nsubsequent adaptation in the Industrial\nRelations Code, 2020:\n1. The 2nd NCL recommended that if a single\ntrade union in an establishment commands\nmore than 66% of the verified workers' support,\nit must be recognized as the single negotiating\nagent.\n2. The Industrial Relations Code, 2020, lowered\nthis threshold, dictating that a registered trade\nunion can be designated as the sole\n'Negotiating Union' if it has the support of at\nleast 51% or more of the workers on the muster\nroll.\n3. Both the 2nd NCL recommendations and the\nIndustrial Relations Code, 2020, completely bar\nestablishments with multiple registered unions\nfrom setting up a joint 'Negotiating Council' if\nno single union crosses the majority floor limit.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: The Second National\nCommission on Labour (2002) explicitly recommended\na high threshold of 66% (two-thirds majority) for a single\ntrade union to be automatically recognized as the\nexclusive bargaining agent for an enterprise.\nStatement 2 is correct: The Industrial Relations\nCode, 2020, structurally adopted this recommendation\nbut adjusted the numbers to ensure smoother\nimplementation. Under the 2020 Code, if there is only\none registered trade union in an establishment, or if\nthere are multiple unions but one union commands 51%\nor more of the votes/support of the workers, that\ndominant union is certified as the sole Negotiating\nUnion.\nStatement 3 is incorrect: Neither framework bars a\njoint council; in fact, they actively mandate it. If no single\nunion passes the majority threshold (66% for NCL /\n51% for the IR Code), a joint Negotiating Council (or\nBargaining Council) must be constituted. Under the\nIndustrial Relations Code, 2020, this council consists of\nrepresentatives from all registered unions that possess\nat least 20% of the total workers' support.\nHence, Option A is the correct answer.\nChapter 5: Collective Bargaining — Test 2 • 33 Questions | Marks: 82.5\nFont Size 12 Edition • Full Solutions", "page": 16}, {"id": 33, "qnum": 33, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the structural changes\nintroduced to collective bargaining by the 2nd\nNCL and the Industrial Relations Code, 2020,\nconsider the following statements:\n1. The 2nd NCL strongly advocated for a\nstatutory National Floor Level Minimum Wage,\nwhile recommending that wages above this\nbaseline should be determined through flexible\nenterprise-level collective agreements.\n2. To provide structural stability to long-term\ncollective bargains, the Industrial Relations\nCode, 2020, mandates that a certified\nNegotiating Union or Council shall enjoy a fixed\nstatutory tenure of exactly one year before its\nrepresentative status can be re-challenged.\n3. The Industrial Relations Code, 2020, formally\nintroduced 'Fixed-Term Employment,' allowing\nemployers to hire contractual workers who are\nlegally entitled to statutory benefits and wages\non par with permanent workers, bringing\ncontractual bargaining into a formalized\nframework.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: The 2nd NCL aimed\nto balance worker protection with global market\ncompetitiveness. It recommended a uniform, statutory\nNational Floor Level Minimum Wage to safeguard the\nunorganized sector, while pushing for actual wages in\norganized enterprises to be linked to productivity,\nquality, and enterprise-paying capacity via collective\nbargaining.\nStatement 2 is incorrect: To prevent constant political\ncampaigning on the shop floor, the Industrial\nRelations Code, 2020, states that the tenure of the\nNegotiating Union or Council shall be three years\n(which can be extended up to five years by mutual\nagreement), not just one year.\nStatement 3 is correct: The inclusion of Fixed-Term\nEmployment in the Industrial Relations Code, 2020, is\na direct attempt to regularize and bring contractual labor\ninto a structured framework. It allows employers the\nflexibility to hire workers for fixed durations via explicit\nwritten contracts, while mandating that these workers\nreceive the same hours of work, wages, allowances,\nand statutory benefits (like gratuity and provident fund)\nas permanent workmen doing similar work.\nHence, Option C is the correct answer.\nChapter 5: Collective Bargaining — Test 2 • 33 Questions | Marks: 82.5\nFont Size 12 Edition • Full Solutions", "page": 17}];
+    const STORE_KEY = 'visionias_state_collective_bargaining_test_2_portrait_12pt__bargaining_test_2_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_046_collective_bargaining_test_2_portrait_12pt", "title": "Collective Bargaining Test 2 Portrait 12pt (Ch - 5 Collective Bargaining test 2)", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Collective_Bargaining_Test_2_Portrait_12pt.pdf", "href": "../pdfs/f25/Collective_Bargaining_Test_2_Portrait_12pt.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

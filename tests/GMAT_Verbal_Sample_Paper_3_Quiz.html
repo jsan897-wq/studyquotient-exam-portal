@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GMAT Verbal Sample Paper 3 - Master Quiz</title>
+  <!-- Self-Contained Offline Stylesheet (Modeled on gra_verbal_quiz.html) -->
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border: 0 solid #e2e8f0;
+    }
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    body { margin: 0; line-height: inherit; }
+    h1, h2, h3, h4, h5, h6, p { margin: 0; font-size: inherit; font-weight: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button {
+      font-family: inherit;
+      font-size: 100%;
+      font-weight: inherit;
+      line-height: inherit;
+      color: inherit;
+      margin: 0;
+      padding: 0;
+      background-color: transparent;
+      background-image: none;
+      text-transform: none;
+      cursor: pointer;
+    }
+    button:disabled { cursor: default; }
+    #prevSectionBtn:disabled, #nextSectionBtn:disabled { opacity: 0.45; cursor: not-allowed; }
+    svg { display: block; vertical-align: middle; }
+
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    .passage-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    .correct-choice {
+      background-color: #D1FAE5 !important;
+      border-color: #10B981 !important;
+      color: #065F46 !important;
+    }
+    .incorrect-choice {
+      background-color: #FFEDD5 !important;
+      border-color: #F97316 !important;
+      color: #9A3412 !important;
+    }
+
+    .hidden { display: none; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-6 { gap: 1.5rem; }
+
+    .sticky { position: sticky; }
+    .top-0 { top: 0px; }
+    .top-24 { top: 6rem; }
+    .z-40 { z-index: 40; }
+
+    .min-h-screen { min-height: 100vh; }
+    .w-full { width: 100%; }
+    .w-10 { width: 2.5rem; }
+    .w-6 { width: 1.5rem; }
+    .w-4 { width: 1rem; }
+    .w-3 { width: 0.75rem; }
+    .w-px { width: 1px; }
+    .h-16 { height: 4rem; }
+    .h-10 { height: 2.5rem; }
+    .h-6 { height: 1.5rem; }
+    .h-4 { height: 1rem; }
+    .h-3 { height: 0.75rem; }
+    .h-2 { height: 0.5rem; }
+    .max-w-7xl { max-width: 80rem; }
+    .max-w-4xl { max-width: 56rem; }
+    .max-w-3xl { max-width: 48rem; }
+    .max-h-48 { max-height: 12rem; }
+
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .ml-1 { margin-left: 0.25rem; }
+    .ml-2 { margin-left: 0.5rem; }
+    .mr-2 { margin-right: 0.5rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-5 { margin-top: 1.25rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .space-x-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.375rem; }
+    .space-x-2 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.5rem; }
+    .space-x-3 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.75rem; }
+    .space-x-4 > :not([hidden]) ~ :not([hidden]) { margin-left: 1rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+    .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+
+    .font-sans { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .text-\[10px\] { font-size: 10px; line-height: 1.2; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.3; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-black { font-weight: 900; }
+    .leading-tight { line-height: 1.25; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .uppercase { text-transform: uppercase; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-pre-line { white-space: pre-line; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+
+    .text-white { color: #ffffff; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-800 { color: #1e293b; }
+    .text-slate-900 { color: #0f172a; }
+    .text-sky-700 { color: #0369a1; }
+    .text-sky-800 { color: #075985; }
+    .text-sky-900 { color: #0c4a6e; }
+    .text-emerald-600 { color: #059669; }
+    .text-emerald-700 { color: #047857; }
+    .text-emerald-800 { color: #065f46; }
+    .text-orange-800 { color: #9a3412; }
+
+    .bg-white { background-color: #ffffff; }
+    .bg-slate-50 { background-color: #f8fafc; }
+    .bg-slate-50\/60 { background-color: rgb(248 250 252 / 0.6); }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .bg-slate-100\/80 { background-color: rgb(241 245 249 / 0.8); }
+    .bg-slate-200 { background-color: #e2e8f0; }
+    .bg-sky-50 { background-color: #f0f9ff; }
+    .bg-sky-100 { background-color: #e0f2fe; }
+    .bg-sky-200 { background-color: #bae6fd; }
+    .bg-sky-600 { background-color: #0284c7; }
+    .bg-sky-700 { background-color: #0369a1; }
+    .bg-emerald-50 { background-color: #ecfdf5; }
+    .bg-emerald-100 { background-color: #d1fae5; }
+    .bg-emerald-500 { background-color: #10b981; }
+    .bg-emerald-600 { background-color: #059669; }
+    .bg-orange-100 { background-color: #ffedd5; }
+    .bg-orange-500 { background-color: #f97316; }
+    .bg-gradient-to-tr { background-image: linear-gradient(to top right, var(--grad-from, #075985), var(--grad-to, #0284c7)); }
+    .from-sky-800 { --grad-from: #075985; }
+    .to-sky-600 { --grad-to: #0284c7; }
+    .selection\:bg-sky-200::selection { background-color: #bae6fd; }
+
+    .border { border-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-transparent { border-color: transparent; }
+    .border-slate-100 { border-color: #f1f5f9; }
+    .border-slate-200 { border-color: #e2e8f0; }
+    .border-slate-300 { border-color: #cbd5e1; }
+    .border-sky-100 { border-color: #e0f2fe; }
+    .border-sky-300 { border-color: #7dd3fc; }
+    .border-emerald-200 { border-color: #a7f3d0; }
+    .border-emerald-400 { border-color: #34d399; }
+    .border-emerald-500 { border-color: #10b981; }
+    .border-emerald-700 { border-color: #047857; }
+    .border-orange-400 { border-color: #fb923c; }
+    .border-orange-500 { border-color: #f97316; }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-full { border-radius: 9999px; }
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+    .shadow-sky-800\/20 { box-shadow: 0 4px 6px -1px rgb(7 89 133 / 0.2), 0 2px 4px -2px rgb(7 89 133 / 0.2); }
+    .opacity-60 { opacity: 0.6; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .duration-200 { transition-duration: 200ms; }
+    .duration-300 { transition-duration: 300ms; }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-default { cursor: default; }
+
+    .hover\:bg-slate-50:hover { background-color: #f8fafc; }
+    .hover\:bg-slate-100:hover { background-color: #f1f5f9; }
+    .hover\:bg-slate-200:hover { background-color: #e2e8f0; }
+    .hover\:bg-sky-50\/50:hover { background-color: rgb(240 249 255 / 0.5); }
+    .hover\:bg-sky-800:hover { background-color: #075985; }
+    .hover\:bg-emerald-700:hover { background-color: #047857; }
+    .hover\:bg-rose-50:hover { background-color: #fff1f2; }
+    .hover\:border-sky-400:hover { border-color: #38bdf8; }
+    .hover\:text-slate-600:hover { color: #475569; }
+    .hover\:text-slate-900:hover { color: #0f172a; }
+    .hover\:text-rose-600:hover { color: #e11d48; }
+
+    @media (min-width: 640px) {
+      .sm\:block { display: block; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:space-x-4 > :not([hidden]) ~ :not([hidden]) { margin-left: 1rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:flex { display: flex; }
+      .md\:flex-row { flex-direction: row; }
+      .md\:w-72 { width: 18rem; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+    }
+
+    /* Dark Mode Theme */
+    html.dark { color-scheme: dark; }
+    html.dark body { background-color: #0f172a; color: #e2e8f0; }
+    html.dark .passage-scroll::-webkit-scrollbar-track { background: #1e293b; }
+    html.dark .passage-scroll::-webkit-scrollbar-thumb { background: #475569; }
+    html.dark .passage-scroll::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+    html.dark .bg-white { background-color: #1e293b; }
+    html.dark .bg-slate-50 { background-color: #0f172a; }
+    html.dark .bg-slate-50\/60 { background-color: rgb(15 23 42 / 0.55); }
+    html.dark .bg-slate-100 { background-color: #334155; }
+    html.dark .bg-slate-100\/80 { background-color: rgb(51 65 85 / 0.85); }
+    html.dark .bg-slate-200 { background-color: #475569; }
+
+    html.dark .text-slate-900 { color: #f8fafc; }
+    html.dark .text-slate-800 { color: #e2e8f0; }
+    html.dark .text-slate-700 { color: #cbd5e1; }
+    html.dark .text-slate-600 { color: #94a3b8; }
+    html.dark .text-slate-500 { color: #94a3b8; }
+    html.dark .text-slate-400 { color: #94a3b8; }
+
+    html.dark .border-slate-100 { border-color: #334155; }
+    html.dark .border-slate-200 { border-color: #334155; }
+    html.dark .border-slate-300 { border-color: #475569; }
+
+    html.dark .bg-sky-50 { background-color: rgb(14 165 233 / 0.15); }
+    html.dark .bg-sky-100 { background-color: rgb(14 165 233 / 0.22); }
+    html.dark .bg-sky-200 { background-color: rgb(14 165 233 / 0.32); }
+    html.dark .border-sky-100 { border-color: rgb(56 189 248 / 0.3); }
+    html.dark .border-sky-300 { border-color: rgb(56 189 248 / 0.55); }
+    html.dark .text-sky-700 { color: #38bdf8; }
+    html.dark .text-sky-800 { color: #7dd3fc; }
+    html.dark .text-sky-900 { color: #e0f2fe; }
+    html.dark .selection\:bg-sky-200::selection { background-color: #0369a1; color: #f8fafc; }
+
+    html.dark .bg-emerald-50 { background-color: rgb(16 185 129 / 0.14); }
+    html.dark .bg-emerald-100 { background-color: rgb(16 185 129 / 0.22); }
+    html.dark .border-emerald-200 { border-color: rgb(16 185 129 / 0.35); }
+    html.dark .border-emerald-400 { border-color: #10b981; }
+    html.dark .text-emerald-600 { color: #34d399; }
+    html.dark .text-emerald-700 { color: #34d399; }
+    html.dark .text-emerald-800 { color: #6ee7b7; }
+
+    html.dark .bg-orange-100 { background-color: rgb(249 115 22 / 0.2); }
+    html.dark .border-orange-400 { border-color: #f97316; }
+    html.dark .text-orange-800 { color: #fdba74; }
+
+    html.dark .correct-choice {
+      background-color: rgb(16 185 129 / 0.2) !important;
+      border-color: #10b981 !important;
+      color: #a7f3d0 !important;
+    }
+    html.dark .incorrect-choice {
+      background-color: rgb(249 115 22 / 0.2) !important;
+      border-color: #f97316 !important;
+      color: #fed7aa !important;
+    }
+
+    html.dark .hover\:bg-slate-50:hover { background-color: #334155; }
+    html.dark .hover\:bg-slate-100:hover { background-color: #334155; }
+    html.dark .hover\:bg-slate-200:hover { background-color: #475569; }
+    html.dark .hover\:bg-sky-50\/50:hover { background-color: rgb(14 165 233 / 0.12); }
+    html.dark .hover\:bg-rose-50:hover { background-color: rgb(244 63 94 / 0.16); }
+    html.dark .hover\:text-slate-600:hover { color: #cbd5e1; }
+    html.dark .hover\:text-slate-900:hover { color: #f8fafc; }
+    html.dark .hover\:text-rose-600:hover { color: #fda4af; }
+    html.dark .shadow-sm { box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.35); }
+  </style>
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('gmat3_quiz_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans antialiased selection:bg-sky-200">
+
+  <!-- TOP HEADER / DASHBOARD BAR -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Brand & Title -->
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-800 to-sky-600 text-white flex items-center justify-center font-black text-xs shadow-md shadow-sky-800/20">
+            GMAT
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">GMAT Verbal Reasoning Sample Paper 3</h1>
+            <p class="text-xs text-slate-500 hidden sm:block">Critical Reasoning Set (Q66 &ndash; Q82) &bull; 2 Sections &bull; 17 Questions</p>
+          </div>
+        </div>
+
+        <!-- Dashboard Stats & Tools -->
+        <div class="flex items-center space-x-2 sm:space-x-4 text-sm">
+
+          <!-- Reading Timer -->
+          <div class="flex items-center bg-slate-100/80 rounded-lg px-3 py-1.5 border border-slate-200">
+            <svg class="w-4 h-4 text-slate-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timerDisplay" class="font-mono font-semibold text-slate-700 text-sm">00:00</span>
+            <button id="toggleTimerBtn" onclick="toggleTimer()" title="Play/Pause Timer" class="ml-2 text-xs bg-white hover:bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded border border-slate-300 transition">
+              Pause
+            </button>
+            <button onclick="resetTimer()" title="Reset Timer" class="ml-1 text-xs text-slate-400 hover:text-slate-600 transition">
+              &#x21bb;
+            </button>
+          </div>
+
+          <!-- Total Score Card -->
+          <div class="hidden md:flex items-center space-x-4 bg-slate-50 border border-slate-200 px-3.5 py-1.5 rounded-lg">
+            <div>
+              <span class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Answered:</span>
+              <span id="answeredCount" class="ml-1 font-bold text-slate-800">0/17</span>
+            </div>
+            <div class="h-4 w-px bg-slate-200"></div>
+            <div>
+              <span class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Verbal Score:</span>
+              <span id="scoreTracker" class="ml-1 font-bold text-emerald-700">0 pts</span>
+            </div>
+            <div class="h-4 w-px bg-slate-200"></div>
+            <div>
+              <span class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Accuracy:</span>
+              <span id="accuracyPercent" class="ml-1 font-bold text-sky-700">0%</span>
+            </div>
+          </div>
+
+          <!-- Dark Mode Toggle -->
+          <button id="themeToggleBtn" type="button" onclick="toggleDarkMode()" title="Toggle Dark Mode" aria-label="Toggle Dark Mode" class="flex items-center space-x-1.5 text-xs text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-200 transition font-medium">
+            <svg id="themeIconSun" class="w-4 h-4 hidden flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="themeIconMoon" class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+            <span id="themeToggleLabel" class="hidden sm:block">Dark</span>
+          </button>
+
+          <!-- Reset Section Answers -->
+          <button onclick="resetCurrentQuiz()" class="text-xs text-slate-600 hover:text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg border border-slate-200 transition font-medium">
+            Reset Section
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-1 flex flex-col md:flex-row gap-6">
+
+    <!-- LEFT / SIDEBAR -->
+    <aside class="w-full md:w-72 flex-shrink-0">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sticky top-24 space-y-5">
+
+        <!-- Section Selection List -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Verbal Sections</h2>
+            <span class="text-[11px] font-semibold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-100">2 Parts</span>
+          </div>
+          <nav id="sectionNav" class="space-y-1.5">
+            <!-- Dynamically populated sections -->
+          </nav>
+        </div>
+
+        <!-- Section Progress Bar -->
+        <div class="pt-2 border-t border-slate-100">
+          <div class="flex justify-between items-center text-xs font-medium text-slate-600 mb-1">
+            <span>Section Progress</span>
+            <span id="sectionProgressText" class="font-bold text-slate-800">0%</span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden border border-slate-200">
+            <div id="sectionProgressBar" class="bg-sky-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Quick Jump Question Grid -->
+        <div class="pt-2 border-t border-slate-100">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Questions in Section</h3>
+            <span id="gridRangeLabel" class="text-[11px] text-slate-400">66 &ndash; 74</span>
+          </div>
+          <div id="questionGrid" class="grid grid-cols-5 gap-1.5 max-h-48 overflow-y-auto passage-scroll pr-1">
+            <!-- Question numbers dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Feedback Color Legend -->
+        <div class="pt-3 border-t border-slate-100 text-[11px] text-slate-500 space-y-1.5">
+          <div class="flex items-center">
+            <span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-500 mr-2 inline-block"></span>
+            <span>Correct Answer (#D1FAE5)</span>
+          </div>
+          <div class="flex items-center">
+            <span class="w-3 h-3 rounded bg-orange-100 border border-orange-500 mr-2 inline-block"></span>
+            <span>Incorrect Selection (#FFEDD5)</span>
+          </div>
+          <div class="flex items-center">
+            <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 mr-2 inline-block"></span>
+            <span>Unanswered Option</span>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- RIGHT: QUESTIONS WORKSPACE -->
+    <main class="flex-1 flex flex-col space-y-6">
+
+      <!-- Current Section Title Banner -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center space-x-2 mb-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800 tracking-wide uppercase">
+              GMAT Verbal Practice
+            </span>
+            <span class="text-xs text-slate-400">Sample Paper 3</span>
+          </div>
+          <h2 id="activeSectionTitle" class="text-xl font-extrabold text-slate-900">Loading Section...</h2>
+        </div>
+        <div class="flex items-center space-x-3 text-right">
+          <div id="sectionQuestionsCount" class="text-sm font-semibold text-slate-600">
+            0 Questions
+          </div>
+          <div id="sectionScoreBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
+            0/0 Correct
+          </div>
+        </div>
+      </div>
+
+      <!-- Container where question cards are dynamically rendered -->
+      <div id="questionsContainer" class="space-y-6">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Section Bottom Navigation -->
+      <div class="bg-white rounded-xl p-4 border border-slate-200 flex items-center justify-between">
+        <button id="prevSectionBtn" onclick="navigateSection(-1)" class="px-4 py-2 text-xs font-semibold rounded-lg border border-slate-200 hover:bg-slate-50 transition text-slate-700">
+          &larr; Previous Section
+        </button>
+        <span id="sectionIndicator" class="text-xs text-slate-400 font-medium">Section 1 of 2</span>
+        <button id="nextSectionBtn" onclick="navigateSection(1)" class="px-4 py-2 text-xs font-semibold rounded-lg bg-sky-700 hover:bg-sky-800 text-white transition shadow-sm">
+          Next Section &rarr;
+        </button>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    const QUIZ_DATA = [{"id": 66, "page": 1, "section": "Critical Reasoning (Q66–Q74)", "type": "Critical Reasoning", "passage": null, "question": "Vasquez-Morrell Assurance specializes in insuring manufacturers. Whenever a policyholder makes a claim, a claims adjuster determines the amount that Vasquez-Morrell is obligated to pay. Vasquez-Morrell is cutting its staff of claims adjusters by 15 percent. To ensure that the company's ability to handle claims promptly is affected as little as possible by the staff cuts, consultants recommend that Vasquez-Morrell lay off those adjusters who now take longest, on average, to complete work on claims assigned to them.\n\nWhich of the following, if true, most seriously calls into question the consultants' criterion for selecting the staff to be laid off?", "options": {"A": "If the time that Vasquez-Morrell takes to settle claims increases significantly, it could lose business to other insurers.", "B": "Supervisors at Vasquez-Morrell tend to assign the most complex claims to the most capable adjusters.", "C": "At Vasquez-Morrell, no insurance payments are made until a claims adjuster has reached a final determination on the claim.", "D": "There are no positions at Vasquez-Morrell to which staff currently employed as claims adjusters could be reassigned.", "E": "The premiums that Vasquez-Morrell currently charges are no higher than those charged for similar coverage by competitors."}, "correctAnswer": "B", "explanation": "Official Answer Key: (B). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 67, "page": 1, "section": "Critical Reasoning (Q66–Q74)", "type": "Critical Reasoning", "passage": null, "question": "Prolonged spells of hot, dry weather at the end of the grape-growing season typically reduce a vineyard's yield, because the grapes stay relatively small. In years with such weather, wine producers can make only a relatively small quantity of wine from a given area of vineyards. Nonetheless, in regions where wine producers generally grow their own grapes, analysts typically expect a long, hot, dry spell late in the growing season to result in increased revenues for local wine producers.\n\nWhich of the following, if true, does most to justify the analysts' expectation?", "options": {"A": "The lower a vineyard's yield, the less labor is required to harvest the grapes.", "B": "Long, hot, dry spells at the beginning of the grape-growing season are rare, but they can have a devastating effect on a vineyard's yield.", "C": "Grapes grown for wine production are typically made into wine at or near the vineyard in which they were grown.", "D": "When hot, dry spells are followed by heavy rains, the rains frequently destroy grape crops.", "E": "Grapes that have matured in hot, dry weather make significantly better wine than ordinary grapes."}, "correctAnswer": "E", "explanation": "Official Answer Key: (E). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 68, "page": 2, "section": "Critical Reasoning (Q66–Q74)", "type": "Critical Reasoning", "passage": null, "question": "In the past, most children who went sledding in the winter snow in Verland used wooden sleds with runners and steering bars. Ten years ago, smooth plastic sleds became popular; they go faster than wooden sleds but are harder to steer and slow. The concern that plastic sleds are more dangerous is clearly borne out by the fact that the number of children injured while sledding was much higher last winter than it was 10 years ago.\n\nWhich of the following, if true in Verland, most seriously undermines the force of the evidence cited?", "options": {"A": "A few children still use traditional wooden sleds.", "B": "Very few children wear any kind of protective gear, such as helmets, while sledding.", "C": "Plastic sleds can be used in a much wider variety of snow conditions than wooden sleds can.", "D": "Most sledding injuries occur when a sled collides with a tree, a rock, or another sled.", "E": "Because the traditional wooden sleds can carry more than one rider, an accident involving a wooden sled can result in several children being injured."}, "correctAnswer": "C", "explanation": "Official Answer Key: (C). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 69, "page": 2, "section": "Critical Reasoning (Q66–Q74)", "type": "Critical Reasoning", "passage": null, "question": "Metal rings recently excavated from seventh-century settlements in the western part of Mexico were made using the same metallurgical techniques as those used by Ecuadorian artisans before and during that period. These techniques are sufficiently complex to make their independent development in both areas unlikely. Since the people of these two areas were in cultural contact, archaeologists hypothesize that the metallurgical techniques used to make the rings found in Mexico were learned by Mexican artisans from Ecuadorian counterparts.\n\nWhich of the following would it be most useful to establish in order to evaluate the archaeologists' hypothesis?", "options": {"A": "Whether metal objects were traded from Ecuador to western Mexico during the seventh century", "B": "Whether travel between western Mexico and Ecuador in the seventh century would have been primarily by land or by sea", "C": "Whether artisans from western Mexico could have learned complex metallurgical techniques from their Ecuadorian counterparts without actually leaving western Mexico", "D": "Whether metal tools were used in the seventh-century settlements in western Mexico", "E": "Whether any of the techniques used in the manufacture of the metal rings found in western Mexico are still practiced among artisans in Ecuador today"}, "correctAnswer": "A", "explanation": "Official Answer Key: (A). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 70, "page": 2, "section": "Critical Reasoning (Q66–Q74)", "type": "Critical Reasoning", "passage": null, "question": "Following several years of declining advertising sales, the Greenville Times reorganized its advertising sales force. Before reorganization, the sales force was organized geographically, with some sales representatives concentrating on city-center businesses and others concentrating on different outlying regions. The reorganization attempted to increase the sales representatives' knowledge of clients' businesses by having each sales representative deal with only one type of industry or of retailing. After the reorganization, revenue from advertising sales increased.\n\nIn assessing whether the improvement in advertising sales can properly be attributed to the reorganization, it would be most helpful to find out which of the following?", "options": {"A": "What proportion of the total revenue of the Greenville Times is generated by advertising sales?", "B": "Has the circulation of the Greenville Times increased substantially in the last two years?", "C": "Among all the types of industry and retailing that use the Greenville Times as an advertising vehicle, which type accounts for the largest proportion of the newspaper's advertising sales?", "D": "Do any clients of the sales representatives of the Greenville Times have a standing order with the Times for a fixed amount of advertising per month?", "E": "Among the advertisers in the Greenville Times, are there more types of retail business or more types of industrial business?"}, "correctAnswer": "B", "explanation": "Official Answer Key: (B). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 71, "page": 3, "section": "Critical Reasoning (Q66–Q74)", "type": "Critical Reasoning", "passage": null, "question": "Motorists in a certain country frequently complain that traffic congestion is much worse now than it was 20 years ago. No real measure of how much traffic congestion there was 20 years ago exists, but the motorists' complaints are almost certainly unwarranted. The country's highway capacity has tripled in the last twenty years, thanks to a vigorous highway construction program, whereas the number of automobiles registered in the country has increased by only 75 percent.\n\nWhich of the following, if true, most seriously weakens the argument?", "options": {"A": "Most automobile travel is local, and the networks of roads and streets in the country's settled areas have changed little over the last 20 years.", "B": "Gasoline prices are high, and miles traveled per car per year have not changed much over the last 20 years.", "C": "The country's urban centers have well-developed public transit systems that carry most of the people who commute into those centers.", "D": "The average age of automobiles registered in the country is lower now than it was 20 years ago.", "E": "Radio stations have long been broadcasting regular traffic reports that inform motorists about traffic congestion."}, "correctAnswer": "A", "explanation": "Official Answer Key: (A). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 72, "page": 3, "section": "Critical Reasoning (Q66–Q74)", "type": "Critical Reasoning", "passage": null, "question": "The percentage of households with an annual income of more than $40,000 is higher in Merton County than in any other county. However, the percentage of households with an annual income of $60,000 or more is higher in Sommer County.\n\nIf the statements above are true, which of the following must also be true?", "options": {"A": "The percentage of households with an annual income of $80,000 is higher in Sommer County than in Merton County.", "B": "Merton County has the second highest percentage of households with an annual income of $60,000 or more.", "C": "Some households in Merton County have an annual income between $40,000 and $60,000.", "D": "The number of households with an annual income of more than $40,000 is greater in Merton County than in Sommer County.", "E": "Average annual household income is higher in Sommer County than in Merton County."}, "correctAnswer": "C", "explanation": "Official Answer Key: (C). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 73, "page": 3, "section": "Critical Reasoning (Q66–Q74)", "type": "Critical Reasoning", "passage": null, "question": "Tiger beetles are such fast runners that they can capture virtually any nonflying insect. However, when running toward an insect, a tiger beetle will intermittently stop and then, a moment later, resume its attack. Perhaps the beetles cannot maintain their pace and must pause for a moment's rest; but an alternative hypothesis is that while running, tiger beetles are unable to adequately process the resulting rapidly changing visual information and so quickly go blind and stop.\n\nWhich of the following, if discovered in experiments using artificially moved prey insects, would support one of the two hypotheses and undermine the other?", "options": {"A": "When a prey insect is moved directly toward a beetle that has been chasing it, the beetle immediately stops and runs away without its usual intermittent stopping.", "B": "In pursuing a swerving insect, a beetle alters its course while running and its pauses become more frequent as the chase progresses.", "C": "In pursuing a moving insect, a beetle usually responds immediately to changes in the insect's direction, and it pauses equally frequently whether the chase is up or down an incline.", "D": "If, when a beetle pauses, it has not gained on the insect it is pursuing, the beetle generally ends its pursuit.", "E": "The faster a beetle pursues an insect fleeing directly away from it, the more frequently the beetle stops."}, "correctAnswer": "B", "explanation": "Official Answer Key: (B). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 74, "page": 4, "section": "Critical Reasoning (Q66–Q74)", "type": "Critical Reasoning", "passage": null, "question": "Guillemots are birds of Arctic regions. They feed on fish that gather beneath thin sheets of floating ice, and they nest on nearby land. Guillemots need 80 consecutive snow-free days in a year to raise their chicks, so until average temperatures in the Arctic began to rise recently, the guillemots' range was limited to the southernmost Arctic coast. Therefore, if the warming continues, the guillemots' range will probably be enlarged by being extended northward along the coast.\n\nWhich of the following, if true, most seriously weakens the argument?", "options": {"A": "Even if the warming trend continues, there will still be years in which guillemot chicks are killed by an unusually early snow.", "B": "If the Arctic warming continues, guillemots' current predators are likely to succeed in extending their own range farther north.", "C": "Guillemots nest in coastal areas, where temperatures are generally higher than in inland areas.", "D": "If the Arctic warming continues, much of the thin ice in the southern Arctic will disappear.", "E": "The fish that guillemots eat are currently preyed on by a wider variety of predators in the southernmost Arctic regions than they are farther north."}, "correctAnswer": "D", "explanation": "Official Answer Key: (D). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 75, "page": 4, "section": "Critical Reasoning (Q75–Q82)", "type": "Critical Reasoning", "passage": null, "question": "Some batches of polio vaccine used around 1960 were contaminated with SV40, a virus that in monkeys causes various cancers. Some researchers now claim that this contamination caused some cases of a certain cancer in humans, mesothelioma. This claim is not undercut by the fact that a very careful survey made in the 1960s of people who had received the contaminated vaccine found no elevated incidence of any cancer, since _______.", "options": {"A": "most cases of mesothelioma are caused by exposure to asbestos", "B": "in some countries, there was no contamination of the vaccine", "C": "SV40 is widely used in laboratories to produce cancers in animals", "D": "mesotheliomas take several decades to develop", "E": "mesothelioma was somewhat less common in 1960 than it is now"}, "correctAnswer": "D", "explanation": "Official Answer Key: (D). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 76, "page": 4, "section": "Critical Reasoning (Q75–Q82)", "type": "Critical Reasoning", "passage": null, "question": "Gortland has long been narrowly self-sufficient in both grain and meat. However, as per capita income in Gortland has risen toward the world average, per capita consumption of meat has also risen toward the world average, and it takes several pounds of grain to produce one pound of meat. Therefore, since per capita income continues to rise, whereas domestic grain production will not increase, Gortland will soon have to import either grain or meat or both.\n\nWhich of the following is an assumption on which the argument depends?", "options": {"A": "The total acreage devoted to grain production in Gortland will soon decrease.", "B": "Importing either grain or meat will not result in a significantly higher percentage of Gortlanders' incomes being spent on food than is currently the case.", "C": "The per capita consumption of meat in Gortland is increasing at roughly the same rate across all income levels.", "D": "The per capita income of meat producers in Gortland is rising faster than the per capita income of grain producers.", "E": "People in Gortland who increase their consumption of meat will not radically decrease their consumption of grain."}, "correctAnswer": "E", "explanation": "Official Answer Key: (E). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 77, "page": 5, "section": "Critical Reasoning (Q75–Q82)", "type": "Critical Reasoning", "passage": null, "question": "The Hazelton coal-processing plant is a major employer in the Hazelton area, but national environmental regulations will force it to close if it continues to use old, polluting processing methods. However, to update the plant to use newer, cleaner methods would be so expensive that the plant will close unless it receives the tax break it has requested. In order to prevent a major increase in local unemployment, the Hazelton government is considering granting the plant's request.\n\nWhich of the following would be most important for the Hazelton government to determine before deciding whether to grant the plant's request?", "options": {"A": "Whether the company that owns the plant would open a new plant in another area if the present plant were closed", "B": "Whether the plant would employ far fewer workers when updated than it does now", "C": "Whether the level of pollutants presently being emitted by the plant is high enough to constitute a health hazard for local residents", "D": "Whether the majority of the coal processed by the plant is sold outside the Hazelton area", "E": "Whether the plant would be able to process more coal when updated than it does now"}, "correctAnswer": "B", "explanation": "Official Answer Key: (B). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 78, "page": 5, "section": "Critical Reasoning (Q75–Q82)", "type": "Critical Reasoning", "passage": null, "question": "A physically active lifestyle has been shown to help increase longevity. In the Wistar region of Bellaria, the average age at death is considerably higher than in any other part of the country. Wistar is the only mountainous part of Bellaria. A mountainous terrain makes even such basic activities as walking relatively strenuous; it essentially imposes a physically active lifestyle on people. Clearly, this circumstance explains the long lives of people in Wistar.\n\nWhich of the following, if true, most seriously weakens the argument?", "options": {"A": "In Bellaria all medical expenses are paid by the government, so that personal income does not affect the quality of health care a person receives.", "B": "The Wistar region is one of Bellaria's least populated regions.", "C": "Many people who live in the Wistar region have moved there in middle age or upon retirement.", "D": "The many opportunities for hiking, skiing, and other outdoor activities that Wistar's mountains offer make it a favorite destination for vacationing Bellarians.", "E": "Per capita spending on recreational activities is no higher in Wistar than it is in other regions of Bellaria."}, "correctAnswer": "C", "explanation": "Official Answer Key: (C). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 79, "page": 5, "section": "Critical Reasoning (Q75–Q82)", "type": "Critical Reasoning", "passage": null, "question": "Cheever College offers several online courses via remote computer connection, in addition to traditional classroom-based courses. A study of student performance at Cheever found that, overall, the average student grade for online courses matched that for classroom-based courses. In this calculation of the average grade, course withdrawals were weighted as equivalent to a course failure, and the rate of withdrawal was much lower for students enrolled in classroom-based courses than for students enrolled in online courses.\n\nIf the statements above are true, which of the following must also be true of Cheever College?", "options": {"A": "Among students who did not withdraw, students enrolled in online courses got higher grades, on average, than students enrolled in classroom-based courses.", "B": "The number of students enrolled per course at the start of the school term is much higher, on average, for the online courses than for the classroom-based courses.", "C": "There are no students who take both an online and a classroom-based course in the same school term.", "D": "Among Cheever College students with the best grades, a significant majority take online, rather than classroom-based, courses.", "E": "Courses offered online tend to deal with subject matter that is less challenging than that of classroom-based courses."}, "correctAnswer": "A", "explanation": "Official Answer Key: (A). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 80, "page": 6, "section": "Critical Reasoning (Q75–Q82)", "type": "Critical Reasoning", "passage": null, "question": "For years the beautiful Renaissance buildings in Palitito have been damaged by exhaust from the many tour buses that come to the city. There has been little parking space, so most buses have idled at the curb during each stop on their tour, and idling produces as much exhaust as driving. The city has now provided parking that accommodates a third of the tour buses, so damage to Palitito's buildings from the buses' exhaust will diminish significantly.\n\nWhich of the following, if true, most strongly supports the argument?", "options": {"A": "The exhaust from Palitito's few automobiles is not a significant threat to Palitito's buildings.", "B": "Palitito's Renaissance buildings are not threatened by pollution other than engine exhaust.", "C": "Tour buses typically spend less than one-quarter of the time they are in Palitito transporting passengers from one site to another.", "D": "More tourists come to Palitito by tour bus than by any other single means of transportation.", "E": "Some of the tour buses that are unable to find parking drive around Palitito while their passengers are visiting a site."}, "correctAnswer": "C", "explanation": "Official Answer Key: (C). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 81, "page": 6, "section": "Critical Reasoning (Q75–Q82)", "type": "Critical Reasoning", "passage": null, "question": "During the 1980s and 1990s, the annual number of people who visited the Sordellian Mountains increased continually, and many new ski resorts were built. Over the same period, however, the number of visitors to ski resorts who were caught in avalanches decreased, even though there was no reduction in the annual number of avalanches in the Sordellian Mountains.\n\nWhich of the following, if true in the Sordellian Mountains during the 1980s and 1990s, most helps to explain the decrease?", "options": {"A": "Avalanches were most likely to happen when a large new snowfall covered an older layer of snow.", "B": "Avalanches destroyed at least some buildings in the Sordellian Mountains in every year.", "C": "People planning new ski slopes and other resort facilities used increasingly accurate information about which locations are likely to be in the path of avalanches.", "D": "The average length of stay for people visiting the Sordellian Mountains increased slightly.", "E": "Construction of new ski resorts often led to the clearing of wooded areas that had helped to prevent avalanches."}, "correctAnswer": "C", "explanation": "Official Answer Key: (C). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 82, "page": 6, "section": "Critical Reasoning (Q75–Q82)", "type": "Critical Reasoning", "passage": null, "question": "A year ago, Dietz Foods launched a yearlong advertising campaign for its canned tuna. Last year Dietz sold 12 million cans of tuna compared to the 10 million sold during the previous year, an increase directly attributable to new customers brought in by the campaign. Profits from the additional sales, however, were substantially less than the cost of the advertising campaign. Clearly, therefore, the campaign did nothing to further Dietz's economic interests.\n\nWhich of the following, if true, most seriously weakens the argument?", "options": {"A": "Sales of canned tuna account for a relatively small percentage of Dietz Foods' profits.", "B": "Most of the people who bought Dietz's canned tuna for the first time as a result of the campaign were already loyal customers of other Dietz products.", "C": "A less expensive advertising campaign would have brought in significantly fewer new customers for Dietz's canned tuna than did the campaign Dietz Foods launched last year.", "D": "Dietz made money on sales of canned tuna last year.", "E": "In each of the past five years, there was a steep, industry-wide decline in sales of canned tuna."}, "correctAnswer": "E", "explanation": "Official Answer Key: (E). Note: The source PDF provides the answer key letter without printed explanations."}];
+
+    let currentSection = "";
+    let userAnswers = {};
+    let timerSeconds = 0;
+    let timerInterval = null;
+    let isTimerRunning = true;
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function initApp() {
+      updateThemeToggleUI();
+      const sections = [...new Set(QUIZ_DATA.map(q => q.section))];
+      if (sections.length > 0) currentSection = sections[0];
+      renderSectionNav(sections);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function updateThemeToggleUI() {
+      const isDark = document.documentElement.classList.contains("dark");
+      const sunIcon = document.getElementById("themeIconSun");
+      const moonIcon = document.getElementById("themeIconMoon");
+      const label = document.getElementById("themeToggleLabel");
+      if (sunIcon) sunIcon.classList.toggle("hidden", !isDark);
+      if (moonIcon) moonIcon.classList.toggle("hidden", isDark);
+      if (label) label.textContent = isDark ? "Light" : "Dark";
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      try { localStorage.setItem("gmat3_quiz_theme", isDark ? "dark" : "light"); } catch (e) {}
+      updateThemeToggleUI();
+    }
+
+    function renderSectionNav(sections) {
+      const nav = document.getElementById("sectionNav");
+      nav.innerHTML = "";
+      sections.forEach(secName => {
+        const count = QUIZ_DATA.filter(q => q.section === secName).length;
+        const answeredInSec = QUIZ_DATA.filter(q => q.section === secName && userAnswers[q.id]).length;
+        const button = document.createElement("button");
+        button.onclick = () => switchSection(secName);
+        const isActive = secName === currentSection;
+        button.className = `w-full text-left px-3 py-2.5 rounded-lg text-xs font-medium transition flex items-center justify-between ${
+          isActive
+            ? "bg-sky-50 text-sky-800 font-bold border border-sky-300 shadow-sm"
+            : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-transparent"
+        }`;
+        button.innerHTML = `
+          <span class="truncate mr-2 font-medium">${escapeHTML(secName)}</span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold ${isActive ? "bg-sky-200 text-sky-900" : "bg-slate-100 text-slate-500"}">
+            ${answeredInSec}/${count}
+          </span>
+        `;
+        nav.appendChild(button);
+      });
+
+      const currentIdx = sections.indexOf(currentSection);
+      document.getElementById("sectionIndicator").textContent = `Section ${currentIdx + 1} of ${sections.length}`;
+      document.getElementById("prevSectionBtn").disabled = currentIdx === 0;
+      document.getElementById("nextSectionBtn").disabled = currentIdx === sections.length - 1;
+    }
+
+    function switchSection(secName) {
+      currentSection = secName;
+      const sections = [...new Set(QUIZ_DATA.map(q => q.section))];
+      renderSectionNav(sections);
+      renderQuestions();
+      updateDashboard();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function navigateSection(direction) {
+      const sections = [...new Set(QUIZ_DATA.map(q => q.section))];
+      const targetIdx = sections.indexOf(currentSection) + direction;
+      if (targetIdx >= 0 && targetIdx < sections.length) switchSection(sections[targetIdx]);
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      const activeTitle = document.getElementById("activeSectionTitle");
+      const countEl = document.getElementById("sectionQuestionsCount");
+      const quickGrid = document.getElementById("questionGrid");
+      const gridRange = document.getElementById("gridRangeLabel");
+
+      activeTitle.textContent = currentSection;
+      const filtered = QUIZ_DATA.filter(q => q.section === currentSection);
+      countEl.textContent = `${filtered.length} Questions`;
+      gridRange.textContent = filtered.length > 0 ? `${filtered[0].id} \u2013 ${filtered[filtered.length - 1].id}` : "0";
+
+      container.innerHTML = "";
+      quickGrid.innerHTML = "";
+
+      filtered.forEach(q => {
+        const qNumber = q.id;
+        const answerData = userAnswers[q.id];
+        const isAnswered = !!answerData;
+
+        const gridBtn = document.createElement("a");
+        gridBtn.href = `#question-${q.id}`;
+        gridBtn.textContent = qNumber;
+        let gridBtnStyle = "bg-slate-100 text-slate-600 hover:bg-slate-200 border-slate-200";
+        if (isAnswered) {
+          gridBtnStyle = answerData.isCorrect
+            ? "bg-emerald-100 text-emerald-800 border-emerald-400 font-bold"
+            : "bg-orange-100 text-orange-800 border-orange-400 font-bold";
+        }
+        gridBtn.className = `w-full text-center py-1.5 rounded text-xs border transition ${gridBtnStyle}`;
+        quickGrid.appendChild(gridBtn);
+
+        const card = document.createElement("div");
+        card.id = `question-${q.id}`;
+        card.className = "bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden transition-all duration-200";
+
+        card.innerHTML = `
+          <div class="p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-sky-700 uppercase tracking-wider">Question ${qNumber} &bull; ${escapeHTML(q.type)} &bull; Page ${q.page}</span>
+              ${isAnswered ? `<span class="text-xs font-semibold px-2 py-0.5 rounded ${answerData.isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-orange-100 text-orange-800"}">${answerData.isCorrect ? "Correct (+1)" : "Incorrect (0)"}</span>` : ""}
+            </div>
+            <h3 class="text-sm sm:text-base font-semibold text-slate-900 mb-4 leading-relaxed max-w-4xl whitespace-pre-line">${escapeHTML(q.question)}</h3>
+            <div class="space-y-2.5 max-w-3xl" id="options-for-${q.id}">${renderOptionsHTML(q, answerData)}</div>
+            <div id="explanation-${q.id}" class="${isAnswered ? "block" : "hidden"} mt-5 pt-4 border-t border-slate-200 max-w-4xl">
+              <div class="p-4 rounded-lg ${isAnswered && answerData.isCorrect ? "bg-emerald-50 border border-emerald-200" : "bg-slate-50 border border-slate-200"}">
+                <div class="flex items-center space-x-1.5 mb-1 text-slate-900 font-bold text-xs uppercase tracking-wide">
+                  <svg class="w-4 h-4 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>GMAT Official Answer Key</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHTML(q.explanation)}</p>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderOptionsHTML(q, answerData) {
+      const isAnswered = !!answerData;
+      const optionKeys = Object.keys(q.options || {});
+      return optionKeys.map(key => {
+        const optionText = q.options[key];
+        let buttonClasses = "w-full text-left p-3.5 rounded-lg border text-xs sm:text-sm transition flex items-start space-x-3 ";
+        let badgeClasses = "w-6 h-6 rounded-md flex items-center justify-center font-bold text-xs flex-shrink-0 transition ";
+        if (!isAnswered) {
+          buttonClasses += "bg-white border-slate-200 hover:border-sky-400 hover:bg-sky-50/50 cursor-pointer text-slate-700";
+          badgeClasses += "bg-slate-100 text-slate-600 border border-slate-300";
+        } else {
+          const isUserPick = answerData.selected === key;
+          const isCorrectChoice = q.correctAnswer === key;
+          if (isCorrectChoice) {
+            buttonClasses += "correct-choice font-medium cursor-default shadow-sm";
+            badgeClasses += "bg-emerald-500 text-white";
+          } else if (isUserPick && !isCorrectChoice) {
+            buttonClasses += "incorrect-choice font-medium cursor-default shadow-sm";
+            badgeClasses += "bg-orange-500 text-white";
+          } else {
+            buttonClasses += "bg-slate-50/60 border-slate-200 text-slate-400 opacity-60 cursor-default";
+            badgeClasses += "bg-slate-100 text-slate-400 border border-slate-200";
+          }
+        }
+        return `
+          <button type="button" ${isAnswered ? "disabled" : ""} onclick="handleOptionClick(${q.id}, '${key}')" class="${buttonClasses}">
+            <span class="${badgeClasses}">${escapeHTML(key)}</span>
+            <span class="flex-1 mt-0.5">${escapeHTML(optionText)}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function handleOptionClick(questionId, optionKey) {
+      const q = QUIZ_DATA.find(item => item.id === questionId);
+      if (!q || userAnswers[questionId]) return;
+      const isCorrect = optionKey === q.correctAnswer;
+      userAnswers[questionId] = { selected: optionKey, isCorrect };
+
+      const optionsContainer = document.getElementById(`options-for-${q.id}`);
+      if (optionsContainer) optionsContainer.innerHTML = renderOptionsHTML(q, userAnswers[questionId]);
+
+      const expBlock = document.getElementById(`explanation-${q.id}`);
+      if (expBlock) {
+        expBlock.classList.remove("hidden");
+        expBlock.classList.add("block");
+      }
+
+      updateDashboard();
+      const sections = [...new Set(QUIZ_DATA.map(item => item.section))];
+      renderSectionNav(sections);
+
+      const activeFiltered = QUIZ_DATA.filter(item => item.section === currentSection);
+      const qIndex = activeFiltered.findIndex(item => item.id === questionId);
+      if (qIndex !== -1) {
+        const quickGrid = document.getElementById("questionGrid");
+        if (quickGrid && quickGrid.children[qIndex]) {
+          quickGrid.children[qIndex].className = `w-full text-center py-1.5 rounded text-xs border transition font-bold ${
+            isCorrect ? "bg-emerald-100 text-emerald-800 border-emerald-400" : "bg-orange-100 text-orange-800 border-orange-400"
+          }`;
+        }
+      }
+    }
+
+    function updateDashboard() {
+      const totalQuestions = QUIZ_DATA.length;
+      const answeredKeys = Object.keys(userAnswers);
+      const answeredCount = answeredKeys.length;
+      let totalCorrect = 0;
+      answeredKeys.forEach(id => { if (userAnswers[id] && userAnswers[id].isCorrect) totalCorrect++; });
+      const accuracy = answeredCount > 0 ? Math.round((totalCorrect / answeredCount) * 100) : 0;
+
+      document.getElementById("answeredCount").textContent = `${answeredCount}/${totalQuestions}`;
+      document.getElementById("scoreTracker").textContent = `${totalCorrect} pts`;
+      document.getElementById("accuracyPercent").textContent = `${accuracy}%`;
+
+      const sectionQuestions = QUIZ_DATA.filter(q => q.section === currentSection);
+      const sectionTotal = sectionQuestions.length;
+      const sectionAnswered = sectionQuestions.filter(q => userAnswers[q.id]).length;
+      const secProgressPct = sectionTotal > 0 ? Math.round((sectionAnswered / sectionTotal) * 100) : 0;
+      let sectionCorrect = 0;
+      sectionQuestions.forEach(q => { if (userAnswers[q.id] && userAnswers[q.id].isCorrect) sectionCorrect++; });
+
+      document.getElementById("sectionProgressText").textContent = `${secProgressPct}%`;
+      document.getElementById("sectionProgressBar").style.width = `${secProgressPct}%`;
+      document.getElementById("sectionScoreBadge").textContent = `${sectionCorrect}/${sectionTotal} Correct`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const mins = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+          const secs = String(timerSeconds % 60).padStart(2, "0");
+          document.getElementById("timerDisplay").textContent = `${mins}:${secs}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      const btn = document.getElementById("toggleTimerBtn");
+      btn.textContent = isTimerRunning ? "Pause" : "Start";
+      btn.className = isTimerRunning
+        ? "ml-2 text-xs bg-white hover:bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded border border-slate-300 transition"
+        : "ml-2 text-xs bg-emerald-600 hover:bg-emerald-700 text-white px-1.5 py-0.5 rounded border border-emerald-700 transition";
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById("timerDisplay").textContent = "00:00";
+    }
+
+    function resetCurrentQuiz() {
+      if (confirm(`Do you want to reset your answers for ${currentSection}?`)) {
+        QUIZ_DATA.filter(q => q.section === currentSection).forEach(q => delete userAnswers[q.id]);
+        renderQuestions();
+        renderSectionNav([...new Set(QUIZ_DATA.map(q => q.section))]);
+        updateDashboard();
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "gmat_verbal_3", "title": "GMAT Verbal Sample Paper 3 Master Quiz", "category": "GRE & GMAT Verbal / Quant", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "GMAT-Verbal-Sample-Paper-3-with-Answers.pdf", "href": "../pdfs/f50/GMAT-Verbal-Sample-Paper-3-with-Answers.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>
+</html>

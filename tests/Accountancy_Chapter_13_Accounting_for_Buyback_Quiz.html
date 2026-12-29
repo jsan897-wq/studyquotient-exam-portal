@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accountancy Chapter 13 Accounting for Buyback</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Accountancy Chapter 13 Accounting for Buyback</h1>
+          <p>30 EPFO Questions • 30 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Accountancy Chapter 13 Accounting for Buyback", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Omega Ltd. is planning a buyback of its equity shares.\nThe finance team is evaluating various internal sources to\nfund the buyback, including general reserves, securities\npremium, retained earnings, and revaluation reserves.\nDuring the discussion, it is pointed out that while certain\nreserves are permitted for buyback under the Comparties\nAct, some specific reserves cannot be utilized for this\npurpose due to their nature. Based on the above situation,\nidentify the source from which buyback cannot be funded:", "options": {"A": "General Reserves", "B": "Securities Premium Account C. Retained Earnings D. Revaluation Reserves"}, "correctAnswer": "D", "explanation": "Revaluation Reserves\nAs per the Comparties Act, buyback can be funded from\nfree reserves, securities premium, or proceeds of earlier\nissue of shares. However, revaluation reserves are not\nconsidered free reserves since they arise from unrealized\ngains and therefore cannot be used for buyback.", "page": 1}, {"id": 2, "qnum": 2, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Sigma Ltd. decided to buy back its equity shares having a\nface value of Rs 10 at a premium of Rs 40 per share. The\nbuyback is funded out of its securities premium reserves.\nThe finance team is analyzing the impact of this\ntransaction on the company's financial position,\nparticularly on share capital, reserves, and cash balance.\nBased on the above situation, identify the correct impact\nof the buyback transaction:", "options": {"A": "Share capital will increase, Reserves will decrease, Cash will increase", "B": "Share capital will decrease, Reserves will decrease, Cash will increase", "C": "Share capital will increase, Reserves will increase, Cash will increase", "D": "Share capital will decrease, Reserves will decrease, Cash will decrease"}, "correctAnswer": "D", "explanation": "In a buyback, the company cancels the shares, so share\ncapital decreases. Since the buyback is funded using\nsecurities premium reserves, reserves also decrease.\nFurther, the company pays cash to shareholders, so cash\ndecreases.", "page": 1}, {"id": 3, "qnum": 3, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company decides to repurchase its own shares from the\nexisting shareholders using its free reserves and\nsecurities premium. This transaction results in payment\nbeing made to shareholders, cancellation of the\nbought-back shares, and a consequent adjustment in the\ncompany's financial position. While evaluating the impact\nof this transaction, the finance team analyses its effect on\nliquidity, capital structure, and overall net worth of the\ncompany. Based on the above situation, which of the\nfollowing statements is/are correct?\n1. The buyback will result in an outflow of cash, thereby\nreducing the liquidity position of the company.\n2. The buyback will lead to a reduction in share capital\nand/or reserves depending on the source of funds used.\n3. The buyback will increase the net worth of the company\ndue to reduction in number of shares.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "A", "explanation": "1 and 2\nIn buyback, the company pays cash to shareholders, so\ncash decreases, affecting liquidity, making statement 1\ncorrect. It also reduces share capital and/or reserves, so\nstatement 2 is correct. However, since both cash and\nreserves reduce, the net worth of the company decreases,\nnot increases, making statement 3 incorrect.", "page": 1}, {"id": 4, "qnum": 4, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is/are the correct implication of the\nbuyback of shares?", "options": {"A": "To increase earning per share assuming earnings remain Constant", "B": "To discourage others to make hostile bid to take over the company as the buy back will increase the promoters holding", "C": "To pay surplus cash to the shareholders when the company does not need it for business", "D": "All of the above"}, "correctAnswer": "D", "explanation": "All of the above\nImplications of Buyback of Shares:\nEPS= Earnings/Number of Shares.\nAfter the buyback, the number of shares will reduce,\nhence EPS will increase. Hence, Option A is correct.\nTo discourage others to make a hostile bid to take over\nthe company as the buyback increases the promoters\nholding.\nHence, Option B is correct.\nBuyback helps to pay surplus cash to the shareholders\nwhen the company does not need it for business. Hence,\nOption C is correct. All options are correct. Therefore,\nOption D is the correct answer.\nChapter 13 | Accounting for Buyback", "page": 1}, {"id": 5, "qnum": 5, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the comparties act, the maximum limit for the\nbuyback of shares should be ______ of the comparties\npaid up capital and free reserves.", "options": {"A": "less than equal to 25%", "B": "greater than equal to 20% C. less than equal to 50% D. greater than equal to 25%"}, "correctAnswer": "A", "explanation": "less than equal to 25%\nAccording to section 68 (2) of the comparties act, Buyback\nshould be 25% of (Paid Up Capital + Free Reserves).\nHence, Option A is the correct answer. All other options\nare incorrect.", "page": 2}, {"id": 6, "qnum": 6, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the comparties act, If the board resolution is\npassed the maximum limit for the buyback of shares\nwould be ______ of the comparties paid up capital and\nfree reserves", "options": {"A": "greater than equal to 50%", "B": "less than equal to 25% C. greater than equal to 20% D. less than equal to 10%"}, "correctAnswer": "D", "explanation": "less than equal to 10%\nAccording to section 68 (2) of the comparties act, If\nAuthorized by a board resolution passed at a duly\nconvened meeting of the directors, Buyback is <= 10% of\n(Paid Up Capital + Free Reserves). Hence, Option D is the\ncorrect answer.\nAll other options are incorrect.\nSection 68(2) diagram: Buyback <= 10% of paid-up capital\nplus free reserves: authorized by a board resolution\npassed at a duly convened meeting of directors.\nBuyback > 10% of paid-up capital plus free reserves: the\nbuyback is authorized by its articles and a special\nresolution has been passed in a general meeting of the\ncompany authorizing the buyback.", "page": 2}, {"id": 7, "qnum": 7, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the comparties act, If a special resolution is\npassed, the buyback of shares would be ______ of the\ncomparties paid up capital and free reserves", "options": {"A": "greater than 25%", "B": "greater than 50%", "C": "less than equal to 20% D. greater than 10%"}, "correctAnswer": "D", "explanation": "greater than 10%\nAccording to Section 68 (2) of the comparties act, The\nbuy-back is authorized by its articles and A special\nresolution has been passed in general meeting of the\ncompany authorizing the buy-back, the Buyback is > 10%\nof (Paid Up Capital\n+ Free Reserve. Hence, Option D is the correct answer.\nAll other options are incorrect.\nSection 68(2) diagram: Buyback <= 10% of paid-up capital\nplus free reserves: authorized by a board resolution\npassed at a duly convened meeting of directors.\nBuyback > 10% of paid-up capital plus free reserves: the\nbuyback is authorized by its articles and a special\nresolution has been passed in a general meeting of the\ncompany authorizing the buyback.", "page": 2}, {"id": 8, "qnum": 8, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the comparties act, post buyback of shares the\ndebt to equity ratio should not exceed ______.", "options": {"A": "3:1", "B": "2:1", "C": "3:2", "D": "5:3"}, "correctAnswer": "B", "explanation": "2:1\nAs per section 68 (2) of the comparties act, Ratio of the\ndebt owed by the company (both secured and unsecured)\nafter such buy-back is not more than twice the total of its\npaid-up capital and its free reserves. Hence, Option B is\nthe correct answer. All other options are incorrect. Note 1:\nDebt here should include both long-term debt as well as\nshort-term debt. Note 2: Central Government may\nprescribe a higher ratio of the debt.\nChapter 13 | Accounting for Buyback", "page": 2}, {"id": 9, "qnum": 9, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements is/are incorrect with\nrespect to the provisions of buyback of shares under the\nComparties Act? Carefully evaluate each statement in\nlight of legal compliance requirements relating to time gap\nbetween buybacks, completion timelines, and mandatory\nfilings before undertaking a buyback. As per the\nComparties Act, a company is required to maintain a\nminimum time gap of one year between two successive\nbuyback offers, meaning a fresh buyback cannot be\ninitiated within one year from the date of closure of the\nprevious buyback. As per the Comparties Act, every\nbuyback of shares must be completed within a period of\ntwelve months from the date of passing of the special\nresolution authorizing the buyback (or board resolution,\nwherever applicable), failing which the approval lapses.\nAs per the Comparties Act, a company proposing to\nundertake buyback is required to file a declaration of\nsolvency with the Registrar of Comparties and SEBI in\nForm SH-8, confirming that it is capable of meeting its\nliabilities and will not be rendered insolvent within a period\nof one year from the date of declaration.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 3"}, "correctAnswer": "D", "explanation": "only 3\nStatement 1 is correct because there must be a minimum\ngap of one year between two buybacks. Statement 2 is\nalso correct as buyback must be completed within 12\nmonths from the resolution. However, statement 3 is\nincorrect because although a declaration of solvency is\nrequired, it is filed in Form SH-9, not SH-8.", "page": 3}, {"id": 10, "qnum": 10, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following methods with their correct\ndescriptions (Section 68(5)):\nMethod\nDescription\n1. Buyback from existing\nsecurity holders\na. Purchase on a\nproportionate basis from\nexisting shareholders\n2. Buyback from open\nmarket\nb. Purchase of shares\nthrough stock exchange\nmechanism\nc. Purchase of securities\nissued under ESOP or\nsweat equity scheme", "options": {"A": "1-a, 2-b, 3-c", "B": "1-b, 2-a, 3-c", "C": "1-a, 2-c, 3-b", "D": "1-c, 2-b, 3-a 3. Buyback of securities issued to employees"}, "correctAnswer": "A", "explanation": "1-a, 2-b, 3-c\nSection 68(5) of the Comparties Act specifies the\npermissible methods of buyback, and understanding the\ndistinction between these methods is important. When a\ncompany undertakes buyback from existing security\nholders, it must follow a proportionate basis, meaning\nshares are bought back from all eligible shareholders in\nproportion to their existing holdings. This ensures fairness\nand equal treatment. In the case of buyback from the open\nmarket, the company purchases its shares through\nrecognized stock exchanges. This method is\nmarket-driven and does not guarantee participation of all\nshareholders, as transactions depend on prevailing\nmarket prices and availability. Further, buyback can also\nbe done by purchasing securities issued to employees\nunder ESOP or sweat equity schemes. This allows\ncomparties to extinguish shares that were earlier issued\nas part of employee compensation, thereby optimizing\ncapital structure. Each method has a distinct mechanism\nand regulatory framework, but all are legally recognized\nunder Section 68(5).\nProper identification of these methods ensures conceptual\nclarity in questions.\nChapter 13 | Accounting for Buyback", "page": 3}, {"id": 11, "qnum": 11, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are incorrect?\n1. While filing the declaration of solvency, the\naccompanying affidavit must be signed by at least 2 board\nof directors. As per the comparties act, the offer for\nbuy-back shall remain open for a period of not less than\n15 days and not exceeding 30 days, from the date of\ndispatch of the letter of offer.\n3. Exception: If all members agree then buyback can\nremain open for less than 15 days also.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "None of the above"}, "correctAnswer": "D", "explanation": "None of the above\nThe declaration of solvency must be accompanied with an\nAffidavit by the Board of Directors that the Board of\ndirectors feel company is capable of meetings its liabilities\nand will not be rendered solvent within a period of one\nyear of the date of declaration adopted by the Board of\nDirectors. This must be signed by 2 Board of directors\nincluding the managing director. Hence, Statement 1 is\ncorrect.\nAs per section 68 (6) of the comparties act, the Offer for\nbuy-back shall remain open for a period of not less than\nfifteen days and not exceeding thirty days from the date of\ndispatch of the letter of offer. Hence, Statement 2 is\ncorrect.\nException: If all members agree then buyback can remain\nopen for less than 15 days also. Hence, Statement 3 is\ncorrect.\nTherefore, all options are correct. Hence, Option D is the\ncorrect answer.", "page": 4}, {"id": 12, "qnum": 12, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are correct? As\nper the comparties act, The company shall complete the\nverifications of the offers received within 15 days from the\ndate of closure of the offer. As per the comparties act, The\noffer is assumed to be accepted unless the\ncommunication of rejection is made within 31 days from\nthe date of closure of the offer. As per the comparties act,\nthe letter of offer shall be dispatched to the shareholders\nimmediately after filing the same with the Registrar of\nComparties but not later than 20 days from its filing with\nthe Registrar of Comparties.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "C", "explanation": "1 and 3\nAs per section 68 (6) of the comparties act, The company\nshall complete the verifications of the offers received\nwithin fifteen days from the date of closure of the offer.\nHence, Statement 1 is correct. As per section 68 (6) of the\ncomparties act, The offer is assumed to be accepted\nunless the communication of rejection is made within\ntwenty-one days from the date of closure of the offer.\nHence, Statement 2 is incorrect. As per the comparties\nact, the letter of offer shall be dispatched to the\nshareholders immediately after filing the same with the\nRegistrar of Comparties but not later than 20 days from its\nfiling with the Registrar of Comparties. Hence, Statement\n3 is correct.\nTherefore, Option C is the correct answer. All other\noptions are incorrect.", "page": 4}, {"id": 13, "qnum": 13, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the comparties act, within ______ days of\nacceptance or rejection of shares offered by shareholders,\nthe company shall\n1) make payment of consideration in cash to those\nshareholders or security holders whose securities have\nbeen accepted\n2) return the share certificates to the shareholders or\nsecurity holders whose securities have not been accepted", "options": {"A": "7", "B": "14", "C": "21", "D": "35"}, "correctAnswer": "A", "explanation": "7\nAs per section 68 (6) of the comparties act, within 7 days\nof acceptance or rejection of shares offered by\nshareholders, the company shall\n1) make payment of consideration in cash to those\nshareholders or security holders whose securities have\nbeen accepted\n2) return the share certificates to the shareholders or\nsecurity holders whose securities have not been accepted\nHence, Option A is correct. All other options are incorrect.\nChapter 13 | Accounting for Buyback", "page": 4}, {"id": 14, "qnum": 14, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the comparties act, Company shall extinguish and\nphysically destroy the securities so bought-back within\n______ days from the last completion of the buyback.", "options": {"A": "7", "B": "14", "C": "21", "D": "35"}, "correctAnswer": "A", "explanation": "7\nAs per section 68 (7) of the comparties act, Company\nshall extinguish and physically destroy the securities so\nbought- back within 7 days from the last completion of the\nbuyback. Hence, Option A is the correct answer. All other\noptions are incorrect.", "page": 5}, {"id": 15, "qnum": 15, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is correct with regard to the\ncomparties act?", "options": {"A": "After the Buyback of shares or any specified Security has been completed, the company shall not make a further issue of the same kind of shares or other securities for 3 months", "B": "Company shall maintain a register for details related to buyback in form S.H. 8", "C": "A company must file details with the Registrar and the Securities and Exchange Board relating to the buy-back within 30 days of such completion using Form 11", "D": "Both A and B"}, "correctAnswer": "C", "explanation": "As per section 68 (8) of the comparties act, After the\nBuyback of shares or any specified Security has been\ncompleted, the company shall not make a further issue of\nthe same kind of shares or other securities for 6 months.\nHence, Option A is incorrect. As per section 68 (9) of the\ncomparties act, Company shall maintain a register for\ndetails related to buyback in form S.H.\n10. Hence, Option B is incorrect. A company must file the\ndetails with the Registrar and the Securities and Exchange\nBoard relating to the buy-back within thirty days of such\ncompletion using Form SH-11. Hence, Option C is the\ncorrect answer.\nNote: Details will not be filed with SEBI in case of an\nunlisted company All other options are incorrect.", "page": 5}, {"id": 16, "qnum": 16, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "If a company defaults in any of the provisions mentioned\nin the comparties act or the provisions made by SEBI with\nregards to the buyback of shares, minimum fine of Rs\n______ may be imposed which can be extended to Rs\n______.", "options": {"A": "2 lakhs; 5 lakhs", "B": "5 lakhs; 10 lakhs", "C": "1 lakh; 3 lakhs D. 3 lakhs; 5 lakhs"}, "correctAnswer": "C", "explanation": "1 lakh; 3 lakhs\nIf a company defaults in any of the provisions mentioned\nin the comparties act or the provisions made by SEBI with\nregards to the buyback of shares, a minimum fine of Rs 1\nlakh may be imposed which can be extended to Rs 3\nlakhs.\nHence, Option C is the correct answer. All other options\nare incorrect.", "page": 5}, {"id": 17, "qnum": 17, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company undertakes a buyback of its shares under\nSection 68 of the Comparties Act. However, during the\nprocess, certain provisions related to buyback are not\ncomplied with, leading to a default. The regulatory\nauthorities initiate action against the company's officers\nresponsible for such non-compliance. In this context, as\nper the Comparties Act, what is the maximum monetary\npenalty that can be imposed on the officer in default?", "options": {"A": "1 lakh", "B": "2 lakhs", "C": "3 lakhs", "D": "4 lakhs"}, "correctAnswer": "C", "explanation": "3 lakhs\nUnder Section 68 of the Comparties Act, if a company or\nits officers default in complying with the provisions relating\nto buyback, penalties are imposed. Specifically, an officer\nin default may be punished with a fine which can extend\nup to Rs 3 lakhs. This provision ensures accountability\nand strict adherence to legal requirements during\nbuyback. The penalty acts as a deterrent against misuse\nor violation of buyback regulations.", "page": 5}, {"id": 18, "qnum": 18, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The buy-back of the shares or other specified securities\nlisted on any recognized stock exchange is in accordance\nwith the", "options": {"A": "SEBI (Buy-Back of Securities) Regulations, 2014", "B": "SEBI (Buy-Back of Securities) Regulations, 2018", "C": "SEBI (Buy-Back of Securities) Regulations, 2020", "D": "SEBI (Buy-Back of Securities) Regulations, 2016"}, "correctAnswer": "B", "explanation": "SEBI (Buy-Back of Securities)\nRegulations, 2018\nThe buy-back of the shares or other specified securities\nlisted on any recognized stock exchange is in accordance\nwith the SEBI (Buy - Back of Securities) Regulations,\n2018. This was notified on 11th September 2018.\nHence, Option B is the correct answer. All other options\nare incorrect.\nChapter 13 | Accounting for Buyback", "page": 5}, {"id": 19, "qnum": 19, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is/are the incorrect conditions of\nbuyback under SEBI Regulations?\n1. All the shares or other specified securities for buyback\ncan be partly paid up.\n2. The maximum limit of any buy-back shall be 25% or\nless of the aggregate of paid-up capital and free reserves\nof the company.\n3. A company shall not make any offer of buy-back within\na period of one year reckoned from the date of expiry of\nbuyback period of the preceding offer of buy-back.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 1"}, "correctAnswer": "D", "explanation": "only 1\nAll the shares or other specified securities for buyback are\nfully paid up. Hence, Statement 1 is incorrect. The\nmaximum limit of any buy-back shall be 25% or less of the\naggregate of paid-up capital and free reserves of the\ncompany. Hence, Statement 2 is correct. A company shall\nnot make any offer of buy-back within a period of one year\nreckoned from the date of expiry of the buyback period of\nthe preceding offer of buy-back. Hence, Statement 3 is\ncorrect.\nHence, Option D is the correct answer. All other options\nare incorrect.", "page": 6}, {"id": 20, "qnum": 20, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statements is/are incorrect?\n1. Buyback via odd lots is no longer allowed for carrying\nout buyback.\n2. A company can buy back its shares from existing\nshareholders.\n3. A company can buy back its shares from the open\nmarket.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "None of the above"}, "correctAnswer": "D", "explanation": "None of the above\nUnder the regulatory framework governing share\nbuybacks, comparties are permitted to repurchase their\nshares through multiple methods such as tender offer from\nexisting shareholders and open market purchases. The\nmethod of odd lot buyback has been discontinued as a\nseparate route, but this does not make the statement\nincorrect because the statement correctly reflects the\ncurrent regulatory position. Thus, all three statements are\ncorrect, and hence none of them are incorrect.\nHence, option D is correct answer.", "page": 6}, {"id": 21, "qnum": 21, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following situations related to buyback and\ncapital structure and identify the correct match:\n1. A company undertakes buyback using free reserves.\n2. A company issues bonus shares out of accumulated\nprofits.\n3. A company makes a rights issue at a premium.\n4. A company forfeits shares due to non-payment of call\nmoney.", "options": {"A": "Decrease in Net Worth, No Change in Net Worth, Increase in Net Worth, Decrease in Share Capital", "B": "Decrease in Net Worth, No Change in Net Worth, Increase in Reserves, Increase in Share Capital", "C": "No Change in Net Worth, Increase in Net Worth, Increase in Reserves, Decrease in Share Capital", "D": "Decrease in Net Worth, Decrease in Net Worth, Increase in Net Worth, Increase in Share Capital"}, "correctAnswer": "A", "explanation": "When a company undertakes a buyback using free\nreserves, it pays cash to shareholders and reduces\nreserves, leading to an overall decrease in net worth. In\nthe case of a bonus issue, reserves are converted into\nshare capital, but there is no inflow or outflow of\nresources, so net worth remains unchanged. In a rights\nissue at a premium, the company receives cash from\nshareholders, increasing both share capital and securities\npremium, which leads to an increase in net worth. Lastly,\nforfeiture of shares results in cancellation of shares due to\nnon-payment, which causes a reduction in share capital.", "page": 6}, {"id": 22, "qnum": 22, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Small shareholder means a shareholder of a company\nwhose market value of share based on closing price of\nshares, as on record date is <= ______.", "options": {"A": "1 Lakh", "B": "2 Lakh", "C": "5 Lakh", "D": "50,000"}, "correctAnswer": "B", "explanation": "2 Lakh\nSmall shareholder means a shareholder of a company\nwhose market value of share based on closing price of\nshares, as on record date is 2 Lakh.\nHence, Option B is the correct answer. All other options\nare incorrect.\nChapter 13 | Accounting for Buyback", "page": 6}, {"id": 23, "qnum": 23, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is a correct Journal Entry when\ninvestments are sold to arrange money for buyback?", "options": {"A": "Investment A/c Dr To Bank A/c", "B": "Bank A/c Dr. To Investment A/c", "C": "Bank A/c Dr. To Profit and Loss A/c", "D": "Both A and B"}, "correctAnswer": "B", "explanation": "Bank A/c Dr. To Investment A/c\nCorrect Journal Entry: Bank A/C Dr. To Investment A/C\nHence, Option B is the correct answer. All other options\nare incorrect.", "page": 7}, {"id": 24, "qnum": 24, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is a correct Journal Entry when\nbought back shares are cancelled?", "options": {"A": "Equity Shares A/c Dr.; Free Reserves A/c Dr. To Equity Shareholders A/c", "B": "Free Reserves A/c Dr. To Equity Shareholders A/c", "C": "Equity Shareholders A/c To Equity Shares A/c", "D": "Both A and B"}, "correctAnswer": "A", "explanation": "Correct Journal Entry: Equity Shares A/C Dr. Free\nReserves A/C Dr. To Equity Shareholders A/C\nHence, Option A is the correct answer. All other options\nare incorrect.", "page": 7}, {"id": 25, "qnum": 25, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is a correct Journal Entry when\npayment is made to the shareholders?", "options": {"A": "Shareholder's Equity A/c Dr. To Reserves A/c", "B": "Shareholders A/c Dr.; To Bank A/c", "C": "Bank A/c Dr. To Shareholders A/c", "D": "Both A and C"}, "correctAnswer": "B", "explanation": "Shareholders A/c Dr.; To Bank A/c\nCorrect Journal Entry: Shareholders A/C Dr To Bank A/C\nHence, Option B is the correct answer. All other options\nare incorrect.", "page": 7}, {"id": 26, "qnum": 26, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is a correct Journal Entry when\ntransferring of face value of shares bought back to Capital\nRedemption Reserve?", "options": {"A": "Capital Redemption Reserve A/c Dr. To Bank A/c", "B": "Capital Redemption Reserve A/c Dr. To General Reserve A/c", "C": "General Reserve A/c Dr. To Capital Redemption Reserve A/c", "D": "Both A and B"}, "correctAnswer": "C", "explanation": "General Reserve A/c Dr. To Capital\nRedemption Reserve A/c\nCorrect Journal Entry: General Reserve A/C Dr. To\nCapital Redemption Reserve A/C\nHence, Option C is the correct answer. All other options\nare incorrect.", "page": 7}, {"id": 27, "qnum": 27, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company has issued equity shares of Rs 10 each, out of\nwhich Rs 8 has already been called and paid. The\ncompany now decides to make the final call of Rs 2 per\nshare to convert these partly paid shares into fully paid\nshares. The accountant is required to pass the journal\nentry for making this final call due from shareholders.\nBased on the above situation, which of the following is the\ncorrect journal entry to record the final call?", "options": {"A": "Equity Share Final Call A/c Dr. To Equity Share Capital A/c", "B": "Equity Share Capital A/c Dr. To Cash A/c", "C": "Equity Share Capital A/c Dr. To Equity Share Final Call A/c Dr.", "D": "Both A and B"}, "correctAnswer": "A", "explanation": "Equity Share Final Call A/c Dr. To\nEquity Share Capital A/c\nCorrect Journal Entry: Equity Share Final Call A/C Dr. To\nEquity Share Capital A/C\nHence, Option A is the correct answer. It may be noted\nthat free reserves may also be used to make partly paid\nshares to fully paid up.\nChapter 13 | Accounting for Buyback", "page": 7}, {"id": 28, "qnum": 28, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is the correct journal entry for the\nfollowing transaction? The company bought back 500\nequity share of Rs 10 each at Rs 50 per share using\nsecurities premium reserve.", "options": {"A": "Equity Share Capital A/c Dr. 5,000; Securities Premium A/c Dr. 20,000 To Equity Shareholders A/c 25,000", "B": "Equity Share Capital A/c Dr. 25,000 To Equity Shareholders A/c 25,000", "C": "Equity Share Capital A/c Dr. 5,000 To Equity Shareholders A/c 5,000", "D": "Both A and B"}, "correctAnswer": "A", "explanation": "Correct Journal Entry: Equity share Capital A/C Dr. 5,000\nSecurities Premium A/C Dr. 20,000 To Equity\nShareholders A/C 25,000\nHence, Option A is the correct answer. All other options\nare incorrect.", "page": 8}, {"id": 29, "qnum": 29, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is the correct journal entry for the\npayment of the following transaction? The company\nbought back 500 equity share of Rs 10 each at Rs 50 per\nshare using securities premium reserve.", "options": {"A": "Equity Share Holders A/c Dr. 25,000 To Bank A/c 25,000", "B": "Bank A/c Dr. 25,000 To Equity Shareholders A/c 25,000", "C": "Equity Share Holders A/c Dr. 5000 To Bank A/c 5000", "D": "Both A and B"}, "correctAnswer": "A", "explanation": "Equity Share Holders A/c Dr.\n25,000 To Bank A/c 25,000\nCorrect Journal Entry when the payment will be made:\nEquity Share Holders A/C Dr. 25,000 To Bank A/C 25,000\nHence, Option A is the correct answer. All other options\nare incorrect.", "page": 8}, {"id": 30, "qnum": 30, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "In the buyback from the open market using Book Building,\nthe offer period is", "options": {"A": "Max of 30 days and Min of 15 Days", "B": "Max of 30 days and Min of 10 Days C. Max of 45 days and Min of 15 Days D. Max of 60 days and Min of 45 Days"}, "correctAnswer": "A", "explanation": "Max of 30 days and Min of 15 Days\nThe offer for buyback shall remain open to the securities\nholders for a period not less than fifteen days and not\nexceeding thirty days.\nHence, Option A is the correct answer. All other options\nare incorrect.", "page": 8}];
+    const STORE_KEY = 'visionias_state_accountancy_chapter_13_accounting_for_buyback_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_099_accountancy_chapter_13_accounting_for_buyb", "title": "Accountancy Chapter 13 Accounting for Buyback", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Accountancy_Chapter_13_Accounting_for_Buyback.pdf", "href": "../pdfs/f42/Accountancy_Chapter_13_Accounting_for_Buyback.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UPSC EPFO APFC 2015 Solved PYQ - Interactive Test Portal</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --passage-bg: #131d31;
+      --passage-border: #2563eb;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --success-border: #059669;
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.15);
+      --danger-border: #dc2626;
+      --warning: #f59e0b;
+      --accent: #8b5cf6;
+      --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    body.light-theme {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --passage-bg: #f1f5f9;
+      --passage-border: #3b82f6;
+      --success-bg: #ecfdf5;
+      --danger-bg: #fef2f2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    /* Header & Navigation Bar */
+    .top-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    body.light-theme .top-navbar {
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Speed Selector Pill */
+    .speed-pill-group {
+      display: flex;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 9999px;
+      padding: 2px;
+      font-size: 0.8rem;
+    }
+    .speed-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .speed-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .timer-pill {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .timer-display {
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+    .timer-mini-btn {
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #60a5fa;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .theme-toggle-btn, .reset-btn, .drawer-toggle-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .theme-toggle-btn:hover, .reset-btn:hover, .drawer-toggle-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* Section Filter Tabs */
+    .chapter-bar {
+      padding: 12px 24px;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .ch-tab {
+      white-space: nowrap;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    body.light-theme .ch-tab {
+      background: #f1f5f9;
+    }
+    .ch-tab:hover {
+      color: var(--text);
+      border-color: var(--primary);
+    }
+    .ch-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Main Container Layout */
+    .main-container {
+      max-width: 1300px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 28px;
+    }
+    @media (max-width: 1024px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+      .sidebar.open {
+        display: block;
+        position: fixed;
+        right: 0;
+        top: 60px;
+        bottom: 0;
+        width: 320px;
+        background: var(--card-bg);
+        z-index: 99;
+        box-shadow: -4px 0 20px rgba(0,0,0,0.5);
+        overflow-y: auto;
+      }
+    }
+
+    /* Stats Overview Banner */
+    .stats-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .stat-card.correct .stat-value { color: var(--success); }
+    .stat-card.wrong .stat-value { color: var(--danger); }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 8px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Question Card */
+    .question-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .question-card:hover {
+      border-color: #475569;
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .q-meta-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .q-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+    body.light-theme .q-badge {
+      color: #2563eb;
+    }
+    .ch-badge {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .diff-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+    }
+    .diff-Easy { background: rgba(16,185,129,0.15); color: #34d399; border-color: rgba(16,185,129,0.3); }
+    .diff-Moderate { background: rgba(245,158,11,0.15); color: #fbbf24; border-color: rgba(245,158,11,0.3); }
+    .diff-Difficult { background: rgba(239,68,68,0.15); color: #f87171; border-color: rgba(239,68,68,0.3); }
+    body.light-theme .diff-Easy { color: #047857; }
+    body.light-theme .diff-Moderate { color: #b45309; }
+    body.light-theme .diff-Difficult { color: #b91c1c; }
+
+    .q-stem {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+    .q-stem-mono {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      background: var(--passage-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    .q-figure-box {
+      margin: 14px 0 18px;
+      padding: 14px;
+      background: var(--passage-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      display: inline-block;
+      max-width: 100%;
+    }
+    .q-figure-svg {
+      width: 280px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Narration Buttons */
+    .narrate-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #60a5fa;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    body.light-theme .narrate-btn {
+      color: #2563eb;
+    }
+    .narrate-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .narrate-btn.speaking {
+      background: #ef4444;
+      color: #ffffff;
+      border-color: #dc2626;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+
+    /* Options List */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1.5px solid var(--card-border);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    body.light-theme .option-btn {
+      background: #f8fafc;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.08);
+      transform: translateX(4px);
+    }
+    .opt-letter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+    body.light-theme .opt-letter {
+      background: #e2e8f0;
+    }
+
+    /* Green and Red Answer Feedback */
+    .option-btn.correct-choice {
+      background: var(--success-bg) !important;
+      border-color: var(--success) !important;
+      color: var(--text) !important;
+    }
+    .option-btn.correct-choice .opt-letter {
+      background: var(--success) !important;
+      color: #ffffff !important;
+    }
+    .option-btn.correct-choice::after {
+      content: '✓ Correct';
+      margin-left: auto;
+      font-weight: 700;
+      color: var(--success);
+      font-size: 0.85rem;
+      padding-left: 8px;
+      white-space: nowrap;
+    }
+
+    .option-btn.wrong-choice {
+      background: var(--danger-bg) !important;
+      border-color: var(--danger) !important;
+      color: var(--text) !important;
+    }
+    .option-btn.wrong-choice .opt-letter {
+      background: var(--danger) !important;
+      color: #ffffff !important;
+    }
+    .option-btn.wrong-choice::after {
+      content: '✗ Incorrect';
+      margin-left: auto;
+      font-weight: 700;
+      color: var(--danger);
+      font-size: 0.85rem;
+      padding-left: 8px;
+      white-space: nowrap;
+    }
+
+    /* Explanation Card */
+    .explanation-card {
+      display: none;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1.5px solid var(--success-border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-top: 14px;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--success);
+    }
+    .exp-body {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    /* Sidebar & Question Palette */
+    .sidebar {
+      position: sticky;
+      top: 90px;
+      height: calc(100vh - 120px);
+      overflow-y: auto;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+    }
+    .palette-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+    .palette-btn {
+      aspect-ratio: 1;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    body.light-theme .palette-btn {
+      background: #f1f5f9;
+    }
+    .palette-btn:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+    .palette-btn.correct {
+      background: var(--success) !important;
+      color: #ffffff !important;
+      border-color: var(--success-border) !important;
+    }
+    .palette-btn.wrong {
+      background: var(--danger) !important;
+      color: #ffffff !important;
+      border-color: var(--danger-border) !important;
+    }
+
+    /* Floating Back-to-Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+      z-index: 90;
+    }
+    .back-to-top:hover {
+      transform: translateY(-4px);
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="top-navbar">
+    <div class="brand-title">
+      <span>📘</span> UPSC EPFO APFC 2015 - Interactive Solved PYQ Portal
+    </div>
+    <div class="nav-controls">
+      <!-- Speech Speed Selector -->
+      <div class="speed-pill-group" title="Audio Narration Speed">
+        <button class="speed-btn" onclick="setSpeed(0.25)">0.25x</button>
+        <button class="speed-btn" onclick="setSpeed(0.5)">0.5x</button>
+        <button class="speed-btn" onclick="setSpeed(0.75)">0.75x</button>
+        <button class="speed-btn active" onclick="setSpeed(1.0)">1.0x</button>
+        <button class="speed-btn" onclick="setSpeed(1.25)">1.25x</button>
+        <button class="speed-btn" onclick="setSpeed(1.5)">1.5x</button>
+      </div>
+
+      <div class="timer-pill" title="Exam Timer">
+        <span>⏱️</span>
+        <span class="timer-display" id="timerDisplay">00:00</span>
+        <button class="timer-mini-btn" id="timerToggleBtn" onclick="toggleTimer()">Pause</button>
+        <button class="timer-mini-btn" onclick="resetTimer()" title="Reset Timer">↺</button>
+      </div>
+
+      <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+        <span id="theme-icon">☀️</span> Theme
+      </button>
+
+      <button class="reset-btn" onclick="confirmResetProgress()" title="Reset All Answers">
+        🔄 Reset
+      </button>
+
+      <button class="drawer-toggle-btn" onclick="toggleSidebar()" title="Toggle Question Navigator">
+        🧭 Navigator
+      </button>
+    </div>
+  </header>
+
+  <!-- Section Tabs Bar -->
+  <nav class="chapter-bar" id="chapterBar">
+    <!-- Populated dynamically via JS -->
+  </nav>
+
+  <!-- Main Layout -->
+  <main class="main-container">
+    <section class="content-area">
+      <!-- Stats Banner -->
+      <div class="stats-banner">
+        <div class="stat-card">
+          <div class="stat-label">Total Questions</div>
+          <div class="stat-value" id="statTotal">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Attempted</div>
+          <div class="stat-value" id="statAttempted">0</div>
+        </div>
+        <div class="stat-card correct">
+          <div class="stat-label">Correct (✓)</div>
+          <div class="stat-value" id="statCorrect">0</div>
+        </div>
+        <div class="stat-card wrong">
+          <div class="stat-label">Incorrect (✗)</div>
+          <div class="stat-value" id="statWrong">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Accuracy</div>
+          <div class="stat-value" id="statAccuracy">0%</div>
+        </div>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+        <button class="filter-btn" onclick="setFilter('unattempted', this)">Unattempted</button>
+        <button class="filter-btn" onclick="setFilter('correct', this)">Correct (✓)</button>
+        <button class="filter-btn" onclick="setFilter('wrong', this)">Incorrect (✗)</button>
+      </div>
+
+      <!-- Questions Feed -->
+      <div id="questionsFeed">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Sidebar Question Navigator -->
+    <aside class="sidebar" id="sidebarNav">
+      <div class="palette-title">
+        <span>Question Navigator</span>
+        <span id="paletteCount" style="font-size:0.8rem; color:var(--text-muted);"></span>
+      </div>
+      <div class="palette-grid" id="paletteGrid">
+        <!-- Grid squares rendered dynamically -->
+      </div>
+    </aside>
+  </main>
+
+  <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to top">↑</button>
+
+  <script>
+    const RAW_QUESTIONS = [{"id": 1, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "What is the indication out of the sentence:\n‘I gave him a piece of my mind’?", "options": {"a": "Appreciation", "b": "Learning", "c": "Greeting", "d": "Scolding"}, "answer": "d", "explanation": "The expression, ‘To give someone a piece of your mind’ means to speak to someone in an angry way. Therefore, the answer here is ‘scolding’ which means the act of speaking angrily to someone because you disapprove of their behaviour. Hence, option (d) is the correct answer. ‘Appreciation’ means recognition and enjoyment of the good qualities of someone or something. ‘Learning’ means the acquisition of knowledge or skills through study, experience, or being taught. ‘Greeting’ means a polite word or sign of welcome or recognition.\nHence, option D is the correct answer."}, {"id": 2, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "What is the meaning of the expression:\n‘Blue blood’?", "options": {"a": "Polluted industrial waste water", "b": "Sap of teak wood", "c": "An aristocrat", "d": "A costly object"}, "answer": "c", "explanation": "‘Blue blood’ is an idiomatic expression which means ‘A member of a wealthy, upper-class family or ancestry’ and ‘aristocrat’ means ‘ someone whose family has a high social rank, especially someone who has a title’. Therefore, ‘an aristocrat’ is the correct meaning of the expression ‘blue blood’. Hence, option (c) is the correct answer.\nHence, option C is the correct answer."}, {"id": 3, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "‘He was hoisted by his own petard’ refers to", "options": {"a": "He had problems as a result of his own plans to hurt others.", "b": "He was high up on the pole.", "c": "He would usually run away from trouble.", "d": "He was indifferent to his surroundings."}, "answer": "a", "explanation": "‘He was hoisted by his own petard’ is an idiomatic expression which means ‘Injured, ruined, or defeated by one’s own action, device, or plot that was intended to harm another; having fallen victim to one’s own trap or schemes’. Option (a) is the most suitable answer here.\nHence, option A is the correct answer."}, {"id": 4, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "What is Ballad?", "options": {"a": "A novel", "b": "A historical narration", "c": "A popular story or folktale in verse", "d": "Musical comedy"}, "answer": "c", "explanation": "A ‘ballad’ is a poem or song narrating a story in short stanzas. Traditional ballads are typically of unknown authorship, having been passed on orally from one generation to the next. Therefore, option (c) is the correct answer. A ‘novel’ is a fictitious prose narrative of book length, typically representing character and action with some degree of realism. A ‘Historical Narrative’ or Narrative history is the practice of writing history in a story-based form. A ‘musical comedy’ is a type of play or film that has singing and dancing as part of the story and that is humorous and entertaining.\nHence, option C is the correct answer."}, {"id": 5, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Plagiarism means", "options": {"a": "There was an epidemic of plague in the area", "b": "It is a sort of political philosophy", "c": "It indicates a happy community spirit like in playing Holi", "d": "It is presenting the work of someone else as one’s own"}, "answer": "d", "explanation": "The term ‘plagiarism’ means the practice of taking someone else’s work or ideas and passing them off as one’s own, which is given in option (d). Therefore, option (d) is the correct answer.\nHence, option D is the correct answer."}, {"id": 6, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "‘Rivalry between the two clans has become water under the bridge’ means", "options": {"a": "The rivalry continues", "b": "It has become a thing of the past", "c": "It connects the two clans", "d": "It is not forgott en"}, "answer": "b", "explanation": "The idiom ‘water under the bridge’ means problems that someone has had in the past that they do not worry about because they happened a long time ago and cannot now be changed. Option (b) is the correct answer here as it gives the right meaning of the expression.\nHence, option B is the correct answer."}, {"id": 7, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Consider the sentence:\n\n  The teacher gave me the book.\n   1     2     3   4   5    6\n\nwhere the words are numbered for convenience of reference. Consider also the insertion of a single word 'only' into this sentence to indicate a desired emphasis. Where shall this word be inserted if the emphasis is to be:\n(i) On the recipient\n(ii) On the uniqueness of the item given\n(iii) On the giver\nRespectively (only one at a time)?", "options": {"a": "(i) Between 3-4; (ii) After 6; (iii) Between 2-3", "b": "(i) Between 3-4; (ii) Between 5-6; (iii) Before 1", "c": "(i) Between 4-5; (ii) Between 3-4; (iii) After 1", "d": "(i) Between 2-3; (ii) Between 4-5; (iii) Between 1-2"}, "answer": "b", "explanation": "(i) the recipient is ‘me’, therefore it will be “only me” i.e. between 3-4. (ii) the uniqueness of the item given is ‘book’, therefore it will be “the only book” i.e. between 5-6. (iii) the giver is the ‘teacher’, therefore it will be “only the teacher” i.e. before 1.\nHence, option (b) is the correct answer here.\nHence, option B is the correct answer."}, {"id": 8, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "What is the meaning of the term ‘didactic’?", "options": {"a": "Intended to be inspirational", "b": "Teaching a moral lesson", "c": "Received as comical", "d": "Sharing an informative experience"}, "answer": "b", "explanation": "‘Didactic’ means ‘intended to teach, particularly in having moral instruction as an ulterior motive’. Therefore, option (b) is the correct answer.\nHence, option B is the correct answer."}, {"id": 9, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Consider the statement: The message of peace and brotherhood permeated the address by the Chief Guest. Which of the following is meant by ‘permeate’ in this statement?", "options": {"a": "To advocate", "b": "To spread all over", "c": "To anchor and stabilize", "d": "To leave a permanent impression"}, "answer": "b", "explanation": "The term ‘permeate’ means ‘to penetrate, pass through, and often become widespread throughout something’. Option (b) gives the right meaning of ‘permeate’ i.e. to spread all over. Hence, option (b) is the correct answer.\nHence, option B is the correct answer."}, {"id": 10, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Arrange the following to form a grammatically correct sentence:\n1. Einstein was\n2. although a great scientist\n3. weak in Arithmetic\n4. right from his school days\nSelect the correct answer using the codes given below:", "options": {"a": "4, 1, 3 and 2", "b": "2, 1, 3 and 4", "c": "4, 3, 1 and 2", "d": "2, 3, 1 and 4"}, "answer": "b", "explanation": "A sentence should be arranged in a Subject+ verb+ object form. The subject can be a noun, pronoun, gerund, or clause. Here, the sentence will start with either 1 or 2 (noun and clause).\nTherefore, option (a) and (c) will be eliminated. Option (b) will make a grammatically correct sentence after rearrangement i.e. 2134. Hence, option (b) is the correct answer.\nHence, option B is the correct answer."}, {"id": 11, "chapter": 2, "chapter_title": "General Science & Tech", "difficulty": "Moderate", "question": "Besides resistance to pests, what are the other prospects for which plants have been genetically engineered?\n1. To enable them to withstand drought\n2. To increase the nutritive value of the produce\n3. To enable them to grow and do photosynthesis in spaceships and space stations\n4. To increase their shelf life\nSelect the correct answer using the codes given below:", "options": {"a": "1, 2 and 3 only", "b": "3 and 4 only", "c": "1, 2 and 4 only", "d": "1, 2, 3 and 4"}, "answer": "d", "explanation": "Plant genetic engineering, also known as plant genetic modification or manipulation, is the key that opens up the doors for introducing crops with valuable traits to produce plants that require fewer pesticides, fungicides, or fertilizers, and can be more resistant to stress conditions. The applications of plant genetic engineering are:\n• Some benefits of genetic engineering in agriculture are increased crop yields, reduced costs for food or drug production, reduced need for pesticides, enhanced nutrient composition and food quality, resistance to pests and disease, greater food security, and medical benefits to the world’s growing population.\n• Drought-resistance and increasing shelf life are some of the other applications of genetic modification in plants.\n• Genetic modification to enable growth of plants in space is being done on the International Space Station.\nHence, option D is the correct answer."}, {"id": 12, "chapter": 2, "chapter_title": "General Science & Tech", "difficulty": "Easy", "question": "Acid rain is due to", "options": {"a": "Sulphur dioxide pollution", "b": "Carbon monoxide pollution", "c": "Pesticide pollution", "d": "Dust particles in the atmosphere"}, "answer": "a", "explanation": "Acid rain results when sulphur dioxide (SO2) and nitrogen oxides (NOX) are emitt ed into the atmosphere and transported by wind and air currents. Hence option A is correct.\n• The SO2 and NOX react with water, oxygen and other chemicals to form sulfuric and nitric acids. These then mix with water and other materials before falling to the ground.\nHence, option A is the correct answer."}, {"id": 13, "chapter": 2, "chapter_title": "General Science & Tech", "difficulty": "Moderate", "question": "DNA fingerprinting is a technique used for the detection of", "options": {"a": "Alzheimer’s disease", "b": "Disputed parentage", "c": "AIDS", "d": "Yellow fever"}, "answer": "b", "explanation": "DNA fingerprinting is a laboratory technique used to determine the probable identity of a person based on the nucleotide sequences of certain regions of human DNA that are unique to individuals. Some of the applications of DNA fingerprinting are:\n• DNA analysis in forensic tests\n• Can be used to establish paternity tests\n• In criminal investigations\n• To determine the frequency of specific genes in a population which gives rise to diversity\n• Can be used to trace the role of genetic drift in evolution\nHence, option B is the correct answer."}, {"id": 14, "chapter": 2, "chapter_title": "General Science & Tech", "difficulty": "Moderate", "question": "In raising an object to a given height by means of an inclined plane, as compared with raising the object vertically, there is a reduction in", "options": {"a": "Force to be applied", "b": "Work required", "c": "Distance covered", "d": "Friction force"}, "answer": "a", "explanation": "Inclined plane is a simple machine consisting of a sloping surface, used for raising heavy bodies.\n• The force required to move an object up the incline is less than the weight being raised.\n• It reduces the force to be applied in comparison to lifting the load vertically. Hence option A is correct.\n• It cannot be said that the work done is less as this depends upon the distance travelled.\nHence, option A is the correct answer."}, {"id": 15, "chapter": 2, "chapter_title": "General Science & Tech", "difficulty": "Moderate", "question": "A sinusoidal transverse wave is travelling on a string. Any point on the string moves in", "options": {"a": "SHM with the same angular frequency as that of the wave.", "b": "SHM with a different frequency than that of the wave.", "c": "Uniform circular motion with the same angular speed as that of the wave.", "d": "Uniform circular motion with a different angular speed than that of the wave."}, "answer": "a", "explanation": "A sinusoidal transverse wave travelling on a string has any point on the string moving with the same angular frequency as that of the wave.\n• This is the basic condition empirically observed which allows equations of phase, phase difference etc. to be derived. Hence statement A is correct and statement B is incorrect.\n• The particle in such a wave moves in SHM and not in uniform circular motion.\nHence, option A is the correct answer."}, {"id": 16, "chapter": 2, "chapter_title": "General Science & Tech", "difficulty": "Moderate", "question": "Consider the following statements on Global Positioning System (GPS):\n1. GPS allows accurate time-stamping on ATM transactions.\n2. GPS relies on a set of satellites for transferring signals worldwide.\nWhich of the above statements is/are correct?", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "c", "explanation": "The Global Positioning System, originally Navstar GPS, is a satellite-based radionavigation system owned by the United States government and operated by the United States Space Force.\n• Major financial institutions use GPS to obtain precise time for setting internal clocks used to create financial transaction timestamps. Hence statement 1 is correct.\n• In the United States’ Navstar GPS, 24 main satellites in 6 orbits circle Earth every 12 hours. Hence statement 2 is correct.\nHence, option C is the correct answer."}, {"id": 17, "chapter": 2, "chapter_title": "General Science & Tech", "difficulty": "Moderate", "question": "Consider the following statements:\nCellular technology evolves in stages called Generation (G), where\n1. A Generation represents the number of subscribers; higher Generation has more subscribers.\n2. 2G technology has two standards CDMA and GSM.\n3. 2G technology has CDMA standard and 3G has GSM standard.\nWhich of the above statements is/are correct?", "options": {"a": "1 and 3 only", "b": "1 only", "c": "3 only", "d": "2 only"}, "answer": "d", "explanation": "The generation of cellular technology provides for:\n• Increased speed and change in technology used to achieve that speed. Hence statement 1 is incorrect.\n• 1G refers to the first generation of wireless telephone technology. These are the analog telecommunication standards that were introduced in 1979.\n• The main difference between the two mobile telephone systems (1G and 2G), is that the radio signals used by 1G network are analog, while 2G networks are digital. Its examples include CDMA and GSM. Hence\nstatement 2 is correct. Hence option D is correct.\nHence, option D is the correct answer."}, {"id": 18, "chapter": 2, "chapter_title": "General Science & Tech", "difficulty": "Moderate", "question": "Consider the following statements about nano-technology:\n1. It is the technology of creating materials and devices atom-by-atom.\n2. Physical properties change at the nanometer scale.\n3. Chemical properties change at the nanometer scale.\nWhich of the above statements are correct?", "options": {"a": "1 and 2 only", "b": "1 and 3 only", "c": "2 and 3 only", "d": "1, 2 and 3"}, "answer": "d", "explanation": "Nanotechnology refers to the branch of science and engineering devoted to designing, producing, and using structures, devices, and systems by manipulating atoms and molecules at nanoscale, i.e. having one or more dimensions of the order of 100 nanometres (100 millionth of a millimetre) or less. Hence statement 1 is correct.\n• Thus, Nanotechnology is not simply working at ever smaller dimensions; rather, working at the nanoscale enables scientists to utilize the unique physical, chemical, mechanical, and optical properties of materials that naturally occur at that scale. Hence statements 2 and 3 are correct.\nHence, option D is the correct answer."}, {"id": 19, "chapter": 3, "chapter_title": "Accountancy & Insurance", "difficulty": "Moderate", "question": "Consider an industry with the following features:\n1. Budgeted monthly fixed cost = Rs. 2,20,000\n2. Normal monthly output= 12000 per standard labour hour\n3. Standard variable overhead rate = Rs. 25 per labour hour What would be the total factory overhead rate?", "options": {"a": "40.33 per labour hour", "b": "41.67 per labour hour", "c": "42.67 per labour hour", "d": "43.33 per labour hour"}, "answer": "d", "explanation": "• The factory overhead is the total of all costs incurred to maintain and run the production facility or factory.\n• To compute the overhead rate, divide your monthly overhead costs by your total monthly sales.\n• Monthly sales are directly given in the question, and it stands for 12000 units\n• Monthly Overhead cost = Fixed Cost + Variable cost. Whereas fixed cost is directly given in the question, which is Rs. 2,20,000\n• Variable cost = Standard variable overhead rate * monthly output. Which will be, 12000*25 = 3,00,000.\n• Thereby total cost equals to 2,20,000 + 3,00,000 = 5,20,000\n• Total factory overhead rate = Total Overhead cost/total monthly sales.\n• Total factory overhead rate = 5,20,000/12000 = 43.33.\nHence, option D is the correct answer."}, {"id": 20, "chapter": 3, "chapter_title": "Accountancy & Insurance", "difficulty": "Moderate", "question": "Data regarding inventory of a particular item of usage in the production activities of an organization are the quantity in stock is 1500 units and the value of this stock is Rs. 1,27,500. (This works out to an average unit cost of 85.) During the ensuing year X, an additional 300 units were purchased at a unit cost of Rs. 95. Consumption in production processes during the year X has been 600 units. Working by the First-In-First-Out basis, the value of the residual inventory of the item at the end of the year X will be", "options": {"a": "Rs.1,00,000", "b": "Rs.1,02,500", "c": "Rs.1,05,000", "d": "Rs.1,07,500"}, "answer": "c", "explanation": "• First In, First Out (FIFO) is an accounting method in which assets purchased or acquired first are disposed of first.\n• Initial stock: 1,500 units valued at Rs. 1,27,500 (unit price = Rs. 85).\n• Additional purchase in Year X: 300 units at Rs. 95/unit = Rs. 28,500.\n• Total inventory available: 1,800 units worth Rs. 1,56,000.\n• Under FIFO, consumption of 600 units is drawn from the initial 1,500-unit batch, leaving:\n  - From initial inventory: 900 units × Rs. 85 = Rs. 76,500\n  - From Year X purchase: 300 units × Rs. 95 = Rs. 28,500\n• Total residual inventory value = 76,500 + 28,500 = Rs. 1,05,000.\nHence, option C is the correct answer."}, {"id": 21, "chapter": 3, "chapter_title": "Accountancy & Insurance", "difficulty": "Moderate", "question": "Which of the following are the typical differences between the private insurance programs and the social insurance programs?\n1. Adequacy versus Equity\n2. Voluntary versus Mandatory Participation\n3. Contractual versus Statutory Rights\n4. Funding\nSelect the correct answer using the codes given below:", "options": {"a": "1, 2 and 3 only", "b": "1, 2 and 4 only", "c": "3 and 4 only", "d": "1, 2, 3 and 4"}, "answer": "d", "explanation": "Typical differences between private insurance programs and social insurance programs include:\n• Equity versus adequacy: Private insurance programs are generally designed with greater emphasis on equity between individual purchasers of coverage, while social insurance programs generally place a greater emphasis on the social adequacy of benefits for all participants. Therefore statement 1 is correct.\n• Voluntary versus mandatory participation:\nParticipation in private insurance programs is often voluntary, individuals usually have a choice of insurers. Participation in social insurance programs is generally mandatory. Therefore statement 2 is correct.\n• Contractual versus statutory rights: The right to benefits in a private insurance program is contractual, based on an insurance contract. However, social insurance programs are not generally based on a contract, but rather on a statute, and the right to benefits is thus statutory rather than contractual. The provisions of the program can be changed if the statute is modified. Therefore\nstatement 3 is correct.\n• Public health insurance plans are run by a country’s government. Whereas private health insurance plans are run by individual insurance companies. The cost of your monthly premium depends heavily on the types of services your plan will pay for. Depending on the type of plan you choose, you may pay a great deal more for private health insurance than public. Therefore statement 4 is correct.\nHence, option D is the correct answer."}, {"id": 22, "chapter": 4, "chapter_title": "Computer Awareness", "difficulty": "Moderate", "question": "The devices that work with computer systems as soon as they are connected are described as:", "options": {"a": "Hot Swapping", "b": "Bay Swap", "c": "Plug-N-Play", "d": "USB Swapping"}, "answer": "c", "explanation": "• Plug and Play (PnP) is a technology that allows the operating system to detect and configure internal and external peripherals as well as most adapters.\n• Plug and Play (PnP) is the part of Windows that enables a computer system to adapt to hardware changes with minimal intervention by the user.\n• A user can add and remove devices without having to do manual configuration, and without knowledge of computer hardware. For example, a user can dock a portable computer and use the docking station keyboard, mouse, and monitor without making manual configuration changes.\nHence, option C is the correct answer."}, {"id": 23, "chapter": 4, "chapter_title": "Computer Awareness", "difficulty": "Easy", "question": "Which one of the following software applications would be the most appropriate for performing numerical and statistical calculations?", "options": {"a": "Database", "b": "Spreadsheet", "c": "Graphics package", "d": "Document processor"}, "answer": "b", "explanation": "• A spreadsheet software tool is a platform designed to analyse, organize, and store information in a table with rows and columns.\n• Today’s spreadsheets are able to perform basic math functions and have built-in capabilities to carry out financial accounting work and statistical tasks.\n• Three of the most common uses of spreadsheets include: producing financial budgets, sorting and storing data, and creating charts and graphs.\nHence, option B is the correct answer."}, {"id": 24, "chapter": 4, "chapter_title": "Computer Awareness", "difficulty": "Easy", "question": "LAN, WAN and MAN are computer networks covering different areas. Their first alphabets L, W and M respectively stand for", "options": {"a": "Local, World and Middle", "b": "Long, Wireless and Metropolitan", "c": "Local, Wide and Metropolitan", "d": "Least, Wireless and Maximum"}, "answer": "c", "explanation": "A computer network is mainly of four types:\n• Personal Area Network (PAN) - Personal Area Network is a network arranged within an individual person, typically within a range of 10 meters.\n• Local Area Network (LAN) - Local Area Network is a group of computers connected to each other in a small area such as building, office\n• Metropolitan Area Network (MAN) - A Metropolitan Area Network is a network that covers a larger geographic area by interconnecting a different LAN to form a larger network.\n• Wide Area Network (WAN) - A Wide Area Network is a network that extends over a large geographical area such as states or countries. It is quite a bigger network than the LAN.\nHence, option C is the correct answer."}, {"id": 25, "chapter": 4, "chapter_title": "Computer Awareness", "difficulty": "Easy", "question": "The method of communication in which transmission can take place in both directions, but happens only in one direction at a time, is called", "options": {"a": "Duplex", "b": "Half Duplex", "c": "Full Duplex", "d": "Simplex"}, "answer": "b", "explanation": "The transmission mode is divided into three categories:\n• Simplex mode - In simplex mode, the communication is unidirectional, i.e., the data flow in one direction. A device can only send the data but cannot receive it or it can receive the data but cannot send the data\n• Half-duplex mode - In a half-duplex channel, direction can be reversed, i.e., the station can transmit and receive the data as well. Messages flow in both directions, but not at the same time. The entire bandwidth of the communication channel is utilized in one direction at a time.\n• Full-duplex mode - In full duplex mode, the communication is bi-directional, i.e., the data flow in both the directions. Both the stations can send and receive the message simultaneously.\nHence, option B is the correct answer."}, {"id": 26, "chapter": 4, "chapter_title": "Computer Awareness", "difficulty": "Easy", "question": "A collection of programs that controls how the computer system runs and processes information is called as:", "options": {"a": "Compiler", "b": "Operating System", "c": "Linker", "d": "Assembler"}, "answer": "b", "explanation": "• An operating system (OS) is basically a collection of software that manages computer hardware resources and provides common services for computer programs.\n• An operating system is a type of software without which you cannot operate or run a computer. It acts as an intermediary or translation system between computer hardware and application programs installed on the computer.\n• In other words, you cannot directly use computer programs with computer hardware without having a medium to establish a connection between them.\nHence, option B is the correct answer."}, {"id": 27, "chapter": 4, "chapter_title": "Computer Awareness", "difficulty": "Easy", "question": "SMPS is the acronym for", "options": {"a": "Store Mode Power Supply", "b": "Single Mode Power Supply", "c": "Switched Mode Power Supply", "d": "Start Mode Power Supply"}, "answer": "c", "explanation": "• SMPS is short for switched-mode power supply.\n• SMPS is a power supply that uses a switching regulator to control and stabilize the output voltage by switching the load current on and off .\n• These power supplies off er a greater power conversion and reduce the overall power loss.\nHence, option C is the correct answer."}, {"id": 28, "chapter": 4, "chapter_title": "Computer Awareness", "difficulty": "Easy", "question": "USB is the acronym for", "options": {"a": "Uniform Service Broadcasting", "b": "Unique Solution Bus", "c": "Universal Serial Bus", "d": "Universal Service Broadcasting"}, "answer": "c", "explanation": "• USB is short for Universal Serial Bus.\n• The Universal Serial Bus standard has been extremely successful.\n• USB ports and cables are used to connect hardware such as printers, scanners, keyboards, mice, flash drives, external hard drives, joysticks, cameras, monitors, and more to computers of all kinds, including desktops, tablets, laptops, netbooks, etc.\nHence, option C is the correct answer."}, {"id": 29, "chapter": 4, "chapter_title": "Computer Awareness", "difficulty": "Moderate", "question": "The ‘cloud computing technology’ refers to", "options": {"a": "A set of algorithms that solves problems using fuzzy logic.", "b": "Many computers that are interconnected through wireless networks and satellites.", "c": "A distributed computer architecture that provides software, infrastructure and platforms just as required by applications/users.", "d": "A futuristic technology that will use clouds to perform computing."}, "answer": "c", "explanation": "• Cloud computing is the on-demand availability of computer system resources, especially data storage (cloud storage) and computing power, without direct active management by the user.\n• Large clouds often have functions distributed over multi ple locations, each location being a data centre. A Cloud is a type of parallel and distributed system consisting of a collection of interconnected and virtualized computers that are dynamically provisioned and presented as one or more unified computing resources based on service-level agreements established through negotiation between the service provider and consumers.\nHence, option C is the correct answer."}, {"id": 30, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "Which of the following is not an absolute measure of dispersion?", "options": {"a": "Range", "b": "Mean Deviation", "c": "Quartile Deviation", "d": "Coefficient of Variation"}, "answer": "d", "explanation": "• We can differentiate between relative dispersion and absolute dispersion by checking whether the statistic involves units.\n• The coefficient of variation (relative standard deviation) is a statistical measure of the dispersion of data points around the mean.\n• The metric is commonly used to compare the data dispersion between distinct series of data.\nHence, option D is the correct answer."}, {"id": 31, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "The mean and standard deviation of a set of 16 non-zero positive numbers in an observation are 26 and 3-5 respectively. The mean and standard deviation of another set of 24 non-zero positive numbers without changing the circumstances of both sets of observations, are 29 and 3, respectively. The mean and standard deviation of their combined set of observations will respectively be", "options": {"a": "27.8 and 3.21", "b": "26.2 and 3.32", "c": "27.8 and 3.52", "d": "26.2 and 3.21"}, "answer": "c", "explanation": "As per the question:\n• Dataset 1: n₁ = 16, Mean (x̄₁) = 26, Standard Deviation (σ₁) = 3.5\n• Dataset 2: n₂ = 24, Mean (x̄₂) = 29, Standard Deviation (σ₂) = 3\n\n1. Combined Mean:\n   x̄₁₂ = (n₁·x̄₁ + n₂·x̄₂) / (n₁ + n₂)\n   x̄₁₂ = (16 × 26 + 24 × 29) / (16 + 24) = (416 + 696) / 40 = 27.8\n\n2. Deviations from Combined Mean:\n   d₁ = x̄₁₂ − x̄₁ = 27.8 − 26 = 1.8\n   d₂ = x̄₁₂ − x̄₂ = 27.8 − 29 = −1.2\n\n3. Combined Standard Deviation:\n   σ₁₂ = √[ (n₁(σ₁² + d₁²) + n₂(σ₂² + d₂²)) / (n₁ + n₂) ]\n   σ₁₂ = √[ (16(3.5² + 1.8²) + 24(3² + 1.2²)) / (16 + 24) ]\n   σ₁₂ = √[ (16(12.25 + 3.24) + 24(9 + 1.44)) / 40 ]\n   σ₁₂ = √[ (16 × 15.49 + 24 × 10.44) / 40 ]\n   σ₁₂ = √[ (247.84 + 250.56) / 40 ] = √(498.4 / 40) = 3.52\n\nHence, option C is the correct answer."}, {"id": 32, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "What is the perimeter of the figure shown below? AB=x, CD = x+1, EF = x+2, GH = x+3, BC = DE = FG =HI = y", "options": {"a": "44 cm", "b": "48 cm", "c": "54 cm", "d": "58 cm"}, "answer": "a", "explanation": "From figure it is clear, AB + CD + EF + GH = JI Similarly, BC + DE + FG + HI = AJ So, Perimeter = AB + BC + CD + DE + EF + FG + GH + HI + IJ + JA = (AB + CD + EF + GH) + ( BC + DE + FG + HI) + IJ + JA = 12 + 10 + 12 + 10 = 44cm\nHence, option A is the correct answer.", "figure_svg": "<svg viewBox=\"0 0 280 155\" class=\"q-figure-svg\" role=\"img\" aria-label=\"Stepped polygon A B C D E F G H I J with AJ=10 and JI=12\">\n  <polygon points=\"48,20 82,20 82,46 124,46 124,72 174,72 174,98 232,98 232,126 48,126\"\n           fill=\"rgba(59,130,246,0.08)\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n  <text x=\"36\" y=\"24\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">A<\/text>\n  <text x=\"86\" y=\"22\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">B<\/text>\n  <text x=\"70\" y=\"52\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">C<\/text>\n  <text x=\"128\" y=\"48\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">D<\/text>\n  <text x=\"111\" y=\"78\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">E<\/text>\n  <text x=\"178\" y=\"74\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">F<\/text>\n  <text x=\"160\" y=\"104\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">G<\/text>\n  <text x=\"237\" y=\"102\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">H<\/text>\n  <text x=\"236\" y=\"138\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">I<\/text>\n  <text x=\"36\" y=\"138\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">J<\/text>\n  <text x=\"20\" y=\"78\" font-size=\"12\" font-weight=\"700\" fill=\"#3b82f6\">10<\/text>\n  <text x=\"132\" y=\"144\" font-size=\"12\" font-weight=\"700\" fill=\"#3b82f6\">12<\/text>\n<\/svg>"}, {"id": 33, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "In a medium-sized township, the trend of annual immigration is an addition of 20% of the population as it was at the beginning; also 15% of the population as it was at the beginning is estimated to relocate elsewhere every year. If the current population is 80000, what is the likely population three years hence?", "options": {"a": "90000", "b": "91200", "c": "92000", "d": "92610"}, "answer": "c", "explanation": "Let initially population = P = 8000 Annual immigration = in addition of 20% of initial population = 0.2P 15% relocate to elsewhere = 15% of P = 0.15P So, three years hence population will be = (P + 3* (0.2P – 0.15P)) = 1.15P = 1.15*80000 = 92000\nHence, option C is the correct answer."}, {"id": 34, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "There are two circles of radii r1 and r2 (r1 < r2). The area of the bigger circle is 693/2 cm². The difference of their 2 circumferences is 22 cm. What is the sum of the diameters of the two circles?", "options": {"a": "17.5 cm", "b": "22 cm", "c": "28.5 cm", "d": "35 cm"}, "answer": "d", "explanation": "Area of bigger circle = 693/2 cm2 = π(r2)2 (693/2)*(7/22)= (r2)2 21/2 = r2 Diameter (D2) = 21cm The difference in circumference = 2 π r2 – 2 π r1 = 22cm = r2 – r1 = 7/2 By putting the values, So, r1 = 7cm So, diameter of a smaller circle(D1) = 14cm Now, Sum of diameters = 21 + 14 = 35cm\nHence, option D is the correct answer."}, {"id": 35, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "Numbers a1, a2, a3, a4, a5, …, a24 are in arithmetic progression and a1 +a5 +a10 +a15 +a20 +a24 = 225. The value of a1 +a2 +a3 +a15 +… a23 +a24 is", "options": {"a": "525", "b": "725", "c": "850", "d": "900"}, "answer": "d", "explanation": "Let say a1 = a, a2 = a+d, an = a + (n-1)*d Now, a1 + a5 + a10 + a15 + a20 + a24 = 225 a + a +4d + a +9d + a +14d + a +19d + a +23d =225 6a + 69d = 225 3*(2a + 23d) =225 2A + 23d = 225/3 Now, Sum of 24 terms = Sn = (n/2) *(2a + (n-1)*d) S24 = (24/2) *(2a + (24-1)*d) S24 = 12*(2a + 23d) S24 = 12*225/3 S24 = 900\nHence, option D is the correct answer."}, {"id": 36, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "A certain sequence of integers is constructed as follows:\nConsider 0 and 1 as the first two numbers. The next, i.e. the third number is constructed by their sums, i.e. 1. This process of constructing the next number by the sum of the last two constructed numbers continues. Taking these numbers 0, 1, 1 as the first, second and third numbers in the sequence, what will be the 7th and 10th numbers, respectively?", "options": {"a": "6 and 30", "b": "7 and 33", "c": "8 and 34", "d": "10 and 39"}, "answer": "c", "explanation": "This type of number series is known as Fibonacci Series. 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, …. So, the 7th term is 8 10th term is 34.\nHence, option C is the correct answer."}, {"id": 37, "chapter": 3, "chapter_title": "Accountancy & Insurance", "difficulty": "Difficult", "question": "A firm is purchasing two items, both on credit on the same day. The credit term offered for the first item is (2 ½)/10, 1/20, net 30; and the credit term offered for the second item is 3/5, 2/15, net 30. The declared purchase cost of item 1 is Rs.60,000 and that of item 2 Rs.1,40,000. If both credits can be settled on the 14th day, what will be the total amount to be paid out?", "options": {"a": "Rs.1,97,200", "b": "Rs.1,97,500", "c": "Rs.1,96,600", "d": "Rs.1,98,400"}, "answer": "c", "explanation": "Purchase cost of item 1 = 60000 Now, If paid in 10 days so, discount = (5/2)% If paid within 20 days then 1% discount. Max limit 30 days So, he paid on 14th day So, discount applicable = 1% So, remaining price of item 1= 60000 – 1%of 60000 = 59400 Purchase cost of item 2 = 140000 Now, If paid in 5 days so, discount = 3% If paid within 15 days then 2% discount. Max limit 30 days So, he paid on the 14th day So, discount applicable = 2% So, remaining price of item 2 = 140000 – 2% of 140000 = 137200 So, total amount to be paid = 59400 + 137200 = 196600\nHence, option C is the correct answer."}, {"id": 38, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "There are 20 girls and 30 boys in a class, and their respective average marks are found to be 55 and 58. The average marks of the entire class are", "options": {"a": "565", "b": "566", "c": "567", "d": "568"}, "answer": "d", "explanation": "Average marks of girls = 55, total girls = 20. So, total marks of girls = 55*20 = 1100 Average marks of boys = 58, total boys = 30. So, total marks of boys = 58*30 = 1740 So, the average marks of the entire class = (1100+ 1740)/ 20+30 = 2840/50 = 568\nHence, option D is the correct answer."}, {"id": 39, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "There are four identically sized and shaped balls in a box, with only its top open. Each ball is of a different colour, these being green, red, white and blue, with only one ball of each colour. Without looking into the box, one ball is randomly picked out and its colour is noted; then it is returned to the box. What are the chances that, in two successive draws, one may get the white ball and the red ball in whichever order?", "options": {"a": "1/16", "b": "1/8", "c": "1/4", "d": "½"}, "answer": "b", "explanation": "Now 2 balls are drawn one by one with replacement - chance of 1 being white and another being red = Either white first and red at 2nd draw or Red first and white at 2nd draw = (1/4) *(1/4) + (1/4) *(1/4) = 1/8\nHence, option B is the correct answer."}, {"id": 40, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Difficult", "question": "A cylindrical closed tank contains 36m cubic metres of water, and is filled to half of its capacity. When the cylindrical tank is placed upright on its circular base on level ground, the height of the water in the tank is 4 metres. But when this tank is placed on its side on level ground, what will be the height of the surface of the water above the ground?", "options": {"a": "9 metres", "b": "6 metres", "c": "3 metres", "d": "1 metre."}, "answer": "c", "explanation": "Since the tank is half full when placed upright then naturally it’ll also be half full when placed on its side, so the level of the water (when placed that way) will be half of the diameter, so, r. Now, given that Vwater = π*r2*Hwater Vwater = π*r2*Hwater 36π = πr2*4 r= 3 metres\nHence, option C is the correct answer."}, {"id": 41, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "In a race, the first four winners are to be awarded points. Each winner’s points must be 5 more than that of the next position winner. Total sum of the points to be awarded is 50. What will be the points for the third position winner?", "options": {"a": "30", "b": "20", "c": "10", "d": "5"}, "answer": "c", "explanation": "First position winner award = x points Second position winner awarded = x-5 points Third position winner awarded = x-10 points Fourth position winner awarded = x-15 points Total points award = 50 So, x + x-5 + x-10 + x-15 = 50 = 4x = 80 X = 20 Now, third position winner awarded = x-10 points = 20-10 = 10 points\nHence, option C is the correct answer."}, {"id": 42, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "A rectangular garden is to be twice as long as its width. If 360 m of fencing including gates will totally enclose this garden, what is the length of the garden?", "options": {"a": "120 m", "b": "130 m", "c": "140 m", "d": "150 m"}, "answer": "a", "explanation": "Let the width of the rectangular garden be x. So, its length will be 2x So, its perimeter will be = 2 (L + W) = 2 (x +2x) = 6x That is given to be equal to 360 m. Thus, 6x = 360 → x = 60m. So, the length of the garden will be 2x = 120m.\nHence, option A is the correct answer."}, {"id": 43, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "In a chess tournament, each of the six players will play with every other player exactly once. What is the number of matches that will be played during the tournament?", "options": {"a": "10", "b": "15", "c": "20", "d": "25"}, "answer": "b", "explanation": "Every team plays with another team exactly once = nC2 = 6C2 = 15\nHence, option B is the correct answer."}, {"id": 44, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "A man buys apples at a certain price per dozen and sells them at 8 times that price per hundred. What percentage does he gain or lose?", "options": {"a": "4% profit", "b": "6% profit", "c": "4% loss", "d": "6% loss"}, "answer": "c", "explanation": "Let a man purchase 1 dozen (12) apples for Rs.12. CP of 1 dozen apple = Rs. 12 CP of 1 apple = Rs. 1 Sold them 8 times per 100=12*8/100 i.e. 0.96 SP of 1 apple = 0.96 Loss =1–0.96 i.e. 0.04 Loss % = 0.04*100/1 i.e. 4% Loss % = 4%\nHence, option C is the correct answer."}, {"id": 45, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "For which time intervals is the percentage rise of the population the same for the following data?\n\nPeriod  | Population\n1970    | 40,000\n1980    | 50,000\n1990    | 60,000\n2000    | 72,000\n2010    | 80,000", "options": {"a": "1970-80 and 1980-90", "b": "1980-90 and 1990-2000", "c": "2000-2010 and 1990-2000", "d": "1980-90 and 2000-2010"}, "answer": "b", "explanation": "For years 1970-80, the population increase = (50000-40000/40000) *100 = 25% For years 1980-90, the population increase = (60000-50000/50000) *100 = 20% For the years 1990-2000, the population increase = (72000-60000/60000) *100 = 20% So, it is the same for 1980-90 and 1990-2000.\nHence, option B is the correct answer."}, {"id": 46, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "Four quantities are such that their arithmetic mean (A.M.) is the same as the A.M. of the first three quantities. The fourth quantity is", "options": {"a": "Sum of the first three quantities", "b": "A.M. of the first three quantities", "c": "(Sum of the first three quantities)/4", "d": "(Sum of the first three quantities)/2"}, "answer": "b", "explanation": "A.M of 4 terms = A.M of the first 3 terms (given) Let’s say 4 terms are a, b, c, and d A.M of 4 terms = (a + b + c + d)/4 A.M of first 3 terms = (a + b + c)/3 Now, According to the given condition (a + b + c + d)/4 = (a + b + c)/3 3*(a + b + c + d) = 4*(a + b + c) 3d = a + b + c d = (a + b + c)/3 So, d = A.M of first three terms\nHence, option B is the correct answer."}, {"id": 47, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "If the difference between two numbers is greater than the sum of the numbers, then", "options": {"a": "Both the numbers are negative", "b": "Exactly one of the numbers is negative", "c": "At least one of the numbers is negative", "d": "None of the above"}, "answer": "c", "explanation": "Let’s say 2 numbers are = a, b Difference of the number = a – b Sum of the numbers = a + b According to the question:\na – b > a + b 0 > b. So, b is negative. Now, one no. is definitely negative, but we can’t defi - nitely say whether the other no. is negative or not. For e.g., a=1, b= -2 then 1-(-2) > 1+(-2) = 3>-1 which is true another e.g., a=-1, b=-2 then -1-(-2) > -1+(-2) = 1>-1 which is also true and one no. could be 0 also.\nHence, option C is the correct answer."}, {"id": 48, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Difficult", "question": "A palindrome is a number that reads the same from the left as well as from the right, for example, 23732. What is the number of palindromes between 10 and 1010?", "options": {"a": "101", "b": "100", "c": "99", "d": "90"}, "answer": "b", "explanation": "We can easily solve this problem using permutations. First take the two-digit palindromes. They would be 11,22,33,..... and 99. They are 9 in number. Now consider 3-digit palindromes from 100 to\n200. They are 101, 111, 121,.....191. These are 10 in number. In the same way, from 200-299: 10 palindromes 300-399: 10 400-499: 10 500-599: 10 600-699: 10 700-799: 10 800-899: 10 900-999: 10 The last palindrome would be 1001. So we got 100 palindromes in total between 10 and 1010.\nHence, option B is the correct answer."}, {"id": 49, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "In writing all the integers from 1 to 300, how many times is the digit 1 used?", "options": {"a": "160", "b": "140", "c": "120", "d": "110"}, "answer": "a", "explanation": "From 1 to 9, 1 will come once. From 10 to 99, 1 can come (1*10C1) + (9C1*1) = 19 From 100 to 199, “1 can come at hundreds place where tens place and unit place can have any number” or “1 comes at hundred and tens place and unit place can have any number” or “1 comes at hundred and unit place and tens place can have any number” = (1*10C1*10C1) + (1*1*10C1) + (1*10C1*1) = 120 From 200 to 299, 2 comes at hundreds place and 1 comes at tens place and unit place can have any digit or 2 comes at hundreds place and 1 at unit place and tens place can have any number= (1*1*10C1) + (1*10C1*1) = 20 So, total times 1 digit used = 1 + 19 + 120 + 20 = 160\nHence, option A is the correct answer."}, {"id": 50, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "Consider the sequential integers 27 to 93, both included in the sequence. The arithmetic average of these numbers will be", "options": {"a": "61.5", "b": "61", "c": "60.5", "d": "60"}, "answer": "d", "explanation": "Sum formula = (n/2)*(2a + (n-1)*d) where n= numbers, a= first term, d= difference. Sum of integers from 27 to 93(both included) = Sum of integers from (1 to 93) – Sum of integers from 1 to 26. = {(93/2)*(2*1 + (93-1)*1)} – {(26/2)*(2*1 + (26- 1)*1)} = {47*93} – {13*27} = 4371 – 351 = 4020 Average of sum for numbers from 27 to 93. (total numbers = 93- 27 + 1= 67) = 4020/67 = 60.\nHence, option D is the correct answer."}, {"id": 51, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "Walking at 3/4th of his usual speed, a man reaches his office 20 minutes late. What is the time taken by him to reach the office at his usual speed?", "options": {"a": "80 minutes", "b": "70 minutes", "c": "60 minutes", "d": "50 minutes"}, "answer": "c", "explanation": "Let’s say usual speed = S Walking at 3/4th of usual speed reaches 20 minutes late i.e., T+20 Speed = Distance/Time (3/4)S = D/(T+20) So, distance is the same in both cases So, S*T = (3/4)S*(T+20) 4T = 3T + 60 T = 60 minutes\nHence, option C is the correct answer."}, {"id": 52, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "A and B run a 1 km race. A gives B a start of 50 m and still beats him by 15 seconds. If A runs at 8 km/h, what is the speed of B?", "options": {"a": "4.4 km/h", "b": "5.4 km/h", "c": "6.4 km/h", "d": "7.4 km/h"}, "answer": "d", "explanation": "Let a & b denote the running speeds (in m/s) of A & B respectively in a 1km (= 1000m) race. It is mentioned that when A gives B a 50m start, A wins by 15 seconds. So we get the following equation, Speed of A = 8km/hr = 8*1000/60*60 = 20/9 m/s Time is taken by A to finish the race = 1000/ (20/9) Time = 450 second Time taken by B to finish the race = 450 + 15 = 465 seconds. So, speed of B = (1000 -50)/465 = 950/465 m/s So, in km/hr = (950/465) *(18/5) = 7.35km/hr ~ 7.4km/hr\nHence, option D is the correct answer."}, {"id": 53, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "In a race of 1 km, A can beat B by 40 m and B can beat C by 50 m. With how much distance can A beat C in a 0-5 km race?", "options": {"a": "42 m", "b": "43 m", "c": "44 m", "d": "45 m"}, "answer": "d", "explanation": "Ratio of distance covered by A and B = 1000: 960 = 25: 24 Ratio of distance covered by B and C = 1000:\n950= 20:19 After solving, So, ratio of A: B: C = 125: 120: 114 For 1 km difference of A and C is 9 units So, in 5km race, A beat C by 9*5 = 45m\nHence, option D is the correct answer."}, {"id": 54, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "In an office, 40% of the employees are men and the rest women. Half of the employees are tall and half short. If 10% of the employees are men and short, and 40 employees are women and tall, the number of tall men employees is", "options": {"a": "60", "b": "50", "c": "40", "d": "30"}, "answer": "a", "explanation": "Total employees = 100x Men = 40% = 40x Women = 60x Tall = 50x Short = 50x 10% employees men and short = 10x So, men and tall = 40x – 10x =30x Women and tall = 40 Tall = women tall + men tall 50x = 40 + 30x 20x = 40 X= 2 Now, men and tall = 30x = 30*2 = 60\nHence, option A is the correct answer."}, {"id": 55, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "A provisions shop-owner is found to mix 25 kg of rice worth Rs.32/kg and 20 kg of rice worth Rs.35/kg and the mixed rice is sold at 15% profit. What is the selling price of mixed rice?", "options": {"a": "35.40/kg", "b": "38.33/kg", "c": "36.50/kg", "d": "37.42/kg"}, "answer": "b", "explanation": "CP = 25*32 + 20*35 = 1500 Profit required = 15% SP = 1.15(1500) =1725 So, SP of each kg = 1725/45 = 38.33/kg\nHence, option B is the correct answer."}, {"id": 56, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "The original lay of a rectangular plot ABCD on open ground is 80 m long along AB, and 60 m wide along BC. Concreted pathways are intended to be laid on the inside of the plot all around the sides. The pathways along BC and DA are each 4 m wide. The pathways along AB and DC will mutually be of equal widths such that the unconcreted internal plot will measure three-fourth of the original area of the plot ABCD. What will be the width of each of these pathways along AB and DC?", "options": {"a": "3 m", "b": "4 m", "c": "5 m", "d": "6 m"}, "answer": "c", "explanation": "Area of ABCD = 80*60 Width of pathway along breadth = 4cm Width of path way along length = x cm New Area = (3/4)*old area (80 – 2*4)*(60-2x) = (3/4)*80*60 72*(60-2x) = 45*80 540 – 18x = 450 90 = 18x X= 5cm\nHence, option C is the correct answer."}, {"id": 57, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "At a dinner party, every two guests used a bowl of rice between them, every three guests used a bowl of dal among them and every four guests used a bowl of curd among them. There are altogether 65 bowls. What is the number of guests present at the party?", "options": {"a": "90", "b": "80", "c": "70", "d": "60"}, "answer": "d", "explanation": "Let the total number of guests be x. Then, Number of bowls of rice = x/2 Number of bowls of dal = x/3 Number of bowls of meat = x/4 x/2 + x/3 + x/4 = 65 6x+4x+3x /12 = 65 L x = 60\nTherefore, 60 guests were present at the party\nHence, option D is the correct answer."}, {"id": 58, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "If 5 men or 9 women can finish a piece of work in 19 days, 3 men and 6 women will do the same work in", "options": {"a": "12 days", "b": "13 days", "c": "14 days", "d": "15 days"}, "answer": "d", "explanation": "M1 * D1/W1 = M2*D2/W2 Where M1 = working men. D = day, w = work It is given that 5 men or 9 women can do the job in 19 days. So, 5 men=9 women 1 man = (9/5) women 3 men = 3 ( 9/5) women So, work done = 3 men+6 women = 3*( 9/5) + 6 Women = 57/5 Now, M1 * D1/W1 = M2*D2/W2 Let D2 = a Also W1 = W2 9*19 = (57/5)*a So, a = 15 days\nHence, option D is the correct answer."}, {"id": 59, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "If the radius of a circle is reduced by 50%, its area will be reduced by", "options": {"a": "30%", "b": "50%", "c": "60%", "d": "75%"}, "answer": "d", "explanation": "Let the radius of the circle be ‘r’. Area = πr2 Now, the radius is reduced by 50%. So, new radius = r/2 So, new area = π (r/2)2 So, area reduced by = {(πr2 - π (r/2)2)/ πr2} *100 = (3/4) *100 = 75%\nHence, option D is the correct answer."}, {"id": 60, "chapter": 5, "chapter_title": "Quantitative Aptitude", "difficulty": "Moderate", "question": "In an examination paper where maximum marks are 500, A got 10% marks less than B, B got 25% marks more than C, and C got 20% marks less than D. If A got 360 marks, what marks did D get?", "options": {"a": "65%", "b": "70%", "c": "75%", "d": "80%"}, "answer": "d", "explanation": "Max marks = 500 A got 360 marks So, B got 360/0.9 = 400 C = 400/1.25 = 320 D gets = 320/0.8 = 400 So, D = (400/500)*100 = 80%\nHence, option D is the correct answer."}, {"id": 61, "chapter": 6, "chapter_title": "Indian Polity", "difficulty": "Moderate", "question": "Under the Constitution of India, which of the following statements are correct?\n1. The Constitution is supreme.\n2. There is a clear division of powers between the Union and the State Governments.\n3. Amendments to the Constitution have to follow the prescribed procedure.\n4. The Union Parliament and the State Legislatures are sovereign.\n5. The Preamble to the Constitution cannot be invoked to determine the ambit of Fundamental Rights.\nSelect the correct answer using the codes given below:", "options": {"a": "1, 2, 3, 4 and 5", "b": "2, 3 and 4 only", "c": "1, 4 and 5 only", "d": "1, 2 and 3 only"}, "answer": "d", "explanation": "• Both Indian Parliament and State legislatures are not sovereign and their powers are restricted by:\n- Supremacy of the Constitution of India.\n- Judicial Review power of the Supreme Court and High Courts.\n- Federal nature of Indian Constitution. Hence statement 4 is not correct. Thus the correct answer is D.\n● The Indian Constitution is the fundamental and Supreme law of the land in our country.\n- It has defined the authority and jurisdiction of all the three organs of the Union government and the nature of interrelationship between them.\n• The Constitution divided the powers between the Centre and the states in terms of the Union List, State List and Concurrent List in the Seventh Schedule.\n• Preamble is non-justiciable in nature, that is, its provisions are not enforceable in courts of law. It cannot be invoked to determine the ambit of Fundamental Rights as it is neither a source of power to legislature nor a prohibition upon the powers of legislature.\nHence, option D is the correct answer."}, {"id": 62, "chapter": 6, "chapter_title": "Indian Polity", "difficulty": "Moderate", "question": "The Right to Free and Compulsory Education Act, 2009 provides for education to every child in the age group", "options": {"a": "5 – 13 years", "b": "8 – 16 years", "c": "7 – 15 years", "d": "6 – 14 years"}, "answer": "d", "explanation": "Article 21 A declares that the State shall provide free and compulsory education to all children of the age of six to fourteen years in such a manner as the State may determine.\n• In pursuance of Article 21A, the Parliament enacted the Right of Children to Free and Compulsory Education (RTE) Act, 2009.\nHence, option D is the correct answer."}, {"id": 63, "chapter": 6, "chapter_title": "Indian Polity", "difficulty": "Moderate", "question": "If the Prime Minister of India is a member of the Rajya Sabha", "options": {"a": "He can make statements only in the Rajya Sabha", "b": "He has to become a member of the Lok Sabha within six months", "c": "He will not be able to speak on the budget in the Lok Sabha", "d": "He will not be able to vote in his favour"}, "answer": "d", "explanation": "A Member of Parliament has the right to vote ONLY in the house of which he is a member.\nHence, option is the correct answer."}, {"id": 64, "chapter": 6, "chapter_title": "Indian Polity", "difficulty": "Moderate", "question": "Which one of the following formed the basic premise for developing the Indian Constitution?", "options": {"a": "The Government of India Act, 1935", "b": "The U.S. Constitution", "c": "The British Constitution", "d": "The UN Charter"}, "answer": "a", "explanation": "• The structural part of the Constitution is, to a large extent, derived from the Government of India Act of 1935 and this act forms the basic premise for the development of our Constitution.\nHence, option A is the correct answer."}, {"id": 65, "chapter": 6, "chapter_title": "Indian Polity", "difficulty": "Moderate", "question": "Which of the following committees was related to reforms in the police system in India?", "options": {"a": "Malimath Committ ee", "b": "Narasimham Committ ee", "c": "Soli Sorabjee Committ ee", "d": "Ranganath Misra Committ ee"}, "answer": "c", "explanation": "The Soli Sorabjee Committ ee (2005) was established to draft a Model Police Act aimed at improving police accountability, efficiency, and autonomy from political interference. It recommended the creation of State Security Commissions, bett er working conditions for police personnel, and clearer guidelines on law enforcement procedures.\nHence, option C is the correct answer."}, {"id": 66, "chapter": 6, "chapter_title": "Indian Polity", "difficulty": "Moderate", "question": "The Parliament can make any law for whole or any part of India for implementing international treaties", "options": {"a": "With the consent of all the States", "b": "With the consent of majority of the States", "c": "With the consent of the States concerned", "d": "Without the consent of any State"}, "answer": "d", "explanation": "The Parliament alone can make laws on any matt er in the State List for implementing the international treaties, agreements or conventions without the consent of any state. This provision enables the Central government to fulfil its international obligations and commitments.\nHence, option D is the correct answer."}, {"id": 67, "chapter": 6, "chapter_title": "Indian Polity", "difficulty": "Difficult", "question": "Statement (I): Speaker of the Lok Sabha appoints the Chairman of the Public Accounts Committee.\nStatement (II): Members of Parliament, eminent persons from industry and trade are the members of the Public Accounts Committ ee. Codes:", "options": {"a": "Both Statement (I) and Statement (II) are individually true, and Statement (II) is the correct explanation of Statement (1)", "b": "Both Statement (I) and Statement (II) are individually true but Statement (II) is NOT the correct explanation of Statement (1)", "c": "Statement (I) is true but Statement (II) is false", "d": "Statement (I) is false, but Statement (II) is True"}, "answer": "c", "explanation": "The chairman of the Public Account committ ee is appointed from amongst its members by the Speaker of Lok Sabha. Hence statement I is true. The members of the Public Account Committ ee are elected by the Parliament every year from amongst its members according to the principle of proportional representation by means of the single transferable vote. So it has Members of Parliament as its members only.\nHence, option C is the correct answer."}, {"id": 68, "chapter": 7, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "What is the chronological sequence of the following events?\n1. First Batt le of Panipat\n2. Vietnam War\n3. French Revolution\n4. First Gulf War\n5. World War I\nSelect the correct answer using the codes given below:", "options": {"a": "1, 5, 3, 2 and 4", "b": "3, 1, 5, 4 and 2", "c": "3, 1, 4, 5 and 2", "d": "1, 3, 5, 2 and 4"}, "answer": "d", "explanation": "• The first Batt le of Panipat, on 20yh April 1526, was fought between the invading forces of Babur and the Lodi dynasty.\n• The Vietnam War was a conflict in Vietnam and USA from 1st November 1955 to the fall of Saigon on 30 April 1975.\n• The French Revolution was a period of radical political and societal change in France that began with the Estates General of 1789 and ended with the formation of the French Consulate in November 1799.\n• World War I was a major global conflict that began on 28 July 1914 and ended on 11 November 1918.\n• The First Persian Gulf War, also known as the Gulf War, 1991, was an armed conflict between Iraq and a coalition of 39 nations including the United States, Britain, Egypt, France, and Saudi Arabia\nHence, option D is the correct answer."}, {"id": 69, "chapter": 7, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "Which of the following statements are correct in respect of ‘Stridhana”?\n1. Various types of movable property gift - ed to a woman on various occasions during her lifetime.\n2. Various types of movable property gift - ed to a woman at the time of her first marriage.\n3. On the woman’s death, this wealth could be inherited by her children and husband.\n4. On the woman’s death, this wealth could be inherited by her natural legally adopted children, with none of the sons-in-law having any claim on any part thereof.\nSelect the correct answer using the codes given below:", "options": {"a": "2 and 3 only", "b": "2 and 4 only", "c": "1 and 4 only", "d": "1 and 3 only"}, "answer": "b", "explanation": "The ancient texts like Manusmriti s prescribe the wealth to be inherited by the sons and the women could not claim a share of these resources.\n• However, women were allowed to retain Stridhana, which included the gifts they received on the occasion of their marriage.\n• This could be inherited by their children, without the husband having any claim on it.\n• At the same time, the Manusmriti warned women against hoarding family property, or even their own valuables, without the husband’s permission.\nHence, option B is the correct answer."}, {"id": 70, "chapter": 7, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "The Khilafat Committee accepted Mahatma Gandhi’s suggestion for a nonviolent non-cooperation protest against the Government in its meeting at", "options": {"a": "Bombay", "b": "Nagpur", "c": "Allahabad", "d": "Kanpur"}, "answer": "c", "explanation": "On 9th June 1920, the Khilafat committ ee at Allahabad unanimously accepted the suggestion of non-cooperation and asked Gandhiji to lead the movement.\nHence, option C is the correct answer."}, {"id": 71, "chapter": 7, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "Which of the following statements reflect the distinctive features about 6th century BCE Ganas or Sanghas?\n1. The ancient Indian Ganas were oligarchies.\n2. The ancient Indian Ganas were non-monarchical states.\n3. Magadha, Kosala, Vatsa and Avanti were the most powerful States of that era.\n4. The procedures of the Buddhist monastic order (Sangha) patt erned on the Sangha politics.\nSelect the correct answer using the codes given below:", "options": {"a": "1, 2 and 3 only", "b": "1, 2, 3 and 4", "c": "1, 2 and 4 only", "d": "3 and 4 only"}, "answer": "a", "explanation": "The proto states of the Gangetic region were known as janapadas and comprised chiefdoms, republics and small kingdoms. Sixteen mahajanapadas find mention in the early texts.\n• There were also gana - sanghas or oligarchies, which were centred on clans.\n• These kingdoms did not come under the single decision-making authority of a king but decisions were taken on a collective basis by the heads of the different clans together. There were also smaller kingdoms such as Kosala and Kasi.\n• Among the 16 mahajanapadas, Kasi was initially powerful. However, Kosala became dominant later. A power struggle broke out between Magadha, Kosala, Vatsa and Avanti . Eventually Magadha emerged as the dominant mahajanapadas and established the first Indian empire.\n• The sangha originated in the group of disciples who renounced the worldly life to wander with the Buddha and listen to his teachings.\nHence, option A is the correct answer."}, {"id": 72, "chapter": 7, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "What is the chronological sequence of the following developments?\n1. Decline in the export of Indian Cott on\n2. Cott on boom in India\n3. Civil War in America\nSelect the correct answer using the codes given below:", "options": {"a": "1, 3 and 2", "b": "2, 3 and 1", "c": "3, 2 and 1", "d": "2, 1 and 3"}, "answer": "c", "explanation": "• When the American Civil war broke out in 1861, a wave of panic spread in Britain. As the cott on prices soared, export merchants in Bombay were keen to meet the British demand.\n• They gave advances to the Urban sahukars who in turn extended credit to rural money lenders which promised to secure the produce.\n• While the American crisis continued, cott on production in the Bombay Deccan expanded.\n• By 1862 over 90% of the cott on imports into Britain were coming from India.\n• As the civil war ended, cott on production in America revived and Indian cott on exports declined.\nHence, option C is the correct answer."}, {"id": 73, "chapter": 7, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "‘The Problem of Rupee’ was whose doctoral thesis", "options": {"a": "Sri Aurobindo", "b": "Dr. Rajendra Prasad", "c": "Pt. Jawaharlal Nehru", "d": "Dr. Bhimrao Ambedkar"}, "answer": "d", "explanation": "‘The Problem of the Rupee’ was the title of the thesis that Dr. B. R. Ambedkar submitt ed to the London School of Economics for which he was awarded his doctorate in 1923.\nHence, option D is the correct answer."}, {"id": 74, "chapter": 7, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "Which of the following industries were first established during the British rule in India?", "options": {"a": "Cott on textile industry and jute industry", "b": "Jute industry and iron & steel industry", "c": "Cott on textile industry and chemical industry", "d": "Jute industry and chemical industry"}, "answer": "a", "explanation": "Cott on and Jute are the sets of industries that were among the first modern industries in India.\n• The emergence of the cott on textile industry started with the introduction of the first machinery in Kolkata in the year 1818 at fort Gloster. Followed by this, another major event is the installation of machinery in Mumbai in the year 1854 by Nanabhai Davar.\n• The first jute mill was established at Rishra, on the River Hooghly near Calcutt a in 1855 when Mr. George Acland brought jute spinning machinery from Dundee.\nHence, option A is the correct answer."}, {"id": 75, "chapter": 7, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "Which of the following were the main aspects of the Gandhi-Irwin Pact of 1931?\n1. Suspension of the Civil Disobedience Movement\n2. To take part in the then forthcoming Shimla Conference\n3. Pay taxes for the period of the Civil Disobedience Movement\n4. Release of political prisoners\nSelect the correct answer using the codes given below:", "options": {"a": "1 and 3 only", "b": "2 and 3 only", "c": "1 and 4 only", "d": "2 and 4 only"}, "answer": "c", "explanation": "Gandhi-Irwin Pact is the name given to a political agreement concluded by Mahatma Gandhi and Lord Irwin, the then Viceroy of India, on 5th March 1931. As per this pact:\n• The Indian National Congress (INC) agreed to take part in the Round Table Conference.\n• The INC would stop the civil disobedience movement.\n• Withdrawal of all ordinances that curbed the activities of the Congress.\n• Government agreed to release all political prisoners to save those involved in violence.\nHence, option C is the correct answer."}, {"id": 76, "chapter": 7, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "A branch of scholarship that flourished in Europe, particularly from the fifteenth to the eighteenth centuries, and was devoted to the appreciation, chronicling and classification of historic and nonorganic relics, monuments and old texts refers to", "options": {"a": "Archaeology", "b": "History", "c": "Architecture", "d": "Anti quarianism"}, "answer": "a", "explanation": "Archaeology or archeology is the scientific study of human activity through the recovery and analysis of material culture. The archaeological record consists of artifacts, architecture, biofacts or ecofacts, sites, and cultural landscapes.\nHence, option A is the correct answer."}, {"id": 77, "chapter": 8, "chapter_title": "Geography & Environment", "difficulty": "Moderate", "question": "Which of the following is not true about the Western Ghats?", "options": {"a": "UNESCO declared 39 places in the Western Ghats as ‘World Heritage Sites’ in 2012.", "b": "It is one of the eight hott est hotspots of biological diversity in the world.", "c": "It has two reserves and thirteen national parks.", "d": "ONGC surveys have recently found huge oil reserves."}, "answer": "d", "explanation": "• ONGC has not found any reserves of oil or natural gas in the Western ghats.\n• Rest all the statements are true.\nHence, option D is the correct answer."}, {"id": 78, "chapter": 8, "chapter_title": "Geography & Environment", "difficulty": "Easy", "question": "Ayodhya is located at the bank of which river?", "options": {"a": "Falgu", "b": "Ganga", "c": "Sarayu", "d": "Yamuna"}, "answer": "c", "explanation": "Ayodhya is located on the banks of Sarayu river.\nHence, option C is the correct answer."}, {"id": 79, "chapter": 8, "chapter_title": "Geography & Environment", "difficulty": "Moderate", "question": "The term ‘Carbon footprint’ means", "options": {"a": "A region which is rich in coal mines", "b": "The amount of reduction in the emission of CO₂ by a country", "c": "The use of Carbon in manufacturing industries", "d": "The amount of greenhouse gases produced by our day-to-day activities."}, "answer": "d", "explanation": "A carbon footprint is the total amount of greenhouse gases (including carbon dioxide and methane) that are generated by our actions.\nHence, option D is the correct answer."}, {"id": 80, "chapter": 8, "chapter_title": "Geography & Environment", "difficulty": "Moderate", "question": "Green Revolution in India was expeditiously feasible in zones of", "options": {"a": "High rainfall", "b": "Moderate rainfall", "c": "Assured irrigation", "d": "Higher population density"}, "answer": "c", "explanation": "Green revolution in India was feasible in the zones where irrigation coverage was good. Thus, regions of Punjab, Haryana & Western Utt ar Pradesh were benefited in the Green Revolution.\nHence, option C is the correct answer."}, {"id": 81, "chapter": 8, "chapter_title": "Geography & Environment", "difficulty": "Easy", "question": "What is the correct sequence of tributaries of the river Ganga from West to East?", "options": {"a": "Ya muna, Ghaghara, Son, Gandak and Kosi", "b": "Ghaghara, Yamuna, Gandak, Kosi and Son", "c": "Yamuna, Ghaghara, Gandak, Son, and Kosi", "d": "Ghaghara, Yamuna, Kosi, Gandak and Son"}, "answer": "a", "explanation": "Yamuna, Ghaghara, Son, Gandak and Kosi is the correct sequence\nHence, option A is the correct answer"}, {"id": 82, "chapter": 8, "chapter_title": "Geography & Environment", "difficulty": "Moderate", "question": "In the study of pollution, SPM refers to", "options": {"a": "Sulphur Phosphorus Matt er", "b": "Sulphur Particulate Matt er", "c": "Solid Particulate Matt er", "d": "Suspended Particulate Matt er"}, "answer": "d", "explanation": "Particulates – also known as atmospheric aerosol particles, atmospheric particulate matt er, particulate matt er (PM) or suspended particulate matt er (SPM) – are microscopic particles of solid or liquid matt er suspended in the air.\nHence, option D is the correct answer."}, {"id": 83, "chapter": 11, "chapter_title": "Current Affairs & GK", "difficulty": "Moderate", "question": "What is the ‘Know India Programme’ (KIP)?", "options": {"a": "A programme for children aged 12-15 years from rural areas to make them aware of different aspects of India", "b": "A programme that facilitates visits of rural teachers to different parts of the country", "c": "An out-reach programme of the Ministry of External Affairs to build closer ties with India’s neighbourhood", "d": "A programme for diaspora youth to promote awareness among them about different aspects of India."}, "answer": "d", "explanation": "• About Know India Programme:\n- It is organized by the Ministry of External Affairs\n- It is an important initiative of the Government of India with an aim to engage and make the students and young professionals of Indian diaspora, in the age group of 18 to 30 years.\n- It engages a sense of connection with their motherland, to be motivated and inspired by transformational changes taking place in India and to give them an exposure to various aspects of contemporary India’s forms of art, heritage and culture.\nHence, option D is the correct answer."}, {"id": 84, "chapter": 11, "chapter_title": "Current Affairs & GK", "difficulty": "Moderate", "question": "Which of the following are incorporated in the Government approved National Telecom Policy, 2012?\n1. Broadband for all with a minimum download speed of two megabits per second.\n2. India’s rural tele-density to be improved from 39% to 70% in the next five years.\n3. Roaming charges shall be scrapped.\nSelect the correct answer using the codes given below:", "options": {"a": "1 and 2 only", "b": "1 and 3 only", "c": "2 and 3 only", "d": "1, 2 and 3"}, "answer": "d", "explanation": "• About National Telecom Policy 2012:\n- Strive to create One Nation - One License across services and service areas.\n- Achieve One Nation - Full Mobile Number Portability and work towards One Nation - Free Roaming.\n- Increase rural teledensity from the current level of around 39 to 70 by the year 2017 and 100 by the year 2020.\n- To recognise telecom, including broadband connectivity as a basic necessity like education and health and work towards ‘Right to Broadband’.\n- Provide affordable and reliable broadband-on-demand by the year 2015 and to achieve 175 million broadband connections by the year 2017 and 600 million by the year 2020 at minimum 2 Mbps download speed and making available higher speeds of at least 100 Mbps on demand.\n- Provide high speed and high quality broadband access to all village panchayats through a combination of technologies by the year 2014 and progressively to all villages and habitations by 2020.\nHence, option D is the correct answer."}, {"id": 85, "chapter": 11, "chapter_title": "Current Affairs & GK", "difficulty": "Moderate", "question": "Which of the following is one of the Millennium Development Goals fixed by the UNO?", "options": {"a": "Having extreme poverty and halting the spread of HIV/AIDS", "b": "Develop a new variety of foodgrains which can ensure bumper crops", "c": "To ensure that the population does not increase in least developed countries.", "d": "Develop procedures towards adequate and timely forewarning on hurricanes and tsunamis"}, "answer": "d", "explanation": "• The Millennium Development Goals were targeted from 2000-2015 realizing these values around the world by 2015 and served as the focus for UN work throughout the period:\n- Eradicate extreme poverty and hunger\n- Achieve universal primary education\n- Promote gender equality and empower women\n- Reduce child mortality\n- Improve maternal health\n- Combat HIV/AIDS, malaria and other diseases\n- Ensure environmental sustainability\n- Global partnership for development\n• The SDGs were set up in 2015 by the United Nations General Assembly and are intended to be achieved by 2030\nHence, option D is the correct answer."}, {"id": 86, "chapter": 11, "chapter_title": "Current Affairs & GK", "difficulty": "Moderate", "question": "Amongst the following, who is the latest recipient of the “Bharat Ratna’ award?", "options": {"a": "Sachin Tendulkar", "b": "Atal Bihari Vajpayee", "c": "Amartya Sen", "d": "A.P.J. Abdul Kalam"}, "answer": "b", "explanation": "• Atal Bihari Vajpayee was conferred the Bharat Ratna Award in 2015.\n• After him following persons have received the Bharat Ratna in 2019: Pranab Mukherjee, Nanaji Deshmukh and Bhupen Hazarika.\nHence, option B is the correct answer."}, {"id": 87, "chapter": 6, "chapter_title": "Indian Polity", "difficulty": "Moderate", "question": "The Malimath Committee (2003) looked at ways to reform the", "options": {"a": "Educational System in India", "b": "Criminal Justice System in India", "c": "Copyright Laws in India", "d": "Public-Private Partnership in India."}, "answer": "a", "explanation": "• About Malimath Committ ee:\n• Its objective was to suggest the need to re-write the Code of Criminal Procedure (CrPC), the Indian Penal Code (IPC) or the Indian Evidence Act to fulfil the aspirations of citizens and to accommodate these with the changing nature of the crime.\n• It suggested the setting up of a State Security Commission to insulate the police from political pressure.\n• It was given the mandate to review only the Code of Criminal Procedure (CrPC), 1973.\nHence, option A is the correct answer."}, {"id": 88, "chapter": 9, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "The Rangarajan Committee on disinvestment of shares in public sector enterprises suggested that\n1. The percentage of equity to be divested should be no more than 49% for industries explicitly reserved for the public sector and it should be either 74% or 100% for others.\n2. Year-wise targets of disinvestment should be maintained.\nWhich of the above statements is/are correct?", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "a", "explanation": "• The Rangarajan Committ ee of 1993 was constituted by the government for making recommendations in context with the disinvestment.\n• Disinvesting up to 49% of PSEs equity for industries explicitly reserved for the public sector and over 74% in other industries.\n• The units to be disinvested should be identi - fied and disinvestment could be made up to any level, except in defence and atomic energy where the government should retain the majority holding in equity.\n• Disinvestment should be a transparent process duly protecting the rights of the workers.\n• An autonomous body for the smooth functioning and monitoring of the disinvestment programme should be established. This recommendation led to the Disinvestment Commission in 1996 as an advisory body having a full time chairman and four part-time members. The Commission was required to advise the government on the extent, made, timing and pricing of disinvestment.\n• It suggested four modes of disinvestment viz. trade sale, strategic sale, off er of shares and closure or sale of assets.\n• But the then Government did not take any decision on the Committ ee’s recommendations.\nHence, option A is the correct answer."}, {"id": 89, "chapter": 7, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "What was the position held by Dr. S. Radhakrishnan, before he became the Vice-President of India?", "options": {"a": "Ambassador to the U.S.A.", "b": "Chairman, U.G.C.", "c": "Chairman, Planning Commission", "d": "Ambassador to the Soviet Union"}, "answer": "d", "explanation": "• Dr S. Radhakrishnana was serving as Indian ambassador from 1949 to 1952 to the Soviet Union.\n• He was elected as Vice President in 1952.\nHence, option D is the correct answer."}, {"id": 90, "chapter": 9, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "Which of the following trends in FDI inflows are correct?\n1. In 2003-04, the FDI equity inflow percentage growth was negative.\n2. From 2004-05 to 2007-08, the FDI inflows were very high and positive.\n3. In 2008-09, the FDI inflows were positive, but had decreased relative to the previous year.\nSelect the correct answer using the codes given below:", "options": {"a": "1 and 3 only", "b": "1, 2 and 3", "c": "2 and 3 only", "d": "1 and 2 only"}, "answer": "b", "explanation": "• In 2003-04, the FDI Equity inflow percentage growth was negative – This is correct. The FDI inflows in 2003-04 were lower than in 2002-03, leading to a negative growth rate.\n• From 2004-05 to 2007-08, the FDI inflows were very high and positive – This is correct. During this period, India witnessed a surge in FDI inflows due to economic reforms, liberalization, and increased investor confidence.\n• In 2008-09, the FDI inflows were positive, but had decreased relative to the previous year – This is correct. The global financial crisis of 2008 impacted FDI inflows, leading to a decline compared to 2007-08, even though the overall inflow remained positive.\nHence, option B is the correct answer."}, {"id": 91, "chapter": 2, "chapter_title": "General Science & Tech", "difficulty": "Moderate", "question": "The Large Hadron Collider (LHC) used in the CERN project is a particle accelerator located on the border between", "options": {"a": "Spain and France", "b": "France and Germany", "c": "Spain and Switzerland", "d": "France and Switzerland"}, "answer": "d", "explanation": "• The Large Hadron Collider (LHC) is the most powerful particle accelerator ever built.\n• It is located on the Franco-Swiss border near Geneva, Switzerland.\nHence, option D is the correct answer."}, {"id": 92, "chapter": 9, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "Special Economic Zones (SEZ) are developed to", "options": {"a": "Generate additional economic activity throughout the country", "b": "Beautify suburban areas", "c": "Upgrade the facilities in the countryside", "d": "Promote investment from domestic and foreign sources"}, "answer": "d", "explanation": "Special Economic Zones (SEZ) are developed to create additional economic activity, to boost the export of goods and services, to generate employment, to boost domestic and foreign investments, to develop infrastructure facilities.\nHence, option D is the correct answer."}, {"id": 93, "chapter": 9, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "Unbalanced growth is hypothesized when", "options": {"a": "Expansion can take place simultaneously on several growth routes", "b": "Supply of labour is fixed", "c": "Supply of capital is unlimited", "d": "Active sectors need to, and do energize sluggish sectors"}, "answer": "d", "explanation": "• Balanced growth aims at harmony, consistency and equilibrium whereas unbalanced growth suggests the creation of disharmony, inconsistency and disequilibrium. The implementation of balanced growth requires a huge amount of capital. On the other hand, unbalanced growth requires less amount of capital, making investment in only leading sectors. Balanced growth is a long term strategy because the development of all the sectors of the economy is possible only in the long run period. But unbalanced growth is a short-term strategy as the development of few leading sectors is possible in a short span of period.\nHence, option D is the correct answer."}, {"id": 94, "chapter": 9, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "Transportation plays a great role in any economy. Which of the following modes of transportation has the highest elasticity?", "options": {"a": "Air", "b": "Rail", "c": "Road", "d": "Water"}, "answer": "c", "explanation": "• The extent of responsiveness of demand with change in the price is not always the same. The demand for a product can be elastic or inelastic, depending on the rate of change in the demand with respect to change in price of a product. Elastic demand is the one when the response of demand is greater with a small proportionate change in the price. On the other hand, inelastic demand is the one when there is relatively less change in the demand with a greater change in the price.\n• Therefore, in terms of transportation, road transportation has the highest elasticity as whenever there is change in fare of road transportation, its demand will change drastically and people may adapt to other modes in case of increase in fare. On the other hand, if the fare of road transportation decreases then people will prefer it.\nHence, option C is the correct answer."}, {"id": 95, "chapter": 9, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "How does an expansionary monetary policy affect the rate of interest and level of income?", "options": {"a": "Raises the level of income but lowers the rate of interest", "b": "Raises the rate of interest but lowers the level of income", "c": "Raises both, the rate of interest and the level of income", "d": "Lowers both, the rate of interest and the level of income"}, "answer": "a", "explanation": "• Expansionary monetary policy works by expanding the money supply faster than usual or lowering short-term interest rates. It is enacted by central banks and comes about through open market operations, reserve requirements, and setting interest rates.\n• Expansionary monetary policy aims to increase aggregate demand and economic growth in the economy. It involves cutting interest rates or increasing the money supply to boost economic activity. It could also be termed a ‘loosening of monetary policy’. It is the opposite of ‘tight’ monetary policy.\nHence, option A is the correct answer."}, {"id": 96, "chapter": 9, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "When the government ownership in Public Sector Undertakings is diluted, it is called", "options": {"a": "Privatization", "b": "Public-Private Partnership", "c": "Disinvestment", "d": "Deflation"}, "answer": "c", "explanation": "• Privatisation refers to the sale of the government’s majority stake, or the whole enterprise, to private investors. In case of privatisation, the government doesn’t hold the resulting control and ownership.\n• A public-private partnership (PPP) is a longterm contract between a private party and a government agency for the provision of a public asset or service, in which the private party assumes major risk and management responsibilities.\n• Disinvestment means the government or an organisation is liquidating or selling its stake in a company. But it will be less than 50% and the government or the organisation will still be in the saddle, calling the shots. Deflation is when consumer and asset prices decrease over time, and purchasing power increases.\nHence, option C is the correct answer."}, {"id": 97, "chapter": 9, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "Consider the following items:\n1. Consumer goods and services\n2. Gross private domestic investment\n3. Goods and services produced by the Government\n4. Net income from abroad\nWhich of the above items are included in GNP?", "options": {"a": "1, 2 and 3 only", "b": "1, 2 and 4 only", "c": "3 and 4 only", "d": "1, 2, 3 and 4"}, "answer": "d", "explanation": "• GNP is the value of all final goods and services produced by the residents of a country in a financial year.\n• While Calculating GNP, income of foreigners in a country is excluded but income of people who are living outside of that country is included. The value of GNP is calculated on the basis of GDP.\n• GNP = GDP + X – M. Where, X = income of the people of a country who are living outside of the Country. M = income of the foreigners in a country.\nHence, option D is the correct answer."}, {"id": 98, "chapter": 9, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "Which of the following statements best describes the content of the theory of distribution?", "options": {"a": "The distribution of income among different individuals in the economy.", "b": "The distribution of income between the Centre and the State Governments.", "c": "The principle of just distribution of wealth and income.", "d": "The distribution of income between the owners of factor resources."}, "answer": "d", "explanation": "Distribution refers to the way total output, income, or wealth is distributed among the factors of production such as labour, land, and capital.\nHence, option D is the correct answer."}, {"id": 99, "chapter": 9, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "The demand for a factor of production is said to be derived demand because\n1. It is a function of the profitability of an enterprise.\n2. It depends on the supply of complementary factors.\n3. It stems from the demand for the final product.\n4. It arises out of means being scarce in relation to wants.\nWhich of the above reasons is/are correct?", "options": {"a": "1 only", "b": "3 only", "c": "2 and 4 only", "d": "1, 2, 3 and 4"}, "answer": "b", "explanation": "In essence, the demand for, say, a factor of production by a firm is dependent on the demand by consumers for the product produced by the firm. The term was first introduced by Alfred Marshall in his Principles of Economics in 1890. Demand for all factors of production is considered as derived demand.\nHence, option B is the correct answer."}, {"id": 100, "chapter": 9, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "Whenever countries set up a Free Trade Area, they abolish all restrictions on trade among themselves and", "options": {"a": "they establish a common external tariff on imports from outside countries", "b": "they abolish all restrictions on imports from outside countries", "c": "they abolish all restrictions on imports from other Free Trade Areas", "d": "each country maintains its own set of tariff s and quotas on imports from outside countries"}, "answer": "a", "explanation": "Whenever countries set up a Free Trade Area, they abolish all restrictions on trade among themselves and they establish a common external tariff on imports from outside countries.\nHence, option A is the correct answer."}, {"id": 101, "chapter": 9, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "The term ‘Dear Money’ refers to", "options": {"a": "Low rate of interest on housing loans", "b": "Value of money at the recession stage", "c": "High rate of interest", "d": "Savings gained due to decrease in rate of interest on housing loans"}, "answer": "c", "explanation": "Dear money refers to hard-to-borrow funds created by a high-interest rate environment, making money more expensive to obtain. When central banks enact tight monetary policy, interest rates go up, encouraging saving and discouraging lending or investment.\nHence, option C is the correct answer."}, {"id": 102, "chapter": 9, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "Which of the following are the roles of the Finance Commission in India?\n1. The distribution of money collected through taxes\n2. Evaluation of Centrally sponsored schemes\n3. Evolve principles based on which funds are allocated among States\n4. To develop Five Year Plans\nSelect the correct answer using the codes given below:", "options": {"a": "1 and 4 only", "b": "1 and 3 only", "c": "2 and 4 only", "d": "2 and 3 only"}, "answer": "b", "explanation": "• The Finance Commission helps in maintaining fiscal federalism in India by performing following functions:\n- The distribution between the Union and the States of the net proceeds of taxes which are to be divided between them and the allocation between the States of the respective shares of such proceeds.\n- Determination of principles and quantum of grants-in-aid to States which are in need of such assistance.\n- Measures needed to augment the Consolidated Fund of a State to supplement the resources of the Panchayats and Municipalities in the State on the basis of the recommendations made by the Finance Commission of the State. Hence, statements 1 and 3 are correct.\n- Evaluation of Centrally sponsored schemes is not a responsibility of the Finance Commission. Hence, statement 2 is incorrect.\n- Developing a five year plan was the responsibility of the erstwhile Planning Commission.\nHence, statement 4 is incorrect.\nHence, option B is the correct answer."}, {"id": 103, "chapter": 9, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "Which of the following statements are correct regarding the International Monetary Fund (IMF)?\n1. India is a founder member of the IMF.\n2. India’s quota in the IMF is more than 4 percent.\n3. The Finance Minister is represented ex-officio on the IMF.\n4. IMF conducts regular review of India’s economic status under Article IV.\nSelect the correct answer using the codes given below:", "options": {"a": "1, 2 and 3 only", "b": "1, 3 and 4 only", "c": "2 and 4 only", "d": "1, 2, 3 and 4"}, "answer": "b", "explanation": "• India is a founder member of the IMF. Hence,\nstatement 1 is correct.\n• India’s quota in the IMF in 2022 is around\n2.75 percent. Hence, statement 2 is incorrect.\n• The Finance Minister is represented ex-offi - cio on the IMF. Hence, statement 3 is correct.\n• Country surveillance is an ongoing process that culminates in regular (usually annual) comprehensive consultations with individual member countries, with discussions in between as needed. The consultations are known as “Article IV consultations” because they are required by Article IV of the IMF’s Articles of Agreement. During an Article IV consultation, an IMF team of economists visits a country to assess economic and financial developments and discuss the country’s economic and financial policies with government and central bank officials. IMF staff missions also often meet with parliamentarians and representatives of business, labor unions, and civil society. Hence, statement 4 is correct.\nHence, option A is the correct answer."}, {"id": 104, "chapter": 9, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "Statement (I): The effects of an income tax on consumption, saving and investment are micro effects\nStatement (II): Income tax is an example of direct tax. Codes:", "options": {"a": "Both Statement (I) and Statement (II) are individually true and Statement (II) is the correct explanation of Statement (I)", "b": "Both Statement (I) and Statement (II) are individually true but Statement (II) is not the correct explanation of Statement (I)", "c": "Statement (I) is true but Statement (II) is false", "d": "Statement (I) is false but Statement (II) is true"}, "answer": "b", "explanation": "• The effects of an income tax on consumption, saving and investment are micro effects. Hence, statement I is correct.\n• In the case of direct tax, the burden can’t be shifted by the taxpayer to someone else. These are largely taxes on income or wealth. Income tax, corporation tax, property tax, inheritance tax and gift tax are examples of direct tax. Hence, statement II is correct.\n• Both statement I and II are correct but Statement (II) is not the correct explanation of Statement (I)\nHence, option B is the correct answer."}, {"id": 105, "chapter": 9, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "Statement (1): Trade between two countries takes place on account of differences in costs.\nStatement (II): Different countries have different factor endowments. Codes:", "options": {"a": "Both Statement (I) and Statement (II) are individually true and Statement (II) is the correct explanation of Statement (I)", "b": "Both Statement (I) and Statement (II) are individually true but Statement (II) is not the correct explanation of Statement (I)", "c": "Statement (I) is true but Statement (II) is false", "d": "Statement (I) is false but Statement (II) is true"}, "answer": "a", "explanation": "Trade between two countries takes place on account of differences in costs. The reason is that different countries have different factor endowments. Hence, both the statements are correct and also Statement (II) is the correct explanation of Statement (I).\nHence, option A is the correct answer."}, {"id": 106, "chapter": 9, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "Statement (1): Foreign investment may affect a country’s export performance.\nStatement (II): Inflow of foreign exchange may cause appreciation of local currency leading to a rise in the price of export commodities. Codes:", "options": {"a": "Both Statement (I) and Statement (II) are individually true and Statement (II) is the correct explanation of Statement (I)", "b": "Both Statement (I) and Statement (II) are individually true but Statement (II) is not the correct explanation of Statement (I)", "c": "Statement (I) is true but Statement (II) is false", "d": "Statement (I) is false but Statement (II) is true"}, "answer": "a", "explanation": "• Foreign investment may affect a country’s export performance as inflow of foreign exchange may cause appreciation of local currency leading to a rise in the price of export commodities. Hence, both the statements are correct and also Statement (II) is the correct explanation of Statement (I).\nHence, option A is the correct answer."}, {"id": 107, "chapter": 10, "chapter_title": "IR, Labour & Social Security", "difficulty": "Moderate", "question": "The famous ‘Giri’ approach in industrial relations in India espouses the cause of", "options": {"a": "Adjudication", "b": "Compulsory Collective Bargaining", "c": "Conciliation", "d": "Arbitration"}, "answer": "d", "explanation": "• According to Shri V.V. Giri, the late President of India, collective bargaining’s and mutual negotiations between management and labour should be used to sett le industrial disputes. He suggested that there should be bipartite machinery in every industry and every unit of the industry to sett le differences from time-to-time with active encouragement of the Government.\n• Outside interference should not encroach upon industrial peace. Giri’s stress was on voluntary efforts of the management and the trade unions to wind up their differences, through voluntary arbitration. He was against compulsory adjudication which cuts the very root of the trade union movement. He advocated collective bargaining for securing industrial peace.\n• Thus, the Giri Approach to employer-employee relations implies the encouragement of mutual sett lement of disputes, collective bargaining and voluntary arbitration. The essence of this approach is internal sett lement in preference to compulsion from outside and voluntary arbitration and collective bargaining rather than compulsory arbitration.\nHence, option D is the correct answer."}, {"id": 108, "chapter": 10, "chapter_title": "IR, Labour & Social Security", "difficulty": "Moderate", "question": "What are the disadvantages of Provident Fund Scheme?\n1. Money is inadequate for risks occurring early in working life.\n2. Inflation erodes the real value of savings.\n3. It generates forced savings that can be used to finance national development plans.\nSelect the correct answer using the codes given below:", "options": {"a": "1 and 2 only", "b": "1 and 3 only", "c": "2 and 3 only", "d": "1, 2 and 3"}, "answer": "a", "explanation": "• One of the main disadvantages of the Provident Fund Scheme is that money is inadequate for risks occurring early in working life since the corpus collected during the early working period is small. Hence, statement 1 is correct.\n• Inflation is a big challenge for schemes like the Provident Fund etc., since it erodes the real value of savings. Hence, statement 2 is correct.\n• Provident Fund Scheme does not generate forced savings that can be used to finance national development plans.\nHence, option A is the correct answer."}, {"id": 109, "chapter": 10, "chapter_title": "IR, Labour & Social Security", "difficulty": "Moderate", "question": "Consider the following programmes:\n1. Credit Linked Capital Subsidy Scheme\n2. Micro Finance Programme\n3. National Manufacturing Competitiveness Programme\n4. Cluster Development Programme What is common in the above programmes?", "options": {"a": "They are related to improving agriculture.", "b": "They are programmes related to Micro, Small and Medium Enterprises.", "c": "They are programmes to improve large scale industries.", "d": "They are programmes to improve the traditional cott age industries."}, "answer": "b", "explanation": "The above-mentioned programmes are related to MSMEs.\nHence, option B is the correct answer."}, {"id": 110, "chapter": 10, "chapter_title": "IR, Labour & Social Security", "difficulty": "Moderate", "question": "The Maternity Benefit Act, 1961 (M.B. Act) provides for how many weeks’ wages during the maternity period?", "options": {"a": "11 weeks", "b": "12 weeks", "c": "13 weeks", "d": "None of the Above"}, "answer": "d", "explanation": "• Maximum period for which any woman be entitled to maternity benefit shall be 26 weeks of which not more than 8 weeks shall precede the date of her expected delivery.\n• Earlier the limit was 12 weeks which has been extended to 26 weeks.\nHence, option D is the correct answer."}, {"id": 111, "chapter": 10, "chapter_title": "IR, Labour & Social Security", "difficulty": "Moderate", "question": "Which of the following are the instruments of providing social security in India?\n1. Income Tax\n2. Employees’ Provident Fund\n3. General Sales Tax\n4. LIC\n5. National Pension Scheme\n6. Postal Provident Fund\nSelect the correct answer using the codes given below:", "options": {"a": "1, 2, 3 and 4", "b": "2, 3, 4 and 5", "c": "2, 4, 5 and 6", "d": "3, 4, 5 and 6"}, "answer": "c", "explanation": "Income tax, sales tax are not the instruments of social security. These are taxes imposed on the people. Rest all are the instruments of social security.\nHence, option C is the correct answer."}, {"id": 112, "chapter": 10, "chapter_title": "IR, Labour & Social Security", "difficulty": "Moderate", "question": "Consider the following statements in respect of Atal Pension Yojana:\n1. Beneficiaries must be in the age group of 18 to 40 years.\n2. Beneficiary will receive the pension only after he att ains the age of 60 years.\n3. After the death of a beneficiary, his spouse continues to receive the pension.\n4. No nominee of the beneficiary is permitt ed.\nWhich of the above statements are correct?", "options": {"a": "3 and 4 only", "b": "1, 3 and 4 only", "c": "1, 2 and 3 only", "d": "1, 2, 3 and 4"}, "answer": "c", "explanation": "• Under Atal Pension Yojana, beneficiaries must be in the age group of 18 to 40 years.\nHence, statement 1 is correct.\n• Beneficiary will receive the pension only after he att ains the age of 60 years. Hence,\nstatement 2 is correct.\n• After the death of a beneficiary, his spouse continues to receive the pension. Hence,\nstatement 3 is correct.\n• Beneficiaries can nominate a nominee for getting the benefits after his death. Hence,\nstatement 4 is incorrect.\nHence, option C is the correct answer."}, {"id": 113, "chapter": 10, "chapter_title": "IR, Labour & Social Security", "difficulty": "Moderate", "question": "Consider the following statements regarding the Pradhan Mantri Suraksha Bima Yojana:\n1. It is applicable for all bank account holders up to the age of 60 years.\n2. It is a life insurance cover\n3. It is an accident insurance cover.\n4. The insurance covers death and permanent disability due to accidents.\nWhich of the above statements are correct?", "options": {"a": "1 and 2 only", "b": "3 and 4 only", "c": "2 and 3 only", "d": "1 and 4 only"}, "answer": "b", "explanation": "• The Scheme is available to people in the age group 18 to 70 years with a bank account who give their consent to join/enable auto-debit on or before 31st May for the coverage period 1st June to 31st May on an annual renewal basis. Hence, statement 1 is incorrect.\n• The risk coverage under the scheme is Rs.2 lakh for accidental death and full disability and Rs. 1 lakh for partial disability. Therefore, it is not a life insurance cover. Hence,\nstatement 2 is incorrect and statement 3 is correct.\n• The insurance covers death and permanent disability due to accidents. Hence, statement 4 is correct.\nHence, option B is the correct answer."}, {"id": 114, "chapter": 10, "chapter_title": "IR, Labour & Social Security", "difficulty": "Moderate", "question": "Social security may provide cash benefits to persons faced with\n1. Sickness and disability\n2. Unemployment\n3. Crop failure\n4. Loss of the marital partner\nSelect the correct answer using the codes given below:", "options": {"a": "1, 2 and 3 only", "b": "1, 2 and 4 only", "c": "3 and 4 only", "d": "1, 2, 3 and 4"}, "answer": "d", "explanation": "Social security may provide to persons faced with sickness and disability, unemployment, crop failure, loss of the marital partner etc.\nHence, option D is the correct answer."}, {"id": 115, "chapter": 10, "chapter_title": "IR, Labour & Social Security", "difficulty": "Moderate", "question": "Employees State Insurance Act, 1948 covers factors like\n1. Factories and establishments with 10 or more employees.\n2. Provision of comprehensive medical care to employees and their families.\n3. Provision of cash benefits during sickness and maternity.\n4. Monthly payments in case of death or disablement.\nWhich of the above statements are correct?", "options": {"a": "1, 2 and 3 only", "b": "1, 2 and 4 only", "c": "3 and 4 only", "d": "1, 2, 3 and 4"}, "answer": "d", "explanation": "Employees State Insurance Act, 1948 covers factors like factories and establishments with 10 or more employees, provision of comprehensive medical care to employees and their families, provision of cash benefits during sickness and maternity, monthly payments in case of death or disability etc.\nHence, option D is the correct answer."}, {"id": 116, "chapter": 10, "chapter_title": "IR, Labour & Social Security", "difficulty": "Moderate", "question": "Consider the following statements regarding the Pradhan Mantri Jeevan Jyoti Bima Yojana:\n1. It is applicable to all adults above the age group of 18 years.\n2. The premium is deducted from the account holder’s bank account through ‘auto debit facility’.\n3. The life insurance worth is decided by the account holder and he has to pay the annual premium accordingly.\n4. The life insurance amount is given to the family after the death of the subscriber.\nWhich of the above statements are correct?", "options": {"a": "1 and 3 only", "b": "1 and 4 only", "c": "2 and 4 only", "d": "2 and 3 only"}, "answer": "c", "explanation": "A. The PMJJBY is available to people in the age group of 18 to 50 years having a bank account who give their consent to join/enable auto-debit. Aadhar would be the primary KYC for the bank account. Hence, statement 1 is incorrect and statement 2 is correct. B. The life cover of Rs. 2 lakhs shall be for the one-year period stretching from 1st June to 31st May and will be renewable. Risk coverage under this scheme is for Rs. 2 Lakh in case of death of the insured, due to any reason. Therefore, it is pre-decided and not fixed by the account holder. Hence, statement 3 is incorrect. C. The life insurance amount is given to the family after the death of the subscriber. Hence,\nstatement 4 is correct.\nHence, option C is the correct answer."}, {"id": 117, "chapter": 4, "chapter_title": "Computer Awareness", "difficulty": "Moderate", "question": "SPAM in a system (e-mail) is:", "options": {"a": "A message distributed indiscriminately", "b": "A search engine", "c": "An activity of the user", "d": "A command initiated by the sender"}, "answer": "a", "explanation": "• Spam is any form of unrequested communication sent in bulk (Unsolicited Bulk Email, or UBE).\n• Its most frequent form is a commercial email sent to many addresses (Unsolicited Commercial Email, or UCE), but “spamming” is also possible via instant messages, texts (SMS), social media or even voicemail.\n• Spam can be used to spread computer viruses, trojan horses or other malicious soft - ware. The objective may be identity theft , or worse (e.g., advance fee fraud). Some spam att empts to capitalize on human greed, while some att empts to take advantage of the victims’ inexperience with computer technology to trick them.\nHence, option A is the correct answer."}, {"id": 118, "chapter": 7, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "What is ‘Apartheid’?", "options": {"a": "An international organization of peace", "b": "A medical term", "c": "A trade charter", "d": "A policy of racial segregation"}, "answer": "d", "explanation": "Apartheid is the policy that governed relations between South Africa’s white minority and nonwhite majority for much of the latt er half of the 20th century, sanctioning racial segregation and political and economic discrimination against non-whites.\nHence, option D is the correct answer."}, {"id": 119, "chapter": 11, "chapter_title": "Current Affairs & GK", "difficulty": "Moderate", "question": "Consider the following statements about All India Radio:\n1. It is governed by the Prasar Bharati Board.\n2. It was so named in 1936.\n3. It does not provide DTH services.\n4. FM Rainbow and FM Gold are its subsidiary channels.\nWhich of the above statements are correct?", "options": {"a": "1, 2 and 3 only", "b": "3 and 4 only", "c": "1, 2 and 4 only", "d": "1, 2, 3 and 4"}, "answer": "c", "explanation": "• In April 1930, the Indian Broadcasting Service, under the Department of Industries and Labour, commenced its operations on an experimental basis. Lionel Fielden was appointed the first Controller of Broadcasting in August 1935.\n• In the following month Akashvani Mysore, a private radio station was set up. On June 8, 1936, the Indian State Broadcasting Service became All India Radio. It is governed by the Prasar Bharati Board.\n• In 2004, the DTH service of Doordarshan and AIR was started.\n• AIR operates at present 18 FM stereo channels, called AIR FM Rainbow, targeting the urban audience in a refreshing style of presentation. Four more FM channels called, AIR FM Gold, broadcast composite news and entertainment programmes from Delhi, Kolkata, Chennai and Mumbai.\nHence, option C is the correct answer."}, {"id": 120, "chapter": 9, "chapter_title": "Indian Economy", "difficulty": "Moderate", "question": "Which of the following are the functions of Foreign Investment Promotion Board (FIPB)?\n1. To ensure expeditious clearance of the proposals for foreign investment.\n2. To review periodically the implementation of the proposals cleared by the Board\n3. To undertake all other activities for promoting and facilitating FDI as considered necessary from time to time\n4. To interact with the FIPC being constituted separately by the Ministry of Industry\nWhich of the above statements are correct?", "options": {"a": "1, 2 and 3 only", "b": "1, 2 and 4 only", "c": "1, 2, 3 and 4", "d": "3 and 4 only"}, "answer": "c", "explanation": "The Foreign Investment Promotion Board (FIPB), housed in the Department of Economic Affairs, Ministry of Finance, is an inter-ministerial body, responsible for processing of FDI proposals and making recommendations for Government approval.\n• The extant FDI Policy, Press Notes and other related notified guidelines formulated by Department for Promotion of Industry and Internal Trade (DPIIT) in the Ministry of Commerce and Industry are the bases of the FIPB decisions.\n• In the process of making recommendations, the FIPB provides significant inputs for FDI policy-making. The following are the functions of FIPB:\n• Quickly approve FDI proposals. Hence statement 1 is correct.\n• Review FDI policies and help set up transparent guidelines that encourage FDI into different sectors. Hence statement 3 is correct.\n• To examine the implementation of the various proposals that it had approved. Hence\nstatement 2 is correct.\n• To encourage FDI into the country by establishing contracts with international companies and inviting them to make investments in India.\n• To communicate with the government and industry to augment the inflow of FDI into the country.\n• To identify other sectors that need FDI.\n• To interact with the FIPC being constituted separately by the Ministry of Industry. Hence\nstatement 4 is correct. Subsequent to abolition of the Foreign Investment Promotion Board (FIPB) by the Government in 2017, the work of granting government approval for foreign investment under the extant FDI Policy and FEMA Regulations, has been entrusted to the concerned Administrative Ministries/Departments.\nHence, option C is the correct answer."}];
+    const CHAPTERS_META = [{"id": "all", "title": "All Sections (120)"}, {"id": 1, "title": "General English (10)"}, {"id": 2, "title": "Science & Tech (9)"}, {"id": 3, "title": "Accountancy & Insurance (4)"}, {"id": 4, "title": "Computer Awareness (9)"}, {"id": 5, "title": "Quantitative Aptitude (30)"}, {"id": 6, "title": "Indian Polity (8)"}, {"id": 7, "title": "History & Culture (11)"}, {"id": 8, "title": "Geography & Env (6)"}, {"id": 9, "title": "Indian Economy (18)"}, {"id": 10, "title": "IR & Social Security (10)"}, {"id": 11, "title": "Current Affairs & GK (5)"}];
+    const STORAGE_KEY = 'upsc_epfo_apfc_2015_answers';
+    const THEME_KEY = 'upsc_epfo_apfc_2015_theme';
+
+    let currentSpeed = 1.0;
+    let currentChapter = 'all';
+    let currentFilter = 'all';
+    let userProgress = {};
+    let currentlySpeakingBtn = null;
+    let timerSeconds = 0;
+    let timerRunning = true;
+    let timerInterval = null;
+
+    function init() {
+      loadSavedTheme();
+      loadSavedProgress();
+      initChapterBar();
+      renderFeed();
+      renderPalette();
+      updateStats();
+      startTimer();
+    }
+
+    function loadSavedTheme() {
+      try {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === 'light') {
+          document.body.classList.add('light-theme');
+          document.getElementById('theme-icon').textContent = '🌙';
+        }
+      } catch (e) {}
+    }
+
+    function loadSavedProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) userProgress = JSON.parse(saved);
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(userProgress));
+      } catch (e) {}
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (timerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = m + ':' + s;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      timerRunning = !timerRunning;
+      document.getElementById('timerToggleBtn').textContent = timerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function initChapterBar() {
+      const bar = document.getElementById('chapterBar');
+      bar.innerHTML = '';
+      CHAPTERS_META.forEach(ch => {
+        const btn = document.createElement('button');
+        btn.className = 'ch-tab' + (ch.id === currentChapter ? ' active' : '');
+        btn.textContent = ch.title;
+        btn.onclick = () => selectChapter(ch.id, btn);
+        bar.appendChild(btn);
+      });
+    }
+
+    function selectChapter(chId, btn) {
+      currentChapter = chId;
+      document.querySelectorAll('.ch-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderFeed();
+      renderPalette();
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderFeed();
+    }
+
+    function setSpeed(speed) {
+      currentSpeed = speed;
+      document.querySelectorAll('.speed-btn').forEach(b => {
+        b.classList.toggle('active', parseFloat(b.textContent) === speed);
+      });
+      if (window.speechSynthesis && speechSynthesis.speaking) {
+        stopSpeaking();
+      }
+    }
+
+    function stopSpeaking() {
+      if (window.speechSynthesis && speechSynthesis.speaking) {
+        speechSynthesis.cancel();
+      }
+      if (currentlySpeakingBtn) {
+        currentlySpeakingBtn.classList.remove('speaking');
+        currentlySpeakingBtn.innerHTML = currentlySpeakingBtn.dataset.originalHtml;
+        currentlySpeakingBtn = null;
+      }
+    }
+
+    function speakText(text, btn) {
+      if (!window.speechSynthesis) return;
+      if (speechSynthesis.speaking) {
+        const wasCurrent = (currentlySpeakingBtn === btn);
+        stopSpeaking();
+        if (wasCurrent) return;
+      }
+      if (!text) return;
+
+      btn.dataset.originalHtml = btn.innerHTML;
+      btn.innerHTML = '⏹️ Stop';
+      btn.classList.add('speaking');
+      currentlySpeakingBtn = btn;
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = currentSpeed;
+      utterance.pitch = 1.0;
+      utterance.lang = 'en-IN';
+
+      utterance.onend = () => {
+        if (currentlySpeakingBtn === btn) {
+          btn.innerHTML = btn.dataset.originalHtml;
+          btn.classList.remove('speaking');
+          currentlySpeakingBtn = null;
+        }
+      };
+      utterance.onerror = () => {
+        if (currentlySpeakingBtn === btn) {
+          btn.innerHTML = btn.dataset.originalHtml;
+          btn.classList.remove('speaking');
+          currentlySpeakingBtn = null;
+        }
+      };
+
+      speechSynthesis.speak(utterance);
+    }
+
+    function renderFeed() {
+      const feed = document.getElementById('questionsFeed');
+      feed.innerHTML = '';
+
+      let filtered = RAW_QUESTIONS;
+      if (currentChapter !== 'all') {
+        filtered = filtered.filter(q => q.chapter === parseInt(currentChapter, 10));
+      }
+
+      const visibleQs = filtered.filter(q => {
+        const prog = userProgress[q.id];
+        if (currentFilter === 'unattempted') return !prog;
+        if (currentFilter === 'correct') return prog && prog.isCorrect;
+        if (currentFilter === 'wrong') return prog && !prog.isCorrect;
+        return true;
+      });
+
+      if (visibleQs.length === 0) {
+        feed.innerHTML = `
+          <div style="text-align:center; padding: 40px; background:var(--card-bg); border-radius:12px; border:1px solid var(--card-border);">
+            <h3>No questions found for this filter.</h3>
+            <p style="color:var(--text-muted); margin-top:8px;">Try selecting 'All' or another section.</p>
+          </div>
+        `;
+        return;
+      }
+
+      visibleQs.forEach(q => {
+        feed.appendChild(createQuestionCard(q));
+      });
+    }
+
+    function createQuestionCard(q) {
+      const card = document.createElement('div');
+      card.className = 'question-card';
+      card.id = 'q_card_' + q.id;
+
+      const userAns = userProgress[q.id];
+      const isAttempted = !!userAns;
+
+      let optionsHtml = '';
+      const letters = ['a', 'b', 'c', 'd'];
+      letters.forEach(letter => {
+        if (!q.options[letter]) return;
+        const optText = q.options[letter];
+        let extraClass = '';
+        if (isAttempted) {
+          if (letter === q.answer.toLowerCase()) {
+            extraClass = ' correct-choice';
+          } else if (letter === userAns.selected) {
+            extraClass = ' wrong-choice';
+          }
+        }
+        const disabledAttr = isAttempted ? 'disabled' : '';
+        optionsHtml += `
+          <button class="option-btn${extraClass}" ${disabledAttr} onclick="selectOption(${q.id}, '${letter}', this)">
+            <span class="opt-letter">${letter}</span>
+            <span>${escapeHtml(optText)}</span>
+          </button>
+        `;
+      });
+
+      const expDisplay = isAttempted ? 'block' : 'none';
+      const stemClass = (q.id === 7 || q.id === 45) ? 'q-stem q-stem-mono' : 'q-stem';
+      const figureHtml = q.figure_svg ? `<div class="q-figure-box">${q.figure_svg}</div>` : '';
+
+      card.innerHTML = `
+        <div class="q-meta">
+          <div class="q-meta-left">
+            <span class="q-badge">Question ${q.id}</span>
+            <span class="ch-badge">${escapeHtml(q.chapter_title)}</span>
+            <span class="diff-badge diff-${escapeHtml(q.difficulty)}">${escapeHtml(q.difficulty)}</span>
+          </div>
+          <button class="narrate-btn" onclick="speakQuestion(${q.id}, this)">
+            🔊 Listen Question
+          </button>
+        </div>
+        <div class="${stemClass}" id="q_stem_${q.id}">${escapeHtml(q.question)}</div>
+        ${figureHtml}
+        <div class="options-grid" id="opt_grid_${q.id}">
+          ${optionsHtml}
+        </div>
+        <div class="explanation-card" id="exp_${q.id}" style="display: ${expDisplay};">
+          <div class="exp-header">
+            <span>💡 Official Explanation</span>
+            <button class="narrate-btn" onclick="speakText(document.getElementById('exp_text_${q.id}').innerText, this)">
+              🔊 Listen
+            </button>
+          </div>
+          <div class="exp-body" id="exp_text_${q.id}"><strong>Correct Answer: (${q.answer.toUpperCase()})</strong>
+${escapeHtml(q.explanation)}</div>
+        </div>
+      `;
+
+      return card;
+    }
+
+    function selectOption(qId, selectedLetter, btn) {
+      const q = RAW_QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+
+      const isCorrect = (selectedLetter === q.answer.toLowerCase());
+      userProgress[qId] = {
+        selected: selectedLetter,
+        isCorrect: isCorrect,
+        timestamp: Date.now()
+      };
+      saveProgress();
+
+      const grid = document.getElementById('opt_grid_' + qId);
+      if (grid) {
+        const buttons = grid.querySelectorAll('.option-btn');
+        buttons.forEach(b => {
+          b.disabled = true;
+          const letter = b.querySelector('.opt-letter').textContent.toLowerCase();
+          if (letter === q.answer.toLowerCase()) {
+            b.classList.add('correct-choice');
+          } else if (letter === selectedLetter && !isCorrect) {
+            b.classList.add('wrong-choice');
+          }
+        });
+      }
+
+      const expCard = document.getElementById('exp_' + qId);
+      if (expCard) {
+        expCard.style.display = 'block';
+      }
+
+      updateStats();
+      updatePaletteButton(qId);
+    }
+
+    function speakQuestion(qId, btn) {
+      const q = RAW_QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+      let textToRead = "Question " + q.id + ". " + q.question + ". ";
+      ['a', 'b', 'c', 'd'].forEach(l => {
+        if (q.options[l]) textToRead += "Option " + l + ": " + q.options[l] + ". ";
+      });
+      speakText(textToRead, btn);
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById('paletteGrid');
+      grid.innerHTML = '';
+
+      let filtered = RAW_QUESTIONS;
+      if (currentChapter !== 'all') {
+        filtered = filtered.filter(q => q.chapter === parseInt(currentChapter, 10));
+      }
+
+      document.getElementById('paletteCount').textContent = `Showing ${filtered.length} Qs`;
+
+      filtered.forEach(q => {
+        const btn = document.createElement('button');
+        btn.className = 'palette-btn';
+        btn.id = 'palette_btn_' + q.id;
+        btn.textContent = q.id;
+
+        const prog = userProgress[q.id];
+        if (prog) {
+          btn.classList.add(prog.isCorrect ? 'correct' : 'wrong');
+        }
+
+        btn.onclick = () => {
+          const card = document.getElementById('q_card_' + q.id);
+          if (card) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.style.borderColor = '#3b82f6';
+            setTimeout(() => { card.style.borderColor = ''; }, 1500);
+          }
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function updatePaletteButton(qId) {
+      const btn = document.getElementById('palette_btn_' + qId);
+      if (!btn) return;
+      const prog = userProgress[qId];
+      btn.classList.remove('correct', 'wrong');
+      if (prog) {
+        btn.classList.add(prog.isCorrect ? 'correct' : 'wrong');
+      }
+    }
+
+    function updateStats() {
+      const total = RAW_QUESTIONS.length;
+      let attempted = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      Object.values(userProgress).forEach(p => {
+        attempted++;
+        if (p.isCorrect) correct++;
+        else wrong++;
+      });
+
+      const acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statAttempted').textContent = attempted;
+      document.getElementById('statCorrect').textContent = correct;
+      document.getElementById('statWrong').textContent = wrong;
+      document.getElementById('statAccuracy').textContent = acc + '%';
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('light-theme');
+      const isLight = document.body.classList.contains('light-theme');
+      document.getElementById('theme-icon').textContent = isLight ? '🌙' : '☀️';
+      try {
+        localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark');
+      } catch (e) {}
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebarNav');
+      sidebar.classList.toggle('open');
+    }
+
+    function confirmResetProgress() {
+      if (confirm('Are you sure you want to reset all answers and progress? This cannot be undone.')) {
+        userProgress = {};
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        renderFeed();
+        renderPalette();
+        updateStats();
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    window.onload = init;
+  
+    window.__PORTAL_DATA__ = { kind: "RAW_QUESTIONS", data: RAW_QUESTIONS };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfo_apfc_2015", "title": "UPSC EPFO APFC 2015 Solved PYQ Test Portal", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "UPSC_EPFO_APFC_2015_Solved_PYQs_lyst1776330878366.pdf", "href": "../pdfs/f04/UPSC_EPFO_APFC_2015_Solved_PYQs_lyst1776330878366.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>
+</html>

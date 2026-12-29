@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accountancy Chapter 19 Preparation and Presentation of Accounts</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Accountancy Chapter 19 Preparation and Presentation of Accounts</h1>
+          <p>50 EPFO Questions • 50 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Accountancy Chapter 19 Preparation and Presentation of Accounts", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Opening stock is reflected in multiple places in the\nfinancial statements depending on its nature and\ntreatment. It is considered while preparing the Trading\nAccount, affects profit calculation, and is also shown in the\nBalance Sheet as an asset at the beginning of the period.\nOpening stock is ______, ______, and ______.", "options": {"A": "Debited in Trading A/C, Considered in cost of goods sold, Shown on Assets side of Balance Sheet", "B": "Credited in Trading A/C, Added to sales, Shown on Liabilities side of Balance Sheet", "C": "Debited in Profit and Loss A/C, Ignored in trading, Shown as expense", "D": "Credited in Trading A/C, Deducted from purchases, Shown on Assets side"}, "correctAnswer": "A", "explanation": "Opening stock represents the unsold goods from the\nprevious period and plays a key role in determining cost of\ngoods sold.\nIt is debited in the Trading Account because it forms part\nof the cost of goods available for sale.\nIt is included in cost of goods sold, affecting the gross\nprofit calculation.\nIn the Balance Sheet of the previous period, it appears on\nthe assets side, as it represents inventory held by the\nbusiness.", "page": 1}, {"id": 2, "qnum": 2, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Profit is determined based on revenue earned and\nexpenses incurred during a period, reflecting the financial\nperformance of the business. Profit is the difference\nbetween ______, ______, and ______.", "options": {"A": "Revenue, Expenses, and Losses", "B": "Income, Expenditure, and Drawings", "C": "Assets, Liabilities, and Capital", "D": "Sales, Purchases, and Closing Stock"}, "correctAnswer": "A", "explanation": "Revenue, Expenses, and Losses\nProfit is calculated by comparing revenue with the\nexpenses and losses incurred during the period.\nRevenue represents inflow from business operations.\nExpenses are the costs incurred to earn that revenue.\nLosses are additional outflows that reduce profit. Thus,\nprofit reflects the net result after deducting expenses and\nlosses from revenue.", "page": 1}, {"id": 3, "qnum": 3, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "While determining the cost of acquisition of a plant, an\naccountant evaluates which expenditures should be\ncapitalized and which should be charged to revenue. Only\nthose costs which are directly attributable to bringing the\nasset to its working condition are included in the cost of\nplant. Expenses that will not be included in the acquisition\nof plant are ______, ______, and ______.", "options": {"A": "Annual Maintenance Charges, Routine Repairs, Administrative Expenses not related to installation", "B": "Installation Expenses, Delivery Charges, Purchase Price", "C": "Purchase Price, Installation Expenses, Trial Run Expenses", "D": "Delivery Charges, Installation Expenses, Directly Attributable Costs"}, "correctAnswer": "A", "explanation": "As per accounting principles relating to Property, Plant\nand Equipment, only directly attributable costs are\ncapitalized.\nAnnual maintenance charges are recurring expenses and\nare not related to bringing the asset to working condition.\nRoutine repairs are incurred after the asset is ready for\nuse and are treated as revenue expenses.\nAdministrative expenses not related to installation are also\nnot directly attributable to the asset. On the other hand,\npurchase price, installation expenses, and delivery\ncharges are directly attributable and hence capitalized.", "page": 1}, {"id": 4, "qnum": 4, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding financial\nstatements:\nStatement A: Financial statements provide a summary of\naccounts by presenting condensed financial information\nderived from detailed accounting records.\nStatement B: Financial statements are based on recorded\nfacts, meaning they rely on actual transactions recorded in\nthe books of accounts.\nStatement C: Financial statements primarily reflect future\nprojections and expected financial performance of an\nentity.\nWhich of the above statements is correct?", "options": {"A": "Only A and B", "B": "Only B and C", "C": "Only A and C", "D": "All A, B and C"}, "correctAnswer": "A", "explanation": "Only A and B\nFinancial statements present a summary of accounts,\nwhich helps in simplifying complex accounting data into a\nusable form. They are based on recorded facts, ensuring\nthat the information is reliable and derived from actual\ntransactions. However, financial statements are historical\nin nature and do not primarily focus on future projections,\nwhich makes Statement C incorrect.\nHence, option A is correct answer.\nChapter 19 | Preparation and Presentation of Accounts", "page": 1}, {"id": 5, "qnum": 5, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company has acquired a patent for its production\nprocess. After initial acquisition, the company is required\nto pay an annual renewal fee to continue the legal validity\nof the patent. The accountant is confused whether this\nannual payment should be capitalized or charged to the\nProfit and Loss Account. In the context of accounting\ntreatment, the annual renewal fee for the patent should be\nclassified as:", "options": {"A": "Capital Expenditure", "B": "Revenue Expenditure C. Capital Loss D. Revenue Loss"}, "correctAnswer": "B", "explanation": "Revenue Expenditure\nThe annual renewal fee for a patent is incurred to maintain\nthe already existing asset and does not create any new\nasset or increase the earning capacity of the business.\nTherefore, it is treated as revenue expenditure and is\ncharged to the Profit and Loss Account in the year in\nwhich it is incurred. Only the initial cost of acquiring the\npatent is treated as capital expenditure, while recurring\nrenewal fees are of revenue nature.\nHence, option B is correct answer.", "page": 2}, {"id": 6, "qnum": 6, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following information of a business: Sales\nare Rs 15000, Opening Stock is Rs 6000, Purchases are\nRs 10000, and Cost of Goods Sold is Rs 9000. Trade\nExpenses amount to Rs 4000.\nStatement A: Closing Stock is Rs 7000.\nStatement B: Gross Profit is Rs 6000.\nStatement C: Net Profit is Rs 2000.\nWhich of the above statements is correct?", "options": {"A": "Only A and B", "B": "Only A and C", "C": "Only B and C", "D": "All A, B and C"}, "correctAnswer": "D", "explanation": "All A, B and C\nClosing Stock is calculated using the formula: Closing\nStock = Opening Stock + Purchases minus Cost of Goods\nSold Closing Stock = 6000 + 10000 minus 9000 = Rs\n7000 Gross Profit = Sales minus Cost of Goods Sold\nGross Profit = 15000 minus 9000 = Rs 6000 Net Profit =\nGross Profit minus Trade Expenses Net Profit = 6000\nminus 4000 = Rs 2000 Thus, all three statements are\ncorrect.\nHence, option D is correct answer.", "page": 2}, {"id": 7, "qnum": 7, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following in the context of error in classification\nof expenditure:\nList I (Error Type)\nList II (Effect)", "options": {"A": "Revenue Expenditure recorded as Capital Expenditure 1. Overstatement of net profit A-1, B-2, C-3, D-4", "B": "Revenue Expenditure recorded as Capital Expenditure 2. Overstatement of assets A-2, B-1, C-4, D-3", "C": "Capital Expenditure recorded as Revenue Expenditure 3. Understatement of net profit A-1, B-4, C-2, D-3 D. A-3, B-4, C-1, D-2", "D": "Capital Expenditure recorded as Revenue Expenditure 4. Understatement of assets"}, "correctAnswer": "A", "explanation": "A-1, B-2, C-3, D-4\nIn accounting, correct classification of expenditure is\nessential for presenting a true and fair view of financial\nstatements. When revenue expenditure is wrongly\nrecorded as capital expenditure, the expense is not fully\ncharged to the Profit and Loss Account in the current\nperiod. Instead, it is capitalized and shown as an asset.\nThis results in overstatement of net profit because\nexpenses are understated, and simultaneously\noverstatement of assets because an item that should not\nprovide future economic benefit is treated as an asset. On\nthe other hand, when capital expenditure is wrongly\nrecorded as revenue expenditure, the entire amount is\nexpensed in the current period. This leads to\nunderstatement of net profit, as expenses are overstated.\nAdditionally, the asset is not recognized in the Balance\nSheet, causing understatement of assets. Such\nmisclassification distorts both profitability and financial\nposition, affecting decision making by stakeholders.\nTherefore, proper distinction between capital and revenue\nexpenditure is crucial for accurate financial reporting.\nHence, option A is correct answer.\nChapter 19 | Preparation and Presentation of Accounts", "page": 2}, {"id": 8, "qnum": 8, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following accounts with their correct\nclassification:\nList I (Account)\nList II (Classification)", "options": {"A": "Retained Earnings 1. Asset A-5, B-2, C-3, D-4, E-1", "B": "Loan Payable 2. Liability A-1, B-2, C-3, D-4, E-5 C. A-5, B-3, C-2, D-4, E-1 D. A-2, B-1, C-3, D-5, E-4", "C": "Sales Revenue 3. Income", "D": "Rent Expense 4. Expense E. Cash 5. Stockholder's Equity"}, "correctAnswer": "A", "explanation": "A-5, B-2, C-3, D-4, E-1\nRetained Earnings are part of stockholder's equity as they\nrepresent accumulated profits retained in the business.\nLoan\nPayable is a liability since it represents an obligation.\nSales Revenue is classified as income as it arises from\noperations. Rent Expense is an expense incurred for\nbusiness activities. Cash is an asset as it is owned by the\nbusiness.\nHence, option A is correct answer.", "page": 3}, {"id": 9, "qnum": 9, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A cinema hall incurs expenditure to increase its seating\ncapacity, which enhances its ability to serve more\ncustomers over several years.\nStatement 1: The expenditure increases the earning\ncapacity of the business.\nStatement 2: The benefit of such expenditure is available\nfor more than one accounting period.\nStatement 3: The expenditure should be fully charged to\nthe Profit and Loss Account in the current year.\nWhich of the above statements is correct?", "options": {"A": "Only 1 and 2", "B": "Only 2 and 3", "C": "Only 1 and 3", "D": "All 1, 2 and 3"}, "correctAnswer": "A", "explanation": "Only 1 and 2\nExpenditure incurred for increasing the seating capacity of\na cinema hall is a capital expenditure because it enhances\nthe earning capacity of the business and provides long\nterm benefits. Statement 1 is correct as the business can\ngenerate more revenue due to increased capacity.\nStatement 2 is also correct because the benefit extends\nbeyond one accounting period. However, Statement 3 is\nincorrect since capital expenditure is not fully charged to\nthe Profit and Loss Account in the current year; instead, it\nis capitalized and shown as an asset in the Balance\nSheet.\nHence, option A is correct answer.", "page": 3}, {"id": 10, "qnum": 10, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company is finalizing its financial statements and\nreviewing the classification of various assets. It owns land\nused for its factory operations, has acquired goodwill from\nanother business, holds patents for its innovative\nproducts, and operates under franchise rights granted by\na well known brand. The accountant is required to identify\nassets based on their nature and characteristics.\nStatement 1: Land has physical existence and is therefore\nclassified as a tangible asset.\nStatement 2: Goodwill, patents, and franchise rights do\nnot have physical substance but provide economic\nbenefits and are classified as intangible assets.\nStatement 3: All the given items including land, goodwill,\npatents, and franchise rights are intangible assets.\nWhich of the above statements is correct?", "options": {"A": "Only 1 and 2", "B": "Only 2 and 3", "C": "Only 1 and 3", "D": "All 1, 2 and 3"}, "correctAnswer": "A", "explanation": "Only 1 and 2\nAssets are classified based on their physical existence\nand economic benefit. Land is a tangible asset because it\nhas physical form and can be seen and touched. Goodwill,\npatents, and franchise rights are intangible assets as they\nlack physical substance but provide long term economic\nbenefits to the business. Statement 1 is correct as it rightly\nidentifies land as tangible. Statement 2 is also correct as it\ncorrectly classifies goodwill, patents, and franchise rights\nas intangible assets. However, Statement 3 is incorrect\nbecause land is not an intangible asset.\nHence, option A is correct answer.\nChapter 19 | Preparation and Presentation of Accounts", "page": 3}, {"id": 11, "qnum": 11, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A business prepares different financial statements at the\nend of the accounting period to analyze its performance.\nOne such statement is the Trading Account, which records\ndirect expenses and revenues related to the core trading\nactivities such as purchases, sales, and cost of goods\nsold.\nStatement 1: Trading Account is prepared to determine\ngross profit or gross loss of a business.\nStatement 2: Trading Account includes only direct\nexpenses and direct incomes related to goods.\nStatement 3: Trading Account is used to determine net\nprofit or net loss after considering all indirect expenses.\nWhich of the above statements is correct?", "options": {"A": "Only 1 and 2", "B": "Only 2 and 3", "C": "Only 1 and 3", "D": "All 1, 2 and 3"}, "correctAnswer": "A", "explanation": "Only 1 and 2\nThe Trading Account is prepared to calculate gross profit\nor gross loss, which is the difference between sales and\ncost of goods sold. It includes only direct expenses and\ndirect incomes, such as purchases, wages, and carriage\ninward. Statement 1 is correct as it identifies the main\npurpose of the Trading Account. Statement 2 is also\ncorrect because only direct items are included. However,\nStatement 3 is incorrect because net profit or net loss is\ndetermined through the Profit and Loss Account, not the\nTrading Account.\nHence, option A is correct answer.", "page": 4}, {"id": 12, "qnum": 12, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "X Limited incurred Rs 1000000 for construction of an\noffice building. It also spent Rs 50000 on a temporary\nstore, which was later dismantled and materials sold for\nRs 20000. Mr A, a supervisor, was paid Rs 60000, out of\nwhich two thirds of his time was devoted to construction.\nThe net cost of temporary store to be capitalized is Rs\n______ the portion of supervisor salary to be capitalized is\nRs ______ and the total capitalized cost of the office\nbuilding is Rs ______.", "options": {"A": "30000, 40000, 1070000", "B": "50000, 40000, 1090000 C. 30000, 60000, 1090000 D. 20000, 40000, 1060000"}, "correctAnswer": "A", "explanation": "30000, 40000, 1070000\nThe temporary store cost to be capitalized is calculated\nafter deducting sale proceeds of materials. Hence, net\ncost is 50000 - 20000 = 30000. The supervisor salary is\ncapitalized only to the extent of time devoted to\nconstruction. Since two thirds of Rs 60000 is used, the\ncapitalized portion is 40000. Total capitalized cost of\nbuilding = 1000000 + 30000 + 40000 = 1070000. Thus, all\nrelevant costs directly attributable to construction are\nincluded in the asset cost.\nHence, option A is correct answer.", "page": 4}, {"id": 13, "qnum": 13, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding financial\nstatements:\nStatement 1: Financial statements are only interim reports\nprepared for short periods.\nStatement 2: Financial statements are also known as\nannual records as they are generally prepared at the end\nof the accounting year.\nStatement 3: Financial statements are historical in nature\nas they are based on past recorded transactions.\nWhich of the above statements is correct?", "options": {"A": "1 and 2", "B": "1 and 3", "C": "2 and 3", "D": "Only 2"}, "correctAnswer": "C", "explanation": "2 and 3\nFinancial statements are primarily prepared as annual\nrecords, making Statement 2 correct. They are also\nhistorical in nature, since they are based on past recorded\ntransactions, making Statement 3 correct. Statement 1 is\nincorrect because financial statements are not only interim\nreports; although interim reports can be prepared, the\nprimary financial statements are annual.\nHence, option C is correct answer.", "page": 4}, {"id": 14, "qnum": 14, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is an example of a liability ?", "options": {"A": "Creditors", "B": "Debtors", "C": "Cash", "D": "Building"}, "correctAnswer": "A", "explanation": "Creditors\nCreditors is an example of a liability. Hence, Option A is\nthe correct answer. Liabilities are obligations of the\ncompany; they are amounts owed to creditors for a past\ntransaction and they usually have the word \"payable\" in\ntheir account title.\nAll other options are assets.\nTherefore, Option A is the correct answer. All other\noptions are incorrect.\nChapter 19 | Preparation and Presentation of Accounts", "page": 4}, {"id": 15, "qnum": 15, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Share Allotment Account is a ______.", "options": {"A": "Real Account", "B": "Nominal Account", "C": "Personal Account D. Both A and B"}, "correctAnswer": "C", "explanation": "Personal Account\nShare allotment account is a personal account. Hence,\nOption C is the correct answer. Ledger accounts that\ncontain transactions related to individuals or other\norganizations with whom your business has direct\ntransactions are known as personal accounts. Some\nexamples of personal accounts are customers, vendors,\nsalary accounts of employees, drawings and capital\naccounts of owners, etc.\nAdditional Information: A Real Account is a general ledger\naccount relating to Assets and Liabilities other than people\naccounts. These are accounts that don't close at year-end\nand are carried forward. An example of a Real Account is\na Bank Account. Hence, Option A is incorrect. A Nominal\naccount is a General ledger account pertaining to all\nincome, expenses, losses and gains. An example of a\nNominal Account is an Interest Account. Hence, Option B\nis incorrect. All other options are incorrect.", "page": 5}, {"id": 16, "qnum": 16, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "From the following figures, ascertain the Gross Profit for\nM/s. X Ltd Opening Stock - Rs 25,000 Goods purchased\nduring the year - Rs 1,30,000 Freight Inwards - Rs 5,000\nClosing Stock - Rs 15,000 Sales - Rs 1,90,000 Selling\nExpenses on Sales - Rs 9,000", "options": {"A": "Rs 45,000", "B": "Rs 36,000", "C": "Rs 50,000", "D": "Rs 59,000"}, "correctAnswer": "A", "explanation": "Rs 45,000\nCredit Side Total = Rs 1,90,000 + Rs 15,000\n(Sales+Closing Stock)\nDebit Side Total = Rs 25,000 + Rs 1,30,000 + Rs 5,000\n(Opening Stock +Purchases+ Freight Inwards)\nDifference = Gross Profit = Rs 2,05,000 - Rs 1,60,000 =\nRs 45,000\nHence, Option A is the correct answer. All other options\nare incorrect. NOTE: Selling Expenses is a part of P&L\nA/c and not Trading A/c", "page": 5}, {"id": 17, "qnum": 17, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following examples is/are incorrect regarding\nexamples of Current Assets?", "options": {"A": "Car", "B": "Debtors", "C": "Closing Stock", "D": "Prepaid Expenses"}, "correctAnswer": "A", "explanation": "Car\nCurrent assets are all the assets of a company that are\nexpected to be sold or used as a result of standard\nbusiness operations over the next year. Current assets\ninclude cash, cash equivalents, accounts receivable, stock\ninventory, marketable securities, pre-paid liabilities, and\nother liquid assets. Debtors, Closing Stock, and Prepaid\nExpenses are examples of Current Assets whereas Car is\na Non-Current Asset.\nHence, Option A is the correct answer. All other options\nare incorrect.", "page": 5}, {"id": 18, "qnum": 18, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the Profit and\nLoss statement:\n1. It is also known as Statement of income.\n2. It shows revenues and expenses to determine net profit\nor net loss.\n3. It presents assets and liabilities of a business at a\nspecific date.\n4. It is prepared to ascertain financial position of the\nbusiness.\nWhich of the following is correct?", "options": {"A": "True, True, False, False", "B": "True, False, True, False C. False, True, True, False D. True, True, True, False"}, "correctAnswer": "A", "explanation": "True, True, False, False\nStatement 1 is correct because the Profit and Loss\nstatement is also known as the Statement of income.\nStatement 2 is correct as it determines net profit or net\nloss by comparing revenues and expenses. Statement 3 is\nincorrect because assets and liabilities are shown in the\nBalance Sheet, not in the Profit and Loss statement.\nStatement 4 is also incorrect because financial position is\ndetermined by the Balance Sheet, not by the Profit and\nLoss statement.\nHence, option A is correct answer.\nChapter 19 | Preparation and Presentation of Accounts", "page": 5}, {"id": 19, "qnum": 19, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements based on the given\ninformation: Opening Capital is Rs 16000, Drawings are\nRs 3000, Closing Capital is Rs 13500, and no additional\ncapital is introduced.\nStatement 1: Adjusted closing capital after adding\ndrawings is Rs 16500.\nStatement 2: There is a net profit of Rs 500 during the\nyear.\nStatement 3: There is a net loss of Rs 500 during the year.\nWhich of the following is correct?", "options": {"A": "True, True, False", "B": "False, True, False", "C": "True, True, True D. False, False, True"}, "correctAnswer": "A", "explanation": "True, True, False\nFirst, we adjust the closing capital by adding back\ndrawings because drawings reduce capital. So, Adjusted\nClosing Capital = Rs 13,500 + Rs 3,000 = Rs 16,500.\nHence, Statement 1 is correct. Now compare adjusted\nclosing capital with opening capital: Opening Capital = Rs\n16,000 Adjusted Closing Capital = Rs 16,500 Since capital\nhas increased by Rs 500, it indicates a profit of Rs 500.\nTherefore, Statement 2 is correct. Statement 3 says there\nis a loss of Rs 500, which is incorrect because capital\nincreased, not decreased. So, Statement\n3 is false.", "page": 6}, {"id": 20, "qnum": 20, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following will not be included in the Profit and\nLoss Account?", "options": {"A": "Salaries", "B": "Drawings", "C": "Rent Received", "D": "Carriage Outwards"}, "correctAnswer": "B", "explanation": "Drawings\nDrawings are not an item of the P&L Account. Hence,\nOption B is the correct answer. Drawings are not the\nexpenses of the firm. So, Drawings are debited to the\nCapital a/c and not to the Profit and loss a/c.\nIt would be reduced from the Capital of the firm. It is an\nitem of the Balance Sheet. All other options are incorrect.\nAdditional Information: Trading and Profit and Loss\nAccount format. Amount columns contain placeholders in\nthe source.\nDr. Expenses/Losses\nCr. Revenues/Gains\nOpening stock; Purchases;\nWages; Carriage inwards /\nFreight inwards / cartage;\nGross profit c/d\nSales\nGross loss b/d; Rent/rates\nand taxes; Salaries; Repairs\nand renewals; Bad debts;\nNet profit (transferred to\ncapital account)\nGross loss c/d; Gross\nprofit b/d; Interest\nreceived; Net loss", "page": 6}, {"id": 21, "qnum": 21, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following effects of a decrease in provision\nfor doubtful debts:\n1. Net profit increases\n2. Working capital increases\n3. Value of debtors increases\n4. Liabilities increase\nWhich of the following is correct?", "options": {"A": "True, True, True, False", "B": "True, False, True, False C. False, True, True, False D. True, True, False, True"}, "correctAnswer": "A", "explanation": "True, True, True, False\nWhen provision for doubtful debts decreases, the expense\ncharged to the Profit and Loss Account reduces, leading\nto an increase in net profit. Since provision is deducted\nfrom debtors, a decrease in provision increases the net\nvalue of debtors, which in turn increases current assets\nand therefore working capital. However, provision for\ndoubtful debts is a contra asset, not a liability, so its\ndecrease does not increase liabilities.\nHence, option A is correct answer.", "page": 6}, {"id": 22, "qnum": 22, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding premium\nreceived on issue of shares:\n1. It is credited to Securities Premium Account.\n2. It is shown on the liability side of the Balance Sheet\nunder shareholders funds.\n3. It is treated as revenue income and credited to the\nProfit and Loss Account.\n4. It can be used for purposes specified under company\nlaw.\nWhich of the following is correct?", "options": {"A": "True, True, False, True", "B": "True, False, True, False C. False, True, False, True D. True, True, True, False"}, "correctAnswer": "A", "explanation": "True, True, False, True\nPremium received on issue of shares is credited to the\nSecurities Premium Account, making Statement 1 correct.\nIt is shown on the liability side of the Balance Sheet under\nshareholders funds, so Statement 2 is correct. It is not\ntreated as revenue income and is not credited to the Profit\nand Loss Account, making Statement 3 incorrect. The use\nof securities premium is restricted and governed by\ncompany law, hence Statement 4 is correct.\nHence, option A is correct answer.\nChapter 19 | Preparation and Presentation of Accounts", "page": 6}, {"id": 23, "qnum": 23, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding expenditure\nincurred for purchase of an asset:\n1. Traveling expenses incurred for acquisition of an asset\nare included in the cost of the asset.\n2. Such expenditure provides benefit over more than one\naccounting period.\n3. Such expenditure is treated as revenue expenditure\nand charged to Profit and Loss Account.\n4. Such expenditure is capitalized as part of the asset.\nWhich of the following is correct?", "options": {"A": "True, True, False, True", "B": "True, False, True, False C. True, False, True, False D. True, True, True, False"}, "correctAnswer": "A", "explanation": "True, True, False, True\nTraveling expenses incurred for acquiring an asset are\ndirectly attributable costs, hence they are included in the\ncost of the asset, making Statement 1 correct. These\ncosts provide long term benefits, so Statement 2 is\ncorrect. They are not treated as revenue expenditure,\nhence Statement 3 is incorrect. Instead, they are\ncapitalized as part of the asset, making Statement 4\ncorrect.\nHence, option A is correct answer.", "page": 7}, {"id": 24, "qnum": 24, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements:\nStatement A: Current liabilities are obligations due within\none year or within a normal operating cycle.\nStatement B: Non current liabilities are also known as\nshort term liabilities.\nStatement C: Goodwill is a tangible asset.\nWhich of the following is correct?", "options": {"A": "Only A", "B": "only B", "C": "only C", "D": "Both A and B"}, "correctAnswer": "A", "explanation": "Only A\nCurrent liabilities are those obligations which are payable\nwithin one year or within the normal operating cycle,\nmaking Statement A correct. Non current liabilities are\nlong term obligations and are not short term, so Statement\nB is incorrect. Goodwill is an intangible asset, not a\ntangible one, hence Statement C is incorrect.\nHence, option A is correct answer.", "page": 7}, {"id": 25, "qnum": 25, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following statements with their correct\nclassification:\nList I (Statement)\nList II (Classification)", "options": {"A": "Fixed assets are meant for resale 1. Incorrect A-1, B-2, C-3", "B": "Paper purchased for use as stationery is a revenue expenditure 2. Correct A-2, B-1, C-3", "C": "Expenditure incurred by a publisher for acquiring copyrights is a capital expenditure 3. Correct A-1, B-3, C-2 D. A-2, B-3, C-1"}, "correctAnswer": "A", "explanation": "A-1, B-2, C-3\nFixed assets are not meant for resale; they are used for\nlong term operations, so Statement A is incorrect.\nStationery expenses are routine expenses and are treated\nas revenue expenditure, so Statement B is correct.\nCopyright acquisition provides long term benefit and is\ntreated as capital expenditure, so Statement C is correct.\nHence, option A is correct answer.", "page": 7}, {"id": 26, "qnum": 26, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "If sales are Rs. 2,000 and the rate of gross profit on cost\nof goods sold is 25%, then the cost of goods sold will be\n______.", "options": {"A": "Rs 2,000", "B": "Rs 1,500", "C": "Rs 1,600", "D": "Rs 500"}, "correctAnswer": "C", "explanation": "Rs 1,600\nSales = Cost of Goods sold + Gross Profit Let Cost of\nGoods sold = X Then, 1.25X = Rs 2,000\nHence, X = Rs 2,000 / 1.25\n= Rs 1,600\nHence, Option C is the correct answer. All other options\nare incorrect.\nChapter 19 | Preparation and Presentation of Accounts", "page": 7}, {"id": 27, "qnum": 27, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following may be recorded under long term\nliabilities section of the balance sheet?", "options": {"A": "Trade Payables", "B": "Debentures", "C": "Dividend Payable D. Short-term debt"}, "correctAnswer": "B", "explanation": "Debentures\nDebentures are a debt instrument used by comparties and\ngovernment to issue the loan. The loan is issued to\ncorporates based on their reputation at a fixed rate of\ninterest. A Debenture is the acknowledgment of the debt\nthe organization has taken from the public at large. They\nare very crucial for raising long-term debt capital. A\ncompany can raise funds through the issue of debentures,\nwhich has a fixed rate of interest on it. The debenture\nissued by a company is an acknowledgment that the\ncompany has borrowed an amount of money from the\npublic, which it promises to repay at a future date.\nDebenture holders are, therefore, the liability of the\ncompany. Option A, Option C, and Option D relate to\nCurrent Liabilities.\nHence, Option B is the correct answer. All other options\nare incorrect.", "page": 8}, {"id": 28, "qnum": 28, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The Zed Company, a wholesaler, estimates its sales for\nthe month of June at Rs 17,33,000. The company follows\na policy of maintaining no opening or closing stock. The\nselling price is fixed at 125 percent of the cost price. The\namount of purchases for the month of June is ______.", "options": {"A": "Rs 13,60,000", "B": "Rs 15,20,800", "C": "Rs 12,90,600", "D": "Rs 13,86,400"}, "correctAnswer": "D", "explanation": "Rs 13,86,400\nSP = 125% of Cost Price or Cost of Goods sold\nHence, Cost of Goods sold = Rs 17,00,000 / 125% = Rs\n13,60,000\nNow Cost of Goods Sold = Opening Stock + Purchases -\nClosing Stock\nHence, Purchases = COGS + Closing Stock - Opening\nStock = Rs 13,60,000 + Rs 4,34,400 - Rs 4,08,000 = Rs\n13,86,400\nHence, Option D is the correct answer. All other options\nare incorrect.\nSource note: The source explanation uses different sales\nand stock figures from the question; its marked answer\nand explanation are retained.", "page": 8}, {"id": 29, "qnum": 29, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company paid an annual insurance premium of Rs\n12000 on 1 October for a period of one year. At the end of\nthe accounting year on 31 March, only a part of the\npremium relates to the current year, while the remaining\nportion pertains to the next accounting period. The\naccountant needs to determine the correct presentation of\nthis prepaid amount in the financial statements. In this\ncontext, the prepaid insurance will appear in the Balance\nSheet and Insurance Account respectively as:", "options": {"A": "a liability and a debit balance", "B": "an asset and a debit balance C. an asset and a credit balance D. a liability and a credit balance"}, "correctAnswer": "B", "explanation": "an asset and a debit balance\nOut of Rs 12000 paid, only six months expense belongs to\nthe current year, and the remaining six months is prepaid.\nThis prepaid portion represents a future economic benefit,\nso it is shown as a current asset in the Balance Sheet. In\nthe Insurance Account, prepaid insurance is carried\nforward as a debit balance, as it reduces the expense for\nthe current period. Thus, it is correctly classified as an\nasset with a debit balance.\nHence, option B is correct answer.", "page": 8}, {"id": 30, "qnum": 30, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A trading firm is preparing its Profit and Loss Account and\nreviewing various expenses incurred during the year. The\naccountant classifies expenses into direct and indirect\ncategories. The firm incurred telephone expenses for\noffice communication, paid insurance premium for\nbusiness risk coverage, paid rent for office premises, and\nrecorded depreciation on office equipment. The\naccountant must identify which of these are indirect\nexpenses.", "options": {"A": "Telephone Expenses", "B": "Insurance Expenses", "C": "Rent Expenses D. All of the above"}, "correctAnswer": "D", "explanation": "All of the above\nIndirect expenses are those expenses which are not\ndirectly related to the purchase or production of goods but\nare necessary for running the business. Telephone\nexpenses, insurance expenses, rent expenses, and\ndepreciation are all administrative or operating expenses\nthat support overall business operations rather than\nproduction. Hence, all these are classified as indirect\nexpenses and are recorded in the Profit and Loss\nAccount.\nChapter 19 | Preparation and Presentation of Accounts", "page": 8}, {"id": 31, "qnum": 31, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following statements with their correct\nclassification:\nList I (Statement)\nList II (Classification)", "options": {"A": "Balance of petty cash 1. Asset A-1, B-2, C-3", "B": "Revenue generated other than principal activities 2. Other income A-2, B-1, C-3", "C": "Capital receipts 3. Shown in Balance Sheet A-1, B-3, C-2 D. A-3, B-2, C-1"}, "correctAnswer": "A", "explanation": "A-1, B-2, C-3\nPetty cash is cash in hand and is classified as an asset, so\nA matches with 1. Revenue generated from non core\nactivities is termed as other income, so B matches with 2.\nCapital receipts are shown in the Balance Sheet, so C\nmatches with 3.\nHence, option A is correct answer.", "page": 9}, {"id": 32, "qnum": 32, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A company issues shares at a price higher than their face\nvalue. The excess amount received over and above the\nnominal value is treated separately in the books of\naccounts as per accounting and company law provisions.\nThe accountant must identify the correct account where\nthis excess amount, known as securities premium, is\ncredited. In this context, the premium received on issue of\nshares is credited to:", "options": {"A": "Share allotment account", "B": "Share forfeited account C. Share first call account D. Share premium account"}, "correctAnswer": "D", "explanation": "Share premium account\nWhen shares are issued at a price higher than their face\nvalue, the excess amount is called securities premium.\nThis amount is not treated as regular income but is\ncredited to a separate account known as the Share\nPremium Account. This account is shown under\nshareholders funds on the liability side of the Balance\nSheet and can be used only for specific purposes as\nprescribed under company law. It ensures proper\ndisclosure and restricted utilization of such funds.\nHence, option D is correct answer.", "page": 9}, {"id": 33, "qnum": 33, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "If the nominal value of the shares is Rs 10. Then ______\nis the minimum share application money.", "options": {"A": "1", "B": "0.5", "C": "10", "D": "0"}, "correctAnswer": "B", "explanation": "0.5\nThe minimum share application money is 5% of the\nnominal value of shares. So, 5% of Rs10 is 0.5. Hence,\nOption B is the correct answer. Application money is the\nmoney received by the company when it issues shares to\nthe public, once the application money is received then\nallotment is made to the shareholders. All other options\nare incorrect.", "page": 9}, {"id": 34, "qnum": 34, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "If sales revenues are Rs. 400,000; cost of goods sold is\nRs. 3,10,000 and operating expenses are Rs.60,000, the\ngross profit is ______.", "options": {"A": "Rs 30,000", "B": "Rs 90,000", "C": "Rs 3,40,000", "D": "Rs 60,000"}, "correctAnswer": "B", "explanation": "Rs 90,000\nGross Profit = Sales - Cost of Goods Sold = Rs 4,00,000 -\nRs 3,10,000 = Rs 90,000 No point of reference of\noperating expenses comes here.\nHence, Option B is the correct answer. All other options\nare incorrect.", "page": 9}, {"id": 35, "qnum": 35, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The manufacturing account is prepared to ascertain the\n______ of manufactured goods, which helps in\ndetermining the ______ transferred to the trading account,\nand it does not directly calculate the ______ of the\nbusiness.", "options": {"A": "cost, cost of goods manufactured, net profit", "B": "profit, cost of goods sold, gross profit", "C": "cost, net profit, gross profit", "D": "cost, gross profit, net profit"}, "correctAnswer": "A", "explanation": "cost, cost of goods manufactured,\nnet profit\nThe manufacturing account is prepared to determine the\ncost of manufactured goods, which includes raw\nmaterials, labor, and factory overheads. This cost is then\ntransferred to the trading account as the cost of goods\nmanufactured. It does not calculate net profit, as that is\ndetermined later in the Profit and Loss Account. Thus, the\nmanufacturing account focuses only on cost\ndetermination, not profitability.\nHence, option A is correct answer.\nChapter 19 | Preparation and Presentation of Accounts", "page": 9}, {"id": 36, "qnum": 36, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A wholesaler estimates the sales for the month of July to\nbe Rs 18,75,000. The selling price is fixed at 125 percent\nof the cost price. The business follows a policy of\nmaintaining no opening or closing stock for the month.\nStock to be purchased for the month of July is ______.", "options": {"A": "Rs 15,00,000", "B": "Rs 14,75,000", "C": "Rs 15,50,000", "D": "Rs 14,00,000"}, "correctAnswer": "A", "explanation": "Rs 15,00,000\nSelling price is 125 percent of cost price, which means:\nSelling Price equals 1.25 x Cost\nTherefore, Cost equals Selling Price divided by 1.25 Cost\n= 18,75,000 divided by 1.25 = 15,00,000 Since there is no\nopening or closing stock, purchases will be equal to cost\nof goods sold. Hence, stock purchased = Rs 15,00,000.\nHence, option A is correct answer.", "page": 10}, {"id": 37, "qnum": 37, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding preparation\nand presentation of the Balance Sheet of a company:\nStatement 1: The Balance Sheet of a company is required\nto be prepared in the format prescribed under Schedule III\nPart I of the Comparties Act.\nStatement 2: As per the Comparties Act, the Balance\nSheet of a company must be presented only in a\nhorizontal form.\nStatement 3: Proposed dividend is always treated as a\nliability in the Balance Sheet.\nWhich of the above statements is incorrect?", "options": {"A": "1 and 3", "B": "2 and 3", "C": "1 and 2", "D": "only 2"}, "correctAnswer": "B", "explanation": "2 and 3\nStatement 1 is correct because comparties are required to\nprepare the Balance Sheet as per Schedule III Part I of\nthe Comparties Act. Statement 2 is incorrect because the\nBalance Sheet is presented in a vertical format, not\nhorizontal. Statement 3 is also incorrect because\nproposed dividend is not always treated as a liability; it is\nrecognized only when declared and approved.\nHence, option B is correct answer.", "page": 10}, {"id": 38, "qnum": 38, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is a correct example of revenue\nexpenditure?", "options": {"A": "Freight paid on the purchase of plant and machinery", "B": "Legal expenses paid to acquire a property", "C": "Annual white wash of the factory building", "D": "Expenses incurred to acquire a building"}, "correctAnswer": "C", "explanation": "Annual white wash of the factory\nbuilding\nIn revenue expenditure, the benefits are received within\nan accounting year so its effect is temporary, neither an\nasset is required nor the value of an asset is increased\nand it reduces the profit of the business. So basically\nwhitewashing of a building is necessary for its(building of\nfactory) maintenance and because of this expenditure, the\nprofit earning capacity of the business has not increased\nso it is revenue expenditure.(because the expense is\nincurred for the maintenance of the structure).\nHence, Option C is the correct answer. All other options\nare incorrect.\nAdditional Information: Freight paid on the purchase of the\nplant and machinery will be included in the cost of the\nplant and machinery. So, it is a capital expenditure.\nHence, Option A is incorrect. Legal expenses paid to\nacquire a property will be included in the cost of the\nproperty. So, it is a capital expenditure.\nHence, Option B is incorrect. Expenses incurred to\nacquire a building is a capital expenditure. Hence, Option\nD is incorrect.", "page": 10}, {"id": 39, "qnum": 39, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "From the following information, calculate the Gross Profit:\nSales Rs 15,000 Opening Stock Rs 6,000 Purchases Rs\n10,000 Purchase Returns Rs 1,000 Closing Stock Rs\n5,000 Carriage Inwards Rs 1,000 Trade Expenses Rs\n4,000", "options": {"A": "Rs 6,000", "B": "Rs 7,000", "C": "Rs 8,000", "D": "Rs 5,000"}, "correctAnswer": "A", "explanation": "Rs 6,000\nOpening stock + Purchases - Cost of goods sold = Closing\nStock 6000 + 10000 - 9000 = 7000 Credit side total = Rs\n15000 + Rs 7000 = Rs 22000 Debit side total = Rs 10000\n+ Rs 6000 = Rs 16000 Difference = Gross Profit = 6000\nHence, Option A is the correct answer. All other options\nare incorrect. NOTE: Trade expenses are debited to the\nProfit and Loss Account in the final accounts of a concern.\nTrade Expenses or General Expenses forms the part of\n'Office and Administration Expenses' that are incurred for\nmaking and implementing the plans for efficient running of\nbusiness and maintenance of the office.\nSource note: The source explanation uses closing stock of\nRs 7,000 rather than the question's Rs 5,000, and omits\npurchase returns and carriage inwards. The source\nanswer is retained.\nChapter 19 | Preparation and Presentation of Accounts", "page": 10}, {"id": 40, "qnum": 40, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements is/are incorrect?\n1. The unfavorable balance of the Profit and Loss account\nshould be transferred to the Current Assets in the Balance\nSheet.\n2. Trade payables are recorded on the liability side of the\nBalance Sheet.\n3. Insurance claim received on account of machinery\ndamaged completely by fire is Revenue Receipt.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "Only 1"}, "correctAnswer": "C", "explanation": "1 and 3\nThe unfavourable balance of the Profit and Loss account\nshould be transferred to Capital and Reserves in Balance\nSheet. Hence, Statement 1 is incorrect. In a company's\nincome statement if the debit side i.e. the expense side is\ngreater than the credit side i.e. the income side it is said to\nhave earned a net loss. The amount calculated is the\nbalancing figure to be put on the credit side as a part of\nbalancing the account. Debit Side (Indirect Expenses) >\nCredit Side (Indirect Incomes)\nNet loss is transferred to the Capital and Reserves\nAccount and shown on the Liability side of a balance\nsheet. A trade payable is an amount billed to a company\nby its suppliers for goods delivered to or services\nconsumed by the company in the ordinary course of\nbusiness on credit. In the accounting system, trade\npayables are recorded in a separate accounts payable\naccount, with a credit to the accounts payable account\nand a debit to whichever account most closely represents\nthe nature of the payment, such as an expense or an\nasset. Trade payables are nearly always classified as\ncurrent liabilities, since they are usually payable within one\nyear. If that is not the case, then such payables can be\nclassified as long-term liabilities. A longer-term liability\ntypically has an interest payment associated with it, and\nso is more likely to be classified as long-term debt. Hence,\nStatement 2 is correct. Capital receipts are a\nnon-recurring incoming cash flow into your business,\nwhich leads to the creation of a liability (a debt to be paid\nin the future) and a decrease in company assets\n(resources that lead to capital gain).\nMachine is your capital asset and the insurance claim\nreceived owing to damage by fire is capital in nature as it\nis not accrued on a daily basis. this income is\nnon-recurring in nature and hence fulfills the requirements\nof capital receipt. Hence, Statement 3 is incorrect.", "page": 11}, {"id": 41, "qnum": 41, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A new firm commenced business on 1st April 2019 and\npurchased goods costing Rs. 90,000 during the year. A\nsum of Rs. 6,000 was spent on freight inwards. At the end\nof the year, the cost of goods still unsold was Rs. 12,000.\nSales during the year Rs. 1,20,000. Q. What is the gross\nprofit earned by the firm?", "options": {"A": "32,000", "B": "36,000", "C": "30,000", "D": "40,000"}, "correctAnswer": "B", "explanation": "36,000\nCredit Side Total = Rs 1,20,000 + Rs 12,000 (Sales+\nClosing Stock)\nDebit Side Total = Rs 90,000 + Rs 6,000 (Purchases+\nFreight Inwards)\n= Rs 96,000\nDifference = Gross Profit = Rs 1,32,000 - Rs 96,000 = Rs\n36,000\nHence, Option B is the correct answer. All other options\nare incorrect.", "page": 11}, {"id": 42, "qnum": 42, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Amount spent on an advertisement campaign, the benefit\nof which is likely to last for three years is a ______.", "options": {"A": "Capital Expenditure", "B": "Revenue Expenditure C. Deferred Revenue Expenditure D. Both A and C"}, "correctAnswer": "C", "explanation": "Deferred Revenue Expenditure\nIn business, Deferred Revenue Expenditure is an expense\nwhich is incurred while in the same accounting period And\nthe result and benefits of this expenditure are obtained\nover the multiple years in the future. For example, revenue\nused for advertisement is deferred revenue expenditure\nbecause it will keep showing its benefits over the period of\ntwo to three years. Hence, Option C is the correct answer.\nAdditional Information: Capital Expenditure: The\nexpenditures that are incurred by an organization for\nlong-term benefits are known as capital expenditures.\nThese expenditures serve the purpose of increasing the\ncapacity or capabilities of the long-term asset by either\nenhancing or adding new assets to the organisation.\nHence, Option A is incorrect. Revenue Expenditure:\nRevenue expenditure is referred to as the expenditure\nincurred by an organisation to manage the day-to-day\nfunctions of a business, which include employee wages,\ninventory, rent, electricity, insurance, stationery, postage,\nand taxes. These are the expenditures that neither help in\nthe creation of assets nor in reducing the liabilities of a\nbusiness. Hence, Option B is incorrect.\nChapter 19 | Preparation and Presentation of Accounts", "page": 11}, {"id": 43, "qnum": 43, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "From the given information, find the value of Net Profit -\nSales - Rs 15,000 Opening Stock - Rs 6,000 Purchases -\nRs 10,000 Closing Stock - Rs X Cost of Goods sold - Rs\n9,000 Trade Expenses - Rs 4,000 Gross Profit - Rs Y Net\nProfit - Rs Z", "options": {"A": "8000", "B": "2000", "C": "4000", "D": "6000"}, "correctAnswer": "B", "explanation": "2000\nOpening stock + Purchases - Cost of goods sold = Closing\nstock 6000 + 10000 - 9000 = 7000 Credit side total = Rs\n15000 + Rs 7000 (Sales+ Closing Stock)\n= Rs 22000 Debit side total = Rs 10000 + Rs 6000\n(Opening Stock + Purchases)\n= Rs 16000 Difference = Gross Profit = 6000 Now for P& L\nA/C, Credit Side total = Rs 6000 (Gross Profit) Debit Side\ntotal = Rs 4000 (Trade Expenses)\nDifference = Net Profit = Rs 2000\nHence, Option B is the correct answer. All other options\nare incorrect.", "page": 12}, {"id": 44, "qnum": 44, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The Zed Company, a wholesaler, estimates its sales for\nthe month of June at Rs. 17,00,000. The company follows\na policy of maintaining no opening or closing stock. The\nselling price is 125% of the cost price. The cost of goods\nsold for the month of June is ______.", "options": {"A": "13,60,000", "B": "12,75,000", "C": "12,50,000", "D": "13,50,000"}, "correctAnswer": "A", "explanation": "13,60,000\nSince the selling price is 125% of the cost price, the sales\nvalue of Rs. 17,00,000 represents 125% of the cost.\nTherefore, the cost of goods sold is calculated as Rs.\n17,00,000 / 1.25 = Rs. 13,60,000. Since the company\nmaintains no opening or closing stock, the cost of goods\nsold is equal to the cost of goods purchased during the\nmonth. Hence, Rs. 13,60,000 is the correct answer.", "page": 12}, {"id": 45, "qnum": 45, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Rohini purchased a Car on 1.06.2010 for Rs. 5,60,000\nand incurred Rs. 25,000 for repairs, etc. She paid Rs.\n10,000 as insurance, and Rs. 1,500 for first-time petrol. Q.\nWhat amount should be debited to Car A/C?", "options": {"A": "5,85,000", "B": "5,95,000", "C": "5,96,500", "D": "5,60,000"}, "correctAnswer": "C", "explanation": "5,96,500\nAll expenses incurred at the time of purchase of a capital\nasset or to bring the new capital asset in the working\ncondition should be capitalised. Since all the amounts are\nin making the asset put to use i.e. car ready for use all\namounts will be added to cost of car. This amount 560000\n+25000 + 10000+ 1500 = Rs 5,96,500 will become book\nvalue of car in our accounts.\nHence, Option C is the correct answer. All other options\nare incorrect.", "page": 12}, {"id": 46, "qnum": 46, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Following Information is given - Opening Stock - Rs\n20,000 Closing Stock - Rs 18,000 Purchases - Rs 85,800\nCarriage on Purchases - Rs 2,300 Carriage on Sales - Rs\n3,000 Rent of Office - Rs 5,000 Sales - Rs 1,40,700 What\nwill be the amount of Gross Profit ?", "options": {"A": "1,08,100", "B": "1,58,700", "C": "1,05,000", "D": "50,600"}, "correctAnswer": "D", "explanation": "50,600\nCredit Side Total: Rs 1,40,700 + Rs 18,000 (Sales+\nClosing Stock)\nDebit Side Total = Rs 20,000 + Rs 85,800 + 2,300\n(Opening Stock+ Purchases+ Cariage on Purchases)\nDifference = Gross Profit = Rs 50,600\nHence, Option D is the correct answer. All other options\nare incorrect.", "page": 12}, {"id": 47, "qnum": 47, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "From the given information, find out the Investment by\nproprietor -\nOpening Capital - Rs 16,000 Investment by Proprietor - X\nDrawing - Rs 3,000 Capital, at the end of the year - Rs\n13,500 Net Profit / Loss for the year - Rs 1000 (Loss)", "options": {"A": "1,500", "B": "3,000", "C": "15,000", "D": "2,000"}, "correctAnswer": "A", "explanation": "1,500\nOpening Capital + Investment by Proprietor - Drawings +\nNet Profit / Loss = Closing Capital\nHence, Investment by Proprietor = Closing Capital + Net\nLoss + Drawings - Opening Capital = Rs 13,500 + Rs\n1,000 + 3,000 - Rs 16,000 = Rs 1,500\nTherefore, Option A is the correct answer. All other\noptions are incorrect.", "page": 12}, {"id": 48, "qnum": 48, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "From the following figures, ascertain the Gross Profit /\nGross Loss for M/s. X Ltd\nOpening Stock - Rs 35,000 Goods purchased during the\nyear - Rs 1,15,000 Freight Inwards - Rs 6,000 Freight\nOutwards - Rs 8,000 Closing Stock - Rs 13,000 Sales - Rs\n1,72,000 Selling Expenses on Sales - Rs 9,000\nCommission on Sales - 5% of Sales Wages - Rs 8,000", "options": {"A": "29,000", "B": "21,000", "C": "15,000", "D": "13,000"}, "correctAnswer": "B", "explanation": "21,000\nCredit Side = Rs 1,72,000 + Rs 13,000 (Sales+ Closing\nstock)\nDebit Side = Rs 35,000 + Rs 1,15,000 + Rs 8,000 + Rs\n6,000 (Opening Stock+ Purchases+ Wages+ Freight\nInwards )\nDifference = Gross Profit = Rs 1,85,000 - Rs 1,64000 = Rs\n21,000\nHence, Option B is the correct answer. All other options\nare incorrect. NOTE: Freight Outwards, Expenses on\nSales, Commission on Sales are all part of P&L A/c and\nnot Trading A/c\nChapter 19 | Preparation and Presentation of Accounts", "page": 12}, {"id": 49, "qnum": 49, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The Zed Company, a wholesaler, estimates its sales for\nthe month of July at Rs 18,10,000. The company follows a\npolicy of maintaining no opening or closing stock. The\nselling price is fixed at 125 percent of the cost price.\nBased on the above information, the Cost of Goods Sold\nfor the month of July is ______.", "options": {"A": "16,10,000", "B": "14,48,000", "C": "15,24,000", "D": "11,68,000"}, "correctAnswer": "B", "explanation": "14,48,000\nSelling Price = 125% of Cost Price or Cost of Goods sold\nHence, Cost of Goods sold = Rs 18,10,000 / 125% = Rs\n14,48,000\nHence, Option B is the correct answer. All other options\nare incorrect.", "page": 13}, {"id": 50, "qnum": 50, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The Zed Company, a wholesaler, estimates its sales for\nthe month of August at Rs 19,20,000. The company\nfollows a policy of maintaining no opening or closing stock.\nThe selling price is fixed at 125 percent of the cost price.\nBased on the above information, the Cost of Goods Sold\nfor the month of August is ______.", "options": {"A": "11,65,000", "B": "14,56,000", "C": "15,36,000", "D": "13,45,000"}, "correctAnswer": "C", "explanation": "15,36,000\nSelling Price = 125% of Cost Price or Cost of Goods sold\nHence, Cost of Goods sold = Rs 19,20,000 / 125% = Rs\n15,36,000\nHence, Option C is the correct answer. All other options\nare incorrect.", "page": 13}];
+    const STORE_KEY = 'visionias_state_accountancy_chapter_19_preparation_and_presentation_of_accounts_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_105_accountancy_chapter_19_preparation_and_pre", "title": "Accountancy Chapter 19 Preparation and Presentation of Accounts", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Accountancy_Chapter_19_Preparation_and_Presentation_of_Accounts.pdf", "href": "../pdfs/f42/Accountancy_Chapter_19_Preparation_and_Presentation_of_Accounts.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

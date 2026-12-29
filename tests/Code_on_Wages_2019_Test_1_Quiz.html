@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code on Wages 2019 Test 1</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Code on Wages 2019 Test 1</h1>
+          <p>32 EPFO Questions • 32 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Code on Wages 2019 Test 1", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nCode on Wages, 2019: The Code on Wages, 2019\namalgamates four wages and payment-related labour\nlaws, including the Payment of Bonus Act, 1965 and the\nEqual\nRemuneration\nAct,\n1976.\nThe\nCode\nhas\nsignificantly\nincreased\nthe\noverall\ncompliance\nframework by raising the number of statutory registers\nfrom 16 to 24. It introduces a simplified registration\nsystem featuring a Single Registration, Single License,\nand Single Return. Which of the statements given\nabove are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "• Statement 1 is correct: The Code on Wages, 2019\namalgamates four laws: The Payment of Wa;\nAct, 1936, The Minimum Wages Act, 1948, The Payment of\nBonus Act, 1965, and The Ec\nRemuneration Act, 1976.\n• Statement 2 is incorrect: The Code actually reduces the\ncompliance burden. It reduced the num\nof registers from 24 to 2, rather than increasing them.\n• Statement 3 is correct: To improve ease of compliance\nand boost employment, it introduces\nconcept of Single Registration, Single License, and Single\nReturn.\nHence, Option B is the correct answer.", "page": 1}, {"id": 2, "qnum": 2, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the provisions of universalisation\nof minimum wages under the Code on Wages, 2019,\nconsider the following statements: Section 5 of the\nCode establishes a statutory right to minimum wages\nfor all employees. The statutory right to minimum\nwages is restricted only to the organised sector to\npromote rapid formalisation. Prior to this Code,\nminimum\nwages\napplied\nonly\nto\nscheduled\nemployments, which covered roughly 30% of the total\nworkforce. Which of the statements given above are\ncorrect?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: Under Section 5 of the Code, a\nstatutory right to minimum wages\nsuccessfully extended to all employees.\n• Statement 2 is incorrect: The coverage explicitly extends\nto every sector, including both\norganised and unorganised sectors.\n• Statement 3 is correct: Earlier labour regimes restricted\nminimum wages to schedu\nemployments, leaving out a vast majority and covering\nroughly 30% of the workforce.\nHence, Option C is the correct answer.", "page": 1}, {"id": 3, "qnum": 3, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Floor\nWages under the Code on Wages, 2019: The baseline\nfloor wages will be fixed and notified by the respective\nState Governments based on regional parameters. The\nfloor wage is determined by taking into account the\nminimum living standards of an employee, including\nfood and clothing. State Governments are legally\nbarred from fixing minimum wages that are lower than\nthe floor wage notified by the Central Government.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "• Statement 1 is incorrect: According to Section 9 read with\nRule 11, floor wages will be fixed\nrevised by the Central Government, not the State\nGovernments.\n• Statement 2 is correct: The baseline living parameters\nsuch as food, clothing, and shelter form\ncore basis of fixing the floor wages.\n• Statement 3 is correct: The Code ensures that State\nGovernments must guarantee their minim\nwages are not lower than the floor level set by the Centre.\nHence, Option B is the correct answer.\nCode on Wages, 2019 — Test 1 • Solutions & Explanations\nFont Size 10 Edition", "page": 1}, {"id": 4, "qnum": 4, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the mechanics of fixing minimum wages\nunder the Code on Wages, 2019, consider the following\nstatements: Minimum wage rates can be fixed on a\ntime-work basis or a piece-work basis across different\nwage periods such as hours, day, or month. The\nappropriate Government is required to revise the\nminimum rate of wages ordinarily at an interval not\nexceeding three years. The criteria for fixing minimum\nwages include the skill level of the employee,\ngeographical area, and the arduousness of the work.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3 Code on Wages, 2019 — Test 1 • 32 Questions | Marks: 80 Font Size 10 Edition • Question Paper"}, "correctAnswer": "B", "explanation": "• Statement 1 is correct: The Code allows wage rates to be\nconfigured for varying intervals (hour, c\nor month) for both timework and piece work.\n• Statement 2 is incorrect: The appropriate government\nshall revise the minimum rate of wa;\nordinarily at an interval not exceeding five years, not three\nyears.\n• Statement 3 is correct: Fixation factors legally recognize\nthe skill of the employee, geographi\narea, and arduousness of work.\nHence, Option B is the correct answer.", "page": 1}, {"id": 5, "qnum": 5, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nredefinition of wage components under the Code on\nWages,\n2019:\nFor\ncalculating\nsocial\nsecurity\ncontributions, the defined wage components strictly\ninclude basic pay, dearness allowance, and retaining\nallowance. If specified allowances and benefits exceed\n50% of the total salary payment, the excess amount will\nbe added back to the wage. This new calculation\nmechanism reduces future benefits like Provident Fund\n(PF) and Gratuity to help employers save operational\ncosts. Which of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: The core components specified for\nthe redefined wage structure incli\nbasic pay, dearness allowance, and retaining allowance.\n• Statement 2 is correct: To prevent arbitrary wage splitting,\nany allowances exceeding the\nthreshold are legally added to the formal wage\ncomputation.\n• Statement 3 is incorrect: This provision ensures that social\nsecurity benefits (PE bonus, gratu\nare based on a larger, fairer portion of pay, resulting in\nhigher future benefits for employees.\nHence, Option A is the correct answer.", "page": 2}, {"id": 6, "qnum": 6, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the statutory working hours\noutlined in the Code on Wages, 2019, consider the\nfollowing statements: Section 13 read with Rule 6 limits\nthe normal period of work to a maximum of 48 hours a\nweek. Where daily flexibility is provided to the\nemployer, the total period of work including intervals\nfor rest cannot exceed 12 hours in a day. The remaining\ndays of the week where an employee has completed\ntheir standard weekly working hours shall be treated as\na paid holiday. Which of the statements given above\nare correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "• Statement 1 is correct: Under Section 13, normal working\nhours are capped at 48 hours a wee\nworking less than 6 days a week.\n• Statement 2 is correct: A daily cap of 12 hours (inclusive\nof rest intervals) is mandated to prev\nover-exploitation under flexible rosters.\n• Statement 3 is correct: The Code explicitly notes that the\nremaining days of that week shall\ntreated as a paid holiday for the employee.\nHence, Option D is the correct answer.", "page": 2}, {"id": 7, "qnum": 7, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding\nemployer liability and wage timelines under the Code\non Wages, 2019: Section 43 holds the proprietor, firm,\ncompany, or association directly responsible for unpaid\nemployee wages. For employees engaged on a weekly\nbasis, wages must be paid on the first working day of\nthe subsequent week. If an employee resigns or is\nterminated, the employer is legally bound to clear all\ndue wages within two working days. Which of the\nstatements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "• Statement 1 is correct: Section 43 reinforces employer\nliability by making the company, firm,\nproprietor directly liable for unpaid wages.\n• Statement 2 is incorrect: For employees on a weekly wage\nperiod, payment must be made bef\nthe weekly holiday, not the subsequent week.\n• Statement 3 is correct: Section 17 mandates that upon\ntermination or resignation, wages must\npaid within two working days.\nHence, Option B is the correct answer.\nCode on Wages, 2019 — Test 1 • Solutions & Explanations\nFont Size 10 Edition", "page": 2}, {"id": 8, "qnum": 8, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the applicability of wage protection rules\nunder the Code on Wages, 2019, consider the following\nstatements: Provisions relating to timely payment and\nprotection against unauthorized deductions apply only\nto workers earning up to per month. The rules govern\nboth blue-collar and white-collar employees under a\nsingle uniform wage protection framework. Employers\nare required to provide wage slips either electronically\nor in physical form on or before the wage payment\ndate. Which of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3 Code on Wages, 2019 — Test 1 • 32 Questions | Marks: 80 Font Size 10 Edition • Question Paper"}, "correctAnswer": "B", "explanation": "• Statement 1 is incorrect: The previous wage ceiling of\nt24,OOO per month has been removed.\nprovisions are now applicable to all employees irrespective\nof the wage ceiling.\n• Statement 2 is correct: By removing the ceiling, the law\nbrings both blue—collar and white—co\nemployees under a uniform protection net.\n• Statement 3 is correct: Under Section 50(3), wage slips\nmust be distributed on or before\npayment to serve as formal proof of employment and\npayment.\nHence, Option B is the correct answer.", "page": 2}, {"id": 9, "qnum": 9, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nAnnual Bonus provisions in the Code on Wages, 2019:\nThe annual bonus is applicable to every employee who\nhas worked for at least 30 days in an accounting year,\nsubject to wage limits fixed by the appropriate\ngovernment. The minimum statutory rate for an annual\nbonus is fixed at 10% of the wages earned by the\nemployee. The maximum statutory limit up to which an\nannual bonus can be paid under the Code is 20% of the\nwages earned. Which of the statements given above\nare correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: Any employee who has completed\nat least 30 days of work in an account\nyear is eligible for a bonus within the government-notified\nwage limits.\n• Statement 2 is incorrect: The statutory minimum bonus\nrate is eight and one—third perc\n(8.33%), not 10%.\n• Statement 3 is correct: The maximum ceiling for paying\nan annual bonus under the provision:\ncapped at 20% of the wages earned.\nHence, Option C is the correct answer.", "page": 3}, {"id": 10, "qnum": 10, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "t With reference to the dispute resolution\nmechanism and piece-rate protections under the Code\non Wages, 2019, consider the following statements: The\nperiod of limitation for an employee to file wage-\nrelated claims has been enhanced from the earlier 6\nmonths—2 years to a uniform period of 3 years. If a\nminimum time rate is fixed for a piece-rate job, the\nemployer can pay below the time rate if the worker's\noutput falls below expectations. Section 12 protects\nvulnerable workers in manufacturing and textiles by\nguaranteeing minimum time rate wages for piece work.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: The Code significantly expands\naccess to justice by extending the limitat\nperiod to 3 years, giving employees more time to gather\nevidence.\n• Statement 2 is incorrect: Under Section 12, if a minimum\ntime rate is fixed for piece work,\nemployer must pay wages not less than this minimum time\nrate, preventing downward w;\nmanipulation.\n• Statement 3 is correct: This provision guarantees income\nstability for unorganised piece-rate\ntypically found in textiles and manufacturing.\nHence, Option C is the correct answer.", "page": 3}, {"id": 11, "qnum": 11, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding Overtime and Piece-work protections\nunder the Code on Wages, 2019, consider the following\nstatements: Section 14 mandates that overtime work\nmust be compensated at a rate not less than 1.5 times\nthe normal rate of wages. Overtime rules are designed\nto protect an employee's right to rest by making\nexcessive\nworking\nhours\nfinancially\ncostlier\nfor\nemployers. Minimum wage legal protections apply\nuniformly to all categories of payment types, including\npiece-rate work. Which of the statements given above\nare correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "• Statement 1 is incorrect: In accordance with Section 14,\nemployers must pay overtime wages\nrate not less than twice (2 times) the normal wages, not 1.5\ntimes.\n• Statement 2 is correct: Doubling the wage component\nfunctions as a economic deterrent agai\noverworking labor forces.\n• Statement 3 is correct: The Code ensures that all payment\ntypes (including piece rates) are bol\nto baseline minimum wage compliance.\nHence, Option B is the correct answer.\nCode on Wages, 2019 — Test 1 • Solutions & Explanations\nFont Size 10 Edition", "page": 3}, {"id": 12, "qnum": 12, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\ndecriminalization of offences under the Code on\nWages, 2019: Section 56 read with Rule 36 replaces\ncriminal punishments like imprisonment with civil\nmonetary fines for first- time offences punishable with\na fine only. Compounding of a first-time offence is\npermitted by paying a sum equal to 75% of the\nmaximum fine prescribed for that offence. If an\nemployer repeats an offence of the same nature within\na period of five years, compounding provisions will not\napply. Which of the statements given above are\ncorrect?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3 Code on Wages, 2019 — Test 1 • 32 Questions | Marks: 80 Font Size 10 Edition • Question Paper"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: The Code focuses on compliance\nby replacing imprisonment with grac\ncivil monetary penalties for first-time fine-only infractions.\n• Statement 2 is incorrect: The compounding provision for\nfirst-time offences requires paying a\nof fifty percent (50%) of the maximum fine, not 75%.\n• Statement 3 is correct: Repeat offences committed within\na period of five years are explic\nblocked from compounding benefits.\nHence, Option C is the correct answer.", "page": 3}, {"id": 13, "qnum": 13, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to regulatory administration under\nthe Code on Wages, 2019, consider the following\nstatements: The traditional role of an *Inspector\" has\nbeen replaced with an \"Inspector-cum-Facilitatoö.\nWeb-based,\nrandomized\ninspection\nsystems\nare\nintroduced under Section 51 to remove human bias and\neliminate the *Inspector Raj-. The Inspector-cum-\nFacilitator is barred from offering advice or guidance to\nemployers and must strictly stick to prosecution. Which\nof the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: The nomenclature and mandate\nshift from a pure policing approach t\ncooperative model via Inspector—cum—Facilitator.\n• Statement 2 is correct: A transparent, tech—based\nrandom inspection system removes arbitr\nbias and streamlines enforcement.\n• Statement 3 is incorrect: The facilitator plays a dual role\nthat explicitly combines enforcement v\nproviding guidance and raising awareness among both\nemployers and workers.\nHence, Option A is the correct answer.", "page": 4}, {"id": 14, "qnum": 14, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding asset\nprotections and structural changes under the Code on\nWages, 2019: Section 64 prevents the court from\nattaching an employer's government contract security\ndeposits for any debt, except for clearing liabilities\nowed to employees working on that contract. The Code\non Wages, 2019 successfully condensed the number of\nstatutory rules from 163 down to 58. The total number\nof compliance forms required from an employer has\nbeen reduced from 20 to 12. Which of the statements\ngiven above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Section 64 insulates an employer's\nsecurity deposits from germ\ncommercial debt attachments, prioritizing employee wage\ndues connected to the contract.\n• Statement 2 is correct: The legal frameworks dropped the\noverall rule burden significantly from\nrules to 58.\n• Statement 3 is incorrect: The total number of regulatory\nforms was reduced from 20 to 6, not 12.\nHence, Option A is the correct answer.", "page": 4}, {"id": 15, "qnum": 15, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding Gender Inclusivity and representation\nunder the Code on Wages, 2019, consider the following\nstatements:\nSection\n3\nstrictly\nprohibits\ngender\ndiscrimination in recruitment, wages, or employment\nconditions for the same or similar work. Transgender\nidentity is explicitly recognized under the anti-\ndiscrimination wage protections of the Code. Central\nand State Advisory Boards must have at least a 50%\nrepresentation of women members to balance policy\nformulations. Which of the statements given above are\ncorrect?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Section 3 enforces equal pay for\nequal work and bars discrimination ba:\non gender in matters of recruitment and employment\nconditions.\n• Statement 2 is correct: The Code is modern and inclusive,\nexplicitly mentioning protection agai\ndiscrimination based on transgender identity.\n• Statement 3 is incorrect: Under Section 42, the\nrequirement is that one—third (approx. 33.33%\nthe members of the Advisory Boards shall be women, not\n50%.\nHence, Option A is the correct answer.\nCode on Wages, 2019 — Test 1 • Solutions & Explanations\nFont Size 10 Edition", "page": 4}, {"id": 16, "qnum": 16, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nenactment purpose of the Code on Wages, 2019: It was\ndrafted following the recommendation of the Second\nNational Commission on Labour to group labour laws\ninto functional codes. It completely prioritizes worker\nrights at the cost of formal business compliance\nrequirements. Which of the statements given above\nis/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2 Code on Wages, 2019 — Test 1 • 32 Questions | Marks: 80 Font Size 10 Edition • Question Paper"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: The Second National Commission\non Labour suggested grouping IE\nlogically on a functional basis, prompting the 4 labour\ncodes.\n• Statement 2 is incorrect: The Code explicitly seeks to\nbalance protecting worker rights\nensuring enterprise sustainability and ease of compliance.\nHence, Option A is the correct answer.", "page": 4}, {"id": 17, "qnum": 17, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to wage timelines under the Code on\nWages, 2019, consider the following statements: For\nemployees whose wage period is fixed on a daily basis,\npayment must be handed over at the end of each shift.\nFor employees working on a fortnightly basis, wages\nmust be disbursed within five days of the end of the\nfortnight. Which of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Daily wage earners are legally\nentitled to receive their pay at the shift end\n• Statement 2 is incorrect: For fortnightly cycles, payment\nmust be delivered within two days fr\nthe end of the fortnight, not five days.\nHence, Option A is the correct answer.", "page": 5}, {"id": 18, "qnum": 18, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding\nmonthly wage payouts under the Code on Wages, 2019:\nMonthly salaried employees must receive their wages\nwithin seven days of the subsequent month. This\ntimeline applies only to public sector enterprises and\nexcludes private corporate establishments. Which of\nthe statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Section 17 sets a strict statutory\ndeadline for monthly payouts within se'\ndays of the next month.\n• Statement 2 is incorrect: The Code applies uniformly\nnationwide across all categories of industl\nand establishments, making no distinction between public\nand private sectors for wage protectio", "page": 5}, {"id": 19, "qnum": 19, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the functions of the Advisory Boards\nunder the Code on Wages, 2019, consider the following\nstatements:\nThe\nAdvisory\nBoards\nadvise\nthe\ngovernment on the fixation and revision of minimum\nwages. They are tasked with suggesting ways to\nincrease employment opportunities specifically for\nwomen. Which of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: Advisory boards play a central\nstatutory role in guiding policy on the fixat\nand revision of minimum rates.\n• Statement 2 is correct: Under Section 42, the boards are\nexplicitly mandated to advise\nexpanding employment opportunities for women.\nHence, Option C is the correct answer.\nCode on Wages, 2019 — Test 1 • Solutions & Explanations\nFont Size 10 Edition", "page": 5}, {"id": 20, "qnum": 20, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nintegration of previous legislations into the Code on\nWages, 2019: The Equal Remuneration Act, 1976 was\nentirely subsumed within this Code. The Payment of\nWages Act, 1936 continues to operate as an\nindependent standalone act alongside the Code. Which\nof the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2 Code on Wages, 2019 — Test 1 • 32 Questions | Marks: 80 Font Size 10 Edition • Question Paper"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: The Equal Remuneration Act, 1976\nis one of the four amalgamated\nlegislation.\n• Statement 2 is incorrect: The Payment of Wages Act, 1936\nwas fully subsumed into the Code\nno longer exists as an independent standalone act.\nHence, Option A is the correct answer.", "page": 5}, {"id": 21, "qnum": 21, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to floor wage structures under the\nCode\non\nWages,\n2019,\nconsider\nthe\nfollowing\nstatements: Once a floor wage is set by the Central\nGovernment, it remains permanent and cannot be\nrevised to prevent industrial inflation. The introduction\nof a floor wage helps reduce the unnecessary migration\nof labour from one state to another by minimizing\nwage gaps. Which of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "B", "explanation": "• Statement 1 is incorrect: The floor wage is explicitly\nstructured to be revised at regular intervalE\naccount for changing living costs.\n• Statement 2 is correct: Standardizing a floor level reduces\nregional wage differentials, wh\ndiscourages distressed interstate migration.\nHence, Option B is the correct answer.", "page": 6}, {"id": 22, "qnum": 22, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding\ntransparency measures under the Code on Wages,\n2019: Providing wage slips to employees is optional for\nmicro-scale enterprises employing fewer than ten\nworkers. Wage slips serve as documentary proof of\ncompensation and employment for both organized and\nunorganized sector workers. Which of the statements\ngiven above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "B", "explanation": "• Statement 1 is incorrect: The Code mandates that all\nemployers must provide wage slips, offer\nno exemptions based on firm size.\n• Statement 2 is correct: It functions as a robust mechanism\nfor transparency, protecting d\nwagers and contract employees equally.\nHence, Option B is the correct answer.", "page": 6}, {"id": 23, "qnum": 23, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the penal structure for repeat offenses\nunder the Code on Wages, 2019, consider the following\nstatements: A first-time fine-only offence can be\nresolved\nwithout\nprison\nthrough\ncompounding\nprovisions. If an identical offence is repeated after\nthree years from the first instance, it can still be\ncompounded under the Code. Which of the statements\ngiven above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Section 56 explicitly permits the\ncompounding of first-time nc\nimprisonment offenses to encourage compliance over\npunishment.\n• Statement 2 is incorrect: Compounding is strictly barred if\nthe same offence is repeated within\nyears. Since three years falls within this block, it cannot be\ncompounded.\nHence, Option A is the correct answer.\nCode on Wages, 2019 — Test 1 • Solutions & Explanations\nFont Size 10 Edition", "page": 6}, {"id": 24, "qnum": 24, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding\nstructural definitions in the Code on Wages, 2019:\nSection 2 read with Rule 31 establishes a uniform,\nsingle definition for critical terms like \"wages•,\n•worker\", and \"employee-. Prior to this consolidation,\ndefinitions of these key terms varied across different\nacts, causing legal ambiguity. Which of the statements\ngiven above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2 Code on Wages, 2019 — Test 1 • 32 Questions | Marks: 80 Font Size 10 Edition • Question Paper"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: The Code brings a •one Nation,\nOne Code\" benefit by consolidat\nstandard definitions under Section 2.\n• Statement 2 is correct: Streamlining definitions was a\nprimary goal of the reform to redl\nambiguity and litigation resulting from disjointed historical\nacts.\nHence, Option C is the correct answer.", "page": 6}, {"id": 25, "qnum": 25, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to basic labor protections under the\nCode\non\nWages,\n2019,\nconsider\nthe\nfollowing\nstatements: Unfair wage differences based on gender\nare eliminated under the equal pay for equal work\nclause. The Code mandates that all piece-rate workers\nmust be paid exclusively by output volume, completely\nbanning the use of time-rate protections. Which of the\nstatements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: The removal of gender-based\nwage disparities for similar work is explic\nsafeguarded under Section 3.\n• Statement 2 is incorrect: The Code actively includes\nminimum time rate protections for piece w\nunder Section 12 to prevent exploitation when output is\nvariable.\nHence, Option A is the correct answer.", "page": 7}, {"id": 26, "qnum": 26, "section": "Questions 26–32", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following provisions introduced by the\nCode on Wages, 2019: Statutory right to minimum\nwages for every employee across both organised and\nunorganised sectors. Mandatory provisions of floor\nwages fixed by the Central Government. Overtime\nwage payments at a rate not less than 1.5 times the\nnormal wages. An enhanced claim limitation period of\n3 years. How many of the above statements are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "Only three", "D": "All four"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: Section 5 universalises minimum\nwages for all employees irrespective\nindustry or sector.\n• Statement 2 is correct: Section 9 read with Rule 11\nintroduces floor wages fixed by the Cen\nGovernment as a baseline.\n• Statement 3 is incorrect: Under Section 14, overtime\nwages must be paid at a rate not less\ntwice (2 times) the normal wages, not 1.5 times.\n• Statement 4 is correct: The period of limitation for filing\nclaims has been enhanced from 6 montl\n2 years to a uniform period of 3 years.\nHence, Option C is the correct answer.", "page": 7}, {"id": 27, "qnum": 27, "section": "Questions 26–32", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider\nthe\nfollowing\nstructural\nchanges\naccomplished by the Code on Wages, 2019, to reduce\ncompliance burdens: Reduction of statutory rules from\n163 down to 58. Reduction of mandatory compliance\nforms from 20 down to 6. Reduction of structural\nregisters from 24 down to 2. How many of the above\nstatements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: The Code simplified the framework\nby reducing rules from 163 to 58.\n• Statement 2 is correct: The number of corporate forms\ndropped significantly from 20 to 6.\n• Statement 3 is correct: The management registers were\nstreamlined from 24 down to 2.\nHence, Option C is the correct answer.\nCode on Wages, 2019 — Test 1 • Solutions & Explanations\nFont Size 10 Edition", "page": 7}, {"id": 28, "qnum": 28, "section": "Questions 26–32", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider\nthe\nfollowing\npayment\ntimelines\nstipulated under Section 17 of the Code on Wages,\n2019: Fortnightly engagement: Paid within two days of\nthe end of the fortnight. Monthly engagement: Paid\nwithin seven days of the succeeding month. On\ntermination or resignation: Paid within five working\ndays. How many of the above statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None Code on Wages, 2019 — Test 1 • 32 Questions | Marks: 80 Font Size 10 Edition • Question Paper"}, "correctAnswer": "B", "explanation": "• Statement 1 is correct: For fortnightly engagements,\npayment must be handed over within two d\nof the period's completion.\n• Statement 2 is correct: For monthly wage cycles, payment\nmust occur within seven days of the n\nmonth.\n• Statement 3 is incorrect: On termination or resignation,\nwages must be paid within two work\ndays, not five.\nHence, Option B is the correct answer.", "page": 7}, {"id": 29, "qnum": 29, "section": "Questions 26–32", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\ncriteria for calculating and distributing the annual\nbonus under the Code: It is applicable to employees\nwho have worked for at least 30 days in an accounting\nyear. The statutory minimum bonus rate is eight and\none-third percent (8.33%) of the wages earned. The\nmaximum statutory bonus rate can go up to twenty\npercent (20%) of the wages earned. How many of the\nabove statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: Minimum eligibility requires at\nleast 30 days of active employment in t\nspecific accounting year.\n• Statement 2 is correct: The baseline floor for an annual\nbonus is set at 8.33% of earned wages.\n• Statement 3 is correct: The ceiling limit for statutory\nannual bonus distribution maxes out at 20%\nHence, Option C is the correct answer.", "page": 8}, {"id": 30, "qnum": 30, "section": "Questions 26–32", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding penal\nactions and compounding under Section 56 read with\nRule 36: Civil penalties replace criminal penalties for\nfirst-time\noffences\npunishable\nwith\nfine\nonly.\nCompounding of an offence is permitted by paying\n50% of the maximum fine value. If an offence of the\nsame nature is repeated within three years, it is eligible\nfor a second compounding window. How many of the\nabove statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "• Statement 1 is correct: Graded monetary civil penalties\nreplace traditional imprisonment chanr\nfor first-time line violations punishable with fine only.\n• Statement 2 is correct: A sum of fifty percent of the\nmaximum fine is required to proc\ncompounding.\n• Statement 3 is incorrect: No offence of the same nature\ncan be compounded if repeated withi\nperiod of five years, not three years.\nHence, Option B is the correct answer.", "page": 8}, {"id": 31, "qnum": 31, "section": "Questions 26–32", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nhistorical acts subsumed under the Code on Wages,\n2019: The Payment of Wages Act, 1936 is integrated\ninto the Code. The Minimum Wages Act, 1948 is\nincorporated into the Code. The Payment of Bonus Act,\n1965 is subsumed under the Code. The Maternity\nBenefit Act, 1961 is integrated as part of this specific\nCode on Wages. Select the incorrect options using the\ncode given below:", "options": {"A": "1 and 2 only", "B": "3 and 4 only", "C": "4 only", "D": "1 and 4 only"}, "correctAnswer": "C", "explanation": "• Statements 1, 2, and 3 are correct: The Code on Wages,\n2019, amalgamates 4 wage and payme\nrelated labour laws: The Payment of Wages Act, 1936; The\nMinimum Wages Act, 1948; and\nPayment of Bonus Act, 1965 (alongside the Equal\nRemuneration Act, 1976).\n• Statement 4 is incorrect: The Maternity Benefit Act, 1961\nis not subsumed under the Code\nWages; it falls under the Social Security parameters.\nHence, Option C is the correct answer.", "page": 8}, {"id": 32, "qnum": 32, "section": "Questions 26–32", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding wage\ncomponents and benefits evaluation: The redefined\nwage includes basic pay, dearness allowance, and\nretaining allowance. If allowances exceed 50% of total\npayments, the excess portion is completely omitted\nfrom future social security assessments. Social security\ncontributions for PF and gratuity will be calculated on a\nlarger portion of pay under the new system.\nContractual and informal workers receive the same fair\nwage structural protection as permanent employees.\nSelect the incorrect options using the code given\nbelow:", "options": {"A": "1 and 3 only", "B": "2 only", "C": "2 and 4 only", "D": "3 and 4 only Code on Wages, 2019 — Test 1 • 32 Questions | Marks: 80 Font Size 10 Edition • Question Paper"}, "correctAnswer": "B", "explanation": "• Statements 1, 3, and 4 are correct: The core wage includes\nbasic, dearness, and retair\nallowances. Contractual workers get equal structural parity,\nensuring benefits are calculated o\nwider base.\n• Statement 2 is incorrect: If allowances and contributions\nexceed 50% of the total payment,\nexcess amount shall be added to the wage rather than\nomitted.\nHence, Option B is the correct answer.\nCode on Wages, 2019 — Test 1 • Solutions & Explanations\nFont Size 10 Edition", "page": 8}];
+    const STORE_KEY = 'visionias_state_code_on_wages_2019_test_1_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_064_code_on_wages_2019_test_1_quiz", "title": "Code on Wages 2019 Test 1", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Code_on_Wages_2019_Test_1.pdf", "href": "../pdfs/f34/Code_on_Wages_2019_Test_1.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

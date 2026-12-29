@@ -1,0 +1,3455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 3: Industrial Employment (Standing Orders) Act, 1946 — Interactive Quiz</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --primary-bg: #eff6ff;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --success-border: #22c55e;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --danger-border: #ef4444;
+            --neutral-50: #f8fafc;
+            --neutral-100: #f1f5f9;
+            --neutral-200: #e2e8f0;
+            --neutral-300: #cbd5e1;
+            --neutral-400: #94a3b8;
+            --neutral-600: #475569;
+            --neutral-700: #334155;
+            --neutral-800: #1e293b;
+            --neutral-900: #0f172a;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f1f5f9;
+            color: var(--neutral-800);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* Sticky Top Header */
+        header.top-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--neutral-200);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-content {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .header-title h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-title .subtitle {
+            font-size: 0.82rem;
+            color: var(--neutral-600);
+            font-weight: 500;
+        }
+
+        .header-stats {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .stat-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: var(--neutral-100);
+            color: var(--neutral-700);
+            border: 1px solid var(--neutral-200);
+        }
+
+        .stat-badge.correct {
+            background: var(--success-bg);
+            color: var(--success);
+            border-color: var(--success-border);
+        }
+
+        .stat-badge.wrong {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border-color: var(--danger-border);
+        }
+
+        .stat-badge.score {
+            background: var(--primary-bg);
+            color: var(--primary);
+            border-color: var(--primary-light);
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 4px;
+            background: var(--neutral-200);
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary-light), var(--success));
+            transition: width 0.3s ease;
+        }
+
+        /* Controls & Navigation Drawer */
+        .controls-bar {
+            max-width: 1020px;
+            margin: 15px auto 0;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .test-switcher {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .test-btn {
+            background: white;
+            border: 2px solid var(--neutral-300);
+            color: var(--neutral-800);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .test-btn:hover {
+            background: var(--neutral-100);
+            border-color: var(--primary-light);
+        }
+
+        .test-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: white;
+            border: 1px solid var(--neutral-300);
+            color: var(--neutral-700);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            background: var(--neutral-100);
+            border-color: var(--neutral-400);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: white;
+            border: 1px solid var(--neutral-300);
+            color: var(--neutral-700);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--neutral-100);
+            border-color: var(--neutral-400);
+        }
+
+        .btn-danger {
+            background: #fff;
+            border: 1px solid #fca5a5;
+            color: var(--danger);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-danger:hover {
+            background: var(--danger-bg);
+            border-color: var(--danger);
+        }
+
+        /* Question Palette */
+        .palette-card {
+            max-width: 1020px;
+            margin: 12px auto 20px;
+            padding: 14px 18px;
+            background: white;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--neutral-200);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .palette-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--neutral-700);
+        }
+
+        .palette-legend {
+            display: flex;
+            gap: 12px;
+            font-size: 0.78rem;
+            color: var(--neutral-600);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .legend-dot.unattempted { background: var(--neutral-200); }
+        .legend-dot.correct { background: var(--success); }
+        .legend-dot.wrong { background: var(--danger); }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+            gap: 6px;
+            max-height: 130px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .palette-btn {
+            height: 34px;
+            background: var(--neutral-100);
+            border: 1px solid var(--neutral-300);
+            color: var(--neutral-700);
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .palette-btn:hover {
+            border-color: var(--primary-light);
+            background: var(--primary-bg);
+            color: var(--primary);
+        }
+
+        .palette-btn.correct {
+            background: var(--success-bg);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .palette-btn.wrong {
+            background: var(--danger-bg);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Question Cards */
+        .question-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--neutral-200);
+            padding: 22px 26px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+            position: relative;
+        }
+
+        .question-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .question-card.status-correct {
+            border-left: 5px solid var(--success);
+        }
+
+        .question-card.status-wrong {
+            border-left: 5px solid var(--danger);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--neutral-100);
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .q-number-pill {
+            background: var(--primary-bg);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .test-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .q-tag {
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: var(--neutral-100);
+            color: var(--neutral-600);
+        }
+
+        .q-tag.answered-correct {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .q-tag.answered-wrong {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .question-body {
+            font-size: 1.02rem;
+            font-weight: 500;
+            color: var(--neutral-900);
+            margin-bottom: 20px;
+            line-height: 1.65;
+        }
+
+        .question-body p.q-lead {
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--neutral-800);
+        }
+
+        .question-body p.q-closing {
+            margin-top: 14px;
+            color: var(--neutral-900);
+            font-weight: 600;
+        }
+
+        /* Statement lists inside questions */
+        .stmt-list {
+            list-style: none;
+            margin: 12px 0;
+            padding-left: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .stmt-list li {
+            display: flex;
+            gap: 10px;
+            font-size: 0.96rem;
+            background: var(--neutral-50);
+            padding: 10px 14px;
+            border-radius: 6px;
+            border-left: 3px solid var(--primary-light);
+            line-height: 1.55;
+        }
+
+        .stmt-num {
+            font-weight: 700;
+            color: var(--primary);
+            min-width: 18px;
+        }
+
+        .stmt-text {
+            flex: 1;
+        }
+
+        /* Options layout */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .option-button {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            width: 100%;
+            text-align: left;
+            padding: 13px 18px;
+            background: white;
+            border: 2px solid var(--neutral-200);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.98rem;
+            font-family: inherit;
+            color: var(--neutral-800);
+            position: relative;
+        }
+
+        .option-button:hover:not(:disabled) {
+            border-color: var(--primary-light);
+            background: var(--neutral-50);
+            transform: translateY(-1px);
+        }
+
+        .option-badge {
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            border-radius: 8px;
+            background: var(--neutral-100);
+            color: var(--neutral-700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.92rem;
+            border: 1px solid var(--neutral-300);
+            transition: all 0.2s;
+        }
+
+        .option-text {
+            flex: 1;
+            padding-top: 3px;
+            line-height: 1.5;
+        }
+
+        .option-status-icon {
+            font-size: 1.1rem;
+            margin-left: 8px;
+            display: none;
+            padding-top: 3px;
+        }
+
+        /* Correct option state */
+        .option-button.is-correct {
+            border-color: var(--success) !important;
+            background-color: var(--success-bg) !important;
+            color: #14532d !important;
+            cursor: default;
+        }
+
+        .option-button.is-correct .option-badge {
+            background-color: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .option-button.is-correct .option-status-icon {
+            display: inline-block;
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        /* Wrong option state */
+        .option-button.is-wrong {
+            border-color: var(--danger) !important;
+            background-color: var(--danger-bg) !important;
+            color: #7f1d1d !important;
+            cursor: default;
+        }
+
+        .option-button.is-wrong .option-badge {
+            background-color: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        .option-button.is-wrong .option-status-icon {
+            display: inline-block;
+            color: var(--danger);
+            font-weight: 700;
+        }
+
+        .option-button:disabled {
+            cursor: default;
+        }
+
+        .option-button:disabled:not(.is-correct):not(.is-wrong) {
+            opacity: 0.7;
+            background-color: var(--neutral-50);
+            border-color: var(--neutral-200);
+        }
+
+        /* Result Banner */
+        .result-banner {
+            display: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            align-items: center;
+            gap: 8px;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .result-banner.correct {
+            display: flex;
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid var(--success-border);
+        }
+
+        .result-banner.wrong {
+            display: flex;
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid var(--danger-border);
+        }
+
+        /* Explanation Box - Shown ONLY after option selection */
+        .explanation-box {
+            display: none;
+            background: #f8fafc;
+            border: 1px solid #bfdbfe;
+            border-left: 5px solid var(--primary-light);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-top: 14px;
+            animation: fadeIn 0.35s ease-out;
+        }
+
+        .explanation-box.show {
+            display: block;
+        }
+
+        .explanation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .explanation-body {
+            font-size: 0.94rem;
+            color: var(--neutral-700);
+            line-height: 1.6;
+        }
+
+        .explanation-body ul {
+            margin-left: 18px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .explanation-body p {
+            margin-top: 8px;
+            font-weight: 500;
+            color: var(--neutral-800);
+        }
+
+        .explanation-body p strong {
+            color: var(--primary);
+        }
+
+        /* Final Summary Modal */
+        .final-summary-card {
+            background: linear-gradient(135deg, #1e3a8a, #1e40af);
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: 36px 30px;
+            text-align: center;
+            margin-top: 30px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .final-summary-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 18px auto;
+        }
+
+        .score-circle .big-score {
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .score-circle .score-label {
+            font-size: 0.8rem;
+            opacity: 0.85;
+            margin-top: 4px;
+        }
+
+        .summary-stats {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 18px 0;
+            flex-wrap: wrap;
+        }
+
+        .summary-stat-box {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            min-width: 100px;
+        }
+
+        .summary-stat-box strong {
+            display: block;
+            font-size: 1.3rem;
+        }
+
+        .btn-restart-large {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-md);
+            margin-top: 10px;
+        }
+
+        .btn-restart-large:hover {
+            transform: scale(1.03);
+            background: #f8fafc;
+        }
+
+        /* Audio Player Styling */
+        .audio-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            background: white;
+            border: 1px solid var(--primary-light);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .audio-btn:hover {
+            background: var(--primary-bg);
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .audio-btn.is-playing {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            animation: pulse-ring 1.8s infinite;
+        }
+
+        .audio-btn-exp {
+            border-color: #93c5fd;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .audio-btn-exp:hover {
+            background: #dbeafe;
+        }
+
+        .audio-btn-exp.is-playing {
+            background: #2563eb;
+            color: white;
+        }
+
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+            70% { box-shadow: 0 0 0 8px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+
+        /* Floating Global Audio Bar */
+        .global-audio-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(120%);
+            background: rgba(15, 23, 42, 0.94);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 10px 22px;
+            border-radius: 40px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.35);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            z-index: 200;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 0.9rem;
+            max-width: 90vw;
+        }
+
+        .global-audio-bar.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .audio-track-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 280px;
+        }
+
+        .audio-controls-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .audio-control-btn {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .audio-control-btn:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .audio-control-select {
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            transition: background 0.2s;
+        }
+
+        .audio-control-select option {
+            background: #1e293b;
+            color: white;
+        }
+
+        /* Dark mode */
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --primary: #93c5fd;
+            --primary-light: #60a5fa;
+            --primary-bg: #172554;
+            --success: #4ade80;
+            --success-bg: #14301f;
+            --success-border: #22c55e;
+            --danger: #f87171;
+            --danger-bg: #3b1515;
+            --danger-border: #ef4444;
+            --neutral-50: #1a2436;
+            --neutral-100: #1e293b;
+            --neutral-200: #2d3b52;
+            --neutral-300: #3d4d66;
+            --neutral-400: #64748b;
+            --neutral-600: #94a3b8;
+            --neutral-700: #cbd5e1;
+            --neutral-800: #e2e8f0;
+            --neutral-900: #f1f5f9;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6), 0 4px 6px -4px rgba(0, 0, 0, 0.6);
+        }
+
+        :root[data-theme="dark"] body { background-color: #0b1220; }
+        :root[data-theme="dark"] header.top-header { background: rgba(15, 23, 42, 0.94); }
+        :root[data-theme="dark"] .tab-btn,
+        :root[data-theme="dark"] .test-btn,
+        :root[data-theme="dark"] .btn-secondary,
+        :root[data-theme="dark"] .palette-card,
+        :root[data-theme="dark"] .question-card,
+        :root[data-theme="dark"] .option-button,
+        :root[data-theme="dark"] .audio-btn {
+            background: #111a2b;
+        }
+
+        :root[data-theme="dark"] .tab-btn.active,
+        :root[data-theme="dark"] .test-btn.active {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #fff;
+        }
+
+        :root[data-theme="dark"] .option-button.is-correct {
+            color: #bbf7d0 !important;
+        }
+
+        :root[data-theme="dark"] .option-button.is-wrong {
+            color: #fecaca !important;
+        }
+
+        :root[data-theme="dark"] .explanation-box {
+            background: #0f1a2e;
+            border-color: #1e3a8a;
+            border-left-color: var(--primary-light);
+        }
+
+        :root[data-theme="dark"] .final-summary-card {
+            background: linear-gradient(135deg, #172554, #1e3a8a);
+        }
+
+        :root[data-theme="dark"] .btn-restart-large {
+            background: #e2e8f0;
+            color: #1e3a8a;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .header-content { flex-direction: column; align-items: flex-start; }
+            .question-card { padding: 18px 16px; }
+            .option-button { padding: 12px 14px; }
+        }
+    </style>
+    <script>
+        (function () {
+            var theme = null;
+            try { theme = localStorage.getItem('quizTheme'); } catch (e) {}
+            if (!theme) {
+                theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+
+    <!-- Sticky Header -->
+    <header class="top-header">
+        <div class="header-content">
+            <div class="header-title">
+                <h1>📜 Industrial Employment (Standing Orders) Act, 1946</h1>
+                <div class="subtitle">Chapter 3 Practice Test • 65 Questions (Tests 1, 2 & 3) with Explanations & Audio</div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-badge score" title="Current Score">
+                    <span>🏆 Score:</span>
+                    <strong id="statScore">0 / 0</strong>
+                </div>
+                <div class="stat-badge correct" title="Correct Answers">
+                    <span>✓</span>
+                    <strong id="statCorrect">0</strong>
+                </div>
+                <div class="stat-badge wrong" title="Incorrect Answers">
+                    <span>✗</span>
+                    <strong id="statWrong">0</strong>
+                </div>
+                <div class="stat-badge" title="Total Attempted">
+                    <span>Progress:</span>
+                    <strong id="statProgress">0 / 65</strong>
+                </div>
+            </div>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </header>
+
+    <!-- Toolbar & Filter Controls -->
+    <div class="controls-bar">
+        <!-- Row 1: Test Switcher & Action Buttons -->
+        <div class="controls-row">
+            <div class="test-switcher">
+                <button class="test-btn active" data-test="all" onclick="filterByTest('all', this)">📚 All Questions (65)</button>
+                <button class="test-btn" data-test="1" onclick="filterByTest('1', this)">📝 Test 1: Core Concepts & Timelines (20 Qs)</button>
+                <button class="test-btn" data-test="2" onclick="filterByTest('2', this)">📋 Test 2: Procedures & Statements (15 Qs)</button>
+                <button class="test-btn" data-test="3" onclick="filterByTest('3', this)">⚖️ Test 3: Statutory Sections & Analysis (30 Qs)</button>
+            </div>
+            <div class="action-btns">
+                <div class="speed-control-wrapper" style="display: inline-flex; align-items: center; gap: 6px; background: white; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--neutral-300); font-size: 0.85rem; font-weight: 600; color: var(--neutral-700);">
+                    <span>🔊 Speed:</span>
+                    <select id="topAudioSpeedSelect" onchange="setAudioSpeed(this.value)" style="border: 1px solid var(--neutral-300); border-radius: 6px; padding: 2px 6px; font-size: 0.82rem; font-weight: 600; background: var(--neutral-50); color: var(--neutral-800); outline: none; cursor: pointer;">
+                        <option value="0.25">0.25x (Very Slow)</option>
+                        <option value="0.5">0.5x (Slow)</option>
+                        <option value="0.75">0.75x</option>
+                        <option value="1" selected>1.0x (Normal)</option>
+                        <option value="1.25">1.25x</option>
+                        <option value="1.5">1.5x (Fast)</option>
+                    </select>
+                </div>
+                <button class="btn-secondary" onclick="toggleTheme()" id="themeToggleBtn">🌙 Dark</button>
+                <button class="btn-danger" onclick="resetQuiz()">🔄 Reset Test</button>
+            </div>
+        </div>
+
+        <!-- Row 2: Status Filter Tabs -->
+        <div class="controls-row">
+            <div class="filter-tabs">
+                <button class="tab-btn active" data-filter="all" onclick="filterByStatus('all', this)">All (<span id="countTotal">65</span>)</button>
+                <button class="tab-btn" data-filter="unattempted" onclick="filterByStatus('unattempted', this)">Unattempted (<span id="countUnattempted">65</span>)</button>
+                <button class="tab-btn" data-filter="correct" onclick="filterByStatus('correct', this)">Correct (<span id="countCorrect">0</span>)</button>
+                <button class="tab-btn" data-filter="wrong" onclick="filterByStatus('wrong', this)">Incorrect (<span id="countWrong">0</span>)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question Palette -->
+    <div class="palette-card">
+        <div class="palette-header">
+            <span>Question Navigator (<span id="paletteTestLabel">All Questions 1-65</span>):</span>
+            <div class="palette-legend">
+                <span class="legend-item"><span class="legend-dot unattempted"></span> Unattempted</span>
+                <span class="legend-item"><span class="legend-dot correct"></span> Correct</span>
+                <span class="legend-item"><span class="legend-dot wrong"></span> Incorrect</span>
+            </div>
+        </div>
+        <div class="palette-grid" id="paletteGrid">
+            <!-- Palette buttons injected via JS -->
+        </div>
+    </div>
+
+    <!-- Floating Global Audio Bar -->
+    <div class="global-audio-bar" id="globalAudioBar">
+        <div class="audio-track-info">
+            <span id="audioTrackIcon">🔊</span>
+            <span id="audioTrackTitle">Playing Narration...</span>
+        </div>
+        <div class="audio-controls-group">
+            <button class="audio-control-btn" id="audioPlayPauseBtn" onclick="togglePlayPauseAudio()">⏸️ Pause</button>
+            <button class="audio-control-btn" id="audioSpeedBtn" onclick="cycleAudioSpeed()" title="Click to cycle speed">1x</button>
+            <select class="audio-control-select" id="audioSpeedSelect" onchange="setAudioSpeed(this.value)" title="Select Playback Speed">
+                <option value="0.25">0.25x (Very Slow)</option>
+                <option value="0.5">0.5x (Slow)</option>
+                <option value="0.75">0.75x</option>
+                <option value="1">1.0x (Normal)</option>
+                <option value="1.25">1.25x</option>
+                <option value="1.5">1.5x (Fast)</option>
+            </select>
+            <button class="audio-control-btn" onclick="stopAllAudio()">⏹️ Stop</button>
+        </div>
+    </div>
+
+    <!-- Main Questions Container -->
+    <main class="main-container" id="questionsContainer">
+        <!-- 65 Question cards injected via JS -->
+    </main>
+
+    <!-- Final Summary Section -->
+    <div class="main-container" id="finalSummarySection" style="display: none;">
+        <div class="final-summary-card">
+            <h2>🎉 Test Completed!</h2>
+            <p>Here is your comprehensive performance summary for Chapter 3: Industrial Employment (Standing Orders) Act, 1946.</p>
+            <div class="score-circle">
+                <span class="big-score" id="summaryFinalScore">0</span>
+                <span class="score-label">OUT OF <span id="summaryTotalQuestions">65</span></span>
+            </div>
+            <div class="summary-stats">
+                <div class="summary-stat-box">
+                    <span>Accuracy</span>
+                    <strong id="summaryAccuracy">0%</strong>
+                </div>
+                <div class="summary-stat-box">
+                    <span>Correct</span>
+                    <strong id="summaryCorrectCount">0</strong>
+                </div>
+                <div class="summary-stat-box">
+                    <span>Incorrect</span>
+                    <strong id="summaryWrongCount">0</strong>
+                </div>
+            </div>
+            <button class="btn-restart-large" onclick="resetQuiz()">Retake Chapter 3 Test ↺</button>
+        </div>
+    </div>
+
+    <!-- Questions Data & Test Logic -->
+    <script>
+        const quizData = [
+  {
+    "test": 1,
+    "number_in_test": 1,
+    "global_number": 1,
+    "number": 1,
+    "question": "Which of the following is an objective of the Industrial Employment (Standing Orders) Act, 1946?",
+    "formatted_html": "<p class='q-lead'>Which of the following is an objective of the Industrial Employment (Standing Orders) Act, 1946?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "To make the workmen aware about the orders of the employer of the industrial establishment"
+      },
+      {
+        "letter": "B",
+        "text": "To require employers in industrial establishments formally to define conditions of employment under them and to make the said conditions known to workmen employed by them"
+      },
+      {
+        "letter": "C",
+        "text": "To make the workmen informed about the orders of the appropriate Government under the Act"
+      },
+      {
+        "letter": "D",
+        "text": "None of the above"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p>The objective of the Industrial Employment (Standing Orders) Act, 1946 is to require employers in industrial establishments formally to define conditions of employment under them and to make the said conditions known to workmen employed by them.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 2,
+    "global_number": 2,
+    "number": 2,
+    "question": "Industrial Employment (Standing Orders) Act, 1946 applies to every industrial establishment wherein how many workmen are employed or were employed on any day of the preceding 12 months?",
+    "formatted_html": "<p class='q-lead'>Industrial Employment (Standing Orders) Act, 1946 applies to every industrial establishment wherein how many workmen are employed or were employed on any day of the preceding 12 months?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "10 or more"
+      },
+      {
+        "letter": "B",
+        "text": "100 or more"
+      },
+      {
+        "letter": "C",
+        "text": "500 or more"
+      },
+      {
+        "letter": "D",
+        "text": "50 or more"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p>Industrial Employment (Standing Orders) Act, 1946 applies to every industrial establishment wherein one hundred or more workmen are employed, or were employed on any day of the preceding twelve months: Provided that the appropriate Government may, after giving not less than two months' notice of its intention so to do, by notification in the Official Gazette, apply the provisions of this Act to any industrial establishment employing such number of persons less than one hundred as may be specified in the notification.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 3,
+    "global_number": 3,
+    "number": 3,
+    "question": "Which of the following shall be considered as an employer as per the Industrial Employment (Standing Orders) Act, 1946?",
+    "formatted_html": "<p class='q-lead'>Which of the following shall be considered as an employer as per the Industrial Employment (Standing Orders) Act, 1946?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "In a factory any person named under the Factories Act, 1948 as manager of the factory"
+      },
+      {
+        "letter": "B",
+        "text": "In any industrial establishment under the control of any department of any Government in India, the authority appointed by such Government in this behalf, or where no authority is so appointed, the head of the department"
+      },
+      {
+        "letter": "C",
+        "text": "In any other industrial establishment, any person responsible to the owner for the supervision and control of the industrial establishment"
+      },
+      {
+        "letter": "D",
+        "text": "All of the above"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p>\"Employer\" means the owner of an industrial establishment to which this Act for the time being applies: and includes In a factory, any person named under the Factories Act: 1948 as manager of the factory; in any industrial establishment under the control of any department of any Government in India: the authority appointed by such Government in this behalf: or where no authority is so appointed: the head of the department; in any other industrial establishment, any person responsible to the owner for the supervision and control of the industrial establishment;</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 4,
+    "global_number": 4,
+    "number": 4,
+    "question": "As per the Industrial Employment (Standing Orders) Act, 1946, within how many month/s from the date on which this Act becomes applicable to an industrial establishment, the employer shall submit to the Certifying Officer five copies of the draft standing orders proposed by him for adoption in his industrial establishment?",
+    "formatted_html": "<p class='q-lead'>As per the Industrial Employment (Standing Orders) Act, 1946, within how many month/s from the date on which this Act becomes applicable to an industrial establishment, the employer shall submit to the Certifying Officer five copies of the draft standing orders proposed by him for adoption in his industrial establishment?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3 months"
+      },
+      {
+        "letter": "B",
+        "text": "1 month"
+      },
+      {
+        "letter": "C",
+        "text": "6 months"
+      },
+      {
+        "letter": "D",
+        "text": "12 months"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p>Submission of draft standing orders - (1) Within six months from the date on which this Act becomes applicable to an industrial establishment, the employer shall submit to the Certifying Officer five copies of the draft standing orders proposed by him for adoption in his industrial establishment.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 5,
+    "global_number": 5,
+    "number": 5,
+    "question": "As per the Industrial Employment (Standing Orders) Act, 1946, On receipt of the draft, the Certifying Officer shall forward a copy thereof to the trade union, if any, of the workmen, or where there is no such trade union, to the workmen in such manner as may be prescribed, together with a notice in the prescribed form requiring objections, if any, which the workmen may desire to make to the draft standing orders to be submitted to him within how many days from the receipt of the notice?",
+    "formatted_html": "<p class='q-lead'>As per the Industrial Employment (Standing Orders) Act, 1946, On receipt of the draft, the Certifying Officer shall forward a copy thereof to the trade union, if any, of the workmen, or where there is no such trade union, to the workmen in such manner as may be prescribed, together with a notice in the prescribed form requiring objections, if any, which the workmen may desire to make to the draft standing orders to be submitted to him within how many days from the receipt of the notice?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "10"
+      },
+      {
+        "letter": "B",
+        "text": "15"
+      },
+      {
+        "letter": "C",
+        "text": "30"
+      },
+      {
+        "letter": "D",
+        "text": "21"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p>Certification of standing orders - (1) On receipt of the draft under section 3: the Certifying Officer shall forward a copy thereof to the trade union, if any, of the workmen, or where there is no such trade union: to the workmen in such manner as may be prescribed, together with a notice in the prescribed form requiring objections, if any, which the workmen may desire to make to the draft standing orders to be submitted to him within fifteen days from the receipt of the notice.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 6,
+    "global_number": 6,
+    "number": 6,
+    "question": "As per the Industrial Employment (Standing Orders) Act, 1946, the Certifying Officer shall certify the draft standing orders, after making any modifications therein which his order may require, and shall within how many days thereafter send copies of the certified standing orders authenticated in the prescribed manner to the employer and to the trade union or other prescribed representatives of the workmen?",
+    "formatted_html": "<p class='q-lead'>As per the Industrial Employment (Standing Orders) Act, 1946, the Certifying Officer shall certify the draft standing orders, after making any modifications therein which his order may require, and shall within how many days thereafter send copies of the certified standing orders authenticated in the prescribed manner to the employer and to the trade union or other prescribed representatives of the workmen?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "5 days"
+      },
+      {
+        "letter": "B",
+        "text": "7 days"
+      },
+      {
+        "letter": "C",
+        "text": "10 days"
+      },
+      {
+        "letter": "D",
+        "text": "15 days"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p>The Certifying Officer shall thereupon certify the draft standing orders, after making any modifications therein which his order may require, and shall within seven days thereafter send copies of the certified standing orders authenticated in the prescribed manner and of his order to the employer and to the trade union or other prescribed representatives of the workmen.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 7,
+    "global_number": 7,
+    "number": 7,
+    "question": "As per the Industrial Employment (Standing Orders) Act, 1946, any employer workmen, trade union or other prescribed representatives of the workmen aggrieved by the order of the Certifying Officer may, within how many days from the date on which copies are sent, appeal to the appellate authority?",
+    "formatted_html": "<p class='q-lead'>As per the Industrial Employment (Standing Orders) Act, 1946, any employer workmen, trade union or other prescribed representatives of the workmen aggrieved by the order of the Certifying Officer may, within how many days from the date on which copies are sent, appeal to the appellate authority?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "15 days"
+      },
+      {
+        "letter": "B",
+        "text": "21 days"
+      },
+      {
+        "letter": "C",
+        "text": "30 days"
+      },
+      {
+        "letter": "D",
+        "text": "45 days"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p>Appeals - Any employer: workmen: trade union or other prescribed representatives of the workmen aggrieved by the order of the Certifying Officer may, within 30 days from the date on which copies are sent, appeal to the appellate authority: and the appellate authority, whose decision shall be final: shall by order in writing confirm the standing orders either in the form certified by the Certifying Officer or after amending the said standing orders by making such modifications thereof or additions thereto as it thinks necessary to render the standing orders certifiable under this Act.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 8,
+    "global_number": 8,
+    "number": 8,
+    "question": "As per the Industrial Employment (Standing Orders) Act, 1946, the appellate authority shall, within how many days of its order, send copies thereof to the Certifying Officer, to the employer and to the trade union or other prescribed representatives of the workmen?",
+    "formatted_html": "<p class='q-lead'>As per the Industrial Employment (Standing Orders) Act, 1946, the appellate authority shall, within how many days of its order, send copies thereof to the Certifying Officer, to the employer and to the trade union or other prescribed representatives of the workmen?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3 days"
+      },
+      {
+        "letter": "B",
+        "text": "7 days"
+      },
+      {
+        "letter": "C",
+        "text": "15 days"
+      },
+      {
+        "letter": "D",
+        "text": "30 days"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p>The appellate authority shall, within 7 days of its order: send copies thereof to the Certifying Officer: to the employer and to the trade union or other prescribed representatives of the workmen, accompanied: unless it has confirmed without amendment the standing orders as certified by the Certifying Officer, by copies of the standing orders as certified by it and authenticated in the prescribed manner.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 9,
+    "global_number": 9,
+    "number": 9,
+    "question": "As per the Industrial Employment (Standing Orders) Act, 1946, standing orders shall come into operation on the expiry of how many days from the date on which authenticated copies thereof are sent?",
+    "formatted_html": "<p class='q-lead'>As per the Industrial Employment (Standing Orders) Act, 1946, standing orders shall come into operation on the expiry of how many days from the date on which authenticated copies thereof are sent?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "15 days"
+      },
+      {
+        "letter": "B",
+        "text": "30 days"
+      },
+      {
+        "letter": "C",
+        "text": "45 days"
+      },
+      {
+        "letter": "D",
+        "text": "60 days"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p>Date of operation of standing orders - Standing orders shall come into operation on the expiry of 30 days from the date on which authenticated copies thereof are sent.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 10,
+    "global_number": 10,
+    "number": 10,
+    "question": "As per the Industrial Employment (Standing Orders) Act, 1946, where an appeal is preferred, standing orders shall come into operation on the expiry of how many days from the date on which copies of the order of the appellate authority are sent?",
+    "formatted_html": "<p class='q-lead'>As per the Industrial Employment (Standing Orders) Act, 1946, where an appeal is preferred, standing orders shall come into operation on the expiry of how many days from the date on which copies of the order of the appellate authority are sent?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "10 days"
+      },
+      {
+        "letter": "B",
+        "text": "30 days"
+      },
+      {
+        "letter": "C",
+        "text": "7 days"
+      },
+      {
+        "letter": "D",
+        "text": "15 days"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p>As per the Industrial Employment (Standing Orders) Act: 1946: where an appeal is preferred: standing orders shall come into operation on the expiry of 7 days from the date on which copies of the order of the appellate authority are sent.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 11,
+    "global_number": 11,
+    "number": 11,
+    "question": "As per the Industrial Employment (Standing Orders) Act, 1946, a copy of all standing orders as finally certified shall be filed by which of the following authority in a register?",
+    "formatted_html": "<p class='q-lead'>As per the Industrial Employment (Standing Orders) Act, 1946, a copy of all standing orders as finally certified shall be filed by which of the following authority in a register?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Appellate Authority"
+      },
+      {
+        "letter": "B",
+        "text": "Certifying Officer"
+      },
+      {
+        "letter": "C",
+        "text": "Appropriate Government"
+      },
+      {
+        "letter": "D",
+        "text": "Employer"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p>Register of standing orders - A copy of all standing orders as finally certified under this Act shall be filed by the Certifying Officer in a register in the prescribed form maintained for the purpose, and the Certifying Officer shall furnish a copy thereof to any person applying therefore on payment of the prescribed fee.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 12,
+    "global_number": 12,
+    "number": 12,
+    "question": "As per the Industrial Employment (Standing Orders) Act, 1946, standing orders finally certified under this Act shall not be liable to modification until the expiry of how many month/s from the date on which the standing orders or the last modifications thereof came into operation?",
+    "formatted_html": "<p class='q-lead'>As per the Industrial Employment (Standing Orders) Act, 1946, standing orders finally certified under this Act shall not be liable to modification until the expiry of how many month/s from the date on which the standing orders or the last modifications thereof came into operation?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3 months"
+      },
+      {
+        "letter": "B",
+        "text": "2 months"
+      },
+      {
+        "letter": "C",
+        "text": "6 months"
+      },
+      {
+        "letter": "D",
+        "text": "1 month"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p>Duration and modification of standing orders - (1) Standing orders finally certified under this Act shall not, except on agreement between the employer and the workmen or a trade union or other representative body of the workmen, be liable to modification until the expiry of six months from the date on which the standing orders or the last modifications thereof came into operation.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 13,
+    "global_number": 13,
+    "number": 13,
+    "question": "As per the Industrial Employment (Standing Orders) Act, 1946, where any workmen is suspended by the employer pending investigation or inquiry into complaints or charges of misconduct against him, the employer shall pay to such workman subsistence allowance at what rate of the wages which the workman was entitled to immediately preceding the date of such suspension, for the first ninety days of suspension?",
+    "formatted_html": "<p class='q-lead'>As per the Industrial Employment (Standing Orders) Act, 1946, where any workmen is suspended by the employer pending investigation or inquiry into complaints or charges of misconduct against him, the employer shall pay to such workman subsistence allowance at what rate of the wages which the workman was entitled to immediately preceding the date of such suspension, for the first ninety days of suspension?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "20% of the wages"
+      },
+      {
+        "letter": "B",
+        "text": "30% of the wages"
+      },
+      {
+        "letter": "C",
+        "text": "50% of the wages"
+      },
+      {
+        "letter": "D",
+        "text": "75% of the wages"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p>Payment of subsistence allowance - (1) Where any workmen is suspended by the employer pending investigation or inquiry into complaints or charges of misconduct against him, the employer shall pay to such workman subsistence allowance at the rate of fifty per cent of the wages which the workman was entitled to immediately preceding the date of such suspension: for the first ninety days of suspension</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 14,
+    "global_number": 14,
+    "number": 14,
+    "question": "As per the Industrial Employment (Standing Orders) Act, 1946, where any workmen is suspended by the employer pending investigation or inquiry into complaints or charges of misconduct against him, the employer shall pay to such workman subsistence allowance at what rate of the wages for the remaining period of suspension if the delay in the completion of disciplinary proceedings against such workman is not directly attributable to the conduct of such workman?",
+    "formatted_html": "<p class='q-lead'>As per the Industrial Employment (Standing Orders) Act, 1946, where any workmen is suspended by the employer pending investigation or inquiry into complaints or charges of misconduct against him, the employer shall pay to such workman subsistence allowance at what rate of the wages for the remaining period of suspension if the delay in the completion of disciplinary proceedings against such workman is not directly attributable to the conduct of such workman?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "20% of the wages"
+      },
+      {
+        "letter": "B",
+        "text": "70% of the wages"
+      },
+      {
+        "letter": "C",
+        "text": "75% of the wages"
+      },
+      {
+        "letter": "D",
+        "text": "80% of the wages"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p>Payment of subsistence allowance - (1) Where any workmen is suspended by the employer pending investigation or inquiry into complaints or charges of misconduct against him. the employer shall pay to such workman subsistence allowance - at the rate of fifty per cent. of the wages which the workman was entitled to Immediately preceding the date of such suspension, for the first ninety days of suspension; and at the rate of seventy-five per cent. of such wages for the remaining period of suspension if the delay in the completion of disciplinary proceedings against such workman is not directly attributable to the conduct of such workman</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 15,
+    "global_number": 15,
+    "number": 15,
+    "question": "As per the Industrial Employment (Standing Orders) Act, 1946, if any dispute arises regarding the subsistence allowance payable to a workman, the workman or the employer concerned may refer the dispute to:",
+    "formatted_html": "<p class='q-lead'>As per the Industrial Employment (Standing Orders) Act, 1946, if any dispute arises regarding the subsistence allowance payable to a workman, the workman or the employer concerned may refer the dispute to:</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Industrial Tribunal"
+      },
+      {
+        "letter": "B",
+        "text": "Labour Commissioner"
+      },
+      {
+        "letter": "C",
+        "text": "Labour Court"
+      },
+      {
+        "letter": "D",
+        "text": "Industrial Employment Court"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p>As per the Industrial Employment (Standing Orders) Act: 1946: if any dispute arises regarding the subsistence allowance payable to a workman: the workman or the employer concerned may refer the dispute to the Labour Court, constituted under the Industrial Disputes Act, 1947: within the local limits of whose jurisdiction the industrial establishment wherein such workman is employed is situate and the Labour Court to which the dispute is so referred shall, after giving the parties an opportunity of being heard, decide the dispute and such decision shall be final and binding on the parties.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 16,
+    "global_number": 16,
+    "number": 16,
+    "question": "As per the Industrial Employment (Standing Orders) Act, 1946, every Certifying Officer and appellate authority shall have all the powers of:",
+    "formatted_html": "<p class='q-lead'>As per the Industrial Employment (Standing Orders) Act, 1946, every Certifying Officer and appellate authority shall have all the powers of:</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "a Civil Court"
+      },
+      {
+        "letter": "B",
+        "text": "a Criminal Court"
+      },
+      {
+        "letter": "C",
+        "text": "a Metropolitan Magistrate"
+      },
+      {
+        "letter": "D",
+        "text": "a Judicial Magistrate First Class"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p>Certifying Officers and appellate authorities to have powers of civil court - Every Certifying Officer and appellate authority shall have all the powers of a Civil Court for the purposes of receiving evidence, administering oaths, enforcing the attendance of witnesses, and compelling the discovery and production of documents, and shall be deemed to be a civil court.-</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 17,
+    "global_number": 17,
+    "number": 17,
+    "question": "As per the Industrial Employment (Standing Orders) Act, 1946, no Court inferior to that of a ______ shall try any offence in case an employer who fails to submit draft standing orders as required.",
+    "formatted_html": "<p class='q-lead'>As per the Industrial Employment (Standing Orders) Act, 1946, no Court inferior to that of a ______ shall try any offence in case an employer who fails to submit draft standing orders as required.</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Metropolitan Magistrate or Judicial Magistrate of the first class"
+      },
+      {
+        "letter": "B",
+        "text": "District Magistrate"
+      },
+      {
+        "letter": "C",
+        "text": "Session Judge"
+      },
+      {
+        "letter": "D",
+        "text": "Metropolitan Magistrate or Judicial Magistrate of the second class"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p>Industrial Employment (Standing Orders) Act, 1946. No Court inferior to that of a Metropolitan Magistrate or Judicial Magistrate of the second class shall try any offence under this section.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 18,
+    "global_number": 18,
+    "number": 18,
+    "question": "As per the Industrial Employment (Standing Orders) Act, 1946, if any question arises as to the application or interpretation of a standing order certified under this Act, any employer or workman or a trade union or other representative body of the workmen may refer the question to:",
+    "formatted_html": "<p class='q-lead'>As per the Industrial Employment (Standing Orders) Act, 1946, if any question arises as to the application or interpretation of a standing order certified under this Act, any employer or workman or a trade union or other representative body of the workmen may refer the question to:</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Labour Commissioner"
+      },
+      {
+        "letter": "B",
+        "text": "Labour Court"
+      },
+      {
+        "letter": "C",
+        "text": "Industrial Tribunal"
+      },
+      {
+        "letter": "D",
+        "text": "Industrial Employment Tribunal"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p>If any question arises as to the application or interpretation of a standing order certified under this Act, any employer or workman or a trade union or other representative body of the workmen may refer the question to any one of the Labour Courts constituted under the Industrial Disputes Act: 1947: and specified for the disposal of such proceeding by the appropriate Government by notification in the Official Gazette, and the Labour Court to which the question is so referred shall, after giving the parties an opportunity of being heard: decide the question and such decision shall be final and binding on the parties.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 19,
+    "global_number": 19,
+    "number": 19,
+    "question": "Which of the following shall not be considered as an industrial establishment within the meaning of the Industrial Employment (Standing Orders) Act, 1946?",
+    "formatted_html": "<p class='q-lead'>Which of the following shall not be considered as an industrial establishment within the meaning of the Industrial Employment (Standing Orders) Act, 1946?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "An industrial establishment as defined in the Payment of Wages Act, 1936"
+      },
+      {
+        "letter": "B",
+        "text": "A factory as defined in the Factories Act, 1948"
+      },
+      {
+        "letter": "C",
+        "text": "A railway as defined in the Indian Railways Act, 1890"
+      },
+      {
+        "letter": "D",
+        "text": "An industrial establishment as defined in the Minimum Wages Act, 1948"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p>As per the Industrial Employment (Standing Orders) Act: 194: \"industrial establishment\" means - an industrial establishment as defined in clause (ii) of section 2 of the Payment of Wages Act, 1936 a factory as defined in the Factories Act- 1948 a railway as defined in the Indian Railways Act: 1890 the establishment of a person who: for the purpose of fulfilling a contract with the owner of any industrial establishment: employs workmen;</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 20,
+    "global_number": 20,
+    "number": 20,
+    "question": "As per the Industrial Employment (Standing Orders) Act, 1946, it shall be the function of which of the following authority to adjudicate upon the fairness or reasonableness of the provisions of any standing orders?",
+    "formatted_html": "<p class='q-lead'>As per the Industrial Employment (Standing Orders) Act, 1946, it shall be the function of which of the following authority to adjudicate upon the fairness or reasonableness of the provisions of any standing orders?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Labour Court"
+      },
+      {
+        "letter": "B",
+        "text": "Appropriate Government"
+      },
+      {
+        "letter": "C",
+        "text": "Certifying Officer or appellate authority"
+      },
+      {
+        "letter": "D",
+        "text": "None of the above"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p>Conditions for certification of standing orders - Standing orders shall be certifiable under this Act if - provision is made therein for every matter set out in the Schedule which is applicable to the industrial establishment: and the standing orders are otherwise in conformity with the provisions of this Act; and it shall be the function of the Certifying Officer or appellate authority to adjudicate upon the fairness or reasonableness of the provisions of any standing orders.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 1,
+    "global_number": 21,
+    "number": 21,
+    "question": "What is the primary objective of the Industrial Employment (Standing Orders) Act, 1946?",
+    "formatted_html": "<p class='q-lead'>What is the primary objective of the Industrial Employment (Standing Orders) Act, 1946?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "To promote trade union activities in industrial establishments"
+      },
+      {
+        "letter": "B",
+        "text": "To formally define and communicate conditions of employment to workmen"
+      },
+      {
+        "letter": "C",
+        "text": "To regulate the wages of industrial workers"
+      },
+      {
+        "letter": "D",
+        "text": "To ensure the safety of industrial workers"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p>The Industrial Employment (Standing Orders) Act, 1946, aims to ensure that employers in industrial establishments formally define the conditions of employment and communicate them to the workers.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 2,
+    "global_number": 22,
+    "number": 22,
+    "question": "To which industrial establishments does the Industrial Employment (Standing Orders) Act, 1946, apply?",
+    "formatted_html": "<p class='q-lead'>To which industrial establishments does the Industrial Employment (Standing Orders) Act, 1946, apply?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Establishments employing 50 or more workmen"
+      },
+      {
+        "letter": "B",
+        "text": "Establishments employing 75 or more workmen"
+      },
+      {
+        "letter": "C",
+        "text": "Establishments employing 100 or more workmen"
+      },
+      {
+        "letter": "D",
+        "text": "None of the above"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p>The Act applies to all Industrial establishments where 100 or more workmen are employed or were employed on any day during the preceding 12 months.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 3,
+    "global_number": 23,
+    "number": 23,
+    "question": "Under what conditions can the provisions of the Industrial Employment (Standing Orders) Act, 1946, be extended to establishments with less than 100 employees?",
+    "formatted_html": "<p class='q-lead'>Under what conditions can the provisions of the Industrial Employment (Standing Orders) Act, 1946, be extended to establishments with less than 100 employees?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "By issuing an immediate order without notice"
+      },
+      {
+        "letter": "B",
+        "text": "By providing at least 1 month's notice"
+      },
+      {
+        "letter": "C",
+        "text": "By providing at least 2 months' notice"
+      },
+      {
+        "letter": "D",
+        "text": "By obtaining consent from the employees"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p>The Act allows the appropriate Government to extend its provisions to industrial establishments employing fewer than 100 workers: provided a notice of not less than 2 months is given.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 4,
+    "global_number": 24,
+    "number": 24,
+    "question": "Consider the following statements regarding the term \"Appropriate Government\" as per the Industrial Employment (Standing Orders) Act, 1946: Statement 1: The term refers to the Central Government for industrial establishments under its control, such as railways, major ports, mines, and oil fields. Statement 2: For industrial establishments not under the control of the Central Government, the term refers to the State Government. Statement 3: In case of a dispute about whether an establishment falls under the Central Government's control, the Central Government has the authority to make a final decision after consulting the concerned parties. Which of the statements given above is/are correct?",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the term \"Appropriate Government\" as per the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>The term refers to the Central Government for industrial establishments under its control, such as railways, major ports, mines, and oil fields.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>For industrial establishments not under the control of the Central Government, the term refers to the State Government.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>In case of a dispute about whether an establishment falls under the Central Government's control, the Central Government has the authority to make a final decision after consulting the concerned parties.</span></li></ul><p class='q-closing'><strong>Which of the statements given above is/are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Only 1 and 2"
+      },
+      {
+        "letter": "B",
+        "text": "Only 2 and 3"
+      },
+      {
+        "letter": "C",
+        "text": "Only 1 and 3"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p><strong>Statement 1:</strong> Correct. The \"Appropriate Government\" refers to the Central Government for establishments under its control, such as railways, major ports: mines, and oil fields.</p><p><strong>Statement 2:</strong> Correct. For establishments not under the Central Government's control: the State Government is the appropriate authority</p><p><strong>Statement 3:</strong> Correct. In case of a dispute about the jurisdiction of an establishment, the Central Government can make a final decision after considering the input from the concerned parties.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 5,
+    "global_number": 25,
+    "number": 25,
+    "question": "Who is a \"Certifying Officer\" as per the Industrial Employment (Standing Orders) Act, 1946?",
+    "formatted_html": "<p class='q-lead'>Who is a \"Certifying Officer\" as per the Industrial Employment (Standing Orders) Act, 1946?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "A judge of the High Court"
+      },
+      {
+        "letter": "B",
+        "text": "An employer in the industrial establishment"
+      },
+      {
+        "letter": "C",
+        "text": "An employee representative"
+      },
+      {
+        "letter": "D",
+        "text": "A Labor Commissioner or Regional Labor Commissioner designated by the appropriate Government"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p>The Certifying Officer is typically a Labor Commissioner or Regional Labor Commissioner appointed by the appropriate Government to perform specific functions under the Act.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 6,
+    "global_number": 26,
+    "number": 26,
+    "question": "Consider the following statements regarding the term \"Employer\" under the Industrial Employment (Standing Orders) Act, 1946: Statement 1: In a factory, the employer refers to the person designated as the factory manager under the Factories Act, 1948. Statement 2: For industrial establishments under the control of the Government of India, the employer is the authority appointed by the Government or, in the absence of such an appointment, the head of the department. Statement 3: In any other industrial establishment, the employer is any person responsible for supervising and controlling the establishment on behalf of the owner. Which of the statements given above is/are correct?",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the term \"Employer\" under the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>In a factory, the employer refers to the person designated as the factory manager under the Factories Act, 1948.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>For industrial establishments under the control of the Government of India, the employer is the authority appointed by the Government or, in the absence of such an appointment, the head of the department.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>In any other industrial establishment, the employer is any person responsible for supervising and controlling the establishment on behalf of the owner.</span></li></ul><p class='q-closing'><strong>Which of the statements given above is/are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Only 1 and 2"
+      },
+      {
+        "letter": "B",
+        "text": "Only 2 and 3"
+      },
+      {
+        "letter": "C",
+        "text": "Only 1 and 3"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p><strong>Statement 1:</strong> Correct. In a factory: the employer is the factory manager designated under the Factories Act: 1948.</p><p><strong>Statement 2:</strong> Correct. For industrial establishments controlled by the Government of India: the employer is the authority appointed by the Government or, if no authority is appointed, the head of the department.</p><p><strong>Statement 3:</strong> Correct. For other industrial establishments, the employer is any person responsible for supervising and controlling the establishment on behalf of the owner.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 7,
+    "global_number": 27,
+    "number": 27,
+    "question": "Consider the following statements regarding the term \"Employer\" as per the Industrial Employment (Standing Orders) Act, 1946: Statement 1: In a factory, the employer refers to the person designated as the factory manager under the Factories Act, 1948. Statement 2: For industrial establishments under the control of the Government of India, the employer refers to the authority appointed by the government or, if none is appointed, the head of the department. Statement 3: In all other industrial establishments, the employer refers to the trade union leader of the establishment. Which of the statements given above is/are correct?",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the term \"Employer\" as per the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>In a factory, the employer refers to the person designated as the factory manager under the Factories Act, 1948.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>For industrial establishments under the control of the Government of India, the employer refers to the authority appointed by the government or, if none is appointed, the head of the department.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>In all other industrial establishments, the employer refers to the trade union leader of the establishment.</span></li></ul><p class='q-closing'><strong>Which of the statements given above is/are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Only 1 and 2"
+      },
+      {
+        "letter": "B",
+        "text": "Only 2 and 3"
+      },
+      {
+        "letter": "C",
+        "text": "Only 1 and 3"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1:</strong> Correct. In a factory: the employer is the person designated as the factory manager under the Factories Act, 1948.</p><p><strong>Statement 2:</strong> Correct. For establishments under the control of the Government of India, the employer is the authority appointed by the government or the head of the department if no authority is designated.</p><p><strong>Statement 3:</strong> Incorrect. In other industrial establishments: the employer is a person responsible for supervising and controlling the establishment on behalf of the owner, not the trade union leader.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 8,
+    "global_number": 28,
+    "number": 28,
+    "question": "Consider the following statements regarding the conditions for the certification of standing orders under the Industrial Employment (Standing Orders) Act, 1946: Statement 1: Standing orders must include provisions for all matters listed in the applicable Schedule. Statement 2: They must comply with the other provisions of the Act. Statement 3: The Certifying Officer or appellate authority evaluates the fairness and reasonableness of the standing orders. Which of the statements given above is/are correct?",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the conditions for the certification of standing orders under the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Standing orders must include provisions for all matters listed in the applicable Schedule.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>They must comply with the other provisions of the Act.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>The Certifying Officer or appellate authority evaluates the fairness and reasonableness of the standing orders.</span></li></ul><p class='q-closing'><strong>Which of the statements given above is/are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Only 1 and 2"
+      },
+      {
+        "letter": "B",
+        "text": "Only 2 and 3"
+      },
+      {
+        "letter": "C",
+        "text": "Only 1 and 3"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2, and 3"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p><strong>Statement 1:</strong> Correct. For certification: standing orders must address all matters listed in the applicable Schedule.</p><p><strong>Statement 2:</strong> Correct. Standing orders must adhere to the provisions of the Act to qualify for certification.</p><p><strong>Statement 3:</strong> Correct. The Certifying Officer or appellate authority has the authority to assess the fairness and reasonableness of the standing orders.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 9,
+    "global_number": 29,
+    "number": 29,
+    "question": "What is the process for the certification of standing orders under the Industrial Employment (Standing Orders) Act, 1946?",
+    "formatted_html": "<p class='q-lead'>What is the process for the certification of standing orders under the Industrial Employment (Standing Orders) Act, 1946?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "The Certifying Officer drafts the standing orders and implements them directly."
+      },
+      {
+        "letter": "B",
+        "text": "The Certifying Officer sends the draft standing orders to the trade union or workmen for objections, if any, within 15 days."
+      },
+      {
+        "letter": "C",
+        "text": "The trade union is solely responsible for drafting and certifying the standing orders."
+      },
+      {
+        "letter": "D",
+        "text": "The standing orders are automatically certified without seeking objections from workmen or trade unions."
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p>The Certifying Officer receives the draft standing orders and sends them to the trade union or, if none exists, directly to the workmen: requesting objections within 15 days.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 10,
+    "global_number": 30,
+    "number": 30,
+    "question": "Within how many days must the Certifying Officer send copies of the certified standing orders to the employer and the trade union or representatives of workmen after certification?",
+    "formatted_html": "<p class='q-lead'>Within how many days must the Certifying Officer send copies of the certified standing orders to the employer and the trade union or representatives of workmen after certification?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "7 days"
+      },
+      {
+        "letter": "B",
+        "text": "10 days"
+      },
+      {
+        "letter": "C",
+        "text": "15 days"
+      },
+      {
+        "letter": "D",
+        "text": "30 days"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p>The Certifying Officer is required to send copies of the certified standing orders to the employer and the trade union or workmen's representatives within 7 days of certification.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 11,
+    "global_number": 31,
+    "number": 31,
+    "question": "Who can file an appeal if aggrieved by the Certifying Officer's order under the Industrial Employment (Standing Orders) Act, 1946?",
+    "formatted_html": "<p class='q-lead'>Who can file an appeal if aggrieved by the Certifying Officer's order under the Industrial Employment (Standing Orders) Act, 1946?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "The employer"
+      },
+      {
+        "letter": "B",
+        "text": "The workmen"
+      },
+      {
+        "letter": "C",
+        "text": "The trade union"
+      },
+      {
+        "letter": "D",
+        "text": "All of the above"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p>The Act allows any aggrieved party, including the employer, workmen: trade union, or other prescribed representatives of the workmen: to file an appeal against the Certifying Officer's order</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 12,
+    "global_number": 32,
+    "number": 32,
+    "question": "Consider the following statements regarding the appeal process under the Industrial Employment (Standing Orders) Act, 1946: Statement 1: An appeal can be filed by the employer, workmen, trade union, or other prescribed representatives within 30 days from the date when copies are sent. Statement 2: The appellate authority's decision is final and can confirm or amend the standing orders to make them certifiable under the Act. Statement 3: The appellate authority must send copies of its order within 7 days to the Certifying Officer, employer, and trade union or prescribed workmen's representatives. Which of the statements given above is/are correct?",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the appeal process under the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>An appeal can be filed by the employer, workmen, trade union, or other prescribed representatives within 30 days from the date when copies are sent.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The appellate authority's decision is final and can confirm or amend the standing orders to make them certifiable under the Act.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>The appellate authority must send copies of its order within 7 days to the Certifying Officer, employer, and trade union or prescribed workmen's representatives.</span></li></ul><p class='q-closing'><strong>Which of the statements given above is/are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Only 1 and 2"
+      },
+      {
+        "letter": "B",
+        "text": "Only 2 and 3"
+      },
+      {
+        "letter": "C",
+        "text": "Only 1 and 3"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p><strong>Statement 1:</strong> Correct. The appeal must be filed within 30 days from the date when the copies of the Certifying Officer's order are sent.</p><p><strong>Statement 2:</strong> Correct. The appellate authority's decision is final, and it can confirm or modify the standing orders to ensure compliance with the Act.</p><p><strong>Statement 3:</strong> Correct. The appellate authority is required to send copies of its order within 7 days to the relevant parties: including the Certifying Officer, employer: and trade union or prescribed representatives.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 13,
+    "global_number": 33,
+    "number": 33,
+    "question": "Consider the following statements regarding the date of operation of Standing Orders under the Industrial Employment (Standing Orders) Act, 1946: Statement 1: Standing Orders come into operation 30 days after authenticated copies are sent by the Certifying Officer to the employer and the trade union or workmen's representatives. Statement 2: If an appeal is made, Standing Orders come into operation 7 days after the appellate authority sends copies of its order to the Certifying Officer, employer, trade union, or workmen's representatives. Which of the statements given above is/are correct?",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the date of operation of Standing Orders under the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Standing Orders come into operation 30 days after authenticated copies are sent by the Certifying Officer to the employer and the trade union or workmen's representatives.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>If an appeal is made, Standing Orders come into operation 7 days after the appellate authority sends copies of its order to the Certifying Officer, employer, trade union, or workmen's representatives.</span></li></ul><p class='q-closing'><strong>Which of the statements given above is/are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Only 1"
+      },
+      {
+        "letter": "B",
+        "text": "Only 2"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Statement 1:</strong> Correct. Standing Orders become operational 30 days after the Certifying Officer sends authenticated copies to the employer and the trade union or workmen's representatives, provided no appeal is made.</p><p><strong>Statement 2:</strong> Correct. In the case of an appeal: Standing Orders come into operation 7 days after the appellate authority sends copies of its order to the concerned parties.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 14,
+    "global_number": 34,
+    "number": 34,
+    "question": "Where must an employer display the certified standing orders under the Industrial Employment (Standing Orders) Act, 1946?",
+    "formatted_html": "<p class='q-lead'>Where must an employer display the certified standing orders under the Industrial Employment (Standing Orders) Act, 1946?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Only in the office of the employer"
+      },
+      {
+        "letter": "B",
+        "text": "Near the entrance used by the majority of workmen and in all departments where workmen are employed"
+      },
+      {
+        "letter": "C",
+        "text": "Only on the industrial establishment's website"
+      },
+      {
+        "letter": "D",
+        "text": "At any convenient location chosen by the employer"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p>Employers are required to prominently display the certified standing orders in English and the language understood by the majority of workmen near the entrance used by most workmen and in all departments where workmen are employed.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 15,
+    "global_number": 35,
+    "number": 35,
+    "question": "Consider the following statements regarding the modification of Standing Orders under the Industrial Employment (Standing Orders) Act, 1946: Statement 1: Standing Orders finally certified can be modified only through an agreement between the employer and the workmen, trade union, or other representative body of the workmen. Statement 2: Standing Orders finally certified cannot be modified until the expiry of 6 months from the date they or the last modifications thereof came into operation. Which of the statements given above is/are correct?",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the modification of Standing Orders under the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Standing Orders finally certified can be modified only through an agreement between the employer and the workmen, trade union, or other representative body of the workmen.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>Standing Orders finally certified cannot be modified until the expiry of 6 months from the date they or the last modifications thereof came into operation.</span></li></ul><p class='q-closing'><strong>Which of the statements given above is/are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Only 1"
+      },
+      {
+        "letter": "B",
+        "text": "Only 2"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Statement 1:</strong> Correct. The Act specifies that Standing Orders finally certified can only be modified through an agreement between the employer and the workmen, trade union, or their representatives.</p><p><strong>Statement 2:</strong> Correct. The Act prohibits modifications to Standing Orders within 6 months of their coming into operation or the last modifications thereof</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 1,
+    "global_number": 36,
+    "number": 36,
+    "question": "Consider the following statements regarding the historical background of the Industrial Employment (Standing Orders) Act, 1946: Statement 1: Prior to the enactment of this Act, conditions of employment in industrial establishments were primarily governed by ill-defined, oral, or asymmetric written contracts. Statement 2: The Tripartite Labour Conference of 1944 first stressed the absolute necessity of a legislative measure to enforce uniform and precise standing orders. Statement 3: The Act was intended to eliminate friction between employers and workmen regarding the everyday terms of employment. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the historical background of the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Prior to the enactment of this Act, conditions of employment in industrial establishments were primarily governed by ill-defined, oral, or asymmetric written contracts.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The Tripartite Labour Conference of 1944 first stressed the absolute necessity of a legislative measure to enforce uniform and precise standing orders.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>The Act was intended to eliminate friction between employers and workmen regarding the everyday terms of employment.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 and 3 only"
+      },
+      {
+        "letter": "C",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> Before 1946, there was no uniform statutory mandate requiring employers to define service conditions clearly. It was governed by uneven individual contracts or arbitrary oral understandings: leading to frequent industrial disputes.</p><p><strong>Statement 2 is correct:</strong> The discussion surrounding the Institutionalization of standing orders gained structural momentum during the 11th session of the Standing Labour Committee and the Tripartite Labour Conference in 1944, paving the way for the bill.</p><p><strong>Statement 3 is correct:</strong> The prime historical mischief the Act sought to remedy was the pervasive ambiguity in working conditions, which regularly sparked industrial unrest. Defining these terms legally minimized friction.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 2,
+    "global_number": 37,
+    "number": 37,
+    "question": "Consider the following statements regarding the scope and application under Section 1 of the Industrial Employment (Standing Orders) Act, 1946: Statement 1: The Act automatically applies to every industrial establishment wherein one hundred or more workmen are employed, or were employed on any day of the preceding twelve months. Statement 2: The appropriate Government is prohibited from applying the provisions of this Act to establishments employing fewer than one hundred workmen. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the scope and application under Section 1 of the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>The Act automatically applies to every industrial establishment wherein one hundred or more workmen are employed, or were employed on any day of the preceding twelve months.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The appropriate Government is prohibited from applying the provisions of this Act to establishments employing fewer than one hundred workmen.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> As per Section 1(3), the statutory threshold for automatic application is 100 or more workmen on any day of the preceding 12 months.</p><p><strong>Statement 2 is incorrect:</strong> The proviso to Section 1(3) explicitly empowers the appropriate Government to set a lower threshold by giving not less than two months' notice in the Official Gazette. For instance, in many states: it applies to establishments with 50 or even 20 workmen.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 3,
+    "global_number": 38,
+    "number": 38,
+    "question": "Consider the following statements regarding the exemptions listed under Section 1 of the Industrial Employment (Standing Orders) Act, 1946: Statement 1: The Act does not apply to any industrial establishment to which the provisions of Chapter VII of the Bombay Industrial Relations Act, 1946 apply. Statement 2: Any industrial establishment governed by the Madhya Pradesh Industrial Employment (Standing Orders) Act, 1961 is exempted from this Central Act. Statement 3: Civil servants governed by Fundamental and Supplementary Rules are exempted from this Act even if they work in an industrial establishment. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the exemptions listed under Section 1 of the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>The Act does not apply to any industrial establishment to which the provisions of Chapter VII of the Bombay Industrial Relations Act, 1946 apply.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>Any industrial establishment governed by the Madhya Pradesh Industrial Employment (Standing Orders) Act, 1961 is exempted from this Central Act.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>Civil servants governed by Fundamental and Supplementary Rules are exempted from this Act even if they work in an industrial establishment.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "B",
+        "text": "3 only"
+      },
+      {
+        "letter": "C",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> Section 1(4) explicitly exempts establishments covered under the Bombay Industrial Relations Act, 1946, provided state-specific standing order rules apply to them.</p><p><strong>Statement 2 is correct:</strong> Establishments covered under the Madhya Pradesh Industrial Employment (Standing Orders) Act, 1961 are similarly exempted to avoid legislative overlap and duplication.</p><p><strong>Statement 3 is correct:</strong> As per Section 1(4), the Act does not apply to workmen who are governed by Fundamental and Supplementary Rules: Civil Services (Classification, Control and Appeal) Rules: or specific government railway servant regulations.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 4,
+    "global_number": 39,
+    "number": 39,
+    "question": "Consider the following statements regarding the definition of Appellate Authority' under Section 2(a) of the Industrial Employment (Standing Orders) Act, 1946: Statement 1: An Appellate Authority means an authority appointed by the appropriate Government by notification in the Official Gazette to exercise the functions of an Appellate Authority under this Act. Statement 2: Only an Industrial Tribunal can be designated as an Appellate Authority under this Act. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the definition of Appellate Authority' under Section 2(a) of the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>An Appellate Authority means an authority appointed by the appropriate Government by notification in the Official Gazette to exercise the functions of an Appellate Authority under this Act.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>Only an Industrial Tribunal can be designated as an Appellate Authority under this Act.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> Section 2(a) defines the Appellate Authority as any authority specifically appointed by the appropriate Government by gazette notification to perform appellate functions.</p><p><strong>Statement 2 is incorrect:</strong> The definition does not confine this role exclusively to an Industrial Tribunal; any legal or administrative authority deemed fit by the appropriate Government can be designated as the Appellate Authority.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 5,
+    "global_number": 40,
+    "number": 40,
+    "question": "Consider the following statements regarding the definition of 'Certifying Officer' under Section 2(c) of the Industrial Employment (Standing Orders) Act, 1946 Statement 1: A Certifying Officer includes a Labour Commissioner or a Regional Labour Commissioner. Statement 2: The appropriate Government can designate any officer, by notification in the Official Gazette, to perform the functions of a Certifying Officer Statement 3: An employer can mutually appoint an independent arbitrator to act as a Certifying Officer Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the definition of 'Certifying Officer' under Section 2(c) of the Industrial Employment (Standing Orders) Act, 1946</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>A Certifying Officer includes a Labour Commissioner or a Regional Labour Commissioner.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The appropriate Government can designate any officer, by notification in the Official Gazette, to perform the functions of a Certifying Officer</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>An employer can mutually appoint an independent arbitrator to act as a Certifying Officer</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 and 3 only"
+      },
+      {
+        "letter": "C",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> As per Section 2(c), the definition explicitly includes a Labour Commissioner or a Regional Labour Commissioner</p><p><strong>Statement 2 is correct:</strong> The statutory definition permits the appropriate Government to expand this definition to include any other officer appointed via an official gazette notification.</p><p><strong>Statement 3 is incorrect:</strong> A Certifying Officer is a statutory authority appointed exclusively by the sovereign appropriate Government. Private employers and workmen cannot contractually create or appoint a Certifying Officer.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 6,
+    "global_number": 41,
+    "number": 41,
+    "question": "Consider the following statements regarding the definition of 'Employer' under Section 2(d) of the Industrial Employment (Standing Orders) Act, 1946 : Statement 1: In an industrial establishment under the control of any department of the Central Government, the authority appointed in this behalf (or the head of the department) is the employer. Statement 2: In any other industrial establishment, the owner or occupier is covered under the definition, but a manager named under the Factories Act, 1948 cannot be held as an employer under this Act. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the definition of 'Employer' under Section 2(d) of the Industrial Employment (Standing Orders) Act, 1946 :</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>In an industrial establishment under the control of any department of the Central Government, the authority appointed in this behalf (or the head of the department) is the employer.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>In any other industrial establishment, the owner or occupier is covered under the definition, but a manager named under the Factories Act, 1948 cannot be held as an employer under this Act.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> Section 2(d)(i) states that for government-controlled departments, the designated authority or the Head of Department is deemed the employer.</p><p><strong>Statement 2 is incorrect:</strong> Under Section 2(d), the definition explicitly includes the manager of the factory named under clause (f) of sub-section (1) of section 7 of the Factories Act, 1948, as well as any person responsible to the owner for the supervision and control of the industrial establishment.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 7,
+    "global_number": 42,
+    "number": 42,
+    "question": "Consider the following statements regarding the definition of 'Industrial Establishment' under Section 2(e) of the Industrial Employment (Standing Orders) Act, 1946: Statement 1: It includes an industrial establishment as defined in clause (i) of section 2 of the Payment of Wages Act, 1936. Statement 2: It includes a factory as defined in clause (m) of section 2 of the Factories Act, 1948. Statement 3: It completely excludes any railway company or establishment. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the definition of 'Industrial Establishment' under Section 2(e) of the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>It includes an industrial establishment as defined in clause (i) of section 2 of the Payment of Wages Act, 1936.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>It includes a factory as defined in clause (m) of section 2 of the Factories Act, 1948.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>It completely excludes any railway company or establishment.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 and 3 only"
+      },
+      {
+        "letter": "C",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> The Act cross-references and incorporates the definition of an industrial establishment from the Payment of Wages Act, 1936.</p><p><strong>Statement 2 is correct:</strong> A factory under Section 2(m) of the Factories Act, 1948 is legally encapsulated within the definition of an industrial establishment under this Act.</p><p><strong>Statement 3 is incorrect:</strong> Section 2(e)(iii) explicitly includes railways as defined in the Indian Railways Act within the scope of an industrial establishment under this Act.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 8,
+    "global_number": 43,
+    "number": 43,
+    "question": "Consider the following statements regarding the definition of 'Workman' under Section 2(i) Industrial Employment (Standing Orders) Act, 1946 : Statement 1: It adopts the definition of a workman from Section 2(s) of the Industrial Disputes Act, 1947. Statement 2: It includes apprentice workers. Statement 3: It includes persons employed mainly in a managerial or administrative capacity. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the definition of 'Workman' under Section 2(i) Industrial Employment (Standing Orders) Act, 1946 :</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>It adopts the definition of a workman from Section 2(s) of the Industrial Disputes Act, 1947.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>It includes apprentice workers.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>It includes persons employed mainly in a managerial or administrative capacity.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 and 3 only"
+      },
+      {
+        "letter": "C",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> The definition of a workman explicitly mirrors and cross-references the definition found in the Industrial Disputes Act, 1947.</p><p><strong>Statement 2 is correct:</strong> The statutory definition explicitly includes apprentices within the protective fold of the Act.</p><p><strong>Statement 3 is incorrect:</strong> Persons employed mainly in a managerial or administrative capacity are expressly excluded from the definition of a workman under this Act.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 9,
+    "global_number": 44,
+    "number": 44,
+    "question": "Consider the following statements regarding Section 3 of the Industrial Employment (Standing Orders) Act, 1946 concerning the submission of draft standing orders: Statement 1: Every employer must submit five copies of the draft standing orders within six months from the date on which the Act becomes applicable to the establishment. Statement 2: The draft standing orders submitted by the employer must make provision for every matter set out in the Schedule of the Act. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding Section 3 of the Industrial Employment (Standing Orders) Act, 1946 concerning the submission of draft standing orders:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Every employer must submit five copies of the draft standing orders within six months from the date on which the Act becomes applicable to the establishment.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The draft standing orders submitted by the employer must make provision for every matter set out in the Schedule of the Act.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> Under Section 3(1), the statutory obligation requires the employer to submit 5 copies of the draft standing orders within 6 months of the Act's applicability</p><p><strong>Statement 2 is correct:</strong> Section 3(2) mandates that the draft must make provision for every matter set out in the Schedule to the Act which may be applicable to the industrial establishment.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 10,
+    "global_number": 45,
+    "number": 45,
+    "question": "Consider the following statements regarding the contents of the draft submission under Section 3 of the Industrial Employment (Standing Orders) Act, 1946: Statement 1: The draft standing orders must be accompanied by a statement giving prescribed particulars of the workmen employed in the industrial establishment, including the name of the trade union, if any. Statement 2: If a group of employers belongs to similar industrial establishments, they are strictly prohibited from submitting a joint draft of standing orders. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the contents of the draft submission under Section 3 of the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>The draft standing orders must be accompanied by a statement giving prescribed particulars of the workmen employed in the industrial establishment, including the name of the trade union, if any.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>If a group of employers belongs to similar industrial establishments, they are strictly prohibited from submitting a joint draft of standing orders.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> Section 3(3) requires a structural statement containing particulars of the workmen and information regarding their Trade Unions to assist the Certifying Officer during verification.</p><p><strong>Statement 2 is incorrect:</strong> Section 3(4) explicitly permits a group of employers owning similar Industrial establishments to submit a joint draft of standing orders to the Certifying Officer.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 11,
+    "global_number": 46,
+    "number": 46,
+    "question": "Consider the following statements regarding the conditions for certification under Section 4 of the Industrial Employment (Standing Orders) Act, 1946 Statement 1: standing orders shall be certifiable under this Act if provision is made therein for every matter set out in the Schedule. Statement 2: The Certifying Officer has no legal power to adjudicate upon the fairness or reasonableness of the provisions of the draft standing orders. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the conditions for certification under Section 4 of the Industrial Employment (Standing Orders) Act, 1946</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>standing orders shall be certifiable under this Act if provision is made therein for every matter set out in the Schedule.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The Certifying Officer has no legal power to adjudicate upon the fairness or reasonableness of the provisions of the draft standing orders.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> This is a core requirement under Section 4(a); every item in the Schedule must be addressed if applicable.</p><p><strong>Statement 2 is incorrect:</strong> Originally: Certifying Officers did not have this power. However: Via an amendment in 1956: Section 4 was amended to explicitly state that it shall be the duty of the Certifying Officer or Appellate Authority to adjudicate upon the fairness or reasonableness of the provisions.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 12,
+    "global_number": 47,
+    "number": 47,
+    "question": "Consider the following statements regarding the procedure for certification under Section 5 of the Industrial Employment (Standing Orders) Act, 1946: Statement 1: on receipt of the draft, the Certifying Officer must forward a copy thereof to the trade union, or where there is no trade union, to the workmen in the prescribed manner. Statement 2: The Certifying Officer must provide a notice requiring objections, if any, to be submitted within fifteen days of receipt of the notice. Statement 3: The Certifying Officer must give the employer and the workmen an opportunity of being heard before making any modifications. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the procedure for certification under Section 5 of the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>on receipt of the draft, the Certifying Officer must forward a copy thereof to the trade union, or where there is no trade union, to the workmen in the prescribed manner.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The Certifying Officer must provide a notice requiring objections, if any, to be submitted within fifteen days of receipt of the notice.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>The Certifying Officer must give the employer and the workmen an opportunity of being heard before making any modifications.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 and 3 only"
+      },
+      {
+        "letter": "C",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> Section 5(1) mandates the Certifying Officer to serve copies of the draft to the trade union or the designated representatives of the workmen to ensure natural justice.</p><p><strong>Statement 2 is correct:</strong> The statutory timeline given under Section 5(1) for submitting objections IS exactly 15 days.</p><p><strong>Statement 3 is correct:</strong> Under Section 5(2), a full opportunity of being heard must be extended to both the employer and workmen before any order of modification or certification is finalized.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 13,
+    "global_number": 48,
+    "number": 48,
+    "question": "Consider the following statements regarding the certification order and copies under Section 5 of the Industrial Employment (Standing Orders) Act, 1946: Statement 1: After completing the adjudication, the Certifying Officer must certify the draft standing orders with or without modifications. Statement 2: The Certifying Officer must send authenticated copies of the certified standing orders to the employer and the trade union within seven days of certification. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the certification order and copies under Section 5 of the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>After completing the adjudication, the Certifying Officer must certify the draft standing orders with or without modifications.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The Certifying Officer must send authenticated copies of the certified standing orders to the employer and the trade union within seven days of certification.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> Section 5(2) empowers the officer to complete the certification process after deciding whether modifications are necessary based on fairness.</p><p><strong>Statement 2 is correct:</strong> Section 5(3) states that the Certifying Officer shall, within seven days: send copies of the certified standing orders authenticated in the prescribed manner to the parties.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 14,
+    "global_number": 49,
+    "number": 49,
+    "question": "Consider the following statements regarding the appellate mechanism under Section 6 of the Industrial Employment (Standing Orders) Act, 1946: Statement 1: Any employer, workman, or trade union aggrieved by the order of the Certifying Officer may appeal to the Appellate Authority within thirty days from the date on which copies are sent. Statement 2: The Appellate Authority's decision to amend or confirm the standing orders is final and cannot be subjected to further appeal under this Act. Statement 3: The Appellate Authority has the power to set aside the standing orders completely and draft a fresh one from scratch. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the appellate mechanism under Section 6 of the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Any employer, workman, or trade union aggrieved by the order of the Certifying Officer may appeal to the Appellate Authority within thirty days from the date on which copies are sent.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The Appellate Authority's decision to amend or confirm the standing orders is final and cannot be subjected to further appeal under this Act.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>The Appellate Authority has the power to set aside the standing orders completely and draft a fresh one from scratch.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 and 3 only"
+      },
+      {
+        "letter": "C",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> Section 6(1) provides a 30-day statutory limitation period for filing an appeal to the Appellate Authority</p><p><strong>Statement 2 is correct:</strong> Under Section 6(1), the order of the Appellate Authority is conclusive and final regarding the operational dynamics of this Act.</p><p><strong>Statement 3 is incorrect:</strong> The Appellate Authority can only confirm, vary, or amend the standing orders: or choose to remand the case back to the Certifying Officer. It cannot simply throw out the entire structural draft to build its own outside the scope of the original draft.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 15,
+    "global_number": 50,
+    "number": 50,
+    "question": "Consider the following statements regarding the date of operation of standing orders under Section 7 of the Industrial Employment (Standing Orders) Act, 1946: Statement 1: If no appeal is filed under Section 6, standing orders come into operation on the expiry of thirty days from the date on which authenticated copies are sent. Statement 2: If an appeal is filed, the standing orders come into operation on the expiry of seven days from the date on which copies of the order of the Appellate Authority are sent. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the date of operation of standing orders under Section 7 of the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>If no appeal is filed under Section 6, standing orders come into operation on the expiry of thirty days from the date on which authenticated copies are sent.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>If an appeal is filed, the standing orders come into operation on the expiry of seven days from the date on which copies of the order of the Appellate Authority are sent.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> Under Section 7, if no appeal is preferred, the timeline for coming into force is 30 days from the date copies are sent under Section 5(3).</p><p><strong>Statement 2 is correct:</strong> If an appeal is preferred: the certified orders come Into force on the expiry of 7 days from the date on which copies of the Appellate Authority's order are sent.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 16,
+    "global_number": 51,
+    "number": 51,
+    "question": "Consider the following statements regarding Section 8 and Section 9 of the Industrial Employment (Standing Orders) Act, 1946: Statement 1: The Certifying Officer must file a copy of all certified standing orders in a register maintained in the prescribed form. Statement 2: The text of the standing orders must be prominently posted by the employer in English and in the language understood by the majority of his workmen at or near the main entrance of the establishment. Statement 3: The register maintained by the Certifying Officer is confidential and cannot be inspected by any member of the public or workmen. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding Section 8 and Section 9 of the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>The Certifying Officer must file a copy of all certified standing orders in a register maintained in the prescribed form.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The text of the standing orders must be prominently posted by the employer in English and in the language understood by the majority of his workmen at or near the main entrance of the establishment.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>The register maintained by the Certifying Officer is confidential and cannot be inspected by any member of the public or workmen.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 and 3 only"
+      },
+      {
+        "letter": "C",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> Section 8 explicitly mandates the Certifying Officer to maintain a legal register of all certified standing orders.</p><p><strong>Statement 2 is correct:</strong> Section 9 requires conspicuous posting at or near the main entrance and in specific departments to ensure widespread notice among workers.</p><p><strong>Statement 3 is incorrect:</strong> Section 8 states that the Certifying Officer shall furnish a copy of the register to any person applying for it on payment of the prescribed fee: meaning it is a public document open to inspection.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 17,
+    "global_number": 52,
+    "number": 52,
+    "question": "Consider the following statements regarding Section 10 of the Industrial Employment (Standing Orders) Act, 1946 concerning the duration and modification of standing orders: Statement 1: Certified standing orders cannot be modified until the expiry of six months from the date on which they came into operation, except by mutual agreement between the employer and the workmen. Statement 2: An application for modification can only be made by the employer, workmen have no statutory right to initiate modifications under Section 10. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding Section 10 of the Industrial Employment (Standing Orders) Act, 1946 concerning the duration and modification of standing orders:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Certified standing orders cannot be modified until the expiry of six months from the date on which they came into operation, except by mutual agreement between the employer and the workmen.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>An application for modification can only be made by the employer, workmen have no statutory right to initiate modifications under Section 10.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> Section 10(1) provides a 6-month cooling-down period during which no modification can be sought unless both parties mutually agree in writing.</p><p><strong>Statement 2 is incorrect:</strong> Section 10(2) explicitly allows an employer: a workman, or a trade union (or other representative body of workmen) to apply to the Certifying Officer for modification.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 18,
+    "global_number": 53,
+    "number": 53,
+    "question": "Consider the following statements regarding Section 11 of the Industrial Employment (Standing Orders) Act, 1946: Statement 1: Every Certifying Officer and Appellate Authority is deemed to be a Civil Court for the purposes of receiving evidence, administering oaths, and enforcing the attendance of witnesses. Statement 2: They possess the power to execute their own financial decrees as if they were a full-fledged principal Civil Court of original jurisdiction. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding Section 11 of the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Every Certifying Officer and Appellate Authority is deemed to be a Civil Court for the purposes of receiving evidence, administering oaths, and enforcing the attendance of witnesses.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>They possess the power to execute their own financial decrees as if they were a full-fledged principal Civil Court of original jurisdiction.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> Section 11(1) equips these authorities with the operational powers of a Civil Court for summoning, enforcing attendance: compelling production of documents: and administering oaths.</p><p><strong>Statement 2 is incorrect:</strong> Their civil court status is a legal fiction limited to procedural inquiries and evidence collection under Sections 345 and 346 of the Code of Criminal Procedure, 1973. They do not have general powers to pass or execute independent civil property financial decrees.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 19,
+    "global_number": 54,
+    "number": 54,
+    "question": "Consider the following statements regarding Section 12A of the Industrial Employment (Standing Orders) Act, 1946: Statement 1: Model standing orders prescribed by the Government apply to an industrial establishment during the period commencing on the date the Act becomes applicable and ending on the date certified standing orders come into operation. Statement 2: If there are existing state-specific model standing orders, they will not apply under Section 12A; only the Central Model Standing Orders apply uniformly everywhere. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding Section 12A of the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Model standing orders prescribed by the Government apply to an industrial establishment during the period commencing on the date the Act becomes applicable and ending on the date certified standing orders come into operation.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>If there are existing state-specific model standing orders, they will not apply under Section 12A; only the Central Model Standing Orders apply uniformly everywhere.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> Section 12A was Introduced to eliminate any legal vacuum. It ensures that Model Standing Orders govern the establishment automatically until the specific draft is officially certified.</p><p><strong>Statement 2 is incorrect:</strong> The application of Model Standing Orders depends on whether the appropriate Government is Central or State. If the State Government is the appropriate authority its own prescribed Model Standing Orders will take precedence and apply temporarily.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 20,
+    "global_number": 55,
+    "number": 55,
+    "question": "Consider the following statements regarding interpretation and legal actions under Section 13A and Section 14 of the Industrial Employment (Standing Orders) Act, 1946: Statement 1: Any question relating to the application or interpretation of a certified standing order may be referred to a Labour Court by the employer or workman. Statement 2: The appropriate Government may, by notification, delegate its powers under this Act to any officer subordinate to it. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding interpretation and legal actions under Section 13A and Section 14 of the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Any question relating to the application or interpretation of a certified standing order may be referred to a Labour Court by the employer or workman.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The appropriate Government may, by notification, delegate its powers under this Act to any officer subordinate to it.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> Section 13A creates an exclusive window where employers or workmen can directly approach a Labour Court to resolve doubts regarding the interpretation or application of standing orders without routing it as a massive industrial dispute.</p><p><strong>Statement 2 is correct:</strong> Section 14 deals with delegation of powers: allowing the appropriate Government to delegate its executive functions to subordinate officers or authorities via official notifications.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 21,
+    "global_number": 56,
+    "number": 56,
+    "question": "Consider the following statements regarding the penalties stipulated under Section 13 of the Industrial Employment (Standing Orders) Act, 1946 Act and identify the incorrect statement/statements: Statement 1: An employer who fails to submit draft standing orders as required by Section 3 shall be punishable with a fine which may extend to five thousand rupees. Statement 2: If an employer continues to contravene the provisions after conviction for not submitting drafts, a further fine up to two hundred rupees for every day can be imposed. Statement 3: An employer who acts in contravention of the standing orders finally certified for his establishment shall be punishable with a fine up to one hundred rupees. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the penalties stipulated under Section 13 of the Industrial Employment (Standing Orders) Act, 1946 Act and identify the incorrect statement/statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>An employer who fails to submit draft standing orders as required by Section 3 shall be punishable with a fine which may extend to five thousand rupees.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>If an employer continues to contravene the provisions after conviction for not submitting drafts, a further fine up to two hundred rupees for every day can be imposed.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>An employer who acts in contravention of the standing orders finally certified for his establishment shall be punishable with a fine up to one hundred rupees.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "B",
+        "text": "3 only"
+      },
+      {
+        "letter": "C",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> Under Section 13(1): the initial fine for failing to submit draft standing orders is a maximum of five thousand rupees</p><p><strong>Statement 2 is correct:</strong> For a continuing offense under Section 13(1), the daily fine can go up to two hundred rupees per day.</p><p><strong>Statement 3 is incorrect:</strong> Under Section 13(2), if an employer modifies or violates the certified standing orders, the penalty is a fine which may extend to one hundred rupees: and for a continuing offense, a further fine which may extend to twenty-five rupees for every day. The statement mentions just 100 rupees without highlighting its continuous threshold layout accurately: but structurally the primary mismatch is that acting in contravention of certified standing orders carries a flat ceiling of one hundred rupees initially, whereas continuing daily contravention scales at 25 rupees per day.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 22,
+    "global_number": 57,
+    "number": 57,
+    "question": "Identify the incorrect statement/statements regarding the rules around modifications under Section 10 of the Industrial Employment (Standing Orders) Act, 1946: Statement 1: No certified standing orders can be modified within six months of operation even if there is a written agreement between the employer and the trade union. Statement 2: A Certifying Officer possesses the power to modify a certified standing order on his own motion without receiving an application from either party. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Identify the incorrect statement/statements regarding the rules around modifications under Section 10 of the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>No certified standing orders can be modified within six months of operation even if there is a written agreement between the employer and the trade union.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>A Certifying Officer possesses the power to modify a certified standing order on his own motion without receiving an application from either party.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Statement 1 is incorrect:</strong> Section 10(1) explicitly provides that standing orders can be modified within 6 months if there is a mutual agreement in writing between the employer and the workmen/trade union.</p><p><strong>Statement 2 is incorrect:</strong> The Certifying Officer cannot modify standing orders suo motu (on his own motion). He can only act upon receiving an application from either the employer or the workmen/trade union under Section 10(2).</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 23,
+    "global_number": 58,
+    "number": 58,
+    "question": "Identify the incorrect statement/statements regarding the payment of subsistence allowance under Section 10A of the Industrial Employment (Standing Orders) Act, 1946: Statement 1: A workman suspended by the employer pending investigation of charges against him is entitled to a subsistence allowance equal to 100% of his wages for the entire suspension period from day one. Statement 2: If the investigation is delayed due to reasons directly attributable to the conduct of the workman, the subsistence allowance can be reduced to 25% for the remaining period. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Identify the incorrect statement/statements regarding the payment of subsistence allowance under Section 10A of the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>A workman suspended by the employer pending investigation of charges against him is entitled to a subsistence allowance equal to 100% of his wages for the entire suspension period from day one.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>If the investigation is delayed due to reasons directly attributable to the conduct of the workman, the subsistence allowance can be reduced to 25% for the remaining period.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Statement 1 is incorrect:</strong> Under Section 10A(1)(a), the subsistence allowance is 50% of the wages for the first 90 days: and scales up to 75% for the remaining period under Section 10A(1)(b) if the delay is not due to the workman. It is never 100% from day one.</p><p><strong>Statement 2 is incorrect:</strong> Under the proviso to Section 10A(I), if the delay in completing the disciplinary proceedings is directly attributable to the conduct of the workman, the subsistence allowance shall be reduced to 25% for the period beyond the first 90 days, not across the enure remaining timeline arbitrarily.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 24,
+    "global_number": 59,
+    "number": 59,
+    "question": "Identify the incorrect statement/statements regarding judicial cognizance under Section 13 of the Industrial Employment (Standing Orders) Act, 1946: Statement 1: No Court inferior to that of a Metropolitan Magistrate or Judicial Magistrate of the second class shall try any offense under this Act. Statement 2: No prosecution for an offense punishable under Section 13 shall be instituted except with the previous sanction of the Certifying Officer. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Identify the incorrect statement/statements regarding judicial cognizance under Section 13 of the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>No Court inferior to that of a Metropolitan Magistrate or Judicial Magistrate of the second class shall try any offense under this Act.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>No prosecution for an offense punishable under Section 13 shall be instituted except with the previous sanction of the Certifying Officer.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Statement 1 is incorrect:</strong> Section 13(3) states that no Court inferior to that of a Metropolitan Magistrate or Judicial Magistrate of the first class shall try any offense under this Act. Second-class magistrates are excluded.</p><p><strong>Statement 2 is incorrect:</strong> As per Section 13(4), no prosecution can be instituted under this section except with the previous sanction of the appropriate Government (or an officer authorized by it): not the Certifying Officer.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 25,
+    "global_number": 60,
+    "number": 60,
+    "question": "Consider the following statements regarding the schedule items of the Industrial Employment (Standing Orders) Act, 1946 and identify the incorrect statement/statements: Statement 1: The classification of workmen (e.g., whether permanent, temporary, apprentices, or probationers) does not fall under the matters to be provided in Standing Orders under the Schedule. Statement 2: Procedures for suspension or dismissal for misconduct form an integral part of the Schedule of this Act. Select the correct answer using the code given below:",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the schedule items of the Industrial Employment (Standing Orders) Act, 1946 and identify the incorrect statement/statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>The classification of workmen (e.g., whether permanent, temporary, apprentices, or probationers) does not fall under the matters to be provided in Standing Orders under the Schedule.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>Procedures for suspension or dismissal for misconduct form an integral part of the Schedule of this Act.</span></li></ul><p class='q-closing'><strong>Select the correct answer using the code given below:</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is incorrect:</strong> The classification of workmen (permanent, temporary, casual: skilled: probationers: badlis: or apprentices) is Item 1 of the Schedule and is one of the most fundamental requirements.</p><p><strong>Statement 2 is correct:</strong> Item 9 of the Schedule explicitly covers suspension or dismissal for misconduct: and acts or omissions which constitute misconduct.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 26,
+    "global_number": 61,
+    "number": 61,
+    "question": "Consider the following matters specified in the Schedule of the Industrial Employment (Standing Orders) Act, 1946: Statement 1: Manner of intimating to workmen periods and hours of work, holidays, paydays, and wage rates. Statement 2: Shift working conditions and regulations. Statement 3: Attendance and conditions of late coming. Statement 4: Conditions, procedure of, and authority granting leave and holidays. How many of the statements given above are explicitly included as matters in the Schedule of the Act?",
+    "formatted_html": "<p class='q-lead'>Consider the following matters specified in the Schedule of the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Manner of intimating to workmen periods and hours of work, holidays, paydays, and wage rates.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>Shift working conditions and regulations.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>Attendance and conditions of late coming.</span></li><li><span class='stmt-num'>4.</span> <span class='stmt-text'>Conditions, procedure of, and authority granting leave and holidays.</span></li></ul><p class='q-closing'><strong>How many of the statements given above are explicitly included as matters in the Schedule of the Act?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Only one"
+      },
+      {
+        "letter": "B",
+        "text": "Only two"
+      },
+      {
+        "letter": "C",
+        "text": "Only three"
+      },
+      {
+        "letter": "D",
+        "text": "All four"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p><strong>All four matters are correct:</strong> The Schedule encapsulates these key items:</p><p><strong>Item 2:</strong> Manner of intimating work periods: hours, holidays, paydays.</p><p><strong>Item 3:</strong> Shift working.</p><p><strong>Item 4:</strong> Attendance and late coming.</p><p><strong>Item 5:</strong> Conditions and authority granting leave and holidays.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 27,
+    "global_number": 62,
+    "number": 62,
+    "question": "Consider the following statements regarding Section 10A of the Industrial Employment (Standing Orders) Act, 1946: Statement 1: For the first 90 days of suspension, the allowance rate is 50% of the wages the workman was earning. Statement 2: For the period beyond 90 days, the allowance rate is 75% if the employer is not responsible for the delay. Statement 3: Any dispute regarding the subsistence allowance must be referred exclusively to the Supreme Court of India. How many of the statements given above is/are correct?",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding Section 10A of the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>For the first 90 days of suspension, the allowance rate is 50% of the wages the workman was earning.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>For the period beyond 90 days, the allowance rate is 75% if the employer is not responsible for the delay.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>Any dispute regarding the subsistence allowance must be referred exclusively to the Supreme Court of India.</span></li></ul><p class='q-closing'><strong>How many of the statements given above is/are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Only one"
+      },
+      {
+        "letter": "B",
+        "text": "Only two"
+      },
+      {
+        "letter": "C",
+        "text": "All three"
+      },
+      {
+        "letter": "D",
+        "text": "None"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> Under Section 10A(1)(a), 50% is the statutory rate for the first 90 days.</p><p><strong>Statement 2 is correct:</strong> Under Section 10A(1)(b), it scales up to 75% for the remaining period if the delay is not caused by the worker.</p><p><strong>Statement 3 is incorrect:</strong> As per Section 10A(2), if any dispute arises regarding the subsistence allowance, it may be referred to the Labour Court constituted under the Industrial Disputes Act, 1947, not the Supreme Court.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 28,
+    "global_number": 63,
+    "number": 63,
+    "question": "Consider the following entities/persons under the Industrial Employment (Standing Orders) Act, 1946: Statement 1: A Regional Labour Commissioner. Statement 2: A Labour Commissioner. Statement 3: Any officer authorized by the appropriate Government via Gazette Notification to act as a Certifying Officer. How many of the above authorities can exercise the statutory powers of a Certifying Officer under Section 2(c)?",
+    "formatted_html": "<p class='q-lead'>Consider the following entities/persons under the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>A Regional Labour Commissioner.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>A Labour Commissioner.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>Any officer authorized by the appropriate Government via Gazette Notification to act as a Certifying Officer.</span></li></ul><p class='q-closing'><strong>How many of the above authorities can exercise the statutory powers of a Certifying Officer under Section 2(c)?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Only one"
+      },
+      {
+        "letter": "B",
+        "text": "only two"
+      },
+      {
+        "letter": "C",
+        "text": "All three"
+      },
+      {
+        "letter": "D",
+        "text": "None"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>All three entities are correct:</strong> Under Section 2(c), the definition of a Certifying Officer includes a Labour Commissioner and a Regional Labour Commissioner: and explicitly allows the appropriate Government to include any other officer via official gazette notification.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 29,
+    "global_number": 64,
+    "number": 64,
+    "question": "Consider the following legal attributes of a Certified Standing Order under the Industrial Employment (Standing Orders) Act, 1946: Statement 1: It has a statutory force that overrides inconsistent terms in an individual contract of service. Statement 2: It can be modified within three months of its operation without needing any mutual consent. Statement 3: It remains valid even if the establishment's headcount falls below one hundred. How many of the statements given above is/are correct?",
+    "formatted_html": "<p class='q-lead'>Consider the following legal attributes of a Certified Standing Order under the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>It has a statutory force that overrides inconsistent terms in an individual contract of service.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>It can be modified within three months of its operation without needing any mutual consent.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>It remains valid even if the establishment's headcount falls below one hundred.</span></li></ul><p class='q-closing'><strong>How many of the statements given above is/are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Only one"
+      },
+      {
+        "letter": "B",
+        "text": "Only two"
+      },
+      {
+        "letter": "C",
+        "text": "All three"
+      },
+      {
+        "letter": "D",
+        "text": "None"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> The Supreme Court has repeatedly held that certified standing orders have statutory flavor and bind the employer and workmen: overriding individual contracts to the contrary.</p><p><strong>Statement 2 is incorrect:</strong> Section 10(1) explicitly sets a six-month floor period before modifications can be made without mutual consent.</p><p><strong>Statement 3 is correct:</strong> Once the Act applies: it continues to apply to the establishment even if the number of workmen falls below 100, unless explicitly exempted or changed via a government directive.</p>"
+  },
+  {
+    "test": 3,
+    "number_in_test": 30,
+    "global_number": 65,
+    "number": 65,
+    "question": "Consider the following statutory powers allocated under Section 11 of the Industrial Employment (Standing Orders) Act, 1946: Statement 1: Power to summon and enforce the attendance of any person. Statement 2: Power to compel the production of documents. Statement 3: Power to assign criminal prison sentences for contempt of court directly during certification hearings. How many of the statements given above describe valid powers conferred upon a Certifying Officer or Appellate Authority?",
+    "formatted_html": "<p class='q-lead'>Consider the following statutory powers allocated under Section 11 of the Industrial Employment (Standing Orders) Act, 1946:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Power to summon and enforce the attendance of any person.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>Power to compel the production of documents.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>Power to assign criminal prison sentences for contempt of court directly during certification hearings.</span></li></ul><p class='q-closing'><strong>How many of the statements given above describe valid powers conferred upon a Certifying Officer or Appellate Authority?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Only one"
+      },
+      {
+        "letter": "B",
+        "text": "Only two"
+      },
+      {
+        "letter": "C",
+        "text": "All three"
+      },
+      {
+        "letter": "D",
+        "text": "None"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Statement 1 is correct:</strong> Section 11(1) explicitly grants them the powers of a Civil Court to summon and enforce attendance.</p><p><strong>Statement 2 is correct:</strong> The power to compel production of documents is also explicitly granted under Section 11(1).</p><p><strong>Statement 3 is incorrect:</strong> While they are deemed a civil court under Sections 345 and 346 of the CrPC for minor contempt procedures, they do not possess general independent criminal powers to award full prison sentences directly on their own motion during certification. They must forward the matter to a competent magistrate.</p>"
+  }
+];
+
+        let userAnswers = {};
+        let currentTestFilter = 'all';
+        let currentStatusFilter = 'all';
+
+        // Audio State
+        let currentAudio = null;
+        let currentUtterance = null;
+        let currentPlayingId = null;
+        let playbackSpeed = 1.0;
+        const availableSpeeds = [0.25, 0.5, 0.75, 1.0, 1.25, 1.5];
+
+        // Initialize Quiz
+        document.addEventListener('DOMContentLoaded', () => {
+            renderQuestions();
+            renderPalette();
+            updateStats();
+            updateThemeButtonText();
+        });
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', nextTheme);
+            try { localStorage.setItem('quizTheme', nextTheme); } catch (e) {}
+            updateThemeButtonText();
+        }
+
+        function updateThemeButtonText() {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            const btn = document.getElementById('themeToggleBtn');
+            if (btn) {
+                btn.textContent = currentTheme === 'dark' ? '☀️ Light' : '🌙 Dark';
+            }
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+
+            const filteredQuestions = quizData.filter(q => {
+                // Test filter
+                if (currentTestFilter !== 'all' && q.test.toString() !== currentTestFilter) {
+                    return false;
+                }
+                // Status filter
+                const ans = userAnswers[q.number];
+                if (currentStatusFilter === 'unattempted' && ans) return false;
+                if (currentStatusFilter === 'correct' && (!ans || !ans.isCorrect)) return false;
+                if (currentStatusFilter === 'wrong' && (!ans || ans.isCorrect)) return false;
+                return true;
+            });
+
+            if (filteredQuestions.length === 0) {
+                container.innerHTML = `
+                    <div style="background: white; border-radius: var(--radius-md); padding: 40px 20px; text-align: center; color: var(--neutral-600); border: 1px solid var(--neutral-200);">
+                        <p style="font-size: 1.1rem; font-weight: 600;">No questions match the current filter selection.</p>
+                        <p style="font-size: 0.88rem; margin-top: 6px;">Try selecting "All" in the status tabs above.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredQuestions.forEach(q => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `qCard_${q.number}`;
+
+                const ans = userAnswers[q.number];
+                let statusClass = '';
+                let statusTagHtml = '<span class="q-tag" id="tag_' + q.number + '">Unattempted</span>';
+
+                if (ans) {
+                    if (ans.isCorrect) {
+                        statusClass = 'status-correct';
+                        statusTagHtml = '<span class="q-tag answered-correct" id="tag_' + q.number + '">✓ Correct</span>';
+                    } else {
+                        statusClass = 'status-wrong';
+                        statusTagHtml = '<span class="q-tag answered-wrong" id="tag_' + q.number + '">✗ Incorrect</span>';
+                    }
+                }
+                if (statusClass) card.classList.add(statusClass);
+
+                // Options HTML
+                const optionsHtml = q.options.map(opt => {
+                    let optClass = 'option-button';
+                    let disabledAttr = '';
+                    let statusIcon = '';
+
+                    if (ans) {
+                        disabledAttr = 'disabled';
+                        if (opt.letter === q.correctAnswer) {
+                            optClass += ' is-correct';
+                            statusIcon = '<span class="option-status-icon">✓</span>';
+                        } else if (opt.letter === ans.chosenLetter) {
+                            optClass += ' is-wrong';
+                            statusIcon = '<span class="option-status-icon">✗</span>';
+                        }
+                    }
+
+                    return `
+                        <button class="${optClass}" id="opt_${q.number}_${opt.letter}" ${disabledAttr} onclick="selectOption(${q.number}, '${opt.letter}')">
+                            <span class="option-badge">${opt.letter}</span>
+                            <span class="option-text">${opt.text}</span>
+                            ${statusIcon}
+                        </button>
+                    `;
+                }).join('');
+
+                // Result banner & explanation HTML
+                let bannerClass = 'result-banner';
+                let bannerText = '';
+                let expShowClass = '';
+
+                if (ans) {
+                    bannerClass += ans.isCorrect ? ' correct' : ' wrong';
+                    bannerText = ans.isCorrect ? '✓ Correct Answer! Well done.' : `✗ Incorrect. The correct answer is Option ${q.correctAnswer}.`;
+                    expShowClass = 'show';
+                }
+
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div class="card-meta">
+                            <span class="q-number-pill">Q${q.number}</span>
+                            <span class="test-badge">Test ${q.test} • Q${q.number_in_test}</span>
+                            ${statusTagHtml}
+                        </div>
+                        <div class="card-actions">
+                            <button class="audio-btn" id="audioBtn_q_${q.number}" onclick="playAudio(${q.number}, 'question', this)" title="Listen to question narration">
+                                <span class="audio-icon">🔊</span>
+                                <span class="audio-text">Listen</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="question-body">
+                        ${q.formatted_html || `<p class="q-lead">${q.question}</p>`}
+                    </div>
+
+                    <div class="options-list">
+                        ${optionsHtml}
+                    </div>
+
+                    <div class="${bannerClass}" id="banner_${q.number}">
+                        <span>${bannerText}</span>
+                    </div>
+
+                    <div class="explanation-box ${expShowClass}" id="exp_${q.number}">
+                        <div class="explanation-header">
+                            <span>💡 Detailed Explanation:</span>
+                            <button class="audio-btn audio-btn-exp" id="audioBtn_exp_${q.number}" onclick="playAudio(${q.number}, 'explanation', this)" title="Listen to explanation">
+                                <span class="audio-icon">🔊</span>
+                                <span class="audio-text">Listen Explanation</span>
+                            </button>
+                        </div>
+                        <div class="explanation-body">
+                            ${q.explanation}
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function renderPalette() {
+            const grid = document.getElementById('paletteGrid');
+            grid.innerHTML = '';
+
+            const label = document.getElementById('paletteTestLabel');
+            if (currentTestFilter === '1') {
+                label.textContent = 'Test 1 Questions (1-20)';
+            } else if (currentTestFilter === '2') {
+                label.textContent = 'Test 2 Questions (21-35)';
+            } else if (currentTestFilter === '3') {
+                label.textContent = 'Test 3 Questions (36-65)';
+            } else {
+                label.textContent = 'All Questions (1-65)';
+            }
+
+            quizData.forEach(q => {
+                // Skip if not matching current test filter
+                if (currentTestFilter !== 'all' && q.test.toString() !== currentTestFilter) {
+                    return;
+                }
+
+                const btn = document.createElement('button');
+                btn.className = 'palette-btn';
+                btn.id = `palette_${q.number}`;
+                btn.textContent = q.number;
+
+                const ans = userAnswers[q.number];
+                if (ans) {
+                    btn.classList.add(ans.isCorrect ? 'correct' : 'wrong');
+                }
+
+                btn.onclick = () => scrollToQuestion(q.number);
+                grid.appendChild(btn);
+            });
+        }
+
+        function scrollToQuestion(qNumber) {
+            // If the question is currently filtered out, switch filter to 'all'
+            const q = quizData.find(item => item.number === qNumber);
+            if (currentTestFilter !== 'all' && q.test.toString() !== currentTestFilter) {
+                currentTestFilter = 'all';
+                document.querySelectorAll('.test-btn').forEach(b => b.classList.toggle('active', b.dataset.test === 'all'));
+                renderQuestions();
+                renderPalette();
+            }
+
+            const el = document.getElementById(`qCard_${qNumber}`);
+            if (!el) {
+                currentStatusFilter = 'all';
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+                renderQuestions();
+            }
+
+            setTimeout(() => {
+                const target = document.getElementById(`qCard_${qNumber}`);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    target.style.transition = 'transform 0.25s ease';
+                    target.style.transform = 'scale(1.015)';
+                    setTimeout(() => target.style.transform = 'scale(1)', 400);
+                }
+            }, 50);
+        }
+
+        function selectOption(qNumber, letter) {
+            if (userAnswers[qNumber]) return; // Already answered
+
+            const q = quizData.find(item => item.number === qNumber);
+            const isCorrect = (letter === q.correctAnswer);
+
+            userAnswers[qNumber] = {
+                chosenLetter: letter,
+                isCorrect: isCorrect
+            };
+
+            // Update Card Visuals
+            const card = document.getElementById(`qCard_${qNumber}`);
+            if (card) {
+                card.classList.remove('status-correct', 'status-wrong');
+                card.classList.add(isCorrect ? 'status-correct' : 'status-wrong');
+
+                // Tag
+                const tag = document.getElementById(`tag_${qNumber}`);
+                if (tag) {
+                    tag.className = 'q-tag ' + (isCorrect ? 'answered-correct' : 'answered-wrong');
+                    tag.textContent = isCorrect ? '✓ Correct' : '✗ Incorrect';
+                }
+
+                // Options
+                q.options.forEach(opt => {
+                    const optBtn = document.getElementById(`opt_${qNumber}_${opt.letter}`);
+                    if (optBtn) {
+                        optBtn.disabled = true;
+                        if (opt.letter === q.correctAnswer) {
+                            optBtn.classList.add('is-correct');
+                            if (!optBtn.querySelector('.option-status-icon')) {
+                                const icon = document.createElement('span');
+                                icon.className = 'option-status-icon';
+                                icon.textContent = '✓';
+                                icon.style.display = 'inline-block';
+                                optBtn.appendChild(icon);
+                            }
+                        } else if (opt.letter === letter) {
+                            optBtn.classList.add('is-wrong');
+                            if (!optBtn.querySelector('.option-status-icon')) {
+                                const icon = document.createElement('span');
+                                icon.className = 'option-status-icon';
+                                icon.textContent = '✗';
+                                icon.style.display = 'inline-block';
+                                optBtn.appendChild(icon);
+                            }
+                        }
+                    }
+                });
+
+                // Result banner
+                const banner = document.getElementById(`banner_${qNumber}`);
+                if (banner) {
+                    banner.className = 'result-banner ' + (isCorrect ? 'correct' : 'wrong');
+                    banner.innerHTML = `<span>${isCorrect ? '✓ Correct Answer! Well done.' : `✗ Incorrect. The correct answer is Option ${q.correctAnswer}.`}</span>`;
+                }
+
+                // Show Explanation
+                const expBox = document.getElementById(`exp_${qNumber}`);
+                if (expBox) {
+                    expBox.classList.add('show');
+                }
+            }
+
+            // Update palette button
+            const palBtn = document.getElementById(`palette_${qNumber}`);
+            if (palBtn) {
+                palBtn.classList.remove('correct', 'wrong');
+                palBtn.classList.add(isCorrect ? 'correct' : 'wrong');
+            }
+
+            updateStats();
+        }
+
+        function updateStats() {
+            const total = quizData.length;
+            const answeredKeys = Object.keys(userAnswers);
+            const answeredCount = answeredKeys.length;
+
+            let correctCount = 0;
+            let wrongCount = 0;
+
+            answeredKeys.forEach(k => {
+                if (userAnswers[k].isCorrect) correctCount++;
+                else wrongCount++;
+            });
+
+            const unattemptedCount = total - answeredCount;
+
+            document.getElementById('statCorrect').textContent = correctCount;
+            document.getElementById('statWrong').textContent = wrongCount;
+            document.getElementById('statScore').textContent = `${correctCount} / ${answeredCount}`;
+            document.getElementById('statProgress').textContent = `${answeredCount} / ${total}`;
+
+            const pct = total > 0 ? (answeredCount / total) * 100 : 0;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+
+            document.getElementById('countTotal').textContent = total;
+            document.getElementById('countUnattempted').textContent = unattemptedCount;
+            document.getElementById('countCorrect').textContent = correctCount;
+            document.getElementById('countWrong').textContent = wrongCount;
+
+            // Check if test completed
+            if (answeredCount === total) {
+                const summary = document.getElementById('finalSummarySection');
+                summary.style.display = 'block';
+                document.getElementById('summaryFinalScore').textContent = correctCount;
+                document.getElementById('summaryTotalQuestions').textContent = total;
+                document.getElementById('summaryCorrectCount').textContent = correctCount;
+                document.getElementById('summaryWrongCount').textContent = wrongCount;
+                const accuracy = Math.round((correctCount / total) * 100);
+                document.getElementById('summaryAccuracy').textContent = `${accuracy}%`;
+                summary.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function filterByTest(testVal, btn) {
+            currentTestFilter = testVal;
+            document.querySelectorAll('.test-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderQuestions();
+            renderPalette();
+        }
+
+        function filterByStatus(statusVal, btn) {
+            currentStatusFilter = statusVal;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderQuestions();
+        }
+
+        function resetQuiz() {
+            if (Object.keys(userAnswers).length > 0) {
+                if (!confirm("Are you sure you want to reset all answers and retake the test?")) {
+                    return;
+                }
+            }
+            stopAllAudio();
+            userAnswers = {};
+            document.getElementById('finalSummarySection').style.display = 'none';
+            renderQuestions();
+            renderPalette();
+            updateStats();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ====================================================================
+        // Audio Narration & Speech Synthesis
+        // ====================================================================
+        function playAudio(qNumber, type, btn) {
+            const q = quizData.find(item => item.number === qNumber);
+            if (!q) return;
+
+            const trackId = `${type}_${qNumber}`;
+
+            // If same track is already playing -> toggle pause/resume
+            if (currentPlayingId === trackId) {
+                togglePlayPauseAudio();
+                return;
+            }
+
+            stopAllAudio();
+
+            const trackTitle = type === 'question' ? `Question ${q.number} (Test ${q.test} • Q${q.number_in_test})` : `Q${q.number} Explanation`;
+            playWebSpeech(q, type, trackId, btn, trackTitle);
+        }
+
+        function playWebSpeech(q, type, trackId, btn, trackTitle) {
+            if (!('speechSynthesis' in window)) {
+                alert("Speech synthesis is not supported in this browser.");
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+
+            let textToSpeak = '';
+            if (type === 'question') {
+                const optText = q.options.map(o => `Option ${o.letter}: ${o.text}`).join('. ');
+                textToSpeak = `Question ${q.number}. ${q.question}. Options are: ${optText}`;
+            } else {
+                const cleanExp = q.explanation.replace(/<[^>]*>/g, ' ');
+                textToSpeak = `Explanation for Question ${q.number}. Correct answer is Option ${q.correctAnswer}. ${cleanExp}`;
+            }
+
+            // Clean text for speech synthesis
+            textToSpeak = textToSpeak.replace(/Sec\.\s*(\d+)/g, 'Section $1');
+            textToSpeak = textToSpeak.replace(/No\.\s*(\d+)/g, 'Number $1');
+            textToSpeak = textToSpeak.replace(/CrPC/g, 'Code of Criminal Procedure');
+
+            const utterance = new SpeechSynthesisUtterance(textToSpeak);
+            utterance.rate = playbackSpeed;
+            utterance.lang = 'en-US';
+
+            utterance.onstart = () => {
+                currentUtterance = utterance;
+                currentPlayingId = trackId;
+                showGlobalAudioBar(trackTitle, true);
+                setBtnState(btn, true);
+            };
+
+            utterance.onend = () => {
+                stopAllAudio();
+            };
+
+            utterance.onerror = () => {
+                stopAllAudio();
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function togglePlayPauseAudio() {
+            if (window.speechSynthesis) {
+                if (window.speechSynthesis.paused) {
+                    window.speechSynthesis.resume();
+                    updatePlayPauseUI(true);
+                } else {
+                    window.speechSynthesis.pause();
+                    updatePlayPauseUI(false);
+                }
+            }
+        }
+
+        function cycleAudioSpeed() {
+            let nextIndex = (availableSpeeds.indexOf(playbackSpeed) + 1) % availableSpeeds.length;
+            setAudioSpeed(availableSpeeds[nextIndex]);
+        }
+
+        function setAudioSpeed(newSpeed) {
+            playbackSpeed = parseFloat(newSpeed);
+            const label = `${playbackSpeed}x`;
+            const btn = document.getElementById('audioSpeedBtn');
+            if (btn) btn.textContent = label;
+            
+            const select = document.getElementById('audioSpeedSelect');
+            if (select) select.value = playbackSpeed.toString();
+            
+            const topSelect = document.getElementById('topAudioSpeedSelect');
+            if (topSelect) topSelect.value = playbackSpeed.toString();
+
+            if (currentAudio) {
+                currentAudio.playbackRate = playbackSpeed;
+            }
+        }
+
+        function stopAllAudio() {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+            if (window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+                currentUtterance = null;
+            }
+            document.querySelectorAll('.audio-btn').forEach(b => setBtnState(b, false));
+            currentPlayingId = null;
+            hideGlobalAudioBar();
+        }
+
+        function showGlobalAudioBar(title, isPlaying) {
+            const bar = document.getElementById('globalAudioBar');
+            document.getElementById('audioTrackTitle').textContent = title;
+            updatePlayPauseUI(isPlaying);
+            bar.classList.add('show');
+        }
+
+        function hideGlobalAudioBar() {
+            const bar = document.getElementById('globalAudioBar');
+            bar.classList.remove('show');
+        }
+
+        function updatePlayPauseUI(isPlaying) {
+            const btn = document.getElementById('audioPlayPauseBtn');
+            if (btn) btn.textContent = isPlaying ? '⏸️ Pause' : '▶️ Play';
+        }
+
+        function setBtnState(btn, isPlaying) {
+            if (!btn) return;
+            const textSpan = btn.querySelector('.audio-text');
+            const iconSpan = btn.querySelector('.audio-icon');
+            if (isPlaying) {
+                btn.classList.add('is-playing');
+                if (iconSpan) iconSpan.textContent = '⏸️';
+                if (textSpan) textSpan.textContent = 'Pause';
+            } else {
+                btn.classList.remove('is-playing');
+                if (iconSpan) iconSpan.textContent = '🔊';
+                if (textSpan) textSpan.textContent = textSpan.textContent.includes('Explanation') ? 'Listen Explanation' : 'Listen';
+            }
+        }
+    
+    window.__PORTAL_DATA__ = { kind: "quizData", data: quizData };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfo_standing_orders", "title": "Chapter 3: Industrial Employment (Standing Orders) Act Quiz", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "epfo.pdf", "href": "../pdfs/f03/epfo.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>
+</html>

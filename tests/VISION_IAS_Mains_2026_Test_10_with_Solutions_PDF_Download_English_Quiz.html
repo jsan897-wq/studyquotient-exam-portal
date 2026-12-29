@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VISION IAS Mains 2026 Test 10 with Solutions PDF Download (English)</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">MAINS</div>
+        <div>
+          <h1>VISION IAS Mains 2026 Test 10 with Solutions PDF Download (English)</h1>
+          <p>20 Descriptive Questions with Vision IAS Approach &amp; Model Answers</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "VISION IAS Mains 2026 Test 10 with Solutions PDF Download (English)", "posMark": 10.0, "negMark": 0.0};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Questions 1–5", "type": "GS Mains Descriptive", "passage": null, "question": "Reflecting on the achievements of the Digital India Mission in its first decade, assess how the future of India's digital landscape looks like. (Answer in 150 words)", "options": {}, "correctAnswer": "Model Answer", "explanation": "10\nApproach:\nIntroduce by highlighting the aim of the Digital India Mission (DIM).\nHighlight the achievements of DIM.\nDiscuss the future prospects of DIM looks.\nConclude appropriately.\nAnswer:\nLaunched in 2015, the Digital India Mission (DIM) aims to transform India into a digitally empowered\nsociety and knowledge economy.\nAchievements of DIM (2015-2025)\nDigital Infrastructure: There has been an unprecedented expansion of digital connectivity across the\ncountry.\n○\nE.g. Internet users in India rose from 25 crore in 2014 to 97 crore in 2025 (285% growth), while 5G\nnow covers 99.6% of the districts.\nTransforming Service Delivery: Aadhaar-based platforms like DBT, UMANG, and DigiLocker have\nstreamlined access to welfare schemes.\n○\nE.g. Over 5.87 crore ineligible ration cards and 4.23 crore duplicate LPG connections were\ncancelled using Aadhar-based DBT.\nRise of Digital Payments: UPI has revolutionised financial inclusion and digital commerce.\n○\nE.g., It recorded 1,867.7 crore transactions worth ₹24.77 lakh crore in April 2025 (PIB).\nFuture of India’s Digital Landscape:\nArtificial Intelligence Integration: AI is being integrated into agriculture, healthcare, governance, and\neducation, with startups like Wysa and Niramai driving sectoral innovation.\n○\nE.g., India is building a robust AI ecosystem under the IndiaAI Mission (2024–29) with a budget of\n₹10,371.92 crore.\nRise of Blockchain and Web3 Technologies: Blockchain is being used in supply chains, land records,\nand identity systems.\n○\nE.g., RBI is piloting Digital Rupee (CBDC), and states like Maharashtra and Telangana are testing\nblockchain-based land records.\nAdoption of Sustainable Digital Technologies: India is integrating green technology in its digital\ninfrastructure through renewable energy and energy-efficient data centers.\n2\nAs India moves toward its “Viksit Bharat 2047” vision, Digital India must grow beyond a government\ninitiative into an inclusive people's movement.\nHighlights:\nAchievements:\nDigital Infrastructure: Internet users rose from 25 Cr (2014) to 97 Cr (2025), 5G covers 99.6% districts.\nTransforming Service Delivery:  Cancelled 5.87 Cr ineligible ration cards & 4.23 Cr duplicate LPG connections.\nRise of Digital Payments: UPI recorded 1,867.7 crore transactions in April 2025.\nFuture of India’s Digital Landscape:\nAI Integration: Startups like Wysa (mental health) & Niramai (healthcare).\nRise of Blockchain & Web3 Technologies: Digital Rupee pilot by RBI and Blockchain land records in MH &\nTelangana.\nAdoption of Sustainable Digital Technologies.", "page": 57}, {"id": 2, "qnum": 2, "section": "Questions 1–5", "type": "GS Mains Descriptive", "passage": null, "question": "In light of increasing inter-state water disputes and changing hydrological realities, examine the need to amend the Inter-State River Water Disputes Act, 1956. (Answer in 150 words)", "options": {}, "correctAnswer": "Model Answer", "explanation": "10\nApproach:\nMention the constitutional mandate of ISRWDA, 1956 and the growing challenge of inter-state river\ndisputes.\nMention the need for amendment of the act.\nPresent reform pathways, highlighting proposed amendments and institutional changes.\nConclude with a concise, forward-looking statement on the urgency of amending the Act.\nAnswer:\nThe Inter-State River Water Disputes Act (ISRWDA), 1956, enacted under Article 262 of the Constitution,\naimed to resolve inter-state river conflicts. However, rising river disputes (Yamuna, Cauvery and\nMahanadi) and climate-driven hydrological changes have pushed for changes in the act.\nNeed for amendment in the ISRWDA, 1956:\nExtreme and Inordinate Delays: Centre’s discretionary power causes years of delay before tribunals\nare set up, worsening disputes.\no\nE.g. Tamil Nadu’s Cauvery request (1970) was ignored until 1990, escalating tensions.\nLengthy Adjudication and Awards: Tribunals operate as ad hoc bodies without time-bound\nprocedures, often taking decades.\no\nE.g. Ravi & Beas Tribunal, set up in 1986, remains unresolved after 37 years.\nData Conflict and Challenges: States present contradictory hydrological data, delaying consensus and\njustice.\no\nE.g. Odisha and Chhattisgarh’s Mahanadi dispute featured widely differing river flow data.\nIgnoring Changing Hydrological Realities: The Act relies on historical data, ignoring climate change\ninduced events like glacial retreat, and erratic monsoons.\no\nE.g. Punjab claims Sutlej-Yamuna Link allocations are unviable due to drastically reduced river\nflows.\nImplementation and Enforcement Vacuums: No standing authority ensures timely implementation\nand ad hoc bodies are formed after delays and litigation.\n3\no\nE.g. Cauvery Water Management Authority was set up only in 2018, decades after tribunal\nformation and award.\nRegionalism and Federal Erosion: States treat water as a zero-sum entitlement, leading to adversarial\ninter-state relationships.\nPath to Reform and Proposed Solutions:\nThe 2019 Amendment Bill: Proposes a permanent tribunal, strict timelines (1 year for mediation, 2\nyears for adjudication), a transparent central data bank, and pre-adjudicatory Disputes Resolution\nCommittees.\nNeed for Integrated River Basin Management: Statutory River Basin Organizations with all-state\nrepresentation are essential for holistic management, including groundwater, pollution, and\ndemand.\nEmbed Modern Legal Principles: Amendments must mandate ecological flows, climate adaptation,\nand the public trust doctrine for water governance.\nThe ISRWDA, 1956, need to inculcate India’s complex water realities. Urgent amendment, integrated\nbasin institutions, robust data systems, and ecological safeguards are vital.\nHighlights:\nNeed for Amendment:\nDelays: Cauvery dispute ignored for 20 years.\nSlow Tribunal Process: Ravi-Beas Tribunal unresolved after 37 years.\nData Disputes: Mahanadi - conflicting hydrological data.\nOutdated Assumptions: Punjab cites shrinking Sutlej flow due to climate change.\nWeak Implementation: Cauvery Authority set up only in 2018.\nConflictual Federalism: Water treated as zero-sum.\nPath to Reform:\n2019 Amendment Bill: Proposes permanent tribunal, strict timelines, data banks.\nIntegrated River Basin Management (IRBM)\nModern Legal Principles:  Ensure ecological flows, climate resilience, and public trust doctrine.", "page": 58}, {"id": 3, "qnum": 3, "section": "Questions 1–5", "type": "GS Mains Descriptive", "passage": null, "question": "Discuss the role of faith-based organizations in acting as an alternative model of public service delivery to benefit the common citizen in India. (Answer in 150 words)", "options": {}, "correctAnswer": "Model Answer", "explanation": "10\nAnswer:\nGive a brief introduction about significance of faith based organizations in India.\nHighlight their role in public service delivery in India using relevant examples.\nMention the challenges and concerns associated with faith based organizations.\nConclude accordingly.\nAnswer:\nFaith-based organizations (FBOs) have historically played a critical role in community life in India,\nproviding services in education, health, and relief during crises. They have emerged as a significant\nalternative model of public service delivery, benefiting the common citizen as given below:\nDeep social roots & trust: FBOs often command moral authority and have access to marginalized\ncommunities.\n4\no\nE.g. Christian missions in tribal area.\nSupplementing state capacity: In areas with limited government presence, FBOs fill the governance\nvacuum.\no\nE.g., Ramakrishna Mission schools, Swaminarayan Trusts' hospitals.\nBehavioural change agents: Effective in promoting social reform (e.g., sanitation, gender equity) by\naligning messages with local values.\no\nE.g. Religious leaders promoting polio vaccination in conservative regions.\nDisaster relief & humanitarian aid: Quick mobilization of volunteers and resources during natural and\nman-made disasters.\no\nE.g. Khalsa aid during natural disasters.\nChallenges and concerns:\nRisk of politicization or sectarian bias: May promote exclusive identities or religious agendas and\nlead to risk of communalism if not regulated.\nAccountability and transparency: Many FBCs operate outside the purview of formal monitoring.\nConcerns over misuse of foreign funds or lack of development benchmarks.\nConflict with secularism: Constitutional principle of state neutrality in religious matters may be\nchallenged if faith-based groups become embedded in governance.\nWhile faith-based and cultural organizations are not a substitute for the state, their social capital, reach,\nand moral influence can be valuable assets in delivering inclusive and sustainable development. Formal\nintegration, if done with safeguards and constitutional values in mind, can enhance the effectiveness of\nIndia’s development model.\nHighlights:\nSignificance:\nDeep social roots & trust: Christian missions in tribal area.\nSupplementing state capacity: Ramakrishna Mission schools.\nBehavioural change agents: Religious leaders promoting polio vaccination.\nDisaster relief & humanitarian aid: Khalsa Aid during natural disasters.\nChallenges and Concerns:\nRisk of politicization or sectarian bias if not regulated.\nAccountability and transparency, misuse of foreign funds.\nConflict with secularism.", "page": 59}, {"id": 4, "qnum": 4, "section": "Questions 1–5", "type": "GS Mains Descriptive", "passage": null, "question": "How can Government Process Re-engineering enhance efficiency, transparency, and accountability in public service delivery? Illustrate with relevant examples from India. (Answer in 150 words)", "options": {}, "correctAnswer": "Model Answer", "explanation": "10\nApproach:\nDefine Government Process Re-engineering (GPR) in the introduction.\nExplain the role of GPR in enhancing governance using relevant examples.\nConclude appropriately.\nAnswer:\nGovernment Process Re-engineering (GPR) involves redesigning existing processes and workflows in public\nadministration to eliminate redundancies, reduce delays, and improve service delivery. It goes beyond\n5\ndigitization by fundamentally rethinking administrative processes to enable citizen-centric, efficient,\ntransparent, and accountable governance.\nRole of GPR in enhancing efficiency, transparency, and accountability:\nEfficiency:\no\nElimination of redundant steps: GPR identifies and removes unnecessary activities, reducing\ndelays and administrative burdens. E.g., Passport Seva Project.\no\nAutomation: Automation of routine tasks accelerates service delivery and reduces errors. E.g.,\nFASTag in highways.\no\nResource optimization: Processes are simplified, which often means fewer “hand-offs” between\ndepartments, reducing the chances for errors and delays. E.g., e-procurement systems.\nTransparency:\no\nDigital record-keeping: Electronic systems create immutable records, limiting the scope for\nunauthorized changes and corruption. E.g., Karnataka’s Bhoomi Project.\no\nPublic access to information: Public portals that allow citizens to track applications reduce\ndependence on intermediaries and increase clarity. E.g., RTI online portal.\no\nPaperless governance: Reduces the risks of discretion and corruption. E.g., Income Tax\nDepartment's e-filing and faceless assessment.\nAccountability:\no\nAutomated monitoring: Digital dashboards and real-time analytics aid in monitoring\nperformance, flagging inefficiencies, and holding officials accountable. E.g., Champions of Change\nPlatform under Aspirational Districts Programme.\no\nCitizen feedback mechanisms: Citizen feedback through online grievance systems ensures time-\nbound redressal. E.g., Centralized Public Grievance Redress and Monitoring System (CPGRAMS).\nGPR is a critical pillar of administrative reform that can significantly improve public service delivery when\ngrounded in citizen needs, and supported by technology, training and change management. For India to\nachieve responsive, transparent, and accountable governance, GPR must be institutionalized across all\ntiers of government.\nHighlights:\nRedesigning existing processes and workflows to eliminate redundancies, reduce delays, and improve service\ndelivery.\nRole of GPR:\nEfficiency:\no\nEliminate redundant steps: Passport Seva Project.\no\nAutomation: FASTag.\no\nResource optimization: e-procurement systems.\nTransparency:\no\nDigital record-keeping: Karnataka’s Bhoomi Project.\no\nPublic access to information: RTI online portal.\no\nPaperless governance: e-filing of tax and faceless assessment.\nAccountability:\no\nAutomated monitoring: Champions of Change Platform.\no\nCitizen feedback mechanisms: CPGRAMS.\n6", "page": 60}, {"id": 5, "qnum": 5, "section": "Questions 1–5", "type": "GS Mains Descriptive", "passage": null, "question": "Discuss the process of impeachment of Supreme Court and High Court judges in India. How does it reflect the principle of separation of powers? (Answer in 150 words)", "options": {}, "correctAnswer": "Model Answer", "explanation": "10\nApproach:\nDiscuss the constitutional provisions for impeachment of Supreme Court and High Court judges in\nIndia.\nOutline the process of impeachment of Supreme Court and High Court judges.\nEvaluate whether it reflects the principle of separation of powers.\nConclude on the basis of the above points.\nAnswer:\nThe process of impeachment of judges in India is outlined in Articles 124(4) and 218 of the Constitution,\nensuring judicial accountability while maintaining independence. This process involves the Legislature,\nJudiciary, and President to remove a judge for \"proved misbehaviour or incapacity.\"\nProcess of impeachment:\nInitiation of motion: The process starts with a notice of motion signed by at least 100 Lok Sabha MPs\nor 50 Rajya Sabha MPs presented to the Speaker or Chairman.\nInquiry Committee: If the motion is accepted, a three-member Committee, including a Supreme Court\njudge, High Court judge, and a jurist, investigates the allegations.\nParliamentary approval: If the Committee finds the judge guilty, the motion is presented to both\nHouses of Parliament. A two-thirds majority in both Houses is required for removal.\nPresidential order: Upon parliamentary approval, the President issues the removal order, terminating\nthe judge’s position.\nReflection of separation of powers:\nChecks and balances: The process ensures no branch of government holds absolute power. While\nParliament has the authority to remove judges, the Judiciary investigates allegations, ensuring\nimpartiality.\nAccountability: The process allows for judicial accountability while safeguarding against arbitrary\nremoval, protecting judges from undue external pressure.\nChallenges to separation of powers:\nPolitical influence: Impeachment motions may become politically contentious. E.g. As seen in the\n2018 motion against CJI Dipak Misra.\nDifficulty in removal: The two-thirds majority requirement makes the process difficult, even in cases\nof clear misconduct, limiting judicial accountability. E.g. Only one judge, Justice Soumitra Sen, was\never impeached.\nStrengthening safeguards, reducing political interference, and ensuring timely procedures during the\nprocess of removal of higher court judges would better align it with the principle of separation of powers.\nHighlights:\nImpeachment process: Initiation of motion->Setting up Inquiry Committee->Parliamentary approval by two-\nthird’s majority-> Presidential order for removal.\nReflection of separation of powers:\nChecks and balances: Prevents absolute power; Parliament removes judges and Judiciary investigates\nallegations.\n7\nAccountability: Ensures judicial accountability, protects judges from undue external pressure.\nChallenges:\nPolitical influence: Parliament’s involvement raises concerns about political influence, e.g., 2018 case against\nJustice Dipak Misra.\nDifficulty in removal: Due to two-thirds majority requirement, e.g., only Justice Soumitra Sen impeached in\n2011.", "page": 62}, {"id": 6, "qnum": 6, "section": "Questions 6–10", "type": "GS Mains Descriptive", "passage": null, "question": "Discuss whether the repeal of Section 8(4) of the Representation of the People Act, 1951 has effectively addressed the issue of criminalization in politics. (Answer in 150 words)", "options": {}, "correctAnswer": "Model Answer", "explanation": "10\nApproach:\nGive a brief explanation of Section 8(4) of the Representation of the People Act (RPA), 1951 and\ndiscuss the judgement of Lily Thomas vs Union of India (2013).\nDiscuss the impact of repeal of Section 8(4) on criminalization of politics.\nState the limitations of the repeal in this context.\nConclude on the basis of the above points.\nAnswer:\nSection 8(4) of the Representation of the People Act (RPA), 1951 earlier allowed sitting MPs/MLAs to\nretain their seats even after conviction for a criminal offence (punishable with 2+ years), until their appeal\nwas decided. In Lily Thomas vs Union of India (2013), the Supreme Court struck down this provision,\nmaking immediate disqualification mandatory on conviction. The repeal was expected to curb the rising\ntrend of criminalization in politics.\nImpact on criminalization in politics:\nImmediate disqualification: The repeal ensures convicted legislators are immediately disqualified\nfrom holding office. This aligns with Article 102(1) of the Constitution, holding all elected officials\naccountable.\nDeterrence of criminal politicians: The repeal deters those seeking political office for personal gain,\npromoting a more transparent political environment and strengthening public trust in the electoral\nsystem.\nPrevention of political manipulation: By eliminating the appeal period, the repeal prevents politicians\nfrom manipulating the system to delay legal proceedings and shield themselves from justice.\nLimitations of the repeal:\nPersistent criminalization: Despite the repeal, criminalization in politics continues. E.g. In the 2024\ngeneral elections, 251 (46%) elected MPs faced criminal charges and 27 were convicted.\nJudicial stays and slow judicial processes: Judicial delays and stays on convictions by higher courts\nallow convicted politicians to retain their seats, maintaining political influence despite their criminal\nbackgrounds.\nLack of restrictions on pending charges: The repeal does not address the issue of candidates with\npending criminal charges. Political parties can still field such candidates, undermining reform and\nallowing criminalization to persist.\nThe repeal ensures swift disqualification of convicted legislators but does not fully address criminalization\nin politics. Comprehensive reforms, such as banning candidates with serious pending charges and fast-\ntracking trials, are needed to tackle this issue.\n8\nHighlights:\nImpact on repeal on criminalization in politics:\nImmediate disqualification: Convicted legislators disqualified immediately, aligning with Article 102(1).\nDeterrence: Deters politicians seeking office for personal gain\nPrevention of manipulation: Eliminated appeal period for convicted politicians.\nLimitations:\nPersistent criminalization: 46% of MPs facing criminal charges in the 2024 elections.\nJudicial stays: Delays/stays by higher courts allow convicted politicians to retain seats.\nPending charges: Does not address candidates with pending charges", "page": 63}, {"id": 7, "qnum": 7, "section": "Questions 6–10", "type": "GS Mains Descriptive", "passage": null, "question": "The Self-Help Group-Bank Linkage Programme (SBLP) is often hailed as the world’s largest microfinance initiative. Analyse its effectiveness in poverty alleviation and inclusion of marginalized communities. (Answer in 150 words)", "options": {}, "correctAnswer": "Model Answer", "explanation": "10\nApproach:\nWrite about the Self-Help Group-Bank Linkage Programme (SBLP) in introduction.\nDiscuss its effectiveness in poverty alleviation and inclusion of marginalized communities.\nConclude accordingly.\nAnswer:\nLaunched by NABARD in 1992, the Self-Help Group-Bank Linkage Programme (SBLP) aims to provide\nformal financial access to the rural poor by linking informal women-led Self-Help Groups (SHGs) to the\nbanking system.\nEffectiveness of SBLP:\nFinancial inclusion: It enables members to save regularly and access collateral-free loans at\nreasonable rates.\no\nE.g., over ₹8.2 lakh crore of bank loans have been accessed by SHGs since 2013-14.\nIncome & asset growth: SBLP participation reduces poverty through increased income, assets\naccumulation (such as livestock), and micro-enterprises development.\no\nE.g., 58% of households reported assets growth after joining SBLP.\nWomen’s empowerment: With 90% members being women, SHGs enhance their household decision-\nmaking.\no\nE.g., Kudumbashree in Kerala has significantly improved women’s economic mobility.\nReduced dependence on informal lenders: Credit availability through SBLP has reduced dependence\non exploitative moneylenders.\nConcerns:\nRegional disparities: Southern states dominate SBLP outreach accounting for about 75% of total credit\nadvanced to SHGs while northern, western and eastern regions lag due to poor infrastructure and\nNGO support.\nHigh credit linkage gap: Despite progress, the credit linkage gap under SHGBLP scheme is still high at\n46.24%. 66.59 lakh SHGs are yet to be credit linked as on 31 March 2024.\nLimited impact on poorest of the poor: The most vulnerable households, lacking stable income, often\nstruggle to participate or benefit fully from SHGs.\n9\nTo maximize its impact and ensure equitable reach, policy attention is needed toward strengthening\nunder-served regions, supporting fragile groups, and deepening financial and social empowerment\npathways.\nHighlights:\nEffectiveness of SBLP\nFinancial inclusion: ₹8.2 lakh crore since 2013-14.\nIncome & asset growth: 58% households saw asset growth.\nWomen’s empowerment: 90% women members, Kudumbashree.\nReduced dependence on informal lenders: Lowers reliance on moneylenders.\nConcerns\nRegional disparities: Southern states take 75% SHG credit.\nHigh credit linkage gap: 46.24% gap; 66.59 lakh SHGs unlinked (2024).\nLimited impact on poorest of the poor: Vulnerable households struggle to benefit fully.", "page": 64}, {"id": 8, "qnum": 8, "section": "Questions 6–10", "type": "GS Mains Descriptive", "passage": null, "question": "In the context of democratic governance, civil services are expected to be both efficient administrators and empathetic public servants. Discuss the capacity of existing mechanisms to create such a workforce. (Answer in 150 words)", "options": {}, "correctAnswer": "Model Answer", "explanation": "10\nApproach:\nWrite about the importance of efficiency and empathy for civil servants.\nExplain the capacity of existing mechanisms to create such a workforce.\nBring out the limitations of the existing mechanism.\nConclude accordingly.\nAnswer:\nCivil services in democratic governance are expected to deliver efficient administration, ensuring effective\nimplementation of laws and policies, and remain empathetic and responsive to the diverse needs of\npeople.\nCapacity of existing mechanisms:\nRecruitment process: Merit-based, competitive, and inclusive selection processes aim to ensure that\nthe best and brightest serve the public. Further, Personality tests (interviews), Ethics paper in UPSC\nCivil Services Exam, etc. assess ethical orientation, empathy, and communication.\nTraining and capacity building: Training programs including foundation courses at LBSNAA, in-service\ntraining, etc., emphasizes not just technical and administrative skills but also soft skills like empathy,\ncommunication, and cultural competence.\no\nE.g., Bharat Darshan enhances cultural competence, and fosters empathy towards diverse sections\nof society.\nConduct rules: All India Services Conduct Rules, 1968 emphasizes ethical standards, fairness,\naccountability, responsiveness to the public (especially the weaker sections), and courtesy.\nPerformance Appraisal System: Such mechanisms assess work quality, punctuality, and behavioral\naspects ensuring both efficient and empathetic civil servants.\no\nE.g., 360-degree appraisal system and the Smart Performance Appraisal Report Recording\nOnline Window (SPARROW).\n10\nLimitations:\nPolitical interference: Frequent transfers, political patronage, and pressure can disincentivise ethical\nand empathetic behavior.\nRules-based mindset: The hierarchical and procedural nature of the bureaucracy often prioritizes\nstrict adherence to rules over responsiveness and empathy.\nNegative perceptions: A negative public perception of bureaucracy, often fueled by instances of\ncorruption and red tape, can create a cycle of distrust making it challenging for civil servants to act\nwith genuine empathy.\nInitiatives like Mission Karmayogi represent a crucial paradigm shift, moving towards a competency-\nbased, citizen-centric model.\nHighlights:\nCapacity of existing mechanisms:\nMerit-based recruitment via UPSC ensures ethical and capable candidates.\nTraining at LBSNAA promotes administrative and soft skills (e.g., Bharat Darshan fosters empathy).\nConduct Rules, 1968 uphold ethics and accountability.\nPerformance appraisal through 360-degree feedback and SPARROW enhances responsiveness.\nChallenges:\nPolitical interference hampers integrity.\nRules-bound mindset weakens citizen-centric delivery.\nPublic distrust due to red tape and corruption.", "page": 65}, {"id": 9, "qnum": 9, "section": "Questions 6–10", "type": "GS Mains Descriptive", "passage": null, "question": "By allowing anonymous corporate political funding through electoral bonds, the state indirectly facilitated quid pro quo corruption and voter manipulation. Analyse this assertion in light of the Supreme Court’s judgment in Association for Democratic Reforms & Anr. v. Union of India & Ors. (2024). (Answer in 150 words) 10", "options": {}, "correctAnswer": "Model Answer", "explanation": "Approach:\nBriefly mention the Supreme Court’s take on the electoral bonds.\nCiting the judgement, discuss how the electoral bonds facilitated quid pro quo corruption and voter\nmanipulation.\nConclude accordingly.\nAnswer:\nThe Supreme Court of India in Association for Democratic Reforms & Anr. v. Union of India (2024)\nunequivocally held that anonymous corporate political funding via electoral bonds facilitated quid pro quo\ncorruption and distorted voter manipulation. Therefore, they struck down the scheme on constitutional\ngrounds.\nRole of Electoral bond in quid pro quo corruption and voter manipulation:\nViolation of Voters’ Right to Information: The Court held that the electoral bond scheme's anonymity\ndeprived citizens of knowing who funds political parties—key to making informed electoral choices.\nFacilitation of quid pro quo corruption: Opaqueness in corporate contributions, especially bonds\nbought in ₹1 crore denominations, allowed entities to wield undue influence without public scrutiny,\nfostering corruption and quid pro quo arrangements.\n11\nManifestly arbitrary and disproportionate: The court performed proportionality review and found\nthe scheme lacked rational nexus between objectives (e.g. promoting banking-channel donations)\nand its design, while ignoring less intrusive alternatives and failing to provide safeguards against\nabuse.\nUnlimited corporate contributions: By removing limits on corporate donations introduced by\namendments to the Companies Act, the scheme enabled unchecked corporate money to dominate\npolitical financing—undermining equitable electoral competition.\nState Bank of India as a gatekeeper: Although donor identities were kept from the public, SBI\nmaintained full records, accessible to the government—which critics argued granted ruling party\nasymmetric power over contributors, increasing risks of political coercion or leverage.\nThe decision reinstates the principle that transparency in political financing is non-negotiable for\npreserving democracy and electoral integrity.\nHighlights:\nRight to information violated: Electoral bond anonymity hindered voters from knowing political funding\nsources.\nQuid pro quo risk: Large opaque corporate donations encouraged undue influence & corruption.\nArbitrary and disproportionate: The scheme lacked a rational link to its goals.\nUnlimited corporate donations: Removal of caps allowed excessive corporate influence.\nSBI as gatekeeper: SBI retained donor data accessible to the government, enabling potential misuse.", "page": 66}, {"id": 10, "qnum": 10, "section": "Questions 6–10", "type": "GS Mains Descriptive", "passage": null, "question": "NEP 2020 proposes vocationalisation, digital learning, and multilingualism as key pillars of India’s educational transformation. Analyse whether these reforms adequately address quality and equity challenges in line with India’s SDG-4 targets. (Answer in 150 words)", "options": {}, "correctAnswer": "Model Answer", "explanation": "10\nApproach:\nBriefly mention the objectives of NEP 2020 that aligns with India’s SDG targets.\nHighlight if these reforms adequately address quality and equity challenges.\nConclude accordingly.\nAnswer:\nThe National Education Policy (NEP) 2020 envisions transforming India’s education system by promoting\nvocationalisation, digital learning, and multilingualism, aligning with Sustainable Development Goal-4\n(SDG-4).\nRole of NEP in addressing quality and equity challenges in line with India’s SDG-4 targets:\nVocationalisation:  Enhancing employability\nAlignment with SDG-4.4 (Skills for Employment): NEP proposes vocational education from Grade 6\nonwards, aiming to integrate academic and practical skills to prepare students for the workforce.\nEquity Concerns: There is a risk of early streaming of students from disadvantaged backgrounds into\nvocational tracks, reinforcing social hierarchies unless pathways to higher education remain open.\nDigital Learning: Expanding access but risking digital divide\nAlignment with SDG-4.3 and 4.5: NEP promotes platforms like DIKSHA, SWAYAM, and PM e-Vidya,\nenhancing lifelong and distance learning opportunities.\n12\nEquity Challenges: Over 70% rural households lack internet access, disproportionately affecting girls,\nDalits, and Adivasis, potentially exacerbating learning inequalities.\nPedagogical concerns: Digital modes often lack interactivity and teacher engagement, which are vital\nfor foundational literacy and numeracy (SDG-4.1).\nMultilingualism: Inclusion and comprehension but needs support\nAlignment with SDG-4.1 and 4.5: Emphasis on mother tongue or regional language as medium of\ninstruction till Grade 5 can improve comprehension, cognitive development, and reduce dropout\nrates.\nEquity Gains: Helps children from marginalized communities access education in a language they\nunderstand.\nChallenges: Shortage of teaching-learning materials and trained multilingual teachers; possible\ndisadvantage in competitive examinations and higher education access.\nWhile NEP 2020’s pillars—vocationalisation, digital learning, and multilingualism—are directionally\naligned with SDG-4, their effectiveness depends on robust implementation, targeted investment, and\naddressing structural inequities.\nHighlights:\nVocationalisation:\nAligned with SDG-4.4 to enhance employability through early vocational education.\nMay marginalize disadvantaged students if pathways to higher education are not ensured.\nDigital Learning:\nSupports SDG-4.3 and 4.5 via platforms like DIKSHA and SWAYAM.\nFaces equity issues due to poor internet access and limited interactivity, affecting foundational literacy (SDG-\n4.1).\nMultilingualism:\nPromotes inclusion and comprehension (SDG-4.1 & 4.5).\nNeeds more resources and may limit access to competitive exams.", "page": 67}, {"id": 11, "qnum": 11, "section": "Questions 11–15", "type": "GS Mains Descriptive", "passage": null, "question": "Discuss the legal and institutional mechanisms for the preparation and revision of electoral rolls in India under the Representation of the People Act, 1950. What changes are needed in these mechanisms to ensure greater inclusivity and accuracy in voter enrolment? (Answer in 250 words)", "options": {}, "correctAnswer": "Model Answer", "explanation": "15\nApproach:\nIn the introduction briefly mention the role of ECI.\nMention the legal framework and institutional mechanisms for electoral roll preparation/revision\nunder RPA 1950.\nSuggest specific reforms to enhance inclusivity, transparency, and technological efficiency.\nConclude accordingly.\nAnswer:\nThe Representation of the People Act (RPA), 1950, entrusts the Election Commission of India (ECI) with\nmaintaining accurate and inclusive electoral rolls.\n13\nLegal and Institutional Mechanisms for Electoral Roll Preparation & Revision:\nLegal Framework under RPA 1950: Supplemented by the Registration of Electors Rules, 1960, sets\nthe process for preparing and updating electoral rolls based on qualifying dates and strict eligibility\ncriteria.\no\nE.g. Sections 21–23 provide for regular revisions, error correction, and the addition/deletion of\nvoters.\nInstitutional process:\no\nIntegrated Hierarchy till District Level: The Election Commission of India (ECI), supported by Chief\nElectoral Officers and District Election Officers, supervises and coordinates all activities related\nto the preparation, revision, and accuracy of electoral rolls\no\nElectoral Registration Officer (ERO) at Constituency Level: Handle actual roll revision, decide on\nclaims/objections, and maintain the legal integrity of the rolls.\no\nBooth Level Officer (BLO) at Polling Station Level: Conduct door-to-door verification, assist new\nvoters, flag duplicates/deceased.\nKey challenges in electoral rolls include exclusion of eligible voters like migrants and women, data\ninaccuracies from errors and outdated records, and resource constraints causing incomplete verification.\nReforms Needed for Inclusivity and Accuracy:\nData De-duplication with Safeguards: Voluntary Aadhaar linkage helps flag duplicates and ensures\nunique registration.\nCommon Electoral Roll for All Elections: Adopting a unified roll for Lok Sabha, Assembly, and local\nbody elections prevents duplication, confusion, and simplifies updates.\no\nE.g. The Law Commission in 2015 gave the idea of common electoral rolls.\nEnhanced Transparency & Accountability: Notifying voters of deletion, open publication of\ndraft/final rolls, stronger grievance redressal, and field staff accountability improve public trust.\nInclusion of Vulnerable Groups: Focused drives for women, migrants, tribals, PwDs, elderly, and\nhomeless, with simplified documentation and community partnerships, bridge persistent enrolment\ngaps.\no\nE.g. Special enrolment campaign conducted for primitive tribes (PTGs)  in Jharkhand in 2023\nIndia’s electoral roll system is robust. Moreover, addressing exclusions, duplication, and data lapses with\nlegal and inclusive reforms will ensure every eligible Indian’s right to vote, strengthening the world’s\nlargest democracy.\nHighlights:\nLegal and Institutional Mechanisms:\nLegal Framework: Sections 21–23 of RPA, 1950 enable periodic revision, addition/deletion.\nInstitutional Structure: ECI (National Oversight), CEO & DEO (State/District Coordination), ERO (Roll\nmanagement, claim decisions)and BLO (Verification, assistance at booth level).\nReforms Needed:\nData De-duplication with Safeguards: Voluntary Aadhaar linkage.\nCommon Electoral Roll: Law Commission (2015) proposed unified rolls for all elections.\nTransparency & Accountability: Timely notifications, draft roll access, staff accountability.\nInclusion of Vulnerable Groups:  2023 Jharkhand enrolment drive for PTGs with simplified norms.\n14", "page": 68}, {"id": 12, "qnum": 12, "section": "Questions 11–15", "type": "GS Mains Descriptive", "passage": null, "question": "To what extent has the Mid-Day Meal Scheme been able to achieve its objectives? Substantiate your answer with examples. (Answer in 250 words)", "options": {}, "correctAnswer": "Model Answer", "explanation": "15\nApproach:\nIn introduction, briefly present the Mid-Day Meal Scheme and its dual objectives (nutrition and\nuniversal education).\nList achievements and implementation challenges of the scheme.\nConclude with a balanced appraisal of the scheme’s impact and the need for continued reform.\nAnswer:\nThe Mid-Day Meal Scheme (now PM POSHAN) is the world’s largest school feeding program, aiming to\ntackle child malnutrition and promote universal elementary education by providing hot cooked meals to\nstudents of government and aided schools.\nAchievements of Mid-Day Meal Scheme:\nImproved retention and reduced dropouts: By alleviating classroom hunger, the scheme has\nimproved retention rates and encouraged children to continue schooling.\no\nE.g. in Chhattisgarh, robust meal delivery is credited with high retention rates.\nContribution to learning outcomes: Addressing short-term hunger enhances concentration and\nclassroom participation.\no\nE.g. Research indicates that children with up to five years of exposure to mid-day meals in primary\nschool improved their test scores by approximately 10–20%.\nAddressing hunger and malnutrition: The scheme supplements daily calories, protein, and\nmicronutrient intake.\no\nE.g. Odisha’s fortified rice and regular eggs led to a 12% drop in moderate anaemia within a year.\nImproving dietary diversity: The program enhances dietary diversity especially in poorer sections.\no\nE.g. Hot cooked meals include pulses, vegetables, and in some states milk or eggs.\nImplementation challenges and shortcomings:\nLimits in tackling chronic malnutrition: While MDM improves energy intake, it alone cannot eliminate\nchronic malnutrition or anaemia.\no\nE.g. NFHS-5 (2019–21) still finds 35.5% stunting and 67.1% anaemia among children.\nGaps in delivery: Irregular meal service, infrastructure deficits, and corruption affect coverage,\nespecially in some states.\no\nE.g. A total of 46 complaints were reported in two years regarding corruption and substandard\nquality of food in implementation of the Scheme in the country (2022).\nSocial discrimination and exclusion: Caste-based and gender-based discrimination sometimes\nundermines inclusion.\no\nE.g. Studies by Sukhdeo Thorat found systematic discrimination during meal times in some\nregions.\nQuality and safety concerns: Low per-meal budgets and weak oversight have led to lapses in food\nquality, hygiene, and nutrition standards.\no\nE.g. 2013 Chhapra incident in Bihar, where 23 children died after consuming a meal contaminated\nwith pesticides.\nThe Mid-Day Meal Scheme has substantially advanced India’s nutrition and education goals, particularly\nfor the disadvantaged. Yet, persistent quality, equity, and monitoring gaps demand greater investment,\naccountability, and convergence with health initiatives for full impact.\n15\nHighlights:\nAchievements:\nImproved Retention & Dropouts: Chhattisgarh’s robust delivery linked to higher retention.\nBetter Learning Outcomes: 5 years of MDM exposure boosts test scores by 10–20%.\nReduced Malnutrition: Odisha saw 12% drop in anaemia with fortified rice & eggs.\nDietary Diversity: Meals include pulses, vegetables, eggs/milk in many states.\nChallenges:\nChronic Malnutrition Remains:NFHS-5: 35.5% stunted, 67.1% anaemic.\nDelivery Gaps & Corruption: 46 complaints of poor food quality (2022).\nSocial Discrimination: Thorat study shows caste/gender bias at meal time.\nQuality & Safety Issues: 2013 Bihar tragedy due to pesticide-contaminated meal.", "page": 70}, {"id": 13, "qnum": 13, "section": "Questions 11–15", "type": "GS Mains Descriptive", "passage": null, "question": "Digital governance and emerging technologies are reshaping the expectations from civil servants. How should civil services evolve to meet these changing demands? (Answer in 250 words)", "options": {}, "correctAnswer": "Model Answer", "explanation": "15\nApproach:\nGive a brief introduction about digital governance and emerging technologies.\nBriefly highlight the changing expectations from civil servants in digital era.\nSuggest measures for civil services reforms to meet these expectations.\nConclude with recent government steps in this regard.\nAnswer:\nThe advent of digital governance, characterized by real-time service delivery, data-driven decision-\nmaking, and citizen-centric platforms, is transforming how the State delivers welfare and public services.\nTechnologies like AI, blockchain, GIS, and cloud computing are reshaping public expectations from the\nbureaucracy.\nChanging expectations from Civil Servants in the Digital Era:\nTech-competence: Civil servants are expected to understand and manage digital platforms, AI,\nblockchain, GIS, etc.\nData literacy: Using data for evidence-based policymaking, predictive governance, and impact\nassessment.\nTransparency and accountability: Leveraging digital tools to improve grievance redressal, RTI, and\nreal-time monitoring.\nSpeed and efficiency: Faster decision-making, automation of routine tasks, and improved service\ndelivery.\nCitizen-centricity: Expectation of personalised and inclusive services.\nEthical foresight: Managing privacy, bias in algorithms, misinformation and digital divide concerns.\nSuggestions for Civil Services to meet these challenges:\nCapacity Building and Digital Training: Continuous upskilling through induction and in-service\nprograms for training in AI ethics, cybersecurity, data analytics, etc. E.g. Mission Karmayogi’s iGOT\nplatform offers a step in this direction.\nAdaptive Bureaucratic structures: Moving from rigid hierarchy to collaborative, cross-functional\nteams. Creation of data cells and innovation units, within departments.\n16\nLateral Entry: Induct domain experts from outside the traditional bureaucracy (e.g., in IT, data\nanalysis, or law) for greater domain knowledge and fresh perspectives.\nPerformance and Accountability: Integrating digital KPIs into performance appraisals and use of real-\ntime dashboards for monitoring field-level implementation. E.g., Champions of Change Platform for\nAspirational District Program.\nTech-driven citizen engagement: Using social media, chatbots, and multilingual interfaces for wider\nreach. Institutionalizing feedback mechanisms, open data platforms.\nInclusive Governance: Building awareness on bias in automation, AI fairness, and digital inclusion.\nEnsuring accessibility for the digitally marginalized such as tribal, elderly, rural population.\nA digitally literate, agile, and ethically grounded civil service will be key to making governance more\ninclusive, transparent, and effective in the 21st century. The government’s recent steps, especially through\nMission Karmayogi and the Digital India program aims to serve a rapidly digitizing society.\nHighlights:\nChanging expectations:\nTech-competence: AI, blockchain, GIS, etc.\nData literacy: Using data for policy.\nTransparency and accountability: grievance redressal, real-time monitoring.\nSpeed and efficiency: Faster service delivery via digital platforms.\nCitizen-centricity: Participatory governance\nEthical foresight: Digital divide concerns.\nSuggestions:\nCapacity Building: Mission Karmayogi’s iGOT platform.\nAdaptive Bureaucracy: cross-functional teams, innovation units.\nLateral Entry: domain knowledge.\nPerformance and Accountability: Real-time dashboards.\nCitizen Engagement: Social media, chatbots.\nInclusive Governance.\nMission Karmayogi and the Digital India program", "page": 71}, {"id": 14, "qnum": 14, "section": "Questions 11–15", "type": "GS Mains Descriptive", "passage": null, "question": "Though the principle of separation of powers is implicitly incorporated in the constitution, its contours have largely been shaped by the judicial pronouncements in India over the years. Discuss with the help of relevant case laws. (Answer in 250 words)", "options": {}, "correctAnswer": "Model Answer", "explanation": "15\nApproach:\nGive a brief introduction about the principle of separation of powers.\nState the constitutional provisions that implicitly imply separation of powers.\nDiscuss how judicial pronouncements shaped the contours of separation of power doctrine over the\nyears.\nConclude on the basis of the above points.\nAnswer:\nThe doctrine of separation of powers refers to a governance structure where the Legislature, Executive,\nand Judiciary function as distinct branches with separate powers. While not explicitly stated, the Indian\n17\nConstitution implicitly adopts this doctrine, reinforced by both constitutional provisions and judicial\npronouncements.\nConstitutional indicators of separation of powers:\nArticles 53(1) & 154: Vest executive powers in the President and Governor respectively.\nArticles 122 & 212: Bar courts from inquiring into legislative proceedings.\nArticles 105 & 194: Grant MPs and MLAs immunity for speeches within legislatures.\nArticle 50: Directs separation of Judiciary from the Executive.\nArticle 245: Distributes legislative powers between Union and states.\nArticles 121 & 211: Forbid legislatures from discussing the conduct of judges.\nArticle 361: Grants legal immunity to President and Governors for official acts.\nJudicial shaping of the doctrine:\nRam Jawaya Kapur v. State of Punjab (1955): Supreme Court (SC) observed that Constitution does\nnot rigidly enforce separation, but roles are functionally distinct; one organ cannot usurp the core\nfunctions of another.\nKesavananda Bharati v. State of Kerala (1973): It elevated separation of power principle to a\nconstitutional imperative, establishing it under basic structure and immune from amending power\nof the Parliament.\nIndira Nehru Gandhi v. Raj Narain (1975): It struck down a clause that attempted to immunize Prime\nMinister’s election from judicial review, reaffirming checks and balances.\nVishaka v. State of Rajasthan (1997): The Court laid down binding guidelines on sexual harassment at\nworkplaces due to legislative vacuum, showcasing judicial activism within constitutional limits.\nS.P. Gupta v. Union of India (1981) and the Judges Cases (1993, 1998): These cases asserted judicial\nindependence in appointments; evolved into the collegium system, reducing executive interference.\nDivisional Manager, Aravali Golf Club v. Chander Hass (2007): On judicial overreach, this case\ncautioned the Judiciary against encroaching into Executive functions, stating that judges must not try\nto run the government.\nJudicial pronouncements have clarified boundaries, ensuring that all three branches operate within\nconstitutional limits, while complementing each other to uphold democratic governance.\nHighlights:\nConstitutional Indicators:\nArticles 53(1) & 154; Articles 122 & 212; Articles 105 & 194; Article 50; Article 245; Articles 121 & 211; Article\n361\nJudicial shaping of doctrine:\nRam Jawaya Kapur v. State of Punjab (1955)\nKesavananda Bharati v. State of Kerala (1973)\nIndira Nehru Gandhi v. Raj Narain (1975)\nVishaka v. State of Rajasthan (1997)\nS.P. Gupta v. Union of India (1981) and the Judges Cases (1993, 1998)\nDivisional Manager, Aravali Golf Club v. Chander Hass (2007).\n18", "page": 72}, {"id": 15, "qnum": 15, "section": "Questions 11–15", "type": "GS Mains Descriptive", "passage": null, "question": "Uncontested elections, while legally valid, can undermine the spirit of free and fair elections. In this context, examine the constitutionality of Section 53(2) in The Representation of the People Act, 1951. (Answer in 250 words)", "options": {}, "correctAnswer": "Model Answer", "explanation": "15\nApproach:\nBriefly explain Section 53(2) of The Representation of the People Act (RPA), 1951 in the introduction.\nPresent arguments for and against declaring Section 53(2) of the RPA unconstitutional.\nConclude appropriately.\nAnswer:\nSection 53(2) of The Representation of the People Act (RPA), 1951 provides that when only one validly\nnominated candidate remains, the Election Commission shall declare the candidate elected without\nholding an election. While legally permissible, its constitutional validity is debated in light of the principles\nof free and fair elections.\nArguments in favour of declaring Section 53(2) of RPA, 1951 unconstitutional:\nUndermines democratic mandate: Declaring victory without voter participation dilutes the principle\nof popular sovereignty. Moreover, mandating a certain percentage of votes even when there is only\none candidate will further improve the democratic fabric of Indian polity.\nDenial of voter choice: Not holding the election in case of a single candidate prevents voters from\nchoosing the “None of the Above” (NOTA) option, a right protected under Article 19(1)(a) of the\nConstitution as per the Supreme Court’s 2013 judgment in People’s Union for Civil Liberties vs Union\nof India.\nPotential danger of misuse: Uncontested victories may result from coerced withdrawals or unfair\nrejections, particularly in politically sensitive regions. This violates the principle of free and fair\nelections, a part of the basic structure doctrine (Kesavananda Bharati case, 1973).\nVoter disenfranchisement: Candidates were elected uncontested to Lok Sabha at 26 constituencies\nbetween 1951 and 2024. As such, more than 82 lakh electors had been deprived of the chance to\ncast their vote in these elections.\nArguments against repealing Section 53(2) of RPA, 1951:\nRarely misused: Only one candidate in the last twelve years has won the Lok Sabha election\nunopposed. This indicates minimal systemic abuse.\nAdministrative efficiency: Holding polls for uncontested seats may cause unnecessary expenditure\nand logistical burdens without altering outcomes.\nExistence of viable alternatives: Instead of repealing Section 53(2), the Election Commission (EC)\nshould be empowered under Article 324 of the Constitution to probe suspicious withdrawals or\nrejections, as recommended by the Tarkunde Committee (1975).\nWhile Section 53(2) of the RPA, 1951 is constitutionally valid, its democratic implications require\nsafeguards to ensure elections authentically reflect the people’s will, as affirmed in Indira Gandhi v. Raj\nNarain (1975).\nHighlights:\nArguments in favour of declaring Section 53(2) unconstitutional:\nUndermines democratic mandate: Dilutes popular sovereignty.\nDenial of voter choice: NOTA right.\nPotential danger of misuse: Violates basic structure doctrine.\n19\nVoter disenfranchisement: More than 82 lakh electors deprived chance to cast vote.\nArguments against repealing Section 53(2):\nRarely misused: Only one unopposed Lok Sabha candidate has won in the last twelve years.\nAdministrative efficiency: Unaltered outcomes.\nExistence of viable alternatives: Empower EC under Article 324.", "page": 74}, {"id": 16, "qnum": 16, "section": "Questions 16–20", "type": "GS Mains Descriptive", "passage": null, "question": "The meteoric rise of online gaming has brought with it an array of concerns. Analyse the regulatory challenges and evolving legal framework for online gaming in India. (Answer in 250 words)", "options": {}, "correctAnswer": "Model Answer", "explanation": "15\nApproach:\nGive a brief introduction highlighting the rise of online gaming.\nDiscuss the regulatory concerns in online gaming sector in India.\nHighlight the evolving legal framework for online gaming in India.\nGive a brief conclusion.\nAnswer:\nThe online gaming industry in India is predominantly a home-grown start-up ecosystem growing at 27%\nCAGR. However they are certain challenges related to online gaming\nRegulatory challenges\nFragmented Regulations: Online gaming falls under Entry 34 of State List, creating a patchwork of\nlaws.\nTaxation & Compliance: GST Council (2023) imposed 28% GST on online gaming, raising viability\nconcerns.\n○\nE.g., FDI deals dropped from 72 in FY22 to 15 in FY24 post-GST hike.\nIncreasing illegal operators: No public mechanism exists to differentiate legitimate gaming platforms\nand illegal sites.\n○\nE.g., Illegal offshore betting market receives $100 billion/year from India.\nFinancial Frauds & Money Laundering: Weak KYC and offshore servers enable illicit flows.\n○\nE.g., ED probe into Mahadev app linked to ₹6,000 crore in crime proceeds.\nChild Safety & Data Privacy: Risks include explicit content, cyberbullying, and data misuse.\n○\nE.g., 75% of gamers faced account attacks in a 2021 survey.\nEvolving legal framework\nPublic Gambling Act 1867: Outdated colonial law, ill-suited for digital gaming.\nIT Rules, 2021 (amended 2023): Defined permissible online games, created Self-Regulatory Bodies\n(SRBs), mandated KYC and grievance redressal.\nDigital Personal Data Protection Act, 2023: Stricter data security obligations for gaming platforms.\nBharatiya Nyaya Sanhita, 2023: Criminalizes unauthorized betting/gambling with up to 7 years’ jail +\nfine..\nPromotion and Regulation of Online Gaming Act, 2025: It bans money-based online games while\nseeking to promote e-sports and non-monetary social/educational games.\nWith 373 million Indian gamers at risk, a clear, uniform, and strict regulatory framework is essential..\nRobust regulation can protect users, secure national interests, and ensure responsible sectoral growth.\n20\nHighlights:\nRegulatory challenges\nFragmented state laws: varying permissions.\nHigh taxation: 28% GST; FDI drop.\nIllegal operators: $100B offshore market.\nFinancial crimes: weak KYC, Mahadev app case.\nChild/data safety: 75% faced account attacks.\nEvolving legal framework\nPublic Gambling Act 1867 outdated.\nIT Rules 2023: SRBs, KYC, grievance redressal.\nDPDP Act 2023: strict data security norms.\nPromotion and Regulation of Online Gaming Act, 2025: It bans money-based online games.\nBNS 2023: up to 7 years’ jail for unauthorized betting.", "page": 75}, {"id": 17, "qnum": 17, "section": "Questions 16–20", "type": "GS Mains Descriptive", "passage": null, "question": "India’s development strategy is witnessing a shift from a 'provider state' to an 'enabler state'. Analyse the implications of outsourcing welfare delivery to NGOs and SHGs. (Answer in 250 words)", "options": {}, "correctAnswer": "Model Answer", "explanation": "15\nApproach:\nIntroduce the answer by briefly explaining terms 'provider state' and 'enabler state'.\nHighlight India’s development strategy from a 'provider state' to an 'enabler state'.\nMention both positive and negative implications of outsourcing welfare delivery to NGOs and SHGs.\nConclude accordingly.\nAnswer:\nOver the decades, India’s development strategy has shifted from a “provider state,” directly delivering\nwelfare services, to an “enabler state” that facilitates service delivery through NGOs and SHGs.\nShift from ‘Provider State’ to ‘Enabler State’:\nDecentralization through Panchayati Raj Institutions (PRIs): The 73rd and 74th Constitutional\nAmendments (1992) devolved powers to local self-governments, enabling grassroots-level planning\nand implementation.\no\nE.g.  MGNREGA Act is implemented via Gram Panchayats, decentralizing planning and execution.\nPublic-Private Partnerships (PPPs): The government increasingly partners with NGOs to deliver\nservices, especially in hard-to-reach areas.\no\nE.g. National Health Mission (NHM), extensively uses NGOs for community mobilization,\nawareness campaigns, and monitoring.\nEmpowerment of SHGs under Financial Inclusion Schemes: The SHG-Bank Linkage Programme,\ninitiated by NABARD, has enabled SHGs to act as conduits for microfinance and livelihood support.\nImplications of Outsourcing Welfare Delivery to NGOs and SHGs\nPositive Implications:\nImproved reach and local responsiveness: NGOs and SHGs often operate at the grassroots,\nunderstanding local needs and cultural nuances better than centralized bureaucracies.\no\nE.g.  In tribal areas of Odisha and Madhya Pradesh, NGOs like PRADAN have successfully\nimplemented livelihood programs tailored to local agro-ecological conditions.\n21\nWomen’s empowerment and social mobilization: SHGs, especially under DAY-NRLM, have\nempowered millions of rural women, enhancing their decision-making power and financial\nindependence.\no\nE.g. In Kerala, the Kudumbashree mission has mobilized over 45 lakh women into community\norganizations, contributing to poverty reduction and local governance.\nCost-Effectiveness and Scalability: Outsourcing can reduce administrative overheads and allow the\nstate to scale programs rapidly through existing networks.\no\nE.g. National Urban Livelihoods Mission (NULM) leverages SHGs to deliver skill training and self-\nemployment support in urban slums at lower cost.\nNegative Implications:\nAccountability and transparency issues: Many NGOs lack standardized monitoring mechanisms,\nleading to concerns about fund misuse and lack of oversight.\no\nE.g. Crackdown on NGOs like Greenpeace highlighted concerns about financial opacity and\nforeign influence.\nErosion of state responsibility: Excessive outsourcing may lead to the state abdicating its core duty to\nensure rights-based welfare provision.\nThe shift to an enabler state must balance empowerment with accountability by strengthening NGOs and\nSHGs while ensuring inclusive, transparent, and sustainable welfare delivery through vigilant state\noversight.\nHighlights:\nShift from ‘Provider State’ to ‘Enabler State’\nDecentralization through Panchayati Raj Institutions (PRIs): 73rd and 74th Amendments devolved powers\nto local bodies for planning and execution.\nPublic-Private Partnerships (PPPs): NHM uses NGOs for awareness, mobilization, and monitoring.\nEmpowerment of SHGs under Financial Inclusion: NABARD’s SHG–Bank Linkage Programme promotes\nmicrofinance and self-employment.\nImplications of Outsourcing Welfare Delivery to NGOs and SHGs\nPositive Implications\nImproved reach and responsiveness: E.g. PRADAN in Odisha and Madhya Pradesh tailors livelihood programs\nto tribal conditions.\nWomen’s empowerment and social mobilization: E.g. Kudumbashree in Kerala.\nCost-effectiveness and scalability: E.g. NULM leverages SHGs for skill training in urban slums.\nNegative Implications\nAccountability and transparency concerns: E.g. Action against NGOs like Greenpeace flagged financial\nopacity.\nErosion of state responsibility: Over-outsourcing may weaken the state’s role in rights-based welfare\ndelivery.\n22", "page": 76}, {"id": 18, "qnum": 18, "section": "Questions 16–20", "type": "GS Mains Descriptive", "passage": null, "question": "While Citizen’s Charters aim to foster transparency and accountability within public institutions, they often fall short of expectations. What are the inherent shortcomings of these charters, and how can they be made more impactful in improving public service delivery? (Answer in 250 words)", "options": {}, "correctAnswer": "Model Answer", "explanation": "15\nApproach:\nIntroduce the answer by briefly defining Citizen Charter.\nBriefly highlighting their aim to fostering accountability, mention inherent shortcomings in these\ncharters.\nSuggest ways to improve charters to foster public service delivery.\nConclude accordingly.\nAnswer:\nA Citizen’s Charter is a public document that outlines the commitment of an organization to provide\ncertain services and defines the standards of delivery, grievance redressal mechanisms, and expectations\nfrom citizens.\nIt aims to empower citizens by making public institutions more responsive and people-centric, thereby\nfostering transparency and accountability. However, despite these objectives, Citizen’s Charters often fall\nshort in their impact due to inherent structural and implementation-related shortcomings.\nInherent shortcomings of Citizen’s Charters:\nLack of legal backing and enforceability: Most Citizen’s Charters are non-justiciable, meaning citizens\ncannot legally enforce them if services fall short.\no\nE.g. Indian Railways charter specifies grievance redressal timelines but lacks legal enforceability.\nUnrealistic service standards: Charters often list ambitious service delivery timelines that do not\nreflect ground realities, leading to routine non-compliance and eroding public trust.\no\nE.g. Though the Passport Seva Kendra charter promises passport issuance in 10 days, delays due\nto staff shortages and verification make this timeline unreliable.\nLack of Awareness: Citizens often remain unaware of Citizen’s Charters and their entitlements,\nlimiting their ability to demand accountability from public institutions.\nTop-down formulation without citizen participation: Charters are typically drafted by bureaucrats\nwithout meaningful consultation with the public, leading to disconnect between citizen expectations\nand institutional commitments.\nWays to Foster Transparency and Accountability:\nStatutory backing for charter: Enact legislation to make service standards legally enforceable,\nallowing citizens to seek remedies when services fall short.\no\nE.g. States like Madhya Pradesh have implemented RTPS Acts that legally mandate service\ndelivery timelines.\nInclusive and Bottom-Up Formulation: Engage local communities, NGOs, and user groups in the\ndrafting process to ensure relevance and ownership.\no\nE.g. Bangalore’s Municipal Charter was developed in collaboration with civil society groups\nincorporating real citizen feedback.\nIntegration with Digital Governance: Leverage e-governance platforms to track service delivery in\nreal-time.\no\nE.g.  ‘UMANG’ app in India provides citizens with access to multiple services and complaint\ntracking, enhancing transparency.\nRegular Monitoring: Introduce citizen report cards, audits, and performance dashboards to track\ncompliance.\n23\nTo be transformative, Citizen’s Charters must go beyond symbolism enforced by law, digitally integrated,\nand monitored under frameworks like Sevottam and Right to Public Services Acts.\nHighlights:\nInherent Shortcomings\nLack of legal enforceability: Non-justiciable; e.g., Indian Railways charter lacks legal recourse.\nUnrealistic service standards: Overambitious timelines lead to non-compliance.\nLack of awareness: Citizens unaware of charters and their entitlements.\nTop-down formulation: Bureaucratic drafting without citizen input creates disconnect.\nWays to Foster Transparency & Accountability\nStatutory backing: Legal mandates for service delivery. e.g., MP RTPS Act.\nCitizen participation: Inclusive drafting. e.g., Bangalore Municipal Charter co-created with civil society.\nDigital Integration: Real-time tracking via platforms. e.g., UMANG app.\nMonitoring & evaluation: Use of citizen report cards, audits, dashboards.", "page": 78}, {"id": 19, "qnum": 19, "section": "Questions 16–20", "type": "GS Mains Descriptive", "passage": null, "question": "State the role of Accredited Social Health Activists (ASHAs) in improving maternal and newborn health outcomes under the National Health Mission. Discuss the challenges that they face while fulfilling their responsibilities. (Answer in 250 words)", "options": {}, "correctAnswer": "Model Answer", "explanation": "15\nApproach:\nGive a brief overview of Accredited Social Health Activists (ASHAs).\nState their key responsibilities with regard to maternal and newborn health.\nEnlist the key challenges they face.\nConclude with a way forward.\nAnswer:\nAccredited Social Health Activists (ASHAs) play a crucial role in improving maternal and newborn health\noutcomes under India’s National Health Mission (NHM). ASHAs are community-based health workers\nwho act as a bridge between the healthcare system and both rural and urban populations.\nRole of ASHAs in Improving Maternal & Newborn Health:\nPregnancy registration: ASHAs identify and register pregnancies, ensuring timely tracking and care,\nwhich is vital for early intervention in maternal health issues.\nInstitutional delivery promotion: They encourage communities to seek institutional deliveries,\nreducing maternal and neonatal risks by providing access to skilled care during childbirth.\nImmunization support: Through community outreach, home visits, and raising awareness about the\nimportance of immunization, ASHAs contribute to higher vaccination rates.\nBasic health care and support services: They provide first aid, offer postpartum care, and help\nidentify and refer medical complications promptly.\nMonitoring and follow-up: ASHAs track maternal and newborn health during home visits, ensuring\ntimely referrals when complications arise and conducting follow-ups to sustain care.\nTheir contribution has been pivotal in India’s decline in MMR from 130 in 2014-16 to 97 in 2018-20 and\nIMR declined from 39 in 2014 to 28 in 2020.\n24\nDespite their significant contributions, ASHAs face numerous challenges:\nInadequate training and support: Many lack training in critical areas such as obstetric danger signs\nand managing emergencies, limiting their effectiveness.\nCompensation issues: ASHAs often face delayed payments and inadequate compensation, leading to\nfinancial instability and demotivation.\no\nE.g., ASHAs recently sought a hike in honorarium in Karnataka (July 2025) and Kerala (April 2025).\nSocio-cultural barriers: Cultural resistance to institutional deliveries and reluctance to seek formal\nhealthcare, driven by traditional beliefs, hinder ASHAs' efforts to mobilize communities effectively.\nInfrastructure gaps: Poor road, infrastructure, and substandard healthcare facilities, particularly in\nrural areas, limit their ability to deliver quality care.\nLimited health system support: ASHAs lack adequate support from the health system, such as access\nto continuing education and updated healthcare practices.\no\nE.g., They may not receive timely training on new immunization schedules or maternal care\nprotocols, limiting their effectiveness in remote areas.\nStrengthening the ASHA programme requires better training, timely compensation, addressing cultural\nbarriers, improving infrastructure, and enhancing support from the health system.\nHighlights:\nKey responsibilities:\nPregnancy registration: Ensuring timely tracking and care.\nInstitutional delivery promotion: Reducing maternal, neonatal risks.\nImmunization support: Raising awareness, increasing vaccination rates.\nBasic healthcare: Providing first aid, postpartum care.\nMonitoring and follow-up: Tracking maternal, newborn health.\nChallenges:\nInadequate training: In critical areas like obstetric danger signs, managing emergencies.\nCompensation issues: Delayed, inadequate payments.\nSocio-cultural barriers: Resistance to institutional deliveries.\nInfrastructure gaps: Poor rural road, infrastructure, healthcare facilities.\nLimited health system support: Lack of continuing education, updated healthcare practices.", "page": 79}, {"id": 20, "qnum": 20, "section": "Questions 16–20", "type": "GS Mains Descriptive", "passage": null, "question": "The increasing invocation of Article 142 by the Supreme Court reflects judicial dynamism, but also raises concerns about judicial overreach. Critically analyse this trend in light of the doctrine of separation of powers. (Answer in 250 words)", "options": {}, "correctAnswer": "Model Answer", "explanation": "15\nApproach:\nBriefly mention the constitutional provision under Article 142.\nDiscuss how invocation of this article reflects judicial dynamism.\nBring out the concerns related to judicial overreach.\nConclude accordingly.\nAnswer:\nArticle 142 allows the Supreme Court to pass any decree or order as is necessary for doing complete justice\nin any matter pending before it. While this provision reflects a commitment to substantive justice, its\nfrequent use raises concerns about judicial overreach, especially in the context of the separation of\npowers.\nJudicial dynamism:\nGap-filling Role: Article 142 has enabled the Supreme Court to fill legislative or executive vacuums to\nuphold constitutional values.\no\nE.g. In Union Carbide Case (1991), the SC invoked Article 142 to ensure compensation for Bhopal\ngas tragedy victims.\nInnovative Remedies: It has been used to create novel remedies in matters of environmental\nprotection, gender justice, and electoral reforms.\no\nE.g. In Shayara Bano v. Union of India (2017), the Court invoked its powers under this article to\nstay the practice of instant triple talaq until Parliament enacted a law.\nEquitable Justice: The provision allows the SC to go beyond the constraints of procedural law to render\njustice in complex cases.\no\nE.g. In the Ayodhya verdict (2019), Article 142 was used to allocate alternate land to the Sunni\nWaqf Board.\nJudicial overreach and Separation of power:\nEncroachment on Legislative and Executive Domains: Frequent reliance on Article 142 can undermine\nthe role of the legislature and executive, which are constitutionally entrusted with policy-making and\nimplementation.\no\nE.g. In the cases like firecrackers ban or highway liquor ban, critics argue that the Court has taken\nover executive functions.\nUnfettered Discretion: Article 142 is not guided by clear constitutional limits or legislative oversight,\nraising the risk of arbitrary judicial interventions.\nErosion of Democratic Accountability: Judges are unelected and not subject to direct public scrutiny.\nActivist judgments under Article 142 may bypass democratic processes and accountability\nmechanisms.\nInconsistency and Lack of Precedential Value: Article 142 rulings are often tailored to specific cases,\nmaking them unpredictable and weakening the consistency of constitutional jurisprudence.\nThus, increasing invocation of Article 142 must be tempered by constitutional caution. A fine balance\nbetween judicial dynamism and respect for institutional boundaries is essential to preserve the sanctity\nof the separation of powers—a cornerstone of India’s constitutional democracy.\nHighlights:\nJudicial Dynamism:\nGap-Filling Role: To address legislative or executive voids (Bhopal gas tragedy compensation (1991).\nInnovative Remedies: Enabled bold reforms (Stayed in Shayara Bano (2017).\nEquitable Justice: Ensures fairness beyond procedure (Alternate land in Ayodhya verdict (2019).\nJudicial overreach:\nEncroachment on Other Organs: Excessive use can override legislative or executive roles (Firecracker ban,\nalcohol sale restrictions).\nUnfettered Discretion: Lacks clear constitutional or legislative limits.\nDemocratic Deficit: Unelected judges may bypass accountability.\nInconsistency: Case-specific rulings weaken jurisprudential consistency.\nCopyright © by Vision IAS\ntransmitted in any form or by any means, electronic, mechanical, photocopying, recording or otherwise,\nwithout prior permission of Vision IAS.", "page": 80}];
+    const STORE_KEY = 'visionias_state_vision_ias_mains_2026_test_10_with_solutions_pdf_download_english_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "vis_vision_ias_mains_2026_test_10_with_solutions_pdf", "title": "VISION IAS Mains 2026 Test 10 with Solutions PDF Download (English)", "category": "UPSC Civil Services", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "VISION IAS Mains 2026 Test 10 with Solutions PDF Download (English).pdf", "href": "../pdfs/f58/VISION%20IAS%20Mains%202026%20Test%2010%20with%20Solutions%20PDF%20Download%20%28English%29.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accountancy Chapter 20 Accounting for NGOs</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Accountancy Chapter 20 Accounting for NGOs</h1>
+          <p>30 EPFO Questions • 30 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Accountancy Chapter 20 Accounting for NGOs", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The primary objective of a not-for-profit organization is to\n______, ______ and ______, rather than focusing on\nprofit maximization.", "options": {"A": "Maximize shareholder wealth, generate profits, expand business", "B": "Provide services, fulfill social mission, promote welfare activities", "C": "Earn revenue, control costs, increase market share", "D": "Operate as a government entity, collect taxes, regulate economy"}, "correctAnswer": "B", "explanation": "Not-for-profit organizations are established with the main\naim of serving society rather than earning profits. Their\nprimary objective is to provide services such as education,\nhealthcare, or charity. They also work to fulfill a social\nmission, which may include helping underprivileged\nsections or promoting social causes. Additionally, they\nfocus on welfare activities that benefit the community at\nlarge. Unlike business organizations, they do not aim to\nmaximize profits or shareholder wealth. Therefore, option\nB correctly represents the objectives of a not-for-profit\norganization.", "page": 1}, {"id": 2, "qnum": 2, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is an example of a not-for-profit\norganization?", "options": {"A": "Corporation XYZ", "B": "Investment firm", "C": "Charity organization D. Manufacturing company"}, "correctAnswer": "C", "explanation": "Charity organization\nNot-for-profit organizations include entities such as\ncharitable institutions, welfare societies, religious\norganizations, and clubs, which operate for the benefit of\nsociety rather than for profit-making purposes. Therefore,\nOption C is the correct answer.\nAll other options are incorrect.", "page": 1}, {"id": 3, "qnum": 3, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A charitable organization, Helping Hands Trust, operates\nto provide free education and medical support to\nunderprivileged communities. At the end of the financial\nyear, the management wants to evaluate whether the\nincome generated through donations, subscriptions, and\ngrants was sufficient to cover the expenses incurred on\nsalaries, medical supplies, and administrative costs. To\nmake this assessment, the organization needs a financial\nstatement that compares income and expenses for the\nyear and shows whether there was a surplus or deficit.\nWhich financial statement will help the organization make\nthis assessment?", "options": {"A": "Cash Flow Statement", "B": "Balance Sheet", "C": "Trading and Profit & Loss Account D. Income and Expenditure Account"}, "correctAnswer": "D", "explanation": "Income and Expenditure Account\nIn not-for-profit organizations, the Income and Expenditure\nAccount is used to determine whether the income earned\nduring a period is sufficient to meet expenses. It is similar\nto a profit and loss account but is specifically designed for\nsuch organizations. It records incomes like donations and\nsubscriptions and expenses like salaries and\nadministrative costs on an accrual basis, showing a\nsurplus or deficit. Other statements like the balance sheet\nshow financial position, and the cash flow statement\nshows cash movement, but they do not directly compare\nincome and expenses. Hence, the correct answer is\nIncome and Expenditure Account.", "page": 1}, {"id": 4, "qnum": 4, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The stock register in a not-for-profit organization helps:", "options": {"A": "Track donor contributions", "B": "Maintain a record of all fixed assets and consumables", "C": "Monitor cash flow", "D": "Record income and expenses"}, "correctAnswer": "B", "explanation": "Maintain a record of all fixed\nassets and consumables\nThe stock register specifically focuses on tracking the\norganization's fixed assets and inventory. Hence, Option B\nis the correct answer. All other options are incorrect.\nChapter 20 | Accounting for NGOs", "page": 1}, {"id": 5, "qnum": 5, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A sports club, Elite Sports Association, maintains its books\non a cash basis. During the year 2025, the accountant\nrecorded the following in the Receipts and Payments\nAccount: Subscription received for 2024, 2025, and\nadvance for 2026 Payment of electricity expenses relating\nto 2024 and 2025 Purchase of sports equipment (capital\nitem) Donation received for building fund The treasurer is\nconfused about why transactions of different years and\ntypes are being recorded together in this account. Based\non the above situation, which type of transactions are\nrecorded in the Receipts and Payments Account?", "options": {"A": "Only current period transactions", "B": "Only capital nature transactions", "C": "Both current, previous and succeeding period transactions", "D": "Both current and succeeding period transactions"}, "correctAnswer": "C", "explanation": "Both current, previous and\nsucceeding period transactions\nThe Receipts and Payments Account records all cash and\nbank transactions, regardless of the period to which they\nrelate. This means it includes past (previous year),\npresent (current year), and future (advance) transactions.\nIt also includes both capital and revenue items. Since it is\nprepared on a cash basis, timing of actual receipt or\npayment matters, not the accounting period. Hence, all\nsuch transactions are recorded together, making option C\ncorrect.", "page": 2}, {"id": 6, "qnum": 6, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following item will not be included in the\nReceipt and Payment Account?", "options": {"A": "Depreciation", "B": "Donations", "C": "Subscriptions", "D": "Rent"}, "correctAnswer": "A", "explanation": "Depreciation\nThe Receipt and Payment Account does not include\nnon-cash items like depreciation. Hence, Option A is the\ncorrect answer.\nAll other options are incorrect.", "page": 2}, {"id": 7, "qnum": 7, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The Receipt and Payment Account helps in preparing:", "options": {"A": "Only the Balance Sheet", "B": "Both Income and Expenditure Account and the Balance Sheet", "C": "Only the Income and Expenditure Account", "D": "Neither the Income and Expenditure Account nor the Balance Sheet"}, "correctAnswer": "B", "explanation": "Both Income and Expenditure\nAccount and the Balance Sheet\nReceipt and Payment Account are used to create both the\nIncome and Expenditure Account and the Balance Sheet.\nHence, Option B is the correct answer. All other options\nare incorrect.", "page": 2}, {"id": 8, "qnum": 8, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following items will be mentioned on the\nReceipts side of the Receipt and Payment account?", "options": {"A": "Legacies", "B": "Insurance", "C": "Conveyance", "D": "Wages and Salaries"}, "correctAnswer": "A", "explanation": "Legacies\nFormat of Receipt and Payment Account for the year\nending ______. Amount columns in the source use xxx\nplaceholders.\nReceipts: Balance b/d: Cash in Hand; Cash at Bank;\nSubscriptions; General Donations; Sale of\nnewspaper/periodicals/wastepaper; Sale of old sports\nmaterials; Interest on fixed deposits; Interest/Dividend on\ngeneral investments; Locker Rent; Sale of scraps;\nProceeds from charity show; Miscellaneous receipts;\nGrant-in-aid**; Legacies; Specific Donations; Sale of\nInvestments; Sale of Fixed Assets; Life membership fees;\nEntrance fees; Receipts on account of specific purpose\nfunds; Interest on specific funds'.\nPayments: Balance b/d (Bank overdraft); Wages and\nSalaries; Rent; Rates and Taxes; Insurance; Printing and\nStationery; Postage and courier; Advertisement; Sundry\nexpenses; Telephone charges; Entertainment expenses;\nAudit fees; Honorarium; Repair and Renewals; Upkeep of\nground; Conveyance; Newspapers and Periodicals;\nPurchases of Assets; Purchase of Investments; Balance\nc/d: Cash in hand; Cash at Bank*.\nSource note: The bottom of the source format is cropped.\nVisible entries are transcribed; explanations of its asterisk\nmarkers are not visible.\nChapter 20 | Accounting for NGOs", "page": 2}, {"id": 9, "qnum": 9, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following items will be mentioned on the\nPayments side of the Receipt and Payment account?", "options": {"A": "Sale of Investments", "B": "Subscriptions", "C": "Life Membership Fees D. Telephone charges"}, "correctAnswer": "D", "explanation": "Telephone charges\nFormat of Receipt and Payment Account for the year\nending ______. Amount columns in the source use xxx\nplaceholders.\nReceipts: Balance b/d: Cash in Hand; Cash at Bank;\nSubscriptions; General Donations; Sale of\nnewspaper/periodicals/wastepaper; Sale of old sports\nmaterials; Interest on fixed deposits; Interest/Dividend on\ngeneral investments; Locker Rent; Sale of scraps;\nProceeds from charity show; Miscellaneous receipts;\nGrant-in-aid**; Legacies; Specific Donations; Sale of\nInvestments; Sale of Fixed Assets; Life membership fees;\nEntrance fees; Receipts on account of specific purpose\nfunds; Interest on specific funds'.\nPayments: Balance b/d (Bank overdraft); Wages and\nSalaries; Rent; Rates and Taxes; Insurance; Printing and\nStationery; Postage and courier; Advertisement; Sundry\nexpenses; Telephone charges; Entertainment expenses;\nAudit fees; Honorarium; Repair and Renewals; Upkeep of\nground; Conveyance; Newspapers and Periodicals;\nPurchases of Assets; Purchase of Investments; Balance\nc/d: Cash in hand; Cash at Bank*.\nSource note: The bottom of the source format is cropped.\nVisible entries are transcribed; explanations of its asterisk\nmarkers are not visible.", "page": 3}, {"id": 10, "qnum": 10, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The opening balance of a bank overdraft appears on the:", "options": {"A": "Debit side of the Receipt and Payment Account.", "B": "Credit side of the Receipt and Payment Account.", "C": "Both debit and credit sides, depending on the amount.", "D": "Neither the debit nor the credit side."}, "correctAnswer": "B", "explanation": "Credit side of the Receipt and\nPayment Account.\nOpening bank overdraft is a liability, shown on the credit\nside. Hence, Option B is the correct answer.\nAll other options are incorrect.", "page": 3}, {"id": 11, "qnum": 11, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements regarding receipts in the\nreceipt and payment account is TRUE?", "options": {"A": "Only revenue receipts from the current period are included.", "B": "Only capital receipts from the current period are included.", "C": "All receipts are included regardless of their nature (capital/revenue) or timing (past, current, future).", "D": "Only cash payments from members are included."}, "correctAnswer": "C", "explanation": "The receipts side of the Receipt and Payment Account\ngives a list of revenue receipts (for past, current and future\nperiods) as well as capital receipts. Similarly, the\npayments side of the Receipts and Payments Account\nlists the Revenue Payments (for past, current and future\nperiods) as well as Capital Payments. Hence, Option C is\nthe correct answer.\nAll other options are incorrect.", "page": 3}, {"id": 12, "qnum": 12, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Sunrise Cultural Club prepares a Receipts and Payments\nAccount at the end of each year. For the year 2025, the\naccountant noted the following: Opening cash in hand: Rs\n25,000 Opening bank overdraft: Rs 10,000 Total receipts\nduring the year: Rs 3,50,000 Total payments during the\nyear: Rs 320,000 After recording all transactions, the\naccount showed a closing cash balance. The\nmanagement wants to understand how this account\nreflects the actual cash position of the organization. The\nReceipts and Payments Account reflects the\norganization's cash position by:", "options": {"A": "Only showing the opening cash balance.", "B": "Only showing the closing cash balance.", "C": "Showing both the opening and closing cash balances (including bank overdraft if applicable).", "D": "Not indicating the cash position at all."}, "correctAnswer": "C", "explanation": "The Receipts and Payments Account is a summary of all\ncash and bank transactions during a period. It always\nstarts with the opening balance (which may include cash\nor even a bank overdraft) and ends with the closing\nbalance. This helps in clearly understanding the overall\ncash position at the beginning and end of the period.\nTherefore, it reflects both opening and closing balances,\nmaking option C correct.\nChapter 20 | Accounting for NGOs", "page": 3}, {"id": 13, "qnum": 13, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The Income and Expenditure Account is similar to:", "options": {"A": "Cash book", "B": "Profit and Loss Account", "C": "Receipt and Payment Account D. Stock register"}, "correctAnswer": "B", "explanation": "Profit and Loss Account\nBoth accounts summarize income and expenses for a\nperiod, but the Income and Expenditure Account is\nspecific to not-for-profit organizations. Hence, Option B is\nthe correct answer. All other options are incorrect.", "page": 4}, {"id": 14, "qnum": 14, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following does the Income and Expenditure\nAccount ultimately show?", "options": {"A": "Opening and closing cash balances", "B": "Financial performance (surplus or deficit) of the organization", "C": "Breakdown of capital and revenue transactions", "D": "Non-cash expenses like depreciation"}, "correctAnswer": "B", "explanation": "Income and Expenditure Account is similar to Profit and\nLoss Account. It is the summary of income and\nexpenditure for the accounting year. It shows the net\noperating result of the organisation in the form of surplus\nor deficit, which is transferred to the capital fund in the\nbalance sheet. It is prepared on accrual basis with the\nhelp of Receipt and Payment Account and additional\ninformation regarding outstanding and prepaid items,\ndepreciation, etc. It includes only revenue items (revenue\nreceipt and as well as revenue expenditure) related to the\ncurrent period, and excludes capital receipts and\npayments, and non-cash items. It is prepared with the help\nof Receipt and Payment\nAccount. Hence, Option B is the correct answer. All other\noptions are incorrect.\nSource note: The source says non-cash items are\nexcluded, while its comparison table in Question 19 says\ndepreciation is included; the source wording is retained.", "page": 4}, {"id": 15, "qnum": 15, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following:\nList I (Items)\nList II (Accounts /\nTreatment)\n1. Cash and bank\ntransactions of all periods", "options": {"A": "Income and Expenditure Account 2. Capital receipts and payments 1-C, 2-D, 3-A, 4-B", "B": "Balance Sheet (as liability) 3. Revenue income and expenses (current period) 1-A, 2-C, 3-D, 4-B", "C": "Receipts and Payments Account 1-C, 2-A, 3-D, 4-B D. 1-D, 2-C, 3-A, 4-B 4. Advance income for next year", "D": "Not included in Income & Expenditure"}, "correctAnswer": "A", "explanation": "1-C, 2-D, 3-A, 4-B\nThe Receipts and Payments Account records all cash\ntransactions, whether they relate to past, present, or future\nperiods. Capital items are excluded from the Income and\nExpenditure Account because it only considers revenue\nitems of the current period. Advance income belongs to a\nfuture period, so it is treated as a liability in the Balance\nSheet.", "page": 4}, {"id": 16, "qnum": 16, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "On what basis is the Income and Expenditure Account\nprepared on?", "options": {"A": "Cash basis", "B": "Accrual basis", "C": "Cost basis D. Realization basis"}, "correctAnswer": "B", "explanation": "Accrual basis\nThe Income and Expenditure Account is prepared on an\naccrual basis, which means it records income and\nexpenses as they are earned or incurred, regardless of\nwhen cash is received or paid. Hence, Option B is the\ncorrect answer.\nAll other options are incorrect.\nChapter 20 | Accounting for NGOs", "page": 4}, {"id": 17, "qnum": 17, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A donation received for a specific purpose, like building a\nlibrary, is considered:", "options": {"A": "Expense and credited to the Income and Expenditure Account.", "B": "Liability and shown on the liabilities side of the balance sheet.", "C": "Asset and debited to the Cash Account.", "D": "Capital receipt and credited to the Capital Fund."}, "correctAnswer": "B", "explanation": "Donation It is a gift in cash or kind from some person. It\nmay be of two types: specific or general. Specific\ndonation: It is received for a certain specific purpose, such\nas building donation, library books donation, etc. It should\nbe capitalized and shown on the liabilities side of the\nbalance sheet. Hence, Option B is the correct answer.\nGeneral donation: It is not received for any specific\npurpose and shown on the credit side of the income and\nexpenditure account.\nAll other options are incorrect.", "page": 5}, {"id": 18, "qnum": 18, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following situations regarding Entrance Fees\nin a Not-for-Profit Organization and identify the correct\nmatch:\n1. Entrance fee is small and recurring in nature.\n2. Entrance fee is large and non-recurring.\n3. Entrance fee is meant to cover admission expenses\nonly.\n4. Entrance fee is capitalized as per organization policy.", "options": {"A": "Revenue, Capital, Capital, Revenue", "B": "Revenue, Revenue, Capital, Capital C. Capital, Revenue, Revenue, Capital D. Revenue, Capital, Revenue, Capital"}, "correctAnswer": "D", "explanation": "Revenue, Capital, Revenue, Capital\nIf the entrance fee is small or meant to cover routine\nadmission expenses, it is treated as revenue income and\nshown in the Income and Expenditure Account. However,\nwhen the amount is large or non - recurring, it is treated as\na capital receipt and shown in the Balance Sheet. Also, if\nthe organization's policy is to capitalize entrance fees, it\nwill be treated as capital, regardless of size.\nHence, the correct matching is option E.\nSource note: The screenshot marks D, while the\nexplanation refers to option E, which is not among the\nchoices.", "page": 5}, {"id": 19, "qnum": 19, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements is/are correct?\n1. Receipt and Payment Account is like a profit and loss\naccount.\n2. There is no opening balance in Income and Expenditure\naccount.\n3. The debit side of Receipts and Payment Account\nrecords the receipts.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "B", "explanation": "2 and 3\nComparison of Income and Expenditure Account (I&E)\nand Receipt and Payment Account (R&P):\nNature: I&E is like a profit and loss account. R&P is the\nsummary of the cash book.\nNature of items: I&E records income and expenditure of\nrevenue nature only. R&P records receipts and payments\nof revenue as well as capital nature.\nPeriod: I&E items relate only to the current period. R&P\nmay also relate to preceding and succeeding periods.\nDebit side: I&E records expenses and losses. R&P\nrecords receipts.\nCredit side: I&E records income and gains. R&P records\npayments.\nDepreciation: I&E includes depreciation. R&P does not\ninclude depreciation.\nOpening balance: I&E has no opening balance. R&P\nbegins with cash in hand / cash at bank or overdraft.\nClosing balance: I&E represents excess of income over\nexpenditure or vice versa. R&P represents cash in hand\nand bank balance (or bank overdraft) at the end.\nStatements 2 and 3 are correct. Hence, Option B is the\ncorrect answer.\nChapter 20 | Accounting for NGOs", "page": 5}, {"id": 20, "qnum": 20, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements states the purpose of a\nBalance Sheet for a not-for-profit organization?", "options": {"A": "To calculate profit and loss for the year", "B": "To assess the organization's financial position at a specific point in time", "C": "To track income and expenses throughout the year", "D": "To determine the amount of taxes owed"}, "correctAnswer": "B", "explanation": "'Not-for-Profit' Organisations prepare Balance Sheet for\nascertaining the financial position of the organisation. The\npreparation of their Balance Sheet is on the same pattern\nas that of the business entities. It shows assets and\nliabilities as at the end of the year. Assets are shown on\nthe right-hand side and the liabilities on the left-hand side.\nHowever, there will be a Capital Fund or General Fund in\nplace of the Capital and the surplus or deficit as per\nIncome and Expenditure Account which is either added\nto/deducted from the capital fund, as the case may be.\nIt is also a common practice to add some of the\ncapitalized items like legacies, entrance fees and life\nmembership fees directly in the capital fund. Besides the\nCapital or General Fund, there may be other funds\ncreated for specific purposes or to meet the requirements\nof the contributors/donors such as building fund, sports\nfund, etc. Such funds are shown separately in the\nliabilities side of the balance sheet.\nSometimes it becomes necessary to prepare Balance\nSheet as at the beginning of the year in order to find out\nthe opening balance of the capital/general fund.", "page": 6}, {"id": 21, "qnum": 21, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "How is the \"surplus or deficit\" from the Income and\nExpenditure Account reflected in the Balance Sheet?", "options": {"A": "It is ignored and not included.", "B": "It is shown as a separate line item on the assets side.", "C": "It is shown as a separate line item on the liabilities side.", "D": "It is added to/deducted from the Capital Fund, depending on whether it's a surplus or deficit."}, "correctAnswer": "D", "explanation": "'Not-for-Profit' Organisations prepare Balance Sheet for\nascertaining the financial position of the organisation. The\npreparation of their Balance Sheet is on the same pattern\nas that of the business entities. It shows assets and\nliabilities as at the end of the year. Assets are shown on\nthe right-hand side and the liabilities on the left-hand side.\nHowever, there will be a Capital Fund or General Fund in\nplace of the Capital and the surplus or deficit as per\nIncome and Expenditure Account which is either added\nto/deducted from the capital fund, as the case may be.\nIt is also a common practice to add some of the\ncapitalized items like legacies, entrance fees and life\nmembership fees directly in the capital fund. Besides the\nCapital or General Fund, there may be other funds\ncreated for specific purposes or to meet the requirements\nof the contributors/donors such as building fund, sports\nfund, etc. Such funds are shown separately in the\nliabilities side of the balance sheet.\nSometimes it becomes necessary to prepare Balance\nSheet as at the beginning of the year in order to find out\nthe opening balance of the capital/general fund.", "page": 6}, {"id": 22, "qnum": 22, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Following is the information relating to a club for the year\nending 31.03.2022: Subscription outstanding as on\n31.03.2021: Rs. 10,000 Subscription outstanding as on\n31.03.2022: Rs. 12,000 Subscription received in advance\nas on 31.03.2021: Rs. 30,000 Subscription received in\nadvance as on 31.03.2022: Rs. 5,000 There are 100\nmembers each paying an annual to debtors' subscription\nof 500. Total subscription received during the year\n2021-22 will be:", "options": {"A": "33,000", "B": "27,000", "C": "23,000", "D": "45,000"}, "correctAnswer": "C", "explanation": "23,000\nLets suppose total subscription received during the year\n21-22 - x - Outstanding Subscription as on 31-03-21\n(10,000)\n+ Outstanding Subscription as on 31-03-22 12,000 +\nAdvance Subscription as on 31-03-21 30,000 - Advance\nreceived as on 31-03-22 (5,000)\nSubscription for year 2021-2022 X+ 27,000 Subscription\nfor the year 2021-2022= 100 x 500= 50,000\nTherefore, X+ 27000= 50,000 so, x: 23,000\nTherefore, Option C is the correct answer. All other\noptions are incorrect.\nChapter 20 | Accounting for NGOs", "page": 6}, {"id": 23, "qnum": 23, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Receipt and Payment Account for the year\nended on March 31, 2015, the subscriptions received\nwere Rs. 5,00,000. Additional Information given is as\nfollows:\n1. Subscriptions Outstanding on 1.4.2014 Rs. 1,00,000\n2. Subscriptions Outstanding on 31.3.2015 Rs. 70,000\n3. Subscriptions Received in Advance as on 1.4.2014 Rs.\n50,000\n4. Subscriptions Received in Advance as on 31.3.2015\nRs. 60,000 Ascertain the amount of income from\nsubscriptions for the year 2014 - 15", "options": {"A": "4,60,000", "B": "4,10,000", "C": "5,20,000", "D": "6,30,000"}, "correctAnswer": "A", "explanation": "4,60,000\nSubscriptions Received as per Receipt and Payment\nAccount: 5,00,000\nAdd: Subscriptions outstanding on 31.03.2015: 70,000\nAdd: Subscriptions received in advance on 1.04.2014:\n50,000\nLess: Subscriptions outstanding on 1.04.2014: (1,00,000)\nLess: Subscriptions received in advance on 31.03.2015:\n(60,000)\nIncome from subscription for the year 2014-15 = 4,60,000", "page": 7}, {"id": 24, "qnum": 24, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements is/are correct?\n1. Legacies appears on the receipts side of the Receipts\nand Payments account.\n2. Entrance fee also known as admission fee and is paid\nevery year.\n3. Sale of periodicals is shown on the income side of the\nIncome and Expenditure Account.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "All of the above"}, "correctAnswer": "C", "explanation": "1 and 3\nLegacies appears on the receipts side of the Receipts and\nPayments account. Hence, statement 1 is a correct\nstatement. Entrance fee also known as the admission fee\nis paid only once. Hence, Statement 2 is incorrect. Sale of\nPeriodicals is an item of recurring nature and shown as\nthe income side of the Income and Expenditure Account.\nHence, Statement 3 is a correct statement.\nTherefore, Option C is the correct answer. All other\noptions are incorrect.", "page": 7}, {"id": 25, "qnum": 25, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following will be the correct treatment if there\nis a gain or loss from the sale of an old asset reflected in\nthe financial statements?", "options": {"A": "It is added in the asset side of balance sheet.", "B": "The sale amount is recorded in the Receipt and Payment Account, while the gain or loss is shown in the Income and Expenditure Account. And the asset value is deducted as per the book value in balance sheet.", "C": "Both the sale amount and gain/loss are recorded only in the Balance Sheet.", "D": "Only the gain or loss is recorded in the Income and Expenditure Account."}, "correctAnswer": "B", "explanation": "Receipts from the sale of an old asset appear in the\nReceipts and Payments Account of the year in which it is\nsold. But any gain or loss on the sale of asset is taken to\nthe Income and Expenditure Account of the year. For\nexample, if an item furniture with a book value of Rs. 800\nis sold for Rs. 700, this amount of Rs. 700 will be shown\nas receipt in Receipts and Payments Account and Rs- 100\non the expenditure side of the Income and Expenditure\nAccount as a loss on sale of old asset and while showing\nfurniture in the balance sheet Rs. 800 will be deducted\nfrom its total book value.\nHence, Option B is the correct answer. All other options\nare incorrect.", "page": 7}, {"id": 26, "qnum": 26, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Following is the information relating to a club for the year\nending 31.03.2022: Subscription outstanding as on\n31.03.2021: Rs. 16,000 Subscription outstanding as on\n31.03.2022: Rs. 18,000 Subscription received in advance\nas on 31.03.2021: Rs. 12,000 Subscription received in\nadvance as on 31.03.2022: Rs. 11 ,000 There are 70\nmembers each paying an annual to debtors' subscription\nof 1 ,000. Total subscription received during the year\n2021-22 will be", "options": {"A": "67,000", "B": "71,000", "C": "69,000", "D": "77,000"}, "correctAnswer": "A", "explanation": "67,000\nOption A is the correct answer. This can be calculated as:\nLet's suppose total subscription received during the year\n21-22 = Rs X\nLess (-) outstanding subscription as on 31-03-21 16,000\nAdd (+) outstanding subscription as on 31-03-22 18,000\nAdd (+) advance subscription as on 31-03-21 12,000\nLess (-) advance received as on 31-03-22 11,000\nSubscription for the year 2021-2022 x + 3000\nSubscription for the year 21-22 = Rs X = Rs. 70,000\nHence, X + 3000 = 70,000\nRs. 67,000\nChapter 20 | Accounting for NGOs", "page": 7}, {"id": 27, "qnum": 27, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Following is the information relating to a club for the year\nending 31.03.2022: Subscription outstanding as on\n31.03.2021: Rs. 32,000 Subscription outstanding as on\n31.03.2022: Rs. 36,000 Subscription received in advance\nas on 31.03.2021: Rs. 24,000 Subscription received in\nadvance as on 31.03.2022: Rs- 22,000 There are 70\nmembers each paying an annual to debtors' subscription\nof 2,000. Total subscription received during the year\n2021-22 will be:", "options": {"A": "1,96,000", "B": "1,56,000", "C": "1,34,000", "D": "1,64,000"}, "correctAnswer": "C", "explanation": "1,34,000\nLet's suppose total subscription received during the year\n21-22 = X\nLess: Outstanding Subscription as on 31-03-21: (32,000)\nAdd: Outstanding Subscription as on 31-03-22: 36,000\nAdd: Advance Subscription as on 31-03-21: 24,000\nLess: Advance received as on 31-03-22: (22,000)\nSubscription for year 2021-2022: X + 6000\nSubscription for the year 2021-2022 = 70 x 2,000 =\n1,40,000\nTherefore, X + 6000 = 1,40,000. So, X = 1,34,000.", "page": 8}, {"id": 28, "qnum": 28, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "General donations classified in the accounting system as:", "options": {"A": "Capital receipts shown on the liabilities side of the Balance Sheet", "B": "Revenue receipts credited to the Income and Expenditure Account", "C": "Expenses debited to the Income and Expenditure Account", "D": "Assets listed on the Balance Sheet"}, "correctAnswer": "B", "explanation": "General-Donations Such donations are to be utilised to\npromote the general purpose of the organisation. These\nare treated as revenue receipts as it is a regular source of\nincome hence, it is taken to the income side of the Income\nand Expenditure Account of the current year. Hence,\nOption B is the correct answer. All other options are\nincorrect.", "page": 8}, {"id": 29, "qnum": 29, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Sale of the old newspaper is ______.", "options": {"A": "Revenue Receipt", "B": "Asset", "C": "profit", "D": "Capital Receipt"}, "correctAnswer": "A", "explanation": "Revenue Receipt\nSale of old newspapers is a type of revenue income or\nreceipt. This is because it neither created any liability for\nfirm nor reduces any asset of the firm. Hence, Option A is\nthe correct answer.\nAll other options are incorrect.", "page": 8}, {"id": 30, "qnum": 30, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Surplus or profits of Non-Profit Organisations are ______.", "options": {"A": "It is not distributed among members.", "B": "Maybe or may not be distributed among members.", "C": "It is debited to the general fund.", "D": "Distributed among members."}, "correctAnswer": "A", "explanation": "It is not distributed among\nmembers.\nThe surplus generated in the form of excess of income\nover expenditure is not allocated amongst the members. It\nis simply added in the capital fund. Hence, Option A is the\ncorrect answer.\nAll other options are incorrect.", "page": 8}];
+    const STORE_KEY = 'visionias_state_accountancy_chapter_20_accounting_for_ngos_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_107_accountancy_chapter_20_accounting_for_ngos", "title": "Accountancy Chapter 20 Accounting for NGOs", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Accountancy_Chapter_20_Accounting_for_NGOs.pdf", "href": "../pdfs/f42/Accountancy_Chapter_20_Accounting_for_NGOs.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

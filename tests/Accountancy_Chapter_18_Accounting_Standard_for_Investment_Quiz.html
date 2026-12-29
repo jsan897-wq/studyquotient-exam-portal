@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accountancy Chapter 18 Accounting Standard for Investment</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Accountancy Chapter 18 Accounting Standard for Investment</h1>
+          <p>30 EPFO Questions • 30 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Accountancy Chapter 18 Accounting Standard for Investment", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Mr. Ajay purchased shares worth Rs 1,000. He incurred\nbrokerage at the rate of 3 percent and also paid stamp\nduty at the rate of 75 paise per Rs 100 of the transaction\nvalue. While determining the cost of investment, it is\nnecessary to include all directly attributable acquisition\ncosts such as brokerage and statutory charges.\nAccordingly, the total cost will be computed as follows:\npurchase price of Rs 1,000 plus brokerage of Rs ______\nand stamp duty of Rs ______ resulting in a total cost of Rs\n______.", "options": {"A": "30, 7.50, 1,025", "B": "30, 5.75, 1,035.75", "C": "35, 7.50, 1,305.50 D. 30, 7.50, 1,037.50"}, "correctAnswer": "D", "explanation": "30, 7.50, 1,037.50\nBrokerage is calculated as 3 percent of Rs 1,000, which\nequals Rs 30.\nStamp duty is 75 paise per Rs 100, which means 0.75\npercent of Rs 1,000, resulting in Rs 7.50. Thus, total cost\nof investment = Rs 1,000 plus Rs 30 plus Rs 7.50 = Rs\n1,037.50 Since all directly attributable costs are included\nin the cost of investment, the final amount becomes Rs\n1,037.50.", "page": 1}, {"id": 2, "qnum": 2, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "On 01.04.2019, Mr. Kumar purchased 1,000 equity shares\nat Rs 130 each and later acquired another 1,000 shares\non 30.09.2019 at Rs 110 each. Thus, the total cost of\nshares amounts to Rs ______ for ______ shares,\nresulting in a weighted average cost per share of Rs\n______. Subsequently, on 20.03.2020, he sold 500\nshares at Rs 160 each, and the profit is to be computed\nusing the weighted average method.", "options": {"A": "2,40,000; 2,000; 120", "B": "2,20,000; 2,000; 110 C. 2,40,000; 1,500; 160 D. 2,20,000; 1,500; 146.67"}, "correctAnswer": "A", "explanation": "2,40,000; 2,000; 120\nFirst purchase: 1,000 shares at Rs 130 = Rs 1,30,000\nSecond purchase: 1,000 shares at Rs 110 = Rs 1,10,000.\nSo, total cost = Rs 2,40,000 and total shares = 2,000\nWeighted average cost per share = 2,40,000 divided by\n2,000 = Rs 120 per share Now, cost of 500 shares sold =\n500 multiplied by 120 = Rs 60,000 Sale proceeds = 500\nmultiplied by 160 = Rs 80,000 Profit = 80,000 minus\n60,000 = Rs 20,000 Thus, the correct blanks are 2,40,000;\n2,000; 120", "page": 1}, {"id": 3, "qnum": 3, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Mr. Kumar, an active investor, made multiple equity share\ntransactions during the financial year. On 01.04.2019, he\nacquired 1,000 shares at Rs 130 each through a broker,\nand later on 30.09.2019, he purchased an additional\n1,000 shares at a reduced price of Rs 110 each. Towards\nthe end of the year, on 20.03.2020, he decided to liquidate\npart of his holdings by selling 500 shares at Rs 160 each.\nFor the purpose of determining profit, the company follows\nthe FIFO (First-In, First-Out) method, under which the\nshares purchased earliest are assumed to be sold first.\nBased on this method, the cost of shares sold will be\nderived from the earliest lot, and the resulting profit needs\nto be computed.", "options": {"A": "Rs 80,000", "B": "Rs 65,000", "C": "Rs 50,000", "D": "Rs 15,000"}, "correctAnswer": "D", "explanation": "Rs 15,000\nUnder the FIFO method, the shares sold are assumed to\nbe from the earliest purchase. Therefore, the 500 shares\nsold are taken from the first lot purchased at Rs 130 per\nshare. Cost of shares sold is calculated as 500 multiplied\nby Rs 130, which equals Rs 65,000. Sale proceeds are\ncalculated as 500 multiplied by Rs 160, which equals Rs\n80,000. Profit is determined by subtracting the cost from\nthe sale proceeds. Therefore, Rs 80,000 minus Rs 65,000\nequals Rs 15,000. Thus, the profit earned is Rs 15,000.", "page": 1}, {"id": 4, "qnum": 4, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "While reviewing the transition from old Accounting\nStandards to Ind AS, a trainee accountant observes that\nmultiple Ind AS standards collectively cover the areas\nearlier dealt with under AS 13 (Accounting for\nInvestments). AS 13 primarily dealt with classification,\nrecognition, and measurement of investments, but under\nInd AS, this area has been split and covered more\ncomprehensively across different standards such as\nfinancial instruments and investment property.", "options": {"A": "Ind AS 109", "B": "Ind AS 32", "C": "Ind AS 107", "D": "All A, B and C"}, "correctAnswer": "D", "explanation": "All A, B and C\nThere is no exactly one corresponding Standard in Ind AS.\nWe have 3 corresponding IND AS\nAccounting for investment is covered in Ind AS - 109\nwhich is more comprehensive and covers not only\ninvestment but all financial assets and financial liabilities.\nInd AS - 32 gives the presentation requirement of financial\ninstruments.\nInd AS - 107 gives the disclosure requirements of financial\ninstruments.\nChapter 18 | Accounting Standard for Investment", "page": 1}, {"id": 5, "qnum": 5, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "On 1st November, Jai purchased from Veeru 2000 12%\nDebentures (Tata Limited) of 100 each at 125\n(cum-interest). He paid a brokerage of 3% and taxes of\n8% on the purchase. It is the policy of Tata Limited to pay\nthe interest half yearly on 30th June and 31st December.\nQ. Calculate the net cost of investment for Jai.", "options": {"A": "2,23,520", "B": "2,68,860", "C": "2,22,120", "D": "2,77,560"}, "correctAnswer": "B", "explanation": "2,68,860\nCost of Investment doesn't include interest, here the\ninterest from July-Oct belong to Veeru and should be\nreduced from the cost of investment.\nHence, the cost of investment:\nPurchase Price = 2000 x 125 = 2,50,000\nAdd: Brokerage @3% = 7,500\nAdd: Taxes @8% (on 2,42,000) = 19,360\nGross Total Cost of Investment = 2,50,000 + 7,500 +\n19,360 = 2,76,860\nNet Cost of Investment = 2,76,860 - 8,000 = 2,68,860\nInterest for 4 months, 8,000, is deducted from 2,50,000.", "page": 2}, {"id": 6, "qnum": 6, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following with respect to valuation of current\ninvestments as per AS 13:\nList I (Concept)\nList II (Valuation Basis)\n1. Current Investments\na. Lower of Cost or Fair\nValue\n2. Long-term Investments\nb. Cost subject to\ndiminution\n3. Fair Value\nc. Used only for\ncomparison\n4. Prudence Concept\nd. Recognize expected\nlosses", "options": {"A": "1-a, 2-b, 3-c, 4-d", "B": "1-b, 2-a, 3-c, 4-d", "C": "1-a, 2-c, 3-b, 4-d D. 1-c, 2-b, 3-a, 4-d"}, "correctAnswer": "A", "explanation": "1-a, 2-b, 3-c, 4-d\nAs per AS 13, Current Investments are valued at the lower\nof cost and fair value, hence 1 matches with a.\nLong-term Investments are generally carried at cost, but if\nthere is a permanent decline, a provision is made, hence 2\nmatches with b.\nFair value in case of current investments is used only for\ncomparison purposes, not always recognized, hence 3\nmatches with c. The entire treatment is based on the\nconcept of prudence, which requires that expected losses\nshould be recognized immediately, hence 4 matches with\nd.", "page": 2}, {"id": 7, "qnum": 7, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "On 1.4.2019, Mr. Kumar purchased 1,000 equity shares at\n130 each from a Broker. He paid a brokerage of 2%. He\npurchased 1000 shares more on 30th September 2019 at\na price of 110 each and paid a brokerage of 2%. Then on\n20th march 2020, he sold 500 shares at a price of 160 and\npaid a brokerage of 2%. Q. Calculate the Profit. Assume\nthe Weighted average method to find the cost of shares\nsold", "options": {"A": "18,800", "B": "16,600", "C": "17,200", "D": "18,400"}, "correctAnswer": "C", "explanation": "17,200\nWhen an investment is disposed of, the difference\nbetween the carrying amount and net sale proceeds\n(gross sale less expenses) is recognized in the profit and\nloss account.\nCost of Shares bought on 1.4.2019 = 130 x 1000 =\n1,30,000 x 102% = 1,32,600\nCost of Shares bought on 1.9.2019 = 110 x 1000 =\n1,10,000 x 102% = 1,12,200\nAverage Cost per share = 2,44,800 / 2000 = 122.40\nSales Proceeds = 160 x 500 = 80000 x 98% = 78,400\nProfit on 500 shares = Sales - Average Cost = 78,400 -\n(500 x 122.40) = 78,400 - 61,200 = 17,200", "page": 2}, {"id": 8, "qnum": 8, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The objective of this Standard is to establish principles for\npresenting financial instruments as liabilities or equity and\nfor offsetting financial assets and financial liabilities.\nWhich of the following Ind AS has the above objective?", "options": {"A": "Ind AS 32", "B": "Ind AS 107", "C": "Ind AS 109", "D": "Ind AS 113"}, "correctAnswer": "A", "explanation": "Ind AS 32\nInd AS 32 - Financial Instruments: Presentation The\nobjective of this Standard is to establish principles for\npresenting financial instruments as liabilities or equity and\nfor offsetting financial assets and financial liabilities. It\napplies to the classification of financial instruments, from\nthe perspective of the issuer, into financial assets,\nfinancial liabilities and equity instruments; the\nclassification of related interest, dividends, losses and\ngains; and the circumstances in which financial assets and\nfinancial liabilities should be offset.\nHence, Option A is the correct answer. All other options\nare incorrect.\nChapter 18 | Accounting Standard for Investment", "page": 2}, {"id": 9, "qnum": 9, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "An entity is reviewing its investment portfolio at the year\nend. It has classified certain investments as long-term\ninvestments, which are not intended to be sold in the short\nterm. While determining their carrying amount, the\naccountant considers whether such investments should\nbe measured at cost, fair value, or any other comparative\nbasis as per applicable accounting standards. The\ncarrying amount for long-term investments is carried at\n______.", "options": {"A": "Cost", "B": "Fair Value", "C": "Higher of Cost or Fair Value D. Lower of Cost or Fair Value"}, "correctAnswer": "A", "explanation": "Cost\nAs per AS 13, long - term investments are generally\ncarried at cost. However, if there is a decline in value\nwhich is other than temporary, then the carrying amount is\nreduced to reflect such diminution. This means:\nCost remains the base value for recognition\nReduction happens only in case of permanent decline, not\ntemporary fluctuations Thus, unlike current investments,\nthere is no regular comparison with fair value.", "page": 3}, {"id": 10, "qnum": 10, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "On 1st November, Jai purchased from Veeru 2000 12%\nDebentures (Tata Limited) of 100 each at 125\n(cum-interest). He paid a brokerage of 3% and taxes of\n8% on the purchase. He also paid a commission of 5% on\nthe acquisition. It is the policy of Tata Limited to pay the\ninterest half yearly on 30th June and 31st December. Q.\nCalculate the net cost of investment for Jai.", "options": {"A": "2,23,120", "B": "2,68,860", "C": "2,52,120", "D": "2,81,360"}, "correctAnswer": "D", "explanation": "2,81,360\nCost of Investment doesn't include interest, here the\ninterest from July-Oct belong to Veeru and should be\nreduced from the cost of investment.\nHence, the cost of investment:\nPurchase Price = 2000 x 125 = 2,50,000\nAdd: Brokerage @3% = 7,500\nAdd: Taxes @8% (on 2,42,000) = 19,360\nAdd: Commission @5% = 12,500\nGross Total Cost of Investment = 2,50,000 + 7,500 +\n19,360 + 12,500 = 2,89,360\nNet Cost of Investment = 2,89,360 - 8,000 = 2,81,360", "page": 3}, {"id": 11, "qnum": 11, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Company Invested in a machine to earn rental income.\nThe fair value of the machine is 300000 and the book\nvalue is 150000. The company paid through exchanging\ncars whose fair value is 400000 but not clearly evident.\nTaxes amounted to 15,000. Q. Calculate the Cost of\nInvestment to be recorded in books.", "options": {"A": "3,15,000", "B": "1,65,000", "C": "4,15,000", "D": "1,15,000"}, "correctAnswer": "A", "explanation": "3,15,000\nIt is a special case where an Investment is acquired in\nexchange for another asset Here, the Acquisition cost of\ninvestment is the fair value of the asset given up Or the\nFair value of the investment received if it is more clearly\nevident.\nHence, Cost of Investment = 3,00,000 + 15,000 =\n3,15,000\nHence, Option A is the correct answer. All other options\nare incorrect.", "page": 3}, {"id": 12, "qnum": 12, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Company Invested in a machine to earn rental income.\nThe fair value of the machine is 500000. The company\npaid by issuing 1000 shares of face value 10 at 100 each.\nThe fair value of the same is 130 each. The issuing\nexpenses were 30,000 and the tax was 15,000. Q.\nCalculate the Cost of Investment to be recorded in books.", "options": {"A": "5,45,000", "B": "8,10,000", "C": "1,75,000", "D": "7,10,000"}, "correctAnswer": "C", "explanation": "1,75,000\nPurchase Price = 1,30,000 Issuing Expenses = 30,000\nTax = 15,000 cost of Investment = 1,75,000\nHence, Option C is the correct answer. All other options\nare incorrect.\nChapter 18 | Accounting Standard for Investment", "page": 3}, {"id": 13, "qnum": 13, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "On 1.4.2019, Mr. Kumar purchased 1,000 equity shares at\n130 each from a Broker. He paid a brokerage of 2%. He\npurchased 1000 shares more on 30th September 2019 at\na price of 110 each and paid a brokerage of 2%. Then on\n20th march 2020, he sold 500 shares at a price of 160 and\npaid a brokerage of 2%. Q. Calculate the Profit. Assume\nthe FIFO method to find the cost of shares sold.", "options": {"A": "12,100", "B": "13,200", "C": "17,200", "D": "18,600"}, "correctAnswer": "A", "explanation": "12,100\nWhen an investment is disposed of, the difference\nbetween the carrying amount and net sale proceeds\n(gross sale less expenses) is recognized in the profit and\nloss account.\nCost of Shares bought on 1.4.2019 = 130 x 1000 =\n1,30,000 x 102% = 1,32,600\nCost of Shares bought on 1.9.2019 = 110 x 1000 =\n1,10,000 x 102% = 1,12,200\nCost as per FIFO method = 1,32,600 / 1000 = 132.6\nSales Proceeds = 160 x 500 = 80000 x 98% = 78,400\nProfit on 500 shares = Sales - FIFO Cost = 78,400 - (500 x\n132.60) = 78,400 - 66,300 = 12,100", "page": 4}, {"id": 14, "qnum": 14, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The objective of this Standard is to establish principles for\nthe financial reporting of financial assets and financial\nliabilities that will present relevant and useful information\nto users of financial statements for their assessment of the\namounts, timing and uncertainty of an entity's future cash\nflows. Which of the following Ind AS has the above\nobjective ?", "options": {"A": "Ind AS 32", "B": "Ind AS 107", "C": "Ind AS 109", "D": "Ind AS 113"}, "correctAnswer": "C", "explanation": "Ind AS 109\nInd AS 109 - Financial Instruments The objective of this\nStandard is to establish principles for the financial\nreporting of financial assets and financial liabilities that will\npresent relevant and useful information to users of\nfinancial statements for their assessment of the amounts,\ntiming and uncertainty of an entity's future cash flows.\nHence, Option C is the correct answer. All other options\nare incorrect.", "page": 4}, {"id": 15, "qnum": 15, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A person bought 100 shares at Rs. 168 the next day after\nthe dividend was declared. The issuing expenses are 1%.\nQ. Find the cost of investment. The face value of a share\nis 10 and the dividend announced is 130%", "options": {"A": "16,828", "B": "18,486", "C": "16,188", "D": "15,668"}, "correctAnswer": "D", "explanation": "15,668\nPurchase Price = 168 x 100 = 16,800 Add: Issuing\nExpenses @1% = 168 Gross Total Cost of Expenses =\n16,800 + 168 = 16,968 Dividend per share = 13 Total\nDividend = 1300 Net Cost of Expense = 16,968 - 1300 =\n15,668\nHence, Option D is the correct answer. All other options\nare incorrect.", "page": 4}, {"id": 16, "qnum": 16, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is/are correct?\n1. Investments can only be classified as Current\nInvestments.\n2. The carrying amount for current investments is the\nlower of cost and fair value.\n3. Current investment is an investment that is by its nature\nreadily realizable.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "B", "explanation": "2 and 3\nThe investments are classified into two categories as per\nAS 13, viz., Current Investments and Long-term\nInvestments.\nHence, Statement 1 is incorrect. A current Investment is\nan investment that is by its nature readily realizable and is\nintended to be held for not more than one year from the\ndate on which such investment is made. Hence,\nStatement 3 is correct. The carrying amount for current\ninvestments is the lower of cost and fair value. Hence,\nStatement 2 is correct.\nTherefore, Option B is the correct answer. All other\noptions are incorrect.\nAdditional Information: Fair Value is the amount for which\nan asset could be exchanged between a knowledgeable,\nwilling buyer and a knowledgeable, willing seller in an\narm's length transaction. Under appropriate\ncircumstances, market value or net realisable value\nprovides evidence of fair value. Market Value is the\namount obtainable from the sale of an investment in an\nopen market, net of expenses necessarily to be incurred\non or before disposal. Any reduction to fair value and any\nreversals of such reductions are included in the statement\nof profit and loss\nChapter 18 | Accounting Standard for Investment", "page": 4}, {"id": 17, "qnum": 17, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is/are incorrect?\n1. A long-term investment is an investment other than a\nnon-current investment.\n2. Long-term investments are usually carried at fair value.\n3. If there is a permanent decline in the value of the\nlong-term investment; the carrying amount is reduced to\nrecognize the decline.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "A", "explanation": "1 and 2\nA long-term investment is an investment other than a\ncurrent investment. Hence, Statement 1 is incorrect.\nLong-term investments are usually carried at cost. Hence,\nStatement 2 is incorrect. If there is a permanent decline in\nthe value of the long-term investment; the carrying amount\nis reduced to recognize the decline. Hence, Statement 3 is\ncorrect. The reduction in carrying amount is charged to the\nstatement of profit and loss. The reduction in carrying\namount is reversed when there is a rise in the value of the\ninvestment, or if the reasons for the reduction no longer\nexist.\nTherefore, Option A is the correct answer. All other\noptions are incorrect.", "page": 5}, {"id": 18, "qnum": 18, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is/are correct?\n1. The cost of an investment includes acquisition charges\nsuch as brokerage, fees, and duties.\n2. If an investment is acquired in exchange, or part\nexchange, for another asset, the acquisition cost of the\ninvestment cannot be determined.\n3. If an investment is acquired by the issue of shares, the\nacquisition cost is the fair value of the securities or assets\nissued.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "C", "explanation": "1 and 3\nThe cost of an investment includes acquisition charges\nsuch as brokerage, fees, and duties. Hence, Statement 1\nis correct. If an investment is acquired in exchange, or part\nexchange, for another asset, the acquisition cost of the\ninvestment is determined by reference to the fair value of\nthe asset given up. Hence, Statement 2 is incorrect. It may\nbe appropriate to consider the fair value of the investment\nacquired if it is more clearly evident. If an investment is\nacquired, or partly acquired, by the issue of shares or\nother securities, the acquisition cost is the fair value of the\nsecurities or asset issued. Hence, Statement 3 is correct.\nThe fair value may not necessarily be equal to the nominal\nor par value of the securities issued.\nTherefore, Option C is the correct answer. All other\noptions are incorrect.", "page": 5}, {"id": 19, "qnum": 19, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "As per AS-13, Investment Accounting does not deals with", "options": {"A": "finance leases", "B": "operating leases", "C": "mutual funds D. All of the above"}, "correctAnswer": "D", "explanation": "All of the above\nInvestments are assets held by an enterprise for earning\nincome by way of dividends, interest, and rentals, for\ncapital appreciation, or for other benefits to the investing\nenterprise.\nFollowing activities do not fall under the scope of AS-13:\nThe basis for recognition of interest, dividends and rentals\nearned on investments which are covered by AS 9,\nbecause when to recognize the income from an asset is\nthe part of AS-9 domain and not of AS-13\nOperating or finance leases\nInvestments on retirement benefit plans and life insurance\nenterprises\nInvestments done by Mutual funds, venture capital funds\nand/ or the related asset management comparties,\nInvestments done by banks and public financial\ninstitutions formed under a Central or State Government\nAct or so declared under the Comparties Act 2013, will not\nbe covered under AS-13\nHence, all investment accounting does not deal with all\nthe options. Therefore, Option D is the correct answer.", "page": 5}, {"id": 20, "qnum": 20, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements is/are incorrect?\n1. An enterprise recognizing the income from an asset is\npart of AS 13.\n2. The cost of investment should include acquisition\ncharges.\n3. On disposal of an investment, the difference between\nthe fair value and net disposal proceeds should be\ncharged or credited to the profit and loss statement.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "Only 2"}, "correctAnswer": "C", "explanation": "1 and 3\nAn enterprise recognizing the income from an asset is part\nof AS 9 and not AS 13. Hence, Statement 1 is incorrect.\nThe cost of investment should include acquisition charges\nsuch as brokerage, fees and duties. Hence, Statement 2\nis correct. On disposal of an investment, the difference\nbetween the carrying amount and net disposal proceeds\nshould be charged or credited to the profit and loss\nstatement. Hence, Statement 3 is incorrect.\nChapter 18 | Accounting Standard for Investment", "page": 5}, {"id": 21, "qnum": 21, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "An accountant is reviewing different situations relating to\nvaluation and classification of investments. He considers\nthe following statements regarding acquisition cost and\ndividend concepts under AS 13 and market practices:\n1. In the case of investment acquired by the issue of\nshares, the purchase price of investment is the fair value\nof the investment acquired.\n2. In the case of investment acquired in exchange for\nanother asset, the acquisition cost of investment is the fair\nvalue of the asset given up.\n3. The period between Dividend Declaration Date and\nEx-Dividend Date is called Cum Dividend.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "B", "explanation": "2 and 3\nStatement 1 is incorrect because when an investment is\nacquired by issuing shares, the cost is determined based\non the fair value of the shares issued, not necessarily the\nfair value of the investment acquired. Statement 2 is\ncorrect as per AS 13, where investments acquired in\nexchange for another asset are recorded at the fair value\nof the asset given up. Statement 3 is also correct, since\nthe period before the ex-dividend date is referred to as\ncum dividend, meaning the buyer is entitled to receive the\ndeclared dividend.", "page": 6}, {"id": 22, "qnum": 22, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is correct?", "options": {"A": "The period between rights declaration date and Ex-right date is called Ex Rights.", "B": "If right shares offered are subscribed, then the cost of the right shares is added to the carrying amount of the investment.", "C": "The carrying amount for current investments is the fair value only.", "D": "The carrying amount for short term investment is carried at cost."}, "correctAnswer": "B", "explanation": "The period between the rights declaration date and the\nEx-right date is called Cum Rights. Hence, Option A is\nincorrect. If right shares offered are subscribed, then the\ncost of right shares is added to the carrying amount of the\ninvestment.\nHence, Option B is correct. The carrying amount for\ncurrent investments is the lower of cost and fair value.\nHence, Option C is incorrect. The carrying amount for\nlong-term investment is carried at cost. Hence, Option D is\nincorrect.", "page": 6}, {"id": 23, "qnum": 23, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is a correct journal\nentry when Investments are purchased?", "options": {"A": "Investment A/c Dr. To Cash A/c", "B": "Cash A/c Dr. To Investment A/c C. Bank A/c Dr. To Cash A/c D. Both A and B"}, "correctAnswer": "A", "explanation": "Investment A/c Dr. To Cash A/c\nCorrect Journal Entry: Investment A/C Dr. To Cash A/C\n(Being investment purchased for cash)\nHence, Option A is the correct answer. All other options\nare incorrect.", "page": 6}, {"id": 24, "qnum": 24, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is a correct journal\nentry when Investments are sold?", "options": {"A": "Investment A/c Dr.; To Cash A/c", "B": "Cash A/c Dr.; To Investment A/c", "C": "Investment A/c Dr.; Cash A/c Dr.; To Bank A/c", "D": "Both A and C"}, "correctAnswer": "B", "explanation": "Cash A/c Dr.; To Investment A/c\nCorrect Journal Entry: Cash A/C Dr. To Investment A/C\n(Being investment sold for cash)\nHence, Option B is the correct answer. All other options\nare incorrect.", "page": 6}, {"id": 25, "qnum": 25, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which among the following statements is a correct journal\nentry when Investments are sold at profit?", "options": {"A": "Bank A/c Dr.; To Investment A/c", "B": "Investment A/c Dr.; To Bank A/c", "C": "Investment A/c Dr.; To Bank A/c; To Profit and Loss A/c", "D": "Bank A/c Dr.; To Investment A/c; To Profit and Loss A/c"}, "correctAnswer": "D", "explanation": "Bank A/c Dr.; To Investment A/c;\nTo Profit and Loss A/c\nWhen investments are sold on profit, the correct journal\nentry will be: Bank A/C Dr. To Investment A/C To Profit\nand Loss A/C (Being investments sold on profit)\nHence, Option D is the correct answer. All other options\nare incorrect.\nChapter 18 | Accounting Standard for Investment", "page": 6}, {"id": 26, "qnum": 26, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "An entity is preparing its financial statements and\nreviewing the disclosure requirements relating to\ninvestments as per AS 13. The accountant evaluates\nwhich of the following items are incorrectly stated as\ndisclosures in the financial statements.", "options": {"A": "The accounting policies for determination of the carrying amount of investments", "B": "The amounts included in the balance sheet", "C": "Significant restrictions on the right of ownership", "D": "Other disclosures as specifically required by the relevant statute governing the enterprise"}, "correctAnswer": "B", "explanation": "The amounts included in the\nbalance sheet\nAs per AS 13, the following disclosures are required:\nAccounting policies used for determining the carrying\namount of investments must be disclosed, hence Option A\nis correct disclosure.\nSignificant restrictions on ownership rights must also be\ndisclosed, hence Option C is correct disclosure.\nAny additional disclosures required by law or statute must\nalso be included, hence Option D is correct disclosure.\nHowever, Option B states \"the amounts included in the\nbalance sheet\", which is not a disclosure requirement but\nrather a presentation aspect already forming part of the\nfinancial statements. Disclosure requirements refer to\nadditional explanatory information, not the primary figures\nthemselves.", "page": 7}, {"id": 27, "qnum": 27, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which accounting standard is widely used and deals with\naccounting for investments in financial statements\nprepared by a Company and prescribes various disclosure\nrequirements?", "options": {"A": "AS 13", "B": "AS 15", "C": "AS 21", "D": "AS 19"}, "correctAnswer": "A", "explanation": "AS 13\nAS 13 Accounting for Investments is widely used and\ndeals with accounting for investments in financial\nstatements prepared by a Company and prescribes\nvarious disclosure requirements. Hence, Option A is the\ncorrect answer.\nAdditional Information: AS 15 deals with Employee\nBenefits. AS 21 deals with Consolidated Financial\nStatements. AS 19 deals with Leases", "page": 7}, {"id": 28, "qnum": 28, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Any reduction to fair value and any reversals of such\nreductions are included in the statement of ______.", "options": {"A": "balance sheet", "B": "profit and loss", "C": "position", "D": "Both b and c"}, "correctAnswer": "B", "explanation": "profit and loss\nAny reduction to fair value and any reversals of such\nreductions are included in the statement of profit and loss.\nHence, Option B is the correct answer. All other options\nare incorrect.", "page": 7}, {"id": 29, "qnum": 29, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "______ are assets held by an enterprise for earning\nincome by way of dividends, interest and rentals, for\ncapital appreciation, or for other benefits to the investing\nenterprise.", "options": {"A": "Liabilities", "B": "Assets", "C": "Investments", "D": "Both A and B"}, "correctAnswer": "C", "explanation": "Investments\nInvestments are assets held by an enterprise for earning\nincome by way of dividends, interest and rentals, for\ncapital appreciation, or for other benefits to the investing\nenterprise.\nHence, Option C is the correct answer. All other options\nare irrelevant.", "page": 7}, {"id": 30, "qnum": 30, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "An ______ is an investment in land or buildings that are\nnot intended to be occupied substantially for use by, or in\nthe operations of, the investing enterprise.", "options": {"A": "investment property", "B": "asset property", "C": "liability D. Both B and C"}, "correctAnswer": "A", "explanation": "investment property\nAn investment property is an investment in land or\nbuildings that are not intended to be occupied\nsubstantially for use by, or in the operations of, the\ninvesting enterprise.\nHence, Option A is the correct answer. All other options\nare incorrect.", "page": 7}];
+    const STORE_KEY = 'visionias_state_accountancy_chapter_18_accounting_standard_for_investment_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_104_accountancy_chapter_18_accounting_standard", "title": "Accountancy Chapter 18 Accounting Standard for Investment", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Accountancy_Chapter_18_Accounting_Standard_for_Investment.pdf", "href": "../pdfs/f42/Accountancy_Chapter_18_Accounting_Standard_for_Investment.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

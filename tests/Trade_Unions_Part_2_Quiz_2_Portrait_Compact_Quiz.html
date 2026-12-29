@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trade Unions Part 2 Quiz 2 Portrait Compact</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Trade Unions Part 2 Quiz 2 Portrait Compact</h1>
+          <p>30 EPFO Questions • 30 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Trade Unions Part 2 Quiz 2 Portrait Compact", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the criteria for recognition as a\nCentral Trade Union Organisation (CTUO) in\nIndia, consider the following statements:\n1. The affiliate unions of a trade union must be\nspread over at least 8 States.\n2. The affiliate unions must have a presence in\nat least 8 different industries.\n3. The minimum membership required for a\ntrade union to be recognized as a CTUO is\n5,00,000 (5 Lakhs).\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "C", "explanation": "According to the Ministry of Labour &\nEmployment guidelines mentioned in the text, for a\ntrade union organisation to be recognised as a Central\nTrade Union Organisation (CTUO), it must satisfy the\nfollowing core criteria:\n• Affiliates must be spread over at least 8 States.\n• Affiliates must be spread over at least 8 industries.\n• The minimum membership count must be 5,00,000 (5\nLakhs).", "page": 1}, {"id": 2, "qnum": 2, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the All India Trade Union\nCongress (AITUC), consider the following\nstatements:\n1. It was established in the year 1920 in\nBombay.\n2. Lala Lajpat Rai was its first President, and\nJoseph Baptista was its first General Secretary.\n3. Diwan Chaman Lall was also closely\nassociated as an official during its inception.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "• Statement 1 is correct: AITUC was\nestablished in 1920 in Bombay.\n• Statement 2 is incorrect: Lala Lajpat Rai was indeed\nits first President, but Dewan Chaman Lall was the first\nGeneral Secretary (Joseph Baptista was a vice\npresident/associate).\n• Statement 3 is correct: Dewan Chaman Lall was\nheavily involved as a founding official.", "page": 1}, {"id": 3, "qnum": 3, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following are explicit\nobjectives of the All India Trade Union\nCongress (AITUC)?\n1. To establish a Socialist State in India.\n2. To socialize and nationalize the means of\nproduction, distribution, and exchange.\n3. To secure and maintain for the workers the\nfreedom of speech, press, assembly, and\nassociation.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "C", "explanation": "The explicit constitutionally stated objectives\nof AITUC include establishing a socialist state,\nnationalizing the means of production, distribution, and\nexchange, and securing democratic freedoms for\nworkers.", "page": 1}, {"id": 4, "qnum": 4, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the Indian National Trade Union\nCongress (INTUC), consider the following\nstatements:\n1. It was formed primarily by leaders associated\nwith the Indian National Congress.\n2. It explicitly aims to eliminate social, political,\nor economic exploitation and inequality\nthrough peaceful and democratic means.\n3. It rejects the concept of nationalization of\nindustries under any circumstances.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "• Statement 1 is correct: INTUC was\nfounded by Congress leaders (Sardar Vallabhbhai\nPatel, Acharya Kripalani, etc.) in May 1947.\n• Statement 2 is correct: Its core principles involve\neradicating exploitation via peaceful, democratic, and\nGandhian means.\n• Statement 3 is incorrect: INTUC does not outright\nreject nationalization; it endorses state control or public\nparticipation when it eliminates exploitation.\nChapter 4: Trade Unions (Part 2) • Total Questions: 30\nFont Size 12 Edition • Full Solutions", "page": 1}, {"id": 5, "qnum": 5, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the Hind Mazdoor Sabha (HMS):\n1. It is a Central Trade Union Organisation that\noperates with its own distinct social and\neconomic objectives for workers.\n2. Improving the working and living conditions\nof the working class is one of its core stated\naims.\nWhich of the statements given above is/are\ncorrect? (+2.5/-0)", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "HMS is one of the premier Central Trade\nUnion Organisations in India, established to foster\ndemocratic socialism, eliminate exploitation, and\nupgrade the standard of living and working conditions\nfor the working class.", "page": 2}, {"id": 6, "qnum": 6, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following objectives\nattributed to a Central Trade Union\nOrganisation in India:\n1. To build a democratic socialist society where\nworker exploitation is completely eliminated.\n2. To assist workers in securing a living wage,\nhealthy working conditions, and\ncomprehensive social security.\n3. To strictly avoid participation in national\npolitical planning to ensure total shop-floor\nautonomy.\nWhich of the statements above accurately\nmatch the institutional goals of the Hind\nMazdoor Sabha (HMS)? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "• Statements 1 and 2 are correct: HMS\nmandates building democratic socialism, living wages,\nand social security.\n• Statement 3 is incorrect: HMS actively seeks\neffective representation in national economic and\npolitical planning bodies rather than isolating itself.", "page": 2}, {"id": 7, "qnum": 7, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the Indian National Trade Union\nCongress (INTUC):\n1. It was formed in May 1947, just prior to India\nachieving independence.\n2. The establishment of INTUC was\nspearheaded by prominent leaders of the\nIndian National Congress, including Acharya\nJ.B. Kripalani and Sardar Vallabhbhai Patel.\n3. It was conceptualized to conduct labor\nstruggles strictly based on Gandhian principles\nof truth and non-violence.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "All three statements are correct. INTUC was\nformed on May 3, 1947, inaugurated by Acharya J.B.\nKripalani and presided over by Sardar Vallabhbhai\nPatel, founded entirely upon Gandhian non-violence\nand arbitration.", "page": 2}, {"id": 8, "qnum": 8, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the Bharatiya Mazdoor Sangh (BMS):\n1. It was founded by the prominent labor leader\nDattopant Thengadi on July 23, 1955.\n2. Unlike traditional Western Marxist\nframeworks, it rejects the concept of an\ninherent 'class war' and promotes 'class\nco-operation' based on nationalist ideals.\n3. It has historically avoided affiliation with any\ninternational trade union federations to retain\nits purely indigenous base.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "• Statements 1 and 2 are correct: BMS was\nfounded by Dattopant Thengadi in 1955, advocating\nnationalist class co-operation over class war.\n• Statement 3 is incorrect: BMS participates\nextensively in international labour bodies, including the\nInternational Labour Organization (ILO).\nChapter 4: Trade Unions (Part 2) • Total Questions: 30\nFont Size 12 Edition • Full Solutions", "page": 2}, {"id": 9, "qnum": 9, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the Self-Employed Women's\nAssociation (SEWA):\n1. It functions simultaneously as an\norganization, a movement, and a registered\ntrade union for poor, self-employed women\nworkers.\n2. It was founded in 1972 by the renowned civil\nrights and labor activist Ela Bhatt.\n3. It limits its scope strictly to urban factory\nlaborers, explicitly barring rural agricultural\nworkers from joining.\nWhich of the statements given above is/are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "• Statements 1 and 2 are correct: SEWA\nwas founded in 1972 in Ahmedabad by Ela Bhatt.\n• Statement 3 is incorrect: SEWA specifically\norganizes informal workers across both rural and urban\nsectors (street vendors, home-based workers,\nagricultural labourers).", "page": 3}, {"id": 10, "qnum": 10, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to SEWA's strategic\nobjectives and structure, consider the following\nstatements:\n1. SEWA focuses on a twin strategy of\n'Struggle' against constraints imposed by\nsociety/markets and 'Development' through\ncooperative economic activities.\n2. Its primary goals are achieving full\nemployment and self-reliance for its members.\n3. SEWA's structure features a highly\ndecentralized democratic setup consisting of\nTrade Committees and a representative\nExecutive Committee.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "All three statements are correct. SEWA's twin\npillars are Struggle and Development, aiming for Full\nEmployment and Self-Reliance through democratic\nTrade Committees and Executive Committees.", "page": 3}, {"id": 11, "qnum": 11, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding unionisation metrics and worker\nmembership patterns:\n1. Trade Union Density serves as a direct\nindicator of the organizing power of labor,\ncalculated strictly as the ratio of total union\nmembers to the total number of enterprises\nregistered under the Factories Act.\n2. The absolute degree of unionisation in India\nshows a steep polarization, maintaining high\ndensity inside the formal/organized\nmanufacturing sector while remaining\nexceptionally low in the unorganized agrarian\nsectors.\n3. In Indian industrial relations, a worker is\nlegally permitted to hold concurrent,\nsimultaneous active memberships in multiple\nregistered trade unions within the same\nestablishment.\nHow many of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "A", "explanation": "• Statement 1 is incorrect: Trade Union\nDensity is calculated as the ratio of union members to\nthe total wage-earning labour force.\n• Statement 2 is correct: Union density in India is\nheavily skewed towards formal manufacturing/PSUs\nand extremely low in the informal sector.\n• Statement 3 is incorrect: Multiple concurrent\nmemberships are invalid under verification procedures.\nChapter 4: Trade Unions (Part 2) • Total Questions: 30\nFont Size 12 Edition • Full Solutions", "page": 3}, {"id": 12, "qnum": 12, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the structural sizing of trade unions\nin India:\n1. A chronic weakness of the Indian trade union\nmovement is the high concentration of total\nmembership within a tiny number of massive\nunions, leaving the vast majority of registered\nunions with fewer than a few hundred members\neach.\n2. This fragmentation is heavily accelerated by\nstatutory provisions that historically allowed a\nvery small number of workers to form and\nregister a separate trade union under the Trade\nUnions Act.\n3. The small average size of unions directly\ndamages their financial resilience, crippling\ntheir capacity to provide comprehensive\nwelfare benefits or sustain long-term strike\nfunds for members.\nHow many of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "C", "explanation": "All three statements are correct. The historic\n7-member registration rule proliferated pocket/plant\nunions, resulting in small average union size,\nfragmented representation, and severe financial\nfragility.", "page": 4}, {"id": 13, "qnum": 13, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding internal and external rivalries in trade\nunion ecosystems:\n1. Inter-union rivalry occurs exclusively\nbetween a recognized trade union and the\nmanagement over the terms of a collective\nbargaining agreement.\n2. Intra-union rivalry centers on internal\nleadership struggles, factional splits, and\ncontests for control over the administrative\nmachinery and assets of a single specific trade\nunion.\n3. Both forms of rivalry weaken the collective\nbargaining leverage of workers by allowing\nemployers to exploit internal divisions via\n'divide and rule' tactics.\nHow many of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "• Statement 1 is incorrect: Inter-union rivalry\nrefers to competition/conflict between two or more\ndifferent trade unions vying for dominance, not union vs\nmanagement.\n• Statements 2 and 3 are correct: Intra-union rivalry is\ninternal warfare for control, and both weaken worker\nbargaining leverage.\nChapter 4: Trade Unions (Part 2) • Total Questions: 30\nFont Size 12 Edition • Full Solutions", "page": 4}, {"id": 14, "qnum": 14, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the role of 'outsiders' in the\nleadership of Indian Trade Unions:\n1. The presence of political leaders, lawyers,\nand social activists as 'outsiders' in trade union\nleadership was historically necessary during\nthe pre-independence era due to widespread\nworker illiteracy and fear of victimization by\nmanagement.\n2. The Trade Unions Act strictly bans any\nindividual who is not actively employed in an\nindustry from holding an executive position in\na registered trade union.\n3. Dependence on political outsiders often\nsubjects trade unions to external party\nagendas, making industrial actions secondary\nto macro political goals.\nHow many of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "• Statements 1 and 3 are correct: Outside\nleaders historically provided protection and\norganizational expertise, but often subordinate worker\ngrievances to political agendas.\n• Statement 2 is incorrect: The Trade Unions Act\npermits outsiders up to one-third or a max of 5 (or 50%\nin unorganized sectors) among office-bearers.", "page": 5}, {"id": 15, "qnum": 15, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The 'multiplicity of trade unions' is a\nwell-documented problem in Indian Industrial\nRelations. Which of the following are direct\nconsequences of this phenomenon?\n1. Weakening of the collective bargaining\npower of workers.\n2. Employers utilizing the 'divide and rule' tactic\nby playing one union against another.\n3. An increase in the statutory minimum\nthreshold required to register a single trade\nunion under the law.\nSelect the correct answer using the code given\nbelow: (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "• Statements 1 and 2 are direct\nconsequences: Union multiplicity causes inter-union\nrivalry, weakens bargaining power, and facilitates\nemployer divide-and-rule.\n• Statement 3 is incorrect: Increasing statutory\nthresholds was a subsequent legislative remedy\nenacted by Parliament, not a direct mechanical\nconsequence of multiplicity itself.\nChapter 4: Trade Unions (Part 2) • Total Questions: 30\nFont Size 12 Edition • Full Solutions", "page": 5}, {"id": 16, "qnum": 16, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the challenges faced by women\nworkers regarding trade union membership and\nleadership in India:\n1. While women constitute a substantial portion\nof the workforce in informal sectors like\nagriculture and construction, their\nrepresentation in union executive bodies is\ndisproportionately low.\n2. The 'Double Burden' (balancing\ndomestic/care work with wage employment) is\na major sociological barrier preventing women\nfrom actively participating in evening union\nmeetings.\n3. Most mainstream, traditional trade unions\nhave historically prioritized gender-specific\nissues like maternity benefits and workplace\nharassment over general wage hikes.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "• Statements 1 and 2 are correct: Women\nface severe underrepresentation in union executives\nand shoulder a heavy 'double burden'.\n• Statement 3 is incorrect: Mainstream trade unions\nhistorically focused on male-centric demands (wages,\nbonuses, retrenchment) and sidelined gender-specific\nissues.", "page": 6}, {"id": 17, "qnum": 17, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the problems of trade\nunions regarding 'Recognition', consider the\nfollowing statements:\n1. The Trade Unions Act, 1926 contains an\nexplicit, mandatory central provision that\nforces employers to recognize any union that\nsuccessfully registers under the Act.\n2. The absence of a statutory central\nmechanism for choosing a sole bargaining\nagent has historically fueled code-of-discipline\nviolations and wildcat strikes.\n3. The Code on Wages and the Industrial\nRelations Code seek to institutionalize a fixed\ncriteria for a 'Negotiating Union' or 'Negotiating\nCouncil'.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "• Statement 1 is incorrect: The Trade Unions\nAct, 1926 provides for registration, NOT compulsory\nrecognition by employers.\n• Statements 2 and 3 are correct: The historic lack of\ncentral statutory recognition led to frequent industrial\nconflict, which the new IR Code resolves via clear\nnegotiating union thresholds (51%+ membership).\nChapter 4: Trade Unions (Part 2) • Total Questions: 30\nFont Size 12 Edition • Full Solutions", "page": 6}, {"id": 18, "qnum": 18, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the impact of economic liberalisation\non union membership:\n1. The expansion of the service sector and the\ngig economy has led to an exponential increase\nin traditional trade union density across India.\n2. 'Absenteeism' of membership—where\nworkers only engage with unions during active\ncrises or disputes—is a major operational\nweakness.\n3. Employers often exploit flexible employment\nterms to discourage contractual laborers from\njoining registered unions.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "• Statement 1 is incorrect: Economic\nliberalization and gig economy growth depressed\ntraditional union density.\n• Statements 2 and 3 are correct: 'Crisis membership'\nand informalization/contractualization undermine stable\nunion membership.", "page": 7}, {"id": 19, "qnum": 19, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\ncontrasting traditional trade unions with\nalternative women's labor organisations (like\nSEWA):\n1. Traditional trade unions operate primarily on\nconfrontational, employer-employee dispute\nmodels, whereas alternative women's unions\noften integrate cooperative economic\ndevelopment models.\n2. Alternative women's unions completely\nreject the registration framework under the\nTrade Unions Act, 1926, preferring to register\nexclusively under the Societies Registration\nAct.\n3. Women-centric labor movements place equal\nemphasis on 'work security' and 'social\nsecurity' (healthcare, childcare, insurance) as\npart of their core bargaining demands.\nWhich of the statements given above is/are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 3 only", "B": "2 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "• Statements 1 and 3 are correct: Alternative\nunions combine struggle with development and\nemphasize holistic social security.\n• Statement 2 is incorrect: SEWA fought and\nsuccessfully secured registration under the Trade\nUnions Act, 1926 as a legitimate trade union.", "page": 7}, {"id": 20, "qnum": 20, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The structural issue of 'small size' is\nconsidered a critical bane of the Indian trade\nunion movement. Which of the following\nfactors directly contribute to this specific\nproblem?\n1. Political rivalries leading to continuous\nsplitting and splintering of larger federations.\n2. Legal provisions that historically permitted\nany seven workers to form and register an\nindependent trade union.\n3. A lack of structural incentives for small\nenterprise-level unions to affiliate with larger\nnational federations.\nSelect the correct answer using the code given\nbelow: (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "All three factors directly contribute to the\nproliferation of weak micro-unions in Indian industries.\nChapter 4: Trade Unions (Part 2) • Total Questions: 30\nFont Size 12 Edition • Full Solutions", "page": 7}, {"id": 21, "qnum": 21, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the socio-psychological profile of\nunion membership in India:\n1. Widespread illiteracy and lack of awareness\nof complex labor laws among shop-floor\nworkers have historically made them\nexcessively dependent on external legal\nexperts and political leaders.\n2. Migratory labor patterns, where workers\nfrequently move between rural homes and\nurban industrial centers, foster deep, long-term\ninstitutional loyalty to city-based trade unions.\n3. The psychological disconnect between\nwhite-collar tech employees and blue-collar\nfactory workers has prevented the creation of a\nunified labor front in modern mixed industries.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "• Statements 1 and 3 are correct: Illiteracy\nfostered dependence on outsiders, and\nblue/white-collar divisions hinder unified labor\nmovements.\n• Statement 2 is incorrect: Migratory labor patterns\ndisrupt union participation and weaken long-term\ninstitutional loyalty.", "page": 8}, {"id": 22, "qnum": 22, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding Employers' Organisations (EOs) in\nIndia:\n1. EOs are formally recognized as 'trade unions'\nunder the Trade Unions Act, 1926, provided\nthey fulfill the statutory registration criteria.\n2. The primary macro-level objective of EOs is\nto foster class conflict with labor unions to\nartificially depress statutory minimum wage\nbaselines.\n3. EOs represent the interests of management\nat tripartite national forums like the Indian\nLabour Conference (ILC).\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: Under Section 2(h)\nof the Trade Unions Act, 1926, combinations of\nemployers also qualify to be registered as trade unions.\n• Statement 2 is incorrect: EOs aim for constructive\nindustrial relations, collective consensus, and\nproductivity, not inciting class conflict.\n• Statement 3 is correct: EOs represent employers in\nnational and international tripartite bodies.", "page": 8}, {"id": 23, "qnum": 23, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the historical trajectory of\nASSOCHAM:\n1. It was established in 1920, predominantly\nrepresenting British expatriate commercial\ninterests in colonial India.\n2. It was formed as a direct counter-response to\nbalance the overwhelming pro-indigenous\nswadeshi dominance of FICCI at the time.\n3. Over time, it transformed into an apex\nchamber representing a vast matrix of both\ndomestic macro-corporations and MSMEs.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "• Statements 1 and 3 are correct:\nASSOCHAM was founded in 1920 by British chambers\nof commerce and later transformed into a premier\nnational Indian industry chamber.\n• Statement 2 is incorrect: ASSOCHAM was founded\nin 1920, prior to FICCI (which was formed in 1927 to\nrepresent Indian national business interests).\nChapter 4: Trade Unions (Part 2) • Total Questions: 30\nFont Size 12 Edition • Full Solutions", "page": 8}, {"id": 24, "qnum": 24, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the Federation of Indian\nChambers of Commerce and Industry (FICCI),\nconsider the following statements:\n1. It was established in 1927 on the explicit\nadvisory recommendations of Mahatma\nGandhi.\n2. GD Birla and Purshottamdas Thakurdas were\nits primary founding fathers.\n3. Historically, FICCI strictly prohibited its\nmember organizations from engaging in any\npolicy advocacy concerning labor welfare or\nsocial security.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "• Statements 1 and 2 are correct: FICCI was\nestablished in 1927 by G.D. Birla and Purshottamdas\nThakurdas on Gandhiji's advice.\n• Statement 3 is incorrect: FICCI maintains active\ncommittees for labour relations, HR, skills, and social\nsecurity advocacy.", "page": 9}, {"id": 25, "qnum": 25, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding the Employers' Federation of India\n(EFI):\n1. It was established in 1933 under the\nleadership of progressive industrialists, with\nSir Homi Mody serving as an early prominent\nfigure.\n2. Unlike trade-centric chambers, EFI was\nexplicitly created to focus solely on industrial\nrelations, labor-management disputes, and\npersonnel policies.\n3. EFI is completely autonomous and has\nexplicitly barred any structural cross-merger or\noperational alignment with ASSOCHAM.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "• Statements 1 and 2 are correct: EFI was\nfounded in 1933 under Sir Homi Mody specifically to\naddress labour, employment, and IR issues.\n• Statement 3 is incorrect: EFI coordinates extensively\nwith national chambers and the Council of Indian\nEmployers (CIE).", "page": 9}, {"id": 26, "qnum": 26, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the National Association\nof Software and Service Companies\n(NASSCOM), consider the following\nstatements:\n1. It functions as the apex, specialized chamber\nrepresenting India's IT-BPM, SaaS, and digital\nknowledge industries.\n2. NASSCOM has been a primary advocate for\nintroducing flexible labor laws, remote working\nguidelines, and 24x7 operational permissions\nfor women in tech fields.\n3. It actively rejects the concept of corporate\nsocial responsibility (CSR) being linked to\ndigital literacy frameworks.\nWhich of the statements given above is/are\ncorrect? (+2.5/-0)", "options": {"A": "1 only", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "• Statements 1 and 2 are correct:\nNASSCOM advocates for progressive labour\nregulations tailored to modern digital knowledge\nindustries.\n• Statement 3 is incorrect: NASSCOM Foundation\nchampions CSR initiatives specifically centered on\ndigital inclusion and literacy.", "page": 9}, {"id": 27, "qnum": 27, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The Second National Commission on\nLabour (SNCL) was tasked with which of the\nfollowing primary mandates?\n1. To suggest a rationalization of existing\ncentral labor laws in the organized sector.\n2. To draft an umbrella legislative framework to\nsecure basic social safety nets for\nunorganized/informal sector workers.\n3. To completely abolish the minimum wage\nsystem to allow pure free-market forces to\ndictate compensation profiles.\nSelect the correct answer using the code given\nbelow: (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "• Statements 1 and 2 are correct: The SNCL\n(1999–2002), chaired by Ravindra Varma,\nrecommended simplifying over 40 labour laws into\nbroad codes and enacting an umbrella safety net for\ninformal workers.\n• Statement 3 is incorrect: SNCL strongly\nrecommended a mandatory National Floor Level\nMinimum Wage.\nChapter 4: Trade Unions (Part 2) • Total Questions: 30\nFont Size 12 Edition • Full Solutions", "page": 9}, {"id": 28, "qnum": 28, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The Second National Commission on\nLabour recommended codifying the existing\ncomplex web of central labor laws into five\ndistinct structural groups. Which of the\nfollowing were part of those five recommended\ngroups?\n1. Industrial Relations\n2. Social Security\n3. Wages\n4. Occupational Safety, Health, and Working\nConditions\nSelect the correct answer using the code given\nbelow: (+2.5/-0)", "options": {"A": "1, 2 and 3 only", "B": "2, 3 and 4 only", "C": "1 and 4 only", "D": "1, 2, 3, and 4"}, "correctAnswer": "D", "explanation": "The SNCL recommended grouping central\nlabour laws into five simplified codes: (i) Industrial\nRelations, (ii) Wages, (iii) Social Security, (iv)\nOccupational Safety, Health & Working Conditions, and\n(v) Welfare/Unorganised Sector.", "page": 10}, {"id": 29, "qnum": 29, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements\nregarding how the SNCL recommendations\ndirectly influenced the new Industrial Relations\n(IR) Code provisions regarding Industrial\nEmployment (Standing Orders):\n1. The SNCL recognized the need for\noperational flexibility in mid-sized firms to\nquickly respond to global economic cycles.\n2. Following the ethos of the SNCL report, the\nIR Code raised the worker threshold for the\nmandatory application of Standing Orders from\n100 workers to 300 workers.\n3. The SNCL recommended that any factory\nemploying over 10 workers must require\ncompulsory prior permission from the\ngovernment before executing any\nretrenchment.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "• Statements 1 and 2 are correct: The SNCL\nrecommended raising thresholds to 300 workers for\nstanding orders/prior permission, balancing employer\nflexibility with worker safety.\n• Statement 3 is incorrect: Lowering thresholds to 10\nworkers was never recommended.", "page": 10}, {"id": 30, "qnum": 30, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the Code on Social\nSecurity (which distills the core welfare\nrecommendations of the SNCL), consider the\nfollowing statements:\n1. The Central Government is empowered to\nestablish a dedicated Social Security Fund for\nunorganised workers, gig workers, and\nplatform workers.\n2. Gig and platform employers (aggregators)\ncan be mandated to contribute a fixed\npercentage of their annual turnover to this\nsocial welfare kitty.\n3. The SNCL explicitly stated that gig economy\nplatforms should be completely exempted from\nany social security payroll liabilities.\nWhich of the statements given above are\ncorrect? (+2.5/-0)", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "• Statements 1 and 2 are correct: The Code\non Social Security empowers establishing a dedicated\nSocial Security Fund with aggregator contributions\n(1–2% of turnover, capped at 5% of amount payable to\ngig workers).\n• Statement 3 is incorrect: The core philosophy of the\nSNCL and the Code is universal coverage of all\nnon-traditional forms of employment.\nChapter 4: Trade Unions (Part 2) • Total Questions: 30\nFont Size 12 Edition • Full Solutions", "page": 10}];
+    const STORE_KEY = 'visionias_state_trade_unions_part_2_quiz_2_portrait_compact_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_012_trade_unions_part_2_quiz_2_portrait_compac", "title": "Trade Unions Part 2 Quiz 2 Portrait Compact", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Trade_Unions_Part_2_Quiz_2_Portrait_Compact.pdf", "href": "../pdfs/f12/Trade_Unions_Part_2_Quiz_2_Portrait_Compact.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

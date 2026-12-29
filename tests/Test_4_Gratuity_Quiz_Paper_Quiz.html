@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test 4 Gratuity - Quiz Paper</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Test 4 Gratuity - Quiz Paper</h1>
+          <p>30 EPFO Questions • 30 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Test 4 Gratuity - Quiz Paper", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the history and enactment of the Payment of Gratuity Act\n1972:\n1. Prior to the central legislation, both Kerala (1970) and West Bengal (1971) had enacted their own\nstate-level gratuity laws.\n2. The Payment of Gratuity Act 1972 was modelled on the West Bengal Employees' Payment of\nGratuity Act 1971.\n3. The Payment of Gratuity Act 1972 received Presidential assent on 21st August 1972.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is CORRECT: Prior to the central enactment, Kerala had enacted the Kerala Industrial\nEmployees' Payment of Gratuity Act 1970 and West Bengal enacted the West Bengal Employees'\nPayment of Gratuity Act 1971.\nStatement 2 is CORRECT: The central Payment of Gratuity Act 1972 was modelled on the West\nBengal Employees' Payment of Gratuity Act 1971.\nStatement 3 is CORRECT: The Payment of Gratuity Act 1972 received Presidential assent on 21st\nAugust 1972.", "page": 2}, {"id": 2, "qnum": 2, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the objectives of the Payment of Gratuity Act 1972:\n1. The Act aims to provide a retirement benefit to employees in factories, mines, oilfields, plantations,\nports, railway companies, shops and other establishments.\n2. The Act seeks to ensure a uniform pattern of payment of gratuity across the country.\n3. The Act is intended to reward employees for long and faithful service as a form of social security.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is CORRECT: The Act applies to factories, mines, oilfields, plantations, ports, railway\ncompanies, shops and establishments — providing a retirement benefit.\nStatement 2 is CORRECT: A key objective of the Act is to bring uniformity in the payment of gratuity\nacross the country.\nStatement 3 is CORRECT: The Act is intended as a monetary reward for long and faithful service,\nserving as a form of social security.", "page": 2}, {"id": 3, "qnum": 3, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the applicability of the Payment of Gratuity Act 1972:\n1. The Act applies to every factory, mine, oilfield, plantation, port, and railway company.\n2. The Act applies to every shop or establishment in which ten or more employees are employed, or\nwere employed, on any day of the preceding twelve months.\n3. Once applicable to any establishment, the Act ceases to apply if the number of employees falls\nbelow ten.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Section 1(3)(a) provides that the Act applies to every factory, mine,\noilfield, plantation, port, and railway company.\nStatement 2 is CORRECT: Section 1(3)(b) applies the Act to shops/establishments with ten or more\nemployees on any day in the preceding twelve months.\nStatement 3 is INCORRECT: Once the Act applies to an establishment, it continues to apply even if\nthe number of employees subsequently falls below ten.", "page": 2}, {"id": 4, "qnum": 4, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the definition of 'family' under Section 2(h) of the\nPayment of Gratuity Act 1972:\n1. For a male employee, 'family' includes his wife, children (whether married or unmarried),\ndependent parents, and the widow and children of his predeceased son.\n2. A female employee can include her parents-in-law in the definition of her family by giving a written\nnotice to the employer.\n3. An adopted child is not treated as a child of the employee for the purpose of the definition of\n'family' under the Act.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: For a male employee, 'family' includes his wife, children (whether\nmarried or unmarried), dependent parents, and widow and children of his predeceased son.\nStatement 2 is CORRECT: A female employee may, by a written notice, include her parents-in-law\nin the definition of 'family'.\nStatement 3 is INCORRECT: An adopted child is treated as a natural child for the purpose of the\nAct; adopted children are included within the definition of 'family'.", "page": 3}, {"id": 5, "qnum": 5, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the definition of 'wages' under Section 2(s) of the\nPayment of Gratuity Act 1972:\n1. 'Wages' includes basic pay and dearness allowance.\n2. Bonus, commission, house rent allowance, overtime wages, and any other allowance are excluded\nfrom 'wages'.\n3. 'Wages' includes bonus, commission, and house rent allowance.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Section 2(s) defines 'wages' to include basic pay and dearness\nallowance.\nStatement 2 is CORRECT: Bonus, commission, house rent allowance, overtime wages, and other\nallowances are expressly excluded from 'wages' under Section 2(s).\nStatement 3 is INCORRECT: Statement 3 directly contradicts Section 2(s); bonus, commission, and\nHRA are NOT included in 'wages'.", "page": 3}, {"id": 6, "qnum": 6, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the Supreme Court ruling in Independent Schools\nFederation of India v. Union of India (2022):\n1. The Supreme Court upheld the constitutional validity of the Payment of Gratuity (Amendment) Act\n2009.\n2. The 2009 Amendment was given retrospective effect from 3rd April 1997.\n3. The Supreme Court held that teachers are ineligible for gratuity under the Payment of Gratuity Act.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: The Supreme Court upheld the constitutional validity of the Payment of\nGratuity (Amendment) Act 2009 in this judgment.\nStatement 2 is CORRECT: The 2009 Amendment, which extended coverage to teachers, was given\nretrospective effect from 3rd April 1997.\nStatement 3 is INCORRECT: The Supreme Court held that teachers ARE eligible for gratuity under\nthe Act; the amendment specifically included educational institutions.", "page": 3}, {"id": 7, "qnum": 7, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding 'continuous service' under Section 2A of the Payment of\nGratuity Act 1972:\n1. An interruption in service due to sickness, accident, leave, or absence from duty without leave (not\nexceeding certain limits) does not break continuity of service.\n2. For an employee employed in a non-seasonal establishment, an employee shall be said to be in\ncontinuous service for a period of one year if the employee has worked for not less than 240 days\nduring that period.\n3. For an employee employed in the mines and working below the ground, the minimum required\ndays are 190 days (instead of 240 days).\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is CORRECT: Section 2A provides that interruptions due to sickness, accident, leave,\nlockout, strike, or absence from duty without leave not exceeding 90 days do not break continuity of\nservice.\nStatement 2 is CORRECT: For non-seasonal establishments, an employee must have worked for at\nleast 240 days during the year to be deemed in continuous service for that year.\nStatement 3 is CORRECT: Section 2A(2)(b) provides that for employees working in a mine below\nthe ground, the minimum is 190 days instead of 240 days.", "page": 3}, {"id": 8, "qnum": 8, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding continuous service in seasonal establishments under\nSection 2A:\n1. For a seasonal establishment, an employee is deemed to be in continuous service if he has\nactually worked for not less than 75% of the number of days on which the establishment was in\noperation during the year.\n2. The requirement of 240 days of service applies equally to employees in seasonal establishments.\n3. Seasonal establishments include industries such as sugar mills, tea gardens, and similar seasonal\noperations.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is CORRECT: For seasonal establishments, continuous service requires actually\nworking for not less than 75% of the number of days on which the establishment was in operation.\nStatement 2 is INCORRECT: The requirement of 240 days applies only to non-seasonal\nestablishments. For seasonal establishments, the criterion is 75% of operational days.\nStatement 3 is CORRECT: Industries like sugar mills and tea processing are classic examples of\nseasonal establishments under the Act.", "page": 4}, {"id": 9, "qnum": 9, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the payment of gratuity under Section 4 of the Payment\nof Gratuity Act 1972:\n1. Gratuity shall be payable to an employee on the termination of his employment after he has\nrendered continuous service for not less than five years, whether on superannuation, retirement,\nresignation, death, or disablement.\n2. The condition of five years of continuous service is mandatory even in cases of termination due to\ndeath or disablement.\n3. 'Disablement' means such disablement as incapacitates an employee for the work he was capable\nof performing before the accident or disease resulting in such disablement.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is CORRECT: Section 4(1) provides that gratuity is payable on termination after five\nyears of continuous service on superannuation, retirement, resignation, death, or disablement.\nStatement 2 is INCORRECT: The condition of five years of continuous service is NOT required in\ncases of termination due to death or disablement.\nStatement 3 is CORRECT: The Act defines 'disablement' as incapacity for the work the employee\nwas capable of performing before the accident or disease.", "page": 4}, {"id": 10, "qnum": 10, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the calculation of gratuity under Section 4(2) of the\nPayment of Gratuity Act 1972:\n1. For every completed year of service or part thereof in excess of six months, gratuity shall be paid\nat the rate of fifteen days' wages.\n2. For the purpose of computing fifteen days' wages, the month shall be taken as thirty working days.\n3. If the period of service is six months and one day or more, it shall be treated as a full year for the\npurpose of gratuity calculation.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is CORRECT: Section 4(2) provides that gratuity shall be paid at the rate of fifteen\ndays' wages for every completed year of service or part thereof exceeding six months.\nStatement 2 is INCORRECT: The divisor for computing daily wages is 26 working days (not 30\ndays), as established by the Supreme Court in Digvijay Woollen Mills.\nStatement 3 is CORRECT: Under the Act, a service period exceeding six months (i.e., six months\nand one day or more) is treated as a complete year for gratuity calculation.", "page": 5}, {"id": 11, "qnum": 11, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the Supreme Court ruling in Shri Digvijay Woollen Mills\nLtd. v. Mahendraji Ramji (1980):\n1. The Supreme Court held that for the purpose of computing daily wages under the Payment of\nGratuity Act, the monthly wage should be divided by 26.\n2. The divisor of 26 is used to account for four weekly holidays in a month, making 26 the number of\neffective working days.\n3. The Supreme Court approved a 30-day divisor for computing daily wages under the Act.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: The Supreme Court in Shri Digvijay Woollen Mills Ltd. v. Mahendraji\nRamji held that monthly wages should be divided by 26 to arrive at daily wages.\nStatement 2 is CORRECT: The divisor of 26 accounts for four weekly holidays in a month, leaving\n26 as the effective working days.\nStatement 3 is INCORRECT: The Supreme Court specifically rejected the 30-day divisor; the\ncorrect divisor is 26 working days.", "page": 5}, {"id": 12, "qnum": 12, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding forfeiture of gratuity under Section 4(6) of the Payment\nof Gratuity Act 1972:\n1. Gratuity payable to an employee may be forfeited to the extent of the damage or loss caused if the\nemployee's services have been terminated for any act, wilful omission or negligence causing any\ndamage or loss to the employer's property.\n2. In case of termination for riotous or disorderly conduct or act of violence, gratuity may be forfeited\neither wholly or partially.\n3. For an offence involving moral turpitude, the employer may forfeit gratuity even without formally\nterminating the employee during the course of employment.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Under Section 4(6)(a), gratuity may be forfeited to the extent of the\ndamage or loss caused where services are terminated for damage/loss to property due to wilful\nomission or negligence.\nStatement 2 is CORRECT: Section 4(6)(b)(i) allows gratuity to be forfeited wholly or partially in\ncases of termination for riotous or disorderly conduct or violence.\nStatement 3 is INCORRECT: For moral turpitude under Section 4(6)(b)(ii), the employee must have\nbeen formally terminated during the course of employment; forfeiture cannot occur without\ntermination.", "page": 5}, {"id": 13, "qnum": 13, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the Supreme Court ruling in Western Coalfields Ltd. v.\nManohar Govinda Fulzele (2025):\n1. A criminal conviction is not a mandatory prerequisite for forfeiture of gratuity under Section\n4(6)(b)(ii) of the Payment of Gratuity Act.\n2. Forfeiture of gratuity can be ordered on the basis of a departmental inquiry that establishes\nmisconduct, even without a criminal conviction.\n3. An employer can forfeit gratuity for an offence involving moral turpitude without issuing any\nshow-cause notice to the employee.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: The Supreme Court held that a criminal conviction is not a mandatory\nprerequisite for forfeiture under Section 4(6)(b)(ii).\nStatement 2 is CORRECT: The Court held that a departmental inquiry establishing misconduct\namounting to an offence involving moral turpitude is sufficient for forfeiture.\nStatement 3 is INCORRECT: The employer cannot forfeit gratuity arbitrarily; a show-cause notice\nmust be issued and the procedure must be followed before forfeiture.", "page": 6}, {"id": 14, "qnum": 14, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the Supreme Court ruling in Hindustan Everest Tools\nLtd. v. Inderjeet (2020/2022):\n1. The Supreme Court held that mere abandonment of service by an employee does not\nautomatically justify forfeiture of gratuity.\n2. Section 4(6) requires that there must be a formal order of termination on specific grounds before\ngratuity can be forfeited.\n3. An employer can indefinitely withhold gratuity without issuing a show-cause notice to the\nemployee.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: The Supreme Court held that abandonment of service by an employee\ndoes not automatically constitute grounds for forfeiture of gratuity.\nStatement 2 is CORRECT: Section 4(6) requires a formal order of termination on specific\nenumerated grounds before gratuity can be forfeited.\nStatement 3 is INCORRECT: An employer cannot indefinitely withhold gratuity; a show-cause notice\nmust be issued and the matter must be decided in accordance with law.", "page": 6}, {"id": 15, "qnum": 15, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding compulsory insurance for gratuity under Section 4A of\nthe Payment of Gratuity Act 1972:\n1. Every employer, other than a government employer, is required to obtain an insurance from the\nLife Insurance Corporation of India or any other prescribed insurer for their gratuity liability.\n2. Employers who have established an approved gratuity fund are exempted from obtaining such\ninsurance.\n3. Every employer must register with the Controlling Authority in the prescribed manner.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is CORRECT: Section 4A(1) mandates that every employer (other than a government\nemployer) shall obtain an insurance from LIC of India or another prescribed insurer for gratuity\nliability.\nStatement 2 is CORRECT: Section 4A(2) exempts employers who have established an approved\ngratuity fund from the obligation to obtain compulsory insurance.\nStatement 3 is CORRECT: Section 4A(3) requires every employer to register with the Controlling\nAuthority in the prescribed manner.", "page": 6}, {"id": 16, "qnum": 16, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 6 (Nomination):\n1. Each employee who has completed one year of service must make a nomination for gratuity.\n2. If an employee has a family at the time of making a nomination, the nomination must be made in\nfavour of one or more members of his family only.\n3. A nomination made in favour of a non-family member when the employee has a family is valid and\nenforceable.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Section 6(1) provides that every employee who completes one year of\nservice shall make a nomination in the prescribed form.\nStatement 2 is CORRECT: Section 6(3) mandates that if an employee has a family at the time of\nnomination, it can only be made in favour of family members.\nStatement 3 is INCORRECT: Section 6(3) explicitly declares that any nomination made in favour of\na non-family member while having a family shall be void.", "page": 7}, {"id": 17, "qnum": 17, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding modification and distribution of nomination under\nSection 6:\n1. An employee can distribute the gratuity amount among more than one nominee.\n2. If an employee acquires a family after making a nomination, the existing nomination becomes void\nand a fresh nomination must be made.\n3. A fresh nomination can be made by an employee at any time by modifying the earlier nomination.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is CORRECT: Section 6(2) allows an employee to distribute the amount of gratuity\npayable amongst more than one nominee.\nStatement 2 is CORRECT: Section 6(4) states that if a non-family employee subsequently acquires\na family, any prior nomination becomes void and a fresh nomination favouring family members must\nbe submitted.\nStatement 3 is CORRECT: Section 6(5) permits employees to modify a nomination at any time by\nsending a notice to the employer.", "page": 7}, {"id": 18, "qnum": 18, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 7 (Determination of the amount of gratuity):\n1. The person eligible for gratuity must apply in writing to the employer within the prescribed time.\n2. The employer must determine the gratuity amount as soon as it becomes payable, whether an\napplication has been made or not.\n3. The employer must pay the gratuity amount within 30 days from the date it becomes payable to\nthe person.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is CORRECT: Section 7(1) states that an eligible person or nominee shall apply in\nwriting to the employer for payment of gratuity.\nStatement 2 is CORRECT: Section 7(2) explicitly provides that the employer shall determine the\namount irrespective of whether an application under sub-section (1) has been made or not.\nStatement 3 is CORRECT: Section 7(3) dictates that the employer shall arrange to pay the amount\nof gratuity within 30 days from the date it becomes payable.", "page": 7}, {"id": 19, "qnum": 19, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding interest on delayed payment of gratuity under Section\n7(3A):\n1. If gratuity is not paid within 30 days, the employer is liable to pay simple interest from the due date.\n2. Simple interest rate is determined by the Central Government, not exceeding the rate specified for\nlong-term deposits.\n3. No interest is payable if the delay in payment is due to the fault of the employee and permission is\ngranted in writing by the Controlling Authority.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is CORRECT: Under Section 7(3A), failure to pay gratuity within 30 days attracts\nsimple interest from the date it becomes due.\nStatement 2 is CORRECT: The rate of interest is determined by Central Government notifications\nsubject to statutory ceilings.\nStatement 3 is CORRECT: The proviso to Section 7(3A) exempts the employer from paying interest\nif the delay was due to employee fault and written permission is obtained from the Controlling\nAuthority.", "page": 8}, {"id": 20, "qnum": 20, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the principles laid down in Y.K. Singla v. Punjab National Bank (2012):\n1. The Supreme Court held that statutory interest on delayed gratuity is mandatory under Section\n7(3A) of the Act.\n2. Interest on delayed gratuity can be denied even if an employee is honourably acquitted of\ndepartmental/criminal charges.\n3. Provisions of the Payment of Gratuity Act override internal bank rules or administrative regulations\nregarding delay in gratuity payment.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is CORRECT: The Supreme Court held that once gratuity is delayed beyond the\nstatutory limit without employee default, payment of interest under Section 7(3A) is mandatory.\nStatement 2 is INCORRECT: If an employee is acquitted of charges, the withholding of gratuity\nbecomes unjustified, and interest must be paid for the delayed period.\nStatement 3 is CORRECT: The Act has an overriding effect under Section 14 over non-statutory or\ninternal service rules of an employer.", "page": 8}, {"id": 21, "qnum": 21, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 7A (Inspectors):\n1. The appropriate Government may, by notification, appoint such persons as it thinks fit to be\nInspectors.\n2. Inspectors are appointed for the purpose of ensuring compliance with the provisions of the\nPayment of Gratuity Act.\n3. Inspectors are deemed to be public servants within the meaning of Section 21 of the Indian Penal\nCode.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is CORRECT: Section 7A(1) empowers the appropriate Government to appoint\nInspectors via official gazette notifications.\nStatement 2 is CORRECT: The primary duty of Inspectors is to enforce the provisions and check\ncompliance under the Act.\nStatement 3 is CORRECT: Section 7A(2) specifies that every Inspector appointed shall be deemed\nto be a public servant within the meaning of Section 21 of the IPC.", "page": 8}, {"id": 22, "qnum": 22, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 7B (Powers of Inspectors):\n1. An Inspector may require an employer to furnish information deemed necessary.\n2. An Inspector has the power to enter and inspect any premises of an establishment at all\nreasonable hours.\n3. An Inspector can examine any person found in the establishment to ascertain whether provisions\nof the Act are complied with.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is CORRECT: Section 7B(1)(a) grants Inspectors the power to require employers to\nproduce documents and furnish information.\nStatement 2 is CORRECT: Section 7B(1)(b) allows Inspectors to enter and inspect premises at\nreasonable hours.\nStatement 3 is CORRECT: Section 7B(1)(c) empowers Inspectors to examine employees or\nemployers to verify statutory compliance.", "page": 9}, {"id": 23, "qnum": 23, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 8 (Recovery of gratuity):\n1. If gratuity is not paid within the prescribed time, the Controlling Authority issues a certificate to the\nCollector.\n2. The Collector recovers the gratuity amount along with compound interest as arrears of land\nrevenue.\n3. The interest charged during recovery is paid to the employee along with the gratuity amount.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is CORRECT: Under Section 8, if an employer fails to pay gratuity, the Controlling\nAuthority issues a recovery certificate to the Collector upon application.\nStatement 2 is CORRECT: Section 8 provides for recovery along with compound interest at a rate\nspecified by the Central Govt as arrears of land revenue.\nStatement 3 is CORRECT: The interest collected during recovery proceedings is paid over to the\nperson entitled to the gratuity.", "page": 9}, {"id": 24, "qnum": 24, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Penalties under Section 9 of the Act:\n1. Knowingly making false statements to avoid gratuity payment is punishable with imprisonment up\nto 6 months or fine up to Rs 10,000, or both.\n2. Failure to comply with provisions of the Act or Rules is punishable with imprisonment for not less\nthan 3 months, extendable to 1 year.\n3. Non-payment of gratuity under the Act is punishable with imprisonment for a term not less than 6\nmonths up to 2 years.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is CORRECT: Section 9(1) imposes imprisonment up to 6 months or a fine up to Rs.\n10,000, or both, for false statements/claims.\nStatement 2 is CORRECT: Section 9(2) prescribes imprisonment between 3 months and 1 year, or\na fine between Rs. 10,000 and Rs. 20,000, for general non-compliance.\nStatement 3 is CORRECT: Non-payment of gratuity specifically carries mandatory imprisonment of\n6 months to 2 years under Section 9(2) proviso, unless the court reduces it for reasons recorded.", "page": 9}, {"id": 25, "qnum": 25, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 11 (Cognizance of offences):\n1. No court shall take cognizance of an offence punishable under the Act except on a complaint\nmade by or under the authority of the appropriate Government.\n2. A Metropolitan Magistrate or Judicial Magistrate of the First Class is competent to try offences\nunder this Act.\n3. An employee can directly file a criminal prosecution in any magistrate court without seeking\nsanction from the Controlling Authority/Government.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Section 11(1) states that no court shall take cognizance of an offence\nunless a complaint is made by or under the authority of the appropriate Government.\nStatement 2 is CORRECT: Section 11(2) clarifies that no court inferior to that of a Metropolitan\nMagistrate or a Judicial Magistrate of the First Class shall try any offence under this Act.\nStatement 3 is INCORRECT: Direct prosecution by an individual without official sanction/authority is\nbarred under Section 11.", "page": 10}, {"id": 26, "qnum": 26, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 7(4) (Disputes as to gratuity):\n1. If there is any dispute regarding the amount of gratuity or eligibility, the employer shall deposit the\nadmitted amount with the Controlling Authority.\n2. The Controlling Authority shall issue an order only after conducting an inquiry and giving\nreasonable opportunity of being heard to both parties.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Statement 1 is CORRECT: Section 7(4)(a) mandates that in case of dispute, the employer must\ndeposit the undisputed/admitted gratuity amount with the Controlling Authority.\nStatement 2 is CORRECT: Section 7(4)(c) mandates that the Controlling Authority shall hold an\ninquiry after giving due hearing and pass appropriate orders.", "page": 10}, {"id": 27, "qnum": 27, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 14 (Act to override other enactments):\n1. The provisions of the Payment of Gratuity Act have effect notwithstanding anything inconsistent\ncontained in any other enactment.\n2. An instrument or contract yielding lower benefits than the Act will override the provisions of this\nAct.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Section 14 contains an overriding non-obstante clause making the Act\nsuperior to inconsistent provisions in other laws or instruments.\nStatement 2 is INCORRECT: Any agreement or contract giving lesser benefits than the Act is\noverridden by Section 14; only better terms are protected under Section 4(5).", "page": 10}, {"id": 28, "qnum": 28, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the calculation of gratuity rate under Section 4(2):\n1. For seasonal establishment employees, gratuity is paid at the rate of 7 days' wages for each\nseason.\n2. For monthly-rated employees, daily wage is calculated by dividing last drawn monthly wage by 26.\n3. For piece-rated employees, daily wage is calculated by taking total wages earned over 12 months\ndivided by 365.\nHow many of the above statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "– Only two (Statements 1 and 2 are correct\nStatement 1 is CORRECT: Section 4(2) second proviso provides that seasonal employees are paid\nat the rate of 7 days' wages for each season.\nStatement 2 is CORRECT: As held in Digvijay Woollen Mills, daily wages are derived using a\n26-day denominator.\nStatement 3 is INCORRECT: For piece-rated employees, daily wage is computed on the average\nwages of 3 months immediately preceding termination, not 12 months.", "page": 11}, {"id": 29, "qnum": 29, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding powers of Inspectors under Section 7B:\n1. An Inspector can examine any employer, employee, or person in charge of an establishment.\n2. An Inspector can make copies of or take extracts from registers and documents maintained by the\nemployer.\n3. An Inspector has judicial powers to sentence an employer to imprisonment for non-compliance on\nthe spot.\nHow many of the above statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "– Only two (Statements 1 and 2 are correct\nStatement 1 is CORRECT: Section 7B(1)(c) allows examination of any person in the establishment.\nStatement 2 is CORRECT: Section 7B(1)(d) empowers Inspectors to inspect registers and take\ncopies/extracts.\nStatement 3 is INCORRECT: Inspectors do not possess judicial powers to pass criminal sentences;\nprosecutions must be instituted in competent magistrate courts under Section 11.", "page": 11}, {"id": 30, "qnum": 30, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding recovery mechanism under Section 8:\n1. The Controlling Authority issues a certificate to the Collector upon application by the aggrieved\nperson.\n2. The Collector proceeds to recover the amount as arrears of land revenue.\n3. Recovery proceedings cannot be initiated if the employer is a private limited company.\nHow many of the above statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "– Only two (Statements 1 and 2 are correct\nStatement 1 is CORRECT: Section 8 provides that the Controlling Authority issues a certificate to\nthe Collector.\nStatement 2 is CORRECT: The Collector recovers the certified amount as arrears of land revenue.\nStatement 3 is INCORRECT: Section 8 applies universally to all covered employers, including\nprivate limited companies.\nQ#\nCorrect Answer\nQ#\nCorrect Answer\nQ.1\nOption D – 1, 2 and 3\nQ.16\nOption A – 1 and 2 only\nQ.2\nOption D – 1, 2 and 3\nQ.17\nOption D – 1, 2 and 3\nQ.3\nOption A – 1 and 2 only\nQ.18\nOption D – 1, 2 and 3\nQ.4\nOption A – 1 and 2 only\nQ.19\nOption D – 1, 2 and 3\nQ.5\nOption A – 1 and 2 only\nQ.20\nOption B – 1 and 3 only\nQ.6\nOption A – 1 and 2 only\nQ.21\nOption D – 1, 2 and 3\nQ.7\nOption D – 1, 2 and 3\nQ.22\nOption D – 1, 2 and 3\nQ.8\nOption B – 1 and 3 only\nQ.23\nOption D – 1, 2 and 3\nQ.9\nOption B – 1 and 3 only\nQ.24\nOption D – 1, 2 and 3\nQ.10\nOption B – 1 and 3 only\nQ.25\nOption A – 1 and 2 only\nQ.11\nOption A – 1 and 2 only\nQ.26\nOption C – Both 1 and 2\nQ.12\nOption A – 1 and 2 only\nQ.27\nOption A – 1 only\nQ.13\nOption A – 1 and 2 only\nQ.28\nOption B – Only two (Statements 1 and 2 are correct)\nQ.14\nOption A – 1 and 2 only\nQ.29\nOption B – Only two (Statements 1 and 2 are correct)\nQ.15\nOption D – 1, 2 and 3\nQ.30\nOption B – Only two (Statements 1 and 2 are correct)", "page": 11}];
+    const STORE_KEY = 'visionias_state_test_4_gratuity_quiz_paper_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_117_test_4_gratuity_quiz_paper_quiz", "title": "Test 4 Gratuity - Quiz Paper", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Test 4 Gratuity - Quiz Paper.pdf", "href": "../pdfs/f43/Test%204%20Gratuity%20-%20Quiz%20Paper.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

@@ -1,0 +1,3460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industrial Relations Code, 2020 — Interactive Tests 1 & 2</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --primary-bg: #eff6ff;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --success-border: #22c55e;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --danger-border: #ef4444;
+            --neutral-50: #f8fafc;
+            --neutral-100: #f1f5f9;
+            --neutral-200: #e2e8f0;
+            --neutral-300: #cbd5e1;
+            --neutral-400: #94a3b8;
+            --neutral-600: #475569;
+            --neutral-700: #334155;
+            --neutral-800: #1e293b;
+            --neutral-900: #0f172a;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f1f5f9;
+            color: var(--neutral-800);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* Sticky Top Header */
+        header.top-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--neutral-200);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-content {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .header-title h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-title .subtitle {
+            font-size: 0.82rem;
+            color: var(--neutral-600);
+            font-weight: 500;
+        }
+
+        .header-stats {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .stat-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: var(--neutral-100);
+            color: var(--neutral-700);
+            border: 1px solid var(--neutral-200);
+        }
+
+        .stat-badge.correct {
+            background: var(--success-bg);
+            color: var(--success);
+            border-color: var(--success-border);
+        }
+
+        .stat-badge.wrong {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border-color: var(--danger-border);
+        }
+
+        .stat-badge.score {
+            background: var(--primary-bg);
+            color: var(--primary);
+            border-color: var(--primary-light);
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 4px;
+            background: var(--neutral-200);
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary-light), var(--success));
+            transition: width 0.3s ease;
+        }
+
+        /* Controls & Navigation Drawer */
+        .controls-bar {
+            max-width: 1020px;
+            margin: 15px auto 0;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .test-switcher {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .test-btn {
+            background: white;
+            border: 2px solid var(--neutral-300);
+            color: var(--neutral-800);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .test-btn:hover {
+            background: var(--neutral-100);
+            border-color: var(--primary-light);
+        }
+
+        .test-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: white;
+            border: 1px solid var(--neutral-300);
+            color: var(--neutral-700);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            background: var(--neutral-100);
+            border-color: var(--neutral-400);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: white;
+            border: 1px solid var(--neutral-300);
+            color: var(--neutral-700);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--neutral-100);
+            border-color: var(--neutral-400);
+        }
+
+        .btn-danger {
+            background: #fff;
+            border: 1px solid #fca5a5;
+            color: var(--danger);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-danger:hover {
+            background: var(--danger-bg);
+            border-color: var(--danger);
+        }
+
+        /* Question Palette */
+        .palette-card {
+            max-width: 1020px;
+            margin: 12px auto 20px;
+            padding: 14px 18px;
+            background: white;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--neutral-200);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .palette-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--neutral-700);
+        }
+
+        .palette-legend {
+            display: flex;
+            gap: 12px;
+            font-size: 0.78rem;
+            color: var(--neutral-600);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .legend-dot.unattempted { background: var(--neutral-200); }
+        .legend-dot.correct { background: var(--success); }
+        .legend-dot.wrong { background: var(--danger); }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+            gap: 6px;
+            max-height: 130px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .palette-btn {
+            height: 34px;
+            background: var(--neutral-100);
+            border: 1px solid var(--neutral-300);
+            color: var(--neutral-700);
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .palette-btn:hover {
+            border-color: var(--primary-light);
+            background: var(--primary-bg);
+            color: var(--primary);
+        }
+
+        .palette-btn.correct {
+            background: var(--success-bg);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .palette-btn.wrong {
+            background: var(--danger-bg);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Question Cards */
+        .question-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--neutral-200);
+            padding: 22px 26px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+            position: relative;
+        }
+
+        .question-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .question-card.status-correct {
+            border-left: 5px solid var(--success);
+        }
+
+        .question-card.status-wrong {
+            border-left: 5px solid var(--danger);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--neutral-100);
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .q-number-pill {
+            background: var(--primary-bg);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .test-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .q-tag {
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: var(--neutral-100);
+            color: var(--neutral-600);
+        }
+
+        .q-tag.answered-correct {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .q-tag.answered-wrong {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .question-body {
+            font-size: 1.02rem;
+            font-weight: 500;
+            color: var(--neutral-900);
+            margin-bottom: 20px;
+            line-height: 1.65;
+        }
+
+        .question-body p.q-lead {
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--neutral-800);
+        }
+
+        .question-body p.q-closing {
+            margin-top: 14px;
+            color: var(--neutral-900);
+            font-weight: 600;
+        }
+
+        /* Statement lists inside questions */
+        .stmt-list {
+            list-style: none;
+            margin: 12px 0;
+            padding-left: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .stmt-list li {
+            display: flex;
+            gap: 10px;
+            font-size: 0.96rem;
+            background: var(--neutral-50);
+            padding: 10px 14px;
+            border-radius: 6px;
+            border-left: 3px solid var(--primary-light);
+            line-height: 1.55;
+        }
+
+        .stmt-num {
+            font-weight: 700;
+            color: var(--primary);
+            min-width: 18px;
+        }
+
+        .stmt-text {
+            flex: 1;
+        }
+
+        /* Options layout */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .option-button {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            width: 100%;
+            text-align: left;
+            padding: 13px 18px;
+            background: white;
+            border: 2px solid var(--neutral-200);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.98rem;
+            font-family: inherit;
+            color: var(--neutral-800);
+            position: relative;
+        }
+
+        .option-button:hover:not(:disabled) {
+            border-color: var(--primary-light);
+            background: var(--neutral-50);
+            transform: translateY(-1px);
+        }
+
+        .option-badge {
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            border-radius: 8px;
+            background: var(--neutral-100);
+            color: var(--neutral-700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.92rem;
+            border: 1px solid var(--neutral-300);
+            transition: all 0.2s;
+        }
+
+        .option-text {
+            flex: 1;
+            padding-top: 3px;
+            line-height: 1.5;
+        }
+
+        .option-status-icon {
+            font-size: 1.1rem;
+            margin-left: 8px;
+            display: none;
+            padding-top: 3px;
+        }
+
+        /* Correct option state */
+        .option-button.is-correct {
+            border-color: var(--success) !important;
+            background-color: var(--success-bg) !important;
+            color: #14532d !important;
+            cursor: default;
+        }
+
+        .option-button.is-correct .option-badge {
+            background-color: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .option-button.is-correct .option-status-icon {
+            display: inline-block;
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        /* Wrong option state */
+        .option-button.is-wrong {
+            border-color: var(--danger) !important;
+            background-color: var(--danger-bg) !important;
+            color: #7f1d1d !important;
+            cursor: default;
+        }
+
+        .option-button.is-wrong .option-badge {
+            background-color: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        .option-button.is-wrong .option-status-icon {
+            display: inline-block;
+            color: var(--danger);
+            font-weight: 700;
+        }
+
+        .option-button:disabled {
+            cursor: default;
+        }
+
+        .option-button:disabled:not(.is-correct):not(.is-wrong) {
+            opacity: 0.7;
+            background-color: var(--neutral-50);
+            border-color: var(--neutral-200);
+        }
+
+        /* Result Banner */
+        .result-banner {
+            display: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            align-items: center;
+            gap: 8px;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .result-banner.correct {
+            display: flex;
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid var(--success-border);
+        }
+
+        .result-banner.wrong {
+            display: flex;
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid var(--danger-border);
+        }
+
+        /* Explanation Box - Shown ONLY after option selection */
+        .explanation-box {
+            display: none;
+            background: #f8fafc;
+            border: 1px solid #bfdbfe;
+            border-left: 5px solid var(--primary-light);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-top: 14px;
+            animation: fadeIn 0.35s ease-out;
+        }
+
+        .explanation-box.show {
+            display: block;
+        }
+
+        .explanation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .explanation-body {
+            font-size: 0.94rem;
+            color: var(--neutral-700);
+            line-height: 1.6;
+        }
+
+        .explanation-body ul {
+            margin-left: 18px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .explanation-body p {
+            margin-top: 8px;
+            font-weight: 500;
+            color: var(--neutral-800);
+        }
+
+        .explanation-body p strong {
+            color: var(--primary);
+        }
+
+        /* Final Summary Modal */
+        .final-summary-card {
+            background: linear-gradient(135deg, #1e3a8a, #1e40af);
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: 36px 30px;
+            text-align: center;
+            margin-top: 30px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .final-summary-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 18px auto;
+        }
+
+        .score-circle .big-score {
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .score-circle .score-label {
+            font-size: 0.8rem;
+            opacity: 0.85;
+            margin-top: 4px;
+        }
+
+        .summary-stats {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 18px 0;
+            flex-wrap: wrap;
+        }
+
+        .summary-stat-box {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            min-width: 100px;
+        }
+
+        .summary-stat-box strong {
+            display: block;
+            font-size: 1.3rem;
+        }
+
+        .btn-restart-large {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-md);
+            margin-top: 10px;
+        }
+
+        .btn-restart-large:hover {
+            transform: scale(1.03);
+            background: #f8fafc;
+        }
+
+        /* Audio Player Styling */
+        .audio-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            background: white;
+            border: 1px solid var(--primary-light);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .audio-btn:hover {
+            background: var(--primary-bg);
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .audio-btn.is-playing {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            animation: pulse-ring 1.8s infinite;
+        }
+
+        .audio-btn-exp {
+            border-color: #93c5fd;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .audio-btn-exp:hover {
+            background: #dbeafe;
+        }
+
+        .audio-btn-exp.is-playing {
+            background: #2563eb;
+            color: white;
+        }
+
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+            70% { box-shadow: 0 0 0 8px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+
+        /* Floating Global Audio Bar */
+        .global-audio-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(120%);
+            background: rgba(15, 23, 42, 0.94);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 10px 22px;
+            border-radius: 40px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.35);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            z-index: 200;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 0.9rem;
+            max-width: 90vw;
+        }
+
+        .global-audio-bar.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .audio-track-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 280px;
+        }
+
+        .audio-controls-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .audio-control-btn {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .audio-control-btn:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .audio-control-select {
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            transition: background 0.2s;
+        }
+
+        .audio-control-select option {
+            background: #1e293b;
+            color: white;
+        }
+
+        /* Dark mode */
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --primary: #93c5fd;
+            --primary-light: #60a5fa;
+            --primary-bg: #172554;
+            --success: #4ade80;
+            --success-bg: #14301f;
+            --success-border: #22c55e;
+            --danger: #f87171;
+            --danger-bg: #3b1515;
+            --danger-border: #ef4444;
+            --neutral-50: #1a2436;
+            --neutral-100: #1e293b;
+            --neutral-200: #2d3b52;
+            --neutral-300: #3d4d66;
+            --neutral-400: #64748b;
+            --neutral-600: #94a3b8;
+            --neutral-700: #cbd5e1;
+            --neutral-800: #e2e8f0;
+            --neutral-900: #f1f5f9;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6), 0 4px 6px -4px rgba(0, 0, 0, 0.6);
+        }
+
+        :root[data-theme="dark"] body { background-color: #0b1220; }
+        :root[data-theme="dark"] header.top-header { background: rgba(15, 23, 42, 0.94); }
+        :root[data-theme="dark"] .tab-btn,
+        :root[data-theme="dark"] .test-btn,
+        :root[data-theme="dark"] .btn-secondary,
+        :root[data-theme="dark"] .palette-card,
+        :root[data-theme="dark"] .question-card,
+        :root[data-theme="dark"] .option-button,
+        :root[data-theme="dark"] .audio-btn {
+            background: #111a2b;
+        }
+
+        :root[data-theme="dark"] .tab-btn.active,
+        :root[data-theme="dark"] .test-btn.active {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #fff;
+        }
+
+        :root[data-theme="dark"] .option-button.is-correct {
+            color: #bbf7d0 !important;
+        }
+
+        :root[data-theme="dark"] .option-button.is-wrong {
+            color: #fecaca !important;
+        }
+
+        :root[data-theme="dark"] .explanation-box {
+            background: #0f1a2e;
+            border-color: #1e3a8a;
+            border-left-color: var(--primary-light);
+        }
+
+        :root[data-theme="dark"] .final-summary-card {
+            background: linear-gradient(135deg, #172554, #1e3a8a);
+        }
+
+        :root[data-theme="dark"] .btn-restart-large {
+            background: #e2e8f0;
+            color: #1e3a8a;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .header-content { flex-direction: column; align-items: flex-start; }
+            .question-card { padding: 18px 16px; }
+            .option-button { padding: 12px 14px; }
+        }
+    </style>
+    <script>
+        (function () {
+            var theme = null;
+            try { theme = localStorage.getItem('quizTheme'); } catch (e) {}
+            if (!theme) {
+                theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+
+    <!-- Sticky Header -->
+    <header class="top-header">
+        <div class="header-content">
+            <div class="header-title">
+                <h1>🏭 Industrial Relations Code, 2020</h1>
+                <div class="subtitle">Comprehensive Practice Test • 65 Questions (Test 1 & Test 2) with Explanations & Audio</div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-badge score" title="Current Score">
+                    <span>🏆 Score:</span>
+                    <strong id="statScore">0 / 0</strong>
+                </div>
+                <div class="stat-badge correct" title="Correct Answers">
+                    <span>✓</span>
+                    <strong id="statCorrect">0</strong>
+                </div>
+                <div class="stat-badge wrong" title="Incorrect Answers">
+                    <span>✗</span>
+                    <strong id="statWrong">0</strong>
+                </div>
+                <div class="stat-badge" title="Total Attempted">
+                    <span>Progress:</span>
+                    <strong id="statProgress">0 / 65</strong>
+                </div>
+            </div>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </header>
+
+    <!-- Toolbar & Filter Controls -->
+    <div class="controls-bar">
+        <!-- Row 1: Test Switcher & Action Buttons -->
+        <div class="controls-row">
+            <div class="test-switcher">
+                <button class="test-btn active" data-test="all" onclick="filterByTest('all', this)">📚 All Questions (65)</button>
+                <button class="test-btn" data-test="1" onclick="filterByTest('1', this)">📝 Test 1: Core Provisions & Definitions (35 Qs)</button>
+                <button class="test-btn" data-test="2" onclick="filterByTest('2', this)">📝 Test 2: Committees, Standing Orders & Powers (30 Qs)</button>
+            </div>
+            <div class="action-btns">
+                <div class="speed-control-wrapper" style="display: inline-flex; align-items: center; gap: 6px; background: white; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--neutral-300); font-size: 0.85rem; font-weight: 600; color: var(--neutral-700);">
+                    <span>🔊 Speed:</span>
+                    <select id="topAudioSpeedSelect" onchange="setAudioSpeed(this.value)" style="border: 1px solid var(--neutral-300); border-radius: 6px; padding: 2px 6px; font-size: 0.82rem; font-weight: 600; background: var(--neutral-50); color: var(--neutral-800); outline: none; cursor: pointer;">
+                        <option value="0.25">0.25x (Very Slow)</option>
+                        <option value="0.5">0.5x (Slow)</option>
+                        <option value="0.75">0.75x</option>
+                        <option value="1" selected>1.0x (Normal)</option>
+                        <option value="1.25">1.25x</option>
+                        <option value="1.5">1.5x (Fast)</option>
+                    </select>
+                </div>
+                <button class="btn-secondary" onclick="toggleTheme()" id="themeToggleBtn">🌙 Dark</button>
+                <button class="btn-danger" onclick="resetQuiz()">🔄 Reset Test</button>
+            </div>
+        </div>
+
+        <!-- Row 2: Status Filter Tabs -->
+        <div class="controls-row">
+            <div class="filter-tabs">
+                <button class="tab-btn active" data-filter="all" onclick="filterByStatus('all', this)">All (<span id="countTotal">65</span>)</button>
+                <button class="tab-btn" data-filter="unattempted" onclick="filterByStatus('unattempted', this)">Unattempted (<span id="countUnattempted">65</span>)</button>
+                <button class="tab-btn" data-filter="correct" onclick="filterByStatus('correct', this)">Correct (<span id="countCorrect">0</span>)</button>
+                <button class="tab-btn" data-filter="wrong" onclick="filterByStatus('wrong', this)">Incorrect (<span id="countWrong">0</span>)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question Palette -->
+    <div class="palette-card">
+        <div class="palette-header">
+            <span>Question Navigator (<span id="paletteTestLabel">All Questions 1-65</span>):</span>
+            <div class="palette-legend">
+                <span class="legend-item"><span class="legend-dot unattempted"></span> Unattempted</span>
+                <span class="legend-item"><span class="legend-dot correct"></span> Correct</span>
+                <span class="legend-item"><span class="legend-dot wrong"></span> Incorrect</span>
+            </div>
+        </div>
+        <div class="palette-grid" id="paletteGrid">
+            <!-- Palette buttons injected via JS -->
+        </div>
+    </div>
+
+    <!-- Floating Global Audio Bar -->
+    <div class="global-audio-bar" id="globalAudioBar">
+        <div class="audio-track-info">
+            <span id="audioTrackIcon">🔊</span>
+            <span id="audioTrackTitle">Playing Narration...</span>
+        </div>
+        <div class="audio-controls-group">
+            <button class="audio-control-btn" id="audioPlayPauseBtn" onclick="togglePlayPauseAudio()">⏸️ Pause</button>
+            <button class="audio-control-btn" id="audioSpeedBtn" onclick="cycleAudioSpeed()" title="Click to cycle speed">1x</button>
+            <select class="audio-control-select" id="audioSpeedSelect" onchange="setAudioSpeed(this.value)" title="Select Playback Speed">
+                <option value="0.25">0.25x (Very Slow)</option>
+                <option value="0.5">0.5x (Slow)</option>
+                <option value="0.75">0.75x</option>
+                <option value="1">1.0x (Normal)</option>
+                <option value="1.25">1.25x</option>
+                <option value="1.5">1.5x (Fast)</option>
+            </select>
+            <button class="audio-control-btn" onclick="stopAllAudio()">⏹️ Stop</button>
+        </div>
+    </div>
+
+    <!-- Main Questions Container -->
+    <main class="main-container" id="questionsContainer">
+        <!-- 65 Question cards injected via JS -->
+    </main>
+
+    <!-- Final Summary Section -->
+    <div class="main-container" id="finalSummarySection" style="display: none;">
+        <div class="final-summary-card">
+            <h2>🎉 Test Completed!</h2>
+            <p>Here is your comprehensive performance summary for Industrial Relations Code, 2020 (Tests 1 & 2).</p>
+            <div class="score-circle">
+                <span class="big-score" id="summaryFinalScore">0</span>
+                <span class="score-label">OUT OF <span id="summaryTotalQuestions">65</span></span>
+            </div>
+            <div class="summary-stats">
+                <div class="summary-stat-box">
+                    <span>Accuracy</span>
+                    <strong id="summaryAccuracy">0%</strong>
+                </div>
+                <div class="summary-stat-box">
+                    <span>Correct</span>
+                    <strong id="summaryCorrectCount">0</strong>
+                </div>
+                <div class="summary-stat-box">
+                    <span>Incorrect</span>
+                    <strong id="summaryWrongCount">0</strong>
+                </div>
+            </div>
+            <button class="btn-restart-large" onclick="resetQuiz()">Retake Industrial Relations Test ↺</button>
+        </div>
+    </div>
+
+    <!-- Questions Data & Test Logic -->
+    <script>
+        const quizData = [
+  {
+    "test": 1,
+    "number_in_test": 1,
+    "global_number": 1,
+    "number": 1,
+    "question": "Which of the following Act is not subsumed under the Industrial Relations Code, 2020?",
+    "formatted_html": "<p class='q-lead'>Which of the following Act is not subsumed under the Industrial Relations Code, 2020?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Trade Unions Act, 1926"
+      },
+      {
+        "letter": "B",
+        "text": "Industrial Employment (Standing Orders) Act, 1946"
+      },
+      {
+        "letter": "C",
+        "text": "Industrial Disputes Act, 1947"
+      },
+      {
+        "letter": "D",
+        "text": "Factories Act, 1948"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p>Three legislations were subsumed under the Industrial</p><p>Relations Code, 2020 -</p><ul><li>Trade Unions Act, 1926</li><li>Industrial Employment (Standing Orders) Act, 1946</li><li>Industrial Disputes Act, 1947</li></ul>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 2,
+    "global_number": 2,
+    "number": 2,
+    "question": "As per the Industrial Relations Code, 2020, Average pay means the average of the wages payable to a worker - Statement 1: in the case of monthly paid worker - in four complete calendar months; Statement 2: in the case of weekly paid worker - in four complete weeks; Statement 3: in the case of daily paid worker - in four full working days Which of the above are correctly matched?",
+    "formatted_html": "<p class='q-lead'>As per the Industrial Relations Code, 2020, Average pay means the average of the wages payable to a worker -</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>in the case of monthly paid worker - in four complete calendar months;</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>in the case of weekly paid worker - in four complete weeks;</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>in the case of daily paid worker - in four full working days</span></li></ul><p class='q-closing'><strong>Which of the above are correctly matched?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "C",
+        "text": "2 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p>As per the Industrial Relations Code, 2020 - \"Average</p><p>pay\" means the average of the wages payable to a</p><p>worker, -</p><ul><li>in the case of monthly paid worker, in three complete</li></ul><p>calendar months. Therefore, 1 is incorrect</p><ul><li>in the case of weekly paid worker in four complete</li></ul><p>weeks. Therefore, 2 is correct</p><ul><li>in the case of daily paid worker, in twelve full working</li></ul><p>days. Therefore, 3 is incorrect</p><p>preceding the date on which the average pay becomes</p><p>payable, if the worker had worked for three complete</p><p>calendar months or four complete weeks or twelve full</p><p>working days, as the case may be, and where such</p><p>calculation cannot be made, the average pay shall be</p><p>calculated as the average of the wages payable to a</p><p>worker during the period he actually worked;</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 3,
+    "global_number": 3,
+    "number": 3,
+    "question": "As per the Industrial Relations Code, 2020, workers engaged in a fixed term employment shall be eligible for gratuity if he renders service under the contract for a period of ______.",
+    "formatted_html": "<p class='q-lead'>As per the Industrial Relations Code, 2020, workers engaged in a fixed term employment shall be eligible for gratuity if he renders service under the contract for a period of ______.</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "One year"
+      },
+      {
+        "letter": "B",
+        "text": "Two years"
+      },
+      {
+        "letter": "C",
+        "text": "Three years"
+      },
+      {
+        "letter": "D",
+        "text": "Five years"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p>As per the Industrial Relations Code, 2020 - Fixed term</p><p>employment means the engagement of a worker on the</p><p>basis of a written contract of employment for a fixed</p><p>period:</p><p>Provided that -</p><ul><li>his hours of work, wages, allowances and other</li></ul><p>benefits shall not be less than that of a permanent worker</p><p>doing the same work or work of similar nature</p><ul><li>he shall be eligible for all statutory benefits available to</li></ul><p>a permanent worker proportionately according to the</p><p>period of service rendered by him even if his period of</p><p>employment does not extend to the qualifying period of</p><p>employment required in the statute; and</p><ul><li>he shall be eligible for gratuity if he renders service</li></ul><p>under the contract for a period of one year.</p><p>=== PAGE 2 ===</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 4,
+    "global_number": 4,
+    "number": 4,
+    "question": "According to the Industrial Relations Code, 2020, which of the following reason/s can be assigned for lay-off?",
+    "formatted_html": "<p class='q-lead'>According to the Industrial Relations Code, 2020, which of the following reason/s can be assigned for lay-off?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Shortage of coal, power and raw materials"
+      },
+      {
+        "letter": "B",
+        "text": "Accumulation of stocks"
+      },
+      {
+        "letter": "C",
+        "text": "Breakdown of machinery"
+      },
+      {
+        "letter": "D",
+        "text": "All of the above"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p>According to the Industrial Relations Code, 2020 - Lay-off</p><p>means the failure, refusal or inability of an employer on</p><p>account of shortage of coal, power or raw materials or the</p><p>accumulation of stocks or the break-down of machinery or</p><p>natural calamity or for any other connected reason, to give</p><p>employment to a worker whose name is borne on the</p><p>muster rolls of his industrial establishment and who has</p><p>not been retrenched.</p><p>Explanation. - Every worker whose name is borne on the</p><p>muster rolls of the industrial establishment and who</p><p>presents himself for work at the establishment at the time</p><p>appointed for the purpose during normal working hours on</p><p>any day and is not given employment by the employer</p><p>within two hours of his so presenting himself shall be</p><p>deemed to have been laid-off for that day within the</p><p>meaning of this clause:</p><p>Provided that if the worker instead of being given</p><p>employment at the commencement of any shift for any</p><p>day is asked to present himself for the purpose during the</p><p>second half of the shift for the day and is given</p><p>employment then, he shall be deemed to have been</p><p>laid-off only for one-half of that day:</p><p>Provided further that if he is not given any such</p><p>employment even after so presenting himself, he shall not</p><p>be deemed to have been laid-off for the second half of the</p><p>shift for the day and shall be entitled to full basic wages</p><p>and dearness allowance for that part of the day.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 5,
+    "global_number": 5,
+    "number": 5,
+    "question": "According to the Industrial Relations Code, 2020, which of the following shall not be included in the wages?",
+    "formatted_html": "<p class='q-lead'>According to the Industrial Relations Code, 2020, which of the following shall not be included in the wages?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Contribution paid or payable by the employer to any pension or provident fund"
+      },
+      {
+        "letter": "B",
+        "text": "Conveyance allowance"
+      },
+      {
+        "letter": "C",
+        "text": "House Rent Allowance"
+      },
+      {
+        "letter": "D",
+        "text": "All of the above"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p>According to the Industrial Relations Code, 2020 - Wages</p><p>means all remuneration, whether by way of salary,</p><p>allowances or otherwise, expressed in terms of money or</p><p>capable of being so expressed which would, if the terms of</p><p>employment, express or implied, were fulfilled, be payable</p><p>to a person employed in respect of his employment or of</p><p>work done in such employment, and includes, -</p><ul><li>basic pay;</li><li>dearness allowance;</li><li>retaining allowance, if any,</li></ul><p>but does not include -</p><ul><li>any bonus payable under any law for the time being in</li></ul><p>force, which does not form part of the remuneration</p><p>payable under the terms of employment;</p><ul><li>the value of any house-accommodation, or of the</li></ul><p>supply of light, water, medical attendance or other amenity</p><p>or of any service excluded from the computation of wages</p><p>by a general or special order of the appropriate</p><p>Government;</p><ul><li>any contribution paid by the employer to any pension</li></ul><p>or provident fund, and the interest which may have</p><p>accrued thereon;</p><ul><li>any conveyance allowance or the value of any</li></ul><p>travelling concession;</p><p>(e) any sum paid to the employed person to defray special</p><p>expenses entailed on him by the nature of his</p><p>employment;</p><p>(f) house rent allowance;</p><p>(g) remuneration payable under any award or settlement</p><p>between the parties or order of a court or Tribunal;</p><p>(h) any overtime allowance;</p><ul><li>any commission payable to the employee;</li></ul><p>(j) any gratuity payable on the termination of employment;</p><p>or</p><p>Source note: The explanation continues below the</p><p>screenshot; only the visible portion is transcribed.</p><p>=== PAGE 3 ===</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 6,
+    "global_number": 6,
+    "number": 6,
+    "question": "According to the Industrial Relations Code, 2020, how many maximum members can be there in Grievance Redressal Committee?",
+    "formatted_html": "<p class='q-lead'>According to the Industrial Relations Code, 2020, how many maximum members can be there in Grievance Redressal Committee?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "5"
+      },
+      {
+        "letter": "B",
+        "text": "8"
+      },
+      {
+        "letter": "C",
+        "text": "10"
+      },
+      {
+        "letter": "D",
+        "text": "12"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p>According to the Industrial Relations Code, 2020 -</p><p>Grievance Redressal Committee -</p><ul><li>Every industrial establishment employing twenty or</li></ul><p>more workers shall have one or more Grievance</p><p>Redressal Committees for resolution of disputes arising</p><p>out of individual grievances.</p><p>(2) The Grievance Redressal Committee shall consist of</p><p>equal number of members representing the employer and</p><p>the workers.</p><p>(3) The chairperson of the Grievance Redressal</p><p>Committee shall be selected from among persons</p><p>representing the employer and the workers alternatively</p><p>on rotational basis every year.</p><p>(4) The total number of members of the Grievance</p><p>Redressal Committee shall not exceed ten</p><p>Provided that there shall be adequate representation of</p><p>women workers in the Grievance Redressal Committee</p><p>and such representation shall not be less than the</p><p>proportion of women workers to the total workers</p><p>employed in the industrial establishment.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 7,
+    "global_number": 7,
+    "number": 7,
+    "question": "According to the Industrial Relations Code, 2020, an application in respect of any dispute may be filed before the Grievance Redressal Committee by any aggrieved worker within ______ from the date on which the cause of action of such dispute arises.",
+    "formatted_html": "<p class='q-lead'>According to the Industrial Relations Code, 2020, an application in respect of any dispute may be filed before the Grievance Redressal Committee by any aggrieved worker within ______ from the date on which the cause of action of such dispute arises.</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3 months"
+      },
+      {
+        "letter": "B",
+        "text": "6 months"
+      },
+      {
+        "letter": "C",
+        "text": "9 months"
+      },
+      {
+        "letter": "D",
+        "text": "1 year"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p>According to the Industrial Relations Code, 2020 -</p><p>Grievance Redressal Committee -</p><ul><li>Every industrial establishment employing twenty or</li></ul><p>more workers shall have one or more Grievance</p><p>Redressal Committees for resolution of disputes arising</p><p>out of individual grievances.</p><p>(2) The Grievance Redressal Committee shall consist of</p><p>equal number of members representing the employer and</p><p>the workers.</p><p>(3) The chairperson of the Grievance Redressal</p><p>Committee shall be selected from among persons</p><p>representing the employer and the workers alternatively</p><p>on rotational basis every year.</p><p>(4) The total number of members of the Grievance</p><p>Redressal Committee shall not exceed ten</p><p>Provided that there shall be adequate representation of</p><p>women workers in the Grievance Redressal Committee</p><p>and such representation shall not be less than the</p><p>proportion of women workers to the total workers</p><p>employed in the industrial establishment.</p><p>(5) An application in respect of any dispute may be filed</p><p>before the Grievance Redressal Committee by any</p><p>aggrieved worker within one year from the date on which</p><p>the cause of action of such dispute arises.</p><p>=== PAGE 4 ===</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 8,
+    "global_number": 8,
+    "number": 8,
+    "question": "According to the Industrial Relations Code, 2020, the Grievance Redressal Committee may complete its proceedings within how many days of receipt of the application?",
+    "formatted_html": "<p class='q-lead'>According to the Industrial Relations Code, 2020, the Grievance Redressal Committee may complete its proceedings within how many days of receipt of the application?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "15"
+      },
+      {
+        "letter": "B",
+        "text": "30"
+      },
+      {
+        "letter": "C",
+        "text": "45"
+      },
+      {
+        "letter": "D",
+        "text": "90"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p>According to the Industrial Relations Code, 2020 -</p><p>Grievance Redressal Committee -</p><ul><li>Every industrial establishment employing twenty or</li></ul><p>more workers shall have one or more Grievance</p><p>Redressal Committees for resolution of disputes arising</p><p>out of individual grievances.</p><p>(2) The Grievance Redressal Committee shall consist of</p><p>equal number of members representing the employer and</p><p>the workers.</p><p>(3) The chairperson of the Grievance Redressal</p><p>Committee shall be selected from among persons</p><p>representing the employer and the workers alternatively</p><p>on rotational basis every year.</p><p>(4) The total number of members of the Grievance</p><p>Redressal Committee shall not exceed ten.</p><p>Provided that there shall be adequate representation of</p><p>women workers in the Grievance Redressal Committee</p><p>and such representation shall not be less than the</p><p>proportion of women workers to the total workers</p><p>employed in the industrial establishment.</p><p>(5) An application in respect of any dispute may be filed</p><p>before the Grievance Redressal Committee by any</p><p>aggrieved worker within one year from the date on which</p><p>the cause of action of such dispute arises.</p><p>(6) The Grievance Redressal Committee may complete its</p><p>proceedings within thirty days of receipt of the application.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 9,
+    "global_number": 9,
+    "number": 9,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, how many minimum members are needed to register a trade union?",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, how many minimum members are needed to register a trade union?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3"
+      },
+      {
+        "letter": "B",
+        "text": "5"
+      },
+      {
+        "letter": "C",
+        "text": "7"
+      },
+      {
+        "letter": "D",
+        "text": "10"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020 - Any seven or more members of a Trade Union</p><p>may, by subscribing their names to the rules of the Trade</p><p>Union and by otherwise complying with the provisions of</p><p>this Code with respect to registration, apply for registration</p><p>of the Trade Union under this Code.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 10,
+    "global_number": 10,
+    "number": 10,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, no Trade Union of workers shall be registered unless at least ______ of the workers or one hundred workers, whichever is less, engaged or employed in the industrial establishment or industry with which it is connected are the members of such Trade Union on the date of making of application for registration",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, no Trade Union of workers shall be registered unless at least ______ of the workers or one hundred workers, whichever is less, engaged or employed in the industrial establishment or industry with which it is connected are the members of such Trade Union on the date of making of application for registration</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "2%"
+      },
+      {
+        "letter": "B",
+        "text": "5%"
+      },
+      {
+        "letter": "C",
+        "text": "20%"
+      },
+      {
+        "letter": "D",
+        "text": "10%"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020, No Trade Union of workers shall be registered</p><p>unless at least ten per cent of the workers or one hundred</p><p>workers, whichever is less, engaged or employed in the</p><p>industrial establishment or industry with which it is</p><p>connected are the members of such Trade Union on the</p><p>date of making of application for registration.</p><p>Where an application has been made for registration of a</p><p>Trade Union, such application shall not be deemed to</p><p>have become invalid merely by reason of the fact that, at</p><p>any time after the date of the application but before the</p><p>registration of the Trade Union, some of the applicants,</p><p>but not exceeding half of the total number of persons who</p><p>made the application, have ceased to be members of the</p><p>Trade Union or have given notice in writing to the</p><p>Registrar dissociating themselves from the application.</p><p>A registered Trade Union of workers shall at all times</p><p>continue to have not less than ten per cent. of the workers</p><p>or one hundred workers, whichever is less, subject to a</p><p>minimum of seven, engaged or employed in an industrial</p><p>establishment or industry with which it is connected, as its</p><p>members.</p><p>=== PAGE 5 ===</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 11,
+    "global_number": 11,
+    "number": 11,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, the certificate of registration of a Trade Union may be withdrawn or cancelled by the Registrar in which of the following circumstance/s?",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, the certificate of registration of a Trade Union may be withdrawn or cancelled by the Registrar in which of the following circumstance/s?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "On the application of the Trade Union"
+      },
+      {
+        "letter": "B",
+        "text": "On the information received by him regarding the contravention by the Trade Union of the provisions of this Code or the rules made thereunder or its constitution or rules"
+      },
+      {
+        "letter": "C",
+        "text": "If he is satisfied that the members in a Trade Union falls below ten per cent of total workers or one hundred workers, whichever is less"
+      },
+      {
+        "letter": "D",
+        "text": "All of the above"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020, The certificate of registration of a Trade Union may</p><p>be withdrawn or cancelled by the Registrar, -</p><ul><li>on the application of the Trade Union; or</li><li>on the information received by him regarding the</li></ul><p>contravention by the Trade Union of the provisions of this</p><p>Code or the rules made thereunder or its constitution or</p><p>rules; or</p><ul><li>if he is satisfied that the members in a Trade Union</li></ul><p>falls below ten per cent of total workers or one hundred</p><p>workers, whichever is less:</p><p>Provided that not less than sixty days previous notice in</p><p>writing specifying the grounds on which it is proposed to</p><p>cancel the certificate of registration of a Trade Union shall</p><p>be given by the Registrar to the Trade Union before the</p><p>certificate of registration is cancelled otherwise than on</p><p>the application of the Trade Union.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 12,
+    "global_number": 12,
+    "number": 12,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, any person who has attained the age of ______ years and is employed in a non-hazardous industry may be a member of a registered Trade Union subject to any rules of the Trade Union, and may, subject to as aforesaid enjoy all the rights of a member and execute all instruments and given all acquaintances necessary to be executed or given under the rules.",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, any person who has attained the age of ______ years and is employed in a non-hazardous industry may be a member of a registered Trade Union subject to any rules of the Trade Union, and may, subject to as aforesaid enjoy all the rights of a member and execute all instruments and given all acquaintances necessary to be executed or given under the rules.</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "21"
+      },
+      {
+        "letter": "B",
+        "text": "16"
+      },
+      {
+        "letter": "C",
+        "text": "14"
+      },
+      {
+        "letter": "D",
+        "text": "18"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020 - Rights of minor to membership of Trade Union -</p><p>Any person who has attained the age of fourteen years</p><p>and is employed in a non- hazardous industry may be a</p><p>member of a registered Trade Union subject to any rules</p><p>of the Trade Union, and may, subject to as aforesaid enjoy</p><p>all the rights of a member and execute all instruments and</p><p>given all acquaintances necessary to be executed or given</p><p>under the rules.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 13,
+    "global_number": 13,
+    "number": 13,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, If more than one Trade Union of workers registered under this Code are functioning in an industrial establishment, then, the Trade Union having ______ or more workers on the muster roll of that industrial establishment, supporting that Trade Union shall be recognized by the employer of the industrial establishment, as the sole negotiating union of the workers",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, If more than one Trade Union of workers registered under this Code are functioning in an industrial establishment, then, the Trade Union having ______ or more workers on the muster roll of that industrial establishment, supporting that Trade Union shall be recognized by the employer of the industrial establishment, as the sole negotiating union of the workers</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "20%"
+      },
+      {
+        "letter": "B",
+        "text": "51%"
+      },
+      {
+        "letter": "C",
+        "text": "75%"
+      },
+      {
+        "letter": "D",
+        "text": "30%"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020 - Recognition of negotiating union or negotiating</p><p>council</p><p>(1) There shall be a negotiating union or a negotiating</p><p>council, as the case may be, in an industrial establishment</p><p>having registered Trade Union for negotiating with the</p><p>employer of the industrial establishment, on such matters</p><p>as may be prescribed.</p><p>(2) Where only one Trade Union of workers registered</p><p>under the provisions of this Chapter is functioning in an</p><p>industrial establishment, then, the employer of such</p><p>industrial establishment shall, subject to such criteria as</p><p>may be prescribed, recognise such Trade Union as sole</p><p>negotiating union of the workers.</p><p>(3) If more than one Trade Union of workers registered</p><p>under this Code are functioning in an industrial</p><p>establishment, then, the Trade Union having fifty-one per</p><p>cent. or more workers on the muster roll of that industrial</p><p>establishment, supporting that Trade Union shall be</p><p>recognised by the employer of the industrial</p><p>establishment, as the sole negotiating union of the</p><p>workers.</p><p>(4) If more than one Trade Union of workers registered</p><p>under this Code are functioning in an industrial</p><p>establishment, and no such Trade Union has fifty-one per</p><p>cent. or more of workers on the muster roll of that</p><p>industrial establishment, supporting that Trade union,</p><p>then, there shall be constituted by the employer of the</p><p>industrial establishment, a negotiating council for</p><p>negotiation, consisting of the representatives of such</p><p>registered Trade Unions which have the support of not</p><p>less than twenty per cent. of the total workers on the</p><p>muster roll of that industrial establishment so verified and</p><p>such representation shall be of one representative for</p><p>each twenty per cent. and for the remainder after</p><p>calculating the membership on each twenty per cent.</p><p>=== PAGE 6 ===</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 14,
+    "global_number": 14,
+    "number": 14,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, any recognition made or the negotiating council constituted shall be valid for ______ years from the date of recognition or constitution or such further period not exceeding ______ years, in total, as may be mutually decided by the employer and the Trade Union.",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, any recognition made or the negotiating council constituted shall be valid for ______ years from the date of recognition or constitution or such further period not exceeding ______ years, in total, as may be mutually decided by the employer and the Trade Union.</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "2,5"
+      },
+      {
+        "letter": "B",
+        "text": "3,5"
+      },
+      {
+        "letter": "C",
+        "text": "5,8"
+      },
+      {
+        "letter": "D",
+        "text": "4,5"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020, any recognition made or the negotiating council</p><p>constituted shall be valid for three years from the date of</p><p>recognition or constitution or such further period not</p><p>exceeding five years, in total, as may be mutually decided</p><p>by the employer and the Trade Union, as the case may</p><p>be.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 15,
+    "global_number": 15,
+    "number": 15,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, any registered Trade Union may change its name with the consent of not less than how much of the total number of its members.",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, any registered Trade Union may change its name with the consent of not less than how much of the total number of its members.</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1/3"
+      },
+      {
+        "letter": "B",
+        "text": "2/3"
+      },
+      {
+        "letter": "C",
+        "text": "3/4"
+      },
+      {
+        "letter": "D",
+        "text": "1/10"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020 - Change of name, amalgamation, notice of change</p><p>and its effect</p><p>(1) Any registered Trade Union may, with the consent of</p><p>not less than two-third of the total number of its members,</p><p>change its name.</p><p>(2) Any two or more registered Trade Unions may be</p><p>amalgamated in such manner as may be prescribed.</p><p>(3) Notice in writing of every change of name and of every</p><p>amalgamation signed in the case of a change of name, by</p><p>the secretary and by seven members of the Trade Union</p><p>changing its name, and in the case of an amalgamation,</p><p>by the secretary and by seven members of each and</p><p>every Trade Union which is a party thereto, shall be sent</p><p>to the Registrar and where the head office of the</p><p>amalgamated Trade Union is situated in a different State,</p><p>to the Registrar of such State in such manner as may be</p><p>prescribed.</p><p>(4) If the proposed name is identical with that by which</p><p>any other existing Trade Union has been registered on in</p><p>the opinion of the Registrar, so nearly resembles such</p><p>name as to be likely to deceive the public or the members</p><p>of either Trade Union, the Registrar shall refuse to register</p><p>the change of name.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 16,
+    "global_number": 16,
+    "number": 16,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, the provisions of Standing Orders shall apply to every industrial establishment wherein ______ or more workers, are employed, or were employed on any day of the preceding twelve months.",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, the provisions of Standing Orders shall apply to every industrial establishment wherein ______ or more workers, are employed, or were employed on any day of the preceding twelve months.</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "100"
+      },
+      {
+        "letter": "B",
+        "text": "20"
+      },
+      {
+        "letter": "C",
+        "text": "200"
+      },
+      {
+        "letter": "D",
+        "text": "300"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020, the provisions of Standing Orders shall apply to</p><p>every industrial establishment wherein 300 or more than</p><p>three hundred workers, are employed, or were employed</p><p>on any day of the preceding twelve months.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 17,
+    "global_number": 17,
+    "number": 17,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, the certifying officer shall complete procedure for certification of the draft standing order so received within a period of how many days from the date of the receipt of it, failing which such draft standing orders shall be deemed to have been certified on the expiry of the said period.",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, the certifying officer shall complete procedure for certification of the draft standing order so received within a period of how many days from the date of the receipt of it, failing which such draft standing orders shall be deemed to have been certified on the expiry of the said period.</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "30"
+      },
+      {
+        "letter": "B",
+        "text": "45"
+      },
+      {
+        "letter": "C",
+        "text": "60"
+      },
+      {
+        "letter": "D",
+        "text": "90"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020, on receipt of the draft standing order, the certifying</p><p>officer shall issue notice to -</p><ul><li>the Trade Union or negotiating union of the industrial</li></ul><p>establishment or undertaking, or members of the</p><p>negotiating council; or</p><ul><li>where there is no Trade Union operating, to such</li></ul><p>representatives of the workers of the industrial</p><p>establishment or undertaking, for seeking their comments</p><p>in the matter and after receipt of their comments give an</p><p>opportunity of being heard to the negotiating union or</p><p>negotiating council, or as the case may be, to the Trade</p><p>Unions or the representatives of the workers and decide</p><p>as to whether or not any modification or addition to such</p><p>draft standing order is necessary to render the draft</p><p>standing order certifiable, and shall make an order in</p><p>writing in this regard:</p><p>Provided that the certifying officer shall complete such</p><p>procedure for certification in respect of -</p><ul><li>the draft standing order so received within a period of</li></ul><p>sixty days from the date of the receipt of it; and</p><ul><li>the draft modifications in the standing order so</li></ul><p>received within a period of sixty days from the date of the</p><p>receipt of such modifications,</p><p>failing which such draft standing orders or, as the case</p><p>may be, the modifications in the standing order shall be</p><p>deemed to have been certified on the expiry of the said</p><p>period.</p><p>=== PAGE 7 ===</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 18,
+    "global_number": 18,
+    "number": 18,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, an employer or Trade Union or the negotiating union or negotiating council, or where there is no negotiating union or negotiating council in an industrial establishment or undertaking, any union or such representative body of the workers of the industrial establishment or undertaking, if not satisfied with the order of the certifying officer, may file an appeal within ______ days of receipt of the order of the certifying officer to the appellate authority appointed by the appropriate Government, by notification, and such authority shall dispose of the appeal.",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, an employer or Trade Union or the negotiating union or negotiating council, or where there is no negotiating union or negotiating council in an industrial establishment or undertaking, any union or such representative body of the workers of the industrial establishment or undertaking, if not satisfied with the order of the certifying officer, may file an appeal within ______ days of receipt of the order of the certifying officer to the appellate authority appointed by the appropriate Government, by notification, and such authority shall dispose of the appeal.</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "15"
+      },
+      {
+        "letter": "B",
+        "text": "30"
+      },
+      {
+        "letter": "C",
+        "text": "21"
+      },
+      {
+        "letter": "D",
+        "text": "60"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020, an employer or Trade Union or the negotiating</p><p>union or negotiating council, or where there is no</p><p>negotiating union or negotiating council in an industrial</p><p>establishment or undertaking, any union or such</p><p>representative body of the workers of the industrial</p><p>establishment or undertaking, if not satisfied with the order</p><p>of the certifying officer, may file an appeal within 60 days</p><p>of receipt of the order of the certifying officer to the</p><p>appellate authority appointed by the appropriate</p><p>Government, by notification, and such authority shall</p><p>dispose of the appeal.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 19,
+    "global_number": 19,
+    "number": 19,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, the standing orders or modified standing orders, as the case may be, shall, unless an appeal is preferred, come into operation on the expiry of ______ days from the date on which authenticated copies thereof are sent, or where an appeal is preferred, on the expiry of ______ days from the date on which copies of the order of the appellate authority are sent.",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, the standing orders or modified standing orders, as the case may be, shall, unless an appeal is preferred, come into operation on the expiry of ______ days from the date on which authenticated copies thereof are sent, or where an appeal is preferred, on the expiry of ______ days from the date on which copies of the order of the appellate authority are sent.</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "15,7"
+      },
+      {
+        "letter": "B",
+        "text": "21,7"
+      },
+      {
+        "letter": "C",
+        "text": "15,30"
+      },
+      {
+        "letter": "D",
+        "text": "30,7"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020, the standing orders or modified standing orders, as</p><p>the case may be, shall, unless an appeal is preferred,</p><p>come into operation on the expiry of 30 days from the date</p><p>on which authenticated copies thereof are sent, or where</p><p>an appeal is preferred, on the expiry of 7 days from the</p><p>date on which copies of the order of the appellate</p><p>authority are sent.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 20,
+    "global_number": 20,
+    "number": 20,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, the standing orders certified shall not, except on an agreement between the employer and the workers, or a negotiating union or a Trade Union or other representative body of the workers, be liable to modification until the expiry of ______ months from the date on which the standing orders or the last modifications thereof came into operation",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, the standing orders certified shall not, except on an agreement between the employer and the workers, or a negotiating union or a Trade Union or other representative body of the workers, be liable to modification until the expiry of ______ months from the date on which the standing orders or the last modifications thereof came into operation</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3"
+      },
+      {
+        "letter": "B",
+        "text": "6"
+      },
+      {
+        "letter": "C",
+        "text": "9"
+      },
+      {
+        "letter": "D",
+        "text": "12"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020 - Duration and Modification of Standing Orders</p><p>The standing orders certified shall not, except on an</p><p>agreement between the employer and the workers, or a</p><p>negotiating union or a Trade Union or other representative</p><p>body of the workers, be liable to modification until the</p><p>expiry of six months from the date on which the standing</p><p>orders or the last modifications thereof came into</p><p>operation.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 21,
+    "global_number": 21,
+    "number": 21,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, where any worker is suspended by the employer pending investigation or inquiry into complaints or charges of misconduct against him, such investigation or inquiry shall be completed ordinarily within a period of ______ days from the date of suspension.",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, where any worker is suspended by the employer pending investigation or inquiry into complaints or charges of misconduct against him, such investigation or inquiry shall be completed ordinarily within a period of ______ days from the date of suspension.</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "30"
+      },
+      {
+        "letter": "B",
+        "text": "45"
+      },
+      {
+        "letter": "C",
+        "text": "60"
+      },
+      {
+        "letter": "D",
+        "text": "90"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020 Time-limit for completing disciplinary proceedings</p><p>and liability to pay subsistence allowance</p><ul><li>Where any worker is suspended by the employer</li></ul><p>pending investigation or inquiry into complaints or charges</p><p>of misconduct against him, such investigation or inquiry or</p><p>where there is an investigation followed by an inquiry, both</p><p>the investigation and inquiry shall be completed ordinarily</p><p>within a period of ninety days from the date of suspension.</p><ul><li>The standing orders certified or modified shall provide</li></ul><p>that where a worker is suspended, the employer in relation</p><p>to an industrial establishment or undertaking shall pay to</p><p>such worker employed in such industrial establishment or</p><p>undertaking subsistence allowance for the period during</p><p>which such worker is placed under suspension pending</p><p>investigation or inquiry into complaints or charges of</p><p>misconduct against such worker.</p><p>=== PAGE 8 ===</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 22,
+    "global_number": 22,
+    "number": 22,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, what shall be the rate of subsistence allowance for the first ninety days of suspension?",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, what shall be the rate of subsistence allowance for the first ninety days of suspension?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "25%"
+      },
+      {
+        "letter": "B",
+        "text": "75%"
+      },
+      {
+        "letter": "C",
+        "text": "50%"
+      },
+      {
+        "letter": "D",
+        "text": "30%"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020 - The amount of Subsistence Allowance -</p><p>The amount of subsistence allowance payable shall be -</p><ul><li>at the rate of fifty per cent of the wages which the</li></ul><p>worker was entitled to immediately preceding the date of</p><p>such suspension, for the first ninety days of suspension.</p><p>Therefore, this is correct.</p><ul><li>at the rate of seventy-five per cent of such wages for</li></ul><p>the remaining period of suspension, if the delay in the</p><p>completion of disciplinary proceedings against such</p><p>worker is not directly attributable to the conduct of such</p><p>worker</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 23,
+    "global_number": 23,
+    "number": 23,
+    "question": "Which of the following is not a mechanism for resolution of Industrial Disputes as per the Industrial Relations Code, 2020?",
+    "formatted_html": "<p class='q-lead'>Which of the following is not a mechanism for resolution of Industrial Disputes as per the Industrial Relations Code, 2020?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Conciliation Officers"
+      },
+      {
+        "letter": "B",
+        "text": "Industrial Tribunal"
+      },
+      {
+        "letter": "C",
+        "text": "National Industrial Tribunal"
+      },
+      {
+        "letter": "D",
+        "text": "Board of Conciliation"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p>Mechanism for Dispute Resolution under the Industrial</p><p>Relations Code, 2020 -</p><ul><li>Conciliation Officers</li><li>Industrial Tribunal</li><li>National Industrial Tribunal</li></ul><p>Board of Conciliation is not a mechanism for resolution of</p><p>industrial disputes under the Industrial Relations Code,</p><p>2020. Therefore, D is incorrect.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 24,
+    "global_number": 24,
+    "number": 24,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, a person shall not be qualified for appointment as the Judicial Member of a National Industrial Tribunal unless he is, or has been, a Judge of a ______.",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, a person shall not be qualified for appointment as the Judicial Member of a National Industrial Tribunal unless he is, or has been, a Judge of a ______.</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "District Court"
+      },
+      {
+        "letter": "B",
+        "text": "High Court"
+      },
+      {
+        "letter": "C",
+        "text": "Supreme Court"
+      },
+      {
+        "letter": "D",
+        "text": "Labour Court"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020, (1) the Central Government may, by notification,</p><p>constitute one or more National Industrial Tribunals for the</p><p>adjudication of industrial disputes which, in the opinion of</p><p>the Central Government, involve questions of national</p><p>importance or are of such a nature that industrial</p><p>establishments situated in more than one State are likely</p><p>to be interested in, or affected by, such disputes.</p><p>(2) A National Industrial Tribunal shall consist of two</p><p>members to be appointed by the Central Government out</p><p>of whom one shall be a Judicial Member and the other, an</p><p>Administrative Member</p><p>(3) A person shall not be qualified for appointment as the</p><p>Judicial Member of a National Industrial Tribunal unless</p><p>he is, or has been, a Judge of a High Court.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 25,
+    "global_number": 25,
+    "number": 25,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, an award made under this Code shall become enforceable on the expiry of ______ days from the date of its communication.",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, an award made under this Code shall become enforceable on the expiry of ______ days from the date of its communication.</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "15"
+      },
+      {
+        "letter": "B",
+        "text": "20"
+      },
+      {
+        "letter": "C",
+        "text": "30"
+      },
+      {
+        "letter": "D",
+        "text": "45"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020,</p><ul><li>Every arbitration award and every award of Tribunal or</li></ul><p>National Industrial Tribunal shall be communicated to the</p><p>parties concerned and the appropriate Government.</p><ul><li>An award made under this Code shall become</li></ul><p>enforceable on the expiry of thirty days from the date of its</p><p>communication:</p><p>Provided that -</p><ul><li>if the appropriate Government is of the opinion in any</li></ul><p>case, where the award has been given by a Tribunal in</p><p>relation to an industrial dispute to which it is a party; or</p><ul><li>if the Central Government is of opinion in any case,</li></ul><p>where the award has been given by a National Industrial</p><p>Tribunal, that it will be inexpedient on public grounds</p><p>affecting national economy or social justice to give effect</p><p>to the whole or any part of the award, the appropriate</p><p>Government, or as the case may be, the Central</p><p>Government may, by notification, declare that the award</p><p>shall not become enforceable on the expiry of the said</p><p>period of thirty days.</p><p>=== PAGE 9 ===</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 26,
+    "global_number": 26,
+    "number": 26,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, an award shall remain in operation for a period of ______ year from the date on which the award becomes enforceable",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, an award shall remain in operation for a period of ______ year from the date on which the award becomes enforceable</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "One"
+      },
+      {
+        "letter": "B",
+        "text": "Two"
+      },
+      {
+        "letter": "C",
+        "text": "Three"
+      },
+      {
+        "letter": "D",
+        "text": "Five"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020, an award shall remain in operation for a period of</p><p>one year from the date on which the award becomes</p><p>enforceable:</p><p>Provided that the appropriate Government may reduce the</p><p>said period and fix such period as it thinks fit:</p><p>Provided further that the appropriate Government may,</p><p>before expiry of the said period, extend the period of</p><p>operation by any period not exceeding one year at a time</p><p>as it thinks fit so, however, that the total period of</p><p>operation of any award does not exceed three years from</p><p>the date on which it came into operation.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 27,
+    "global_number": 27,
+    "number": 27,
+    "question": "According to the provisions of the Industrial Relations Code, 2020, application for recovery of money due from employer shall be made within how much time from the date on which the money became due to the worker from the employer?",
+    "formatted_html": "<p class='q-lead'>According to the provisions of the Industrial Relations Code, 2020, application for recovery of money due from employer shall be made within how much time from the date on which the money became due to the worker from the employer?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "One year"
+      },
+      {
+        "letter": "B",
+        "text": "Three Year"
+      },
+      {
+        "letter": "C",
+        "text": "Five years"
+      },
+      {
+        "letter": "D",
+        "text": "Two years"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p>According to the provisions of the Industrial Relations</p><p>Code, 2020, where any money is due to a worker from an</p><p>employer under a settlement or an award, the worker</p><p>himself or any other person authorised by him in writing in</p><p>this behalf, or, in the case of the death of the worker, his</p><p>assignee or heirs may without prejudice to any other mode</p><p>of recovery, make an application to the appropriate</p><p>Government for the recovery of the money due to him,</p><p>and if the appropriate Government is satisfied that any</p><p>money is so due, it shall issue a certificate for that amount</p><p>to the Collector who shall proceed to recover the same in</p><p>the same manner as an arrear of land revenue:</p><p>Provided that every such application shall be made within</p><p>one year from the date on which the money became due</p><p>to the worker from the employer:</p><p>Provided further that any such application may be</p><p>entertained after the expiry of the said period of one year,</p><p>if the appropriate Government is satisfied that the</p><p>applicant had sufficient cause for not making the</p><p>application within the said period.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 28,
+    "global_number": 28,
+    "number": 28,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, no person employed in an industrial establishment shall go on strike, in breach of contract -",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, no person employed in an industrial establishment shall go on strike, in breach of contract -</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "without giving to the employer notice of strike within thirty days before striking"
+      },
+      {
+        "letter": "B",
+        "text": "without giving to the employer notice of strike within forty five days before striking"
+      },
+      {
+        "letter": "C",
+        "text": "without giving to the employer notice of strike within sixty days before striking"
+      },
+      {
+        "letter": "D",
+        "text": "without giving to the employer notice of strike within ninety days before striking"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020, no person employed in an industrial establishment</p><p>shall go on strike, in breach of contract -</p><ul><li>without giving to the employer notice of strike within</li></ul><p>sixty days before striking; or</p><ul><li>within fourteen days of giving such notice; or</li><li>before the expiry of the date of strike specified in any</li></ul><p>such notice; or</p><ul><li>during the pendency of any conciliation proceedings</li></ul><p>before a conciliation officer and seven days after the</p><p>conclusion of such proceedings; or</p><p>(e) during the pendency of proceedings before a Tribunal</p><p>or a National Industrial Tribunal and sixty days, after the</p><p>conclusion of such proceedings; or</p><p>(f) during the pendency of arbitration proceedings before</p><p>an arbitrator and sixty days after the conclusion of such</p><p>proceedings, or</p><p>(g) during any period in which a settlement or award is in</p><p>operation, in respect of any of the matters covered by the</p><p>settlement or award.</p><p>=== PAGE 10 ===</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 29,
+    "global_number": 29,
+    "number": 29,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, no employer of an industrial establishment shall lock-out any of his workers -",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, no employer of an industrial establishment shall lock-out any of his workers -</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "without giving them notice of lock-out within fourteen days before locking-out"
+      },
+      {
+        "letter": "B",
+        "text": "without giving them notice of lock-out within fifteen days before locking-out"
+      },
+      {
+        "letter": "C",
+        "text": "without giving them notice of lock-out within thirty days before locking-out"
+      },
+      {
+        "letter": "D",
+        "text": "without giving them notice of lock-out within sixty days before locking-out"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020, no employer of an industrial establishment shall</p><p>lock-out any of his workers -</p><ul><li>without giving them notice of lock-out within sixty days</li></ul><p>before locking-out; or</p><ul><li>within fourteen days of giving such notice; or</li><li>before the expiry of the date of lock-out specified in</li></ul><p>any such notice as aforesaid; or</p><ul><li>during the pendency of any conciliation proceedings</li></ul><p>before a conciliation officer and seven days after the</p><p>conclusion of such proceedings; or</p><p>(e) during the pendency of proceedings before a Tribunal</p><p>or a National Industrial Tribunal and sixty days, after the</p><p>conclusion of such proceedings; or</p><p>(f) during the pendency of arbitration proceedings before</p><p>an arbitrator and sixty days after the conclusion of such</p><p>proceedings; or</p><p>(g) during any period in which a settlement or award is in</p><p>operation, in respect of any of the matters covered by the</p><p>settlement or award</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 30,
+    "global_number": 30,
+    "number": 30,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, if on any day an employer receives from any person employed by him any notices with respect to strike or gives to any person employed by him any such notices with respect to lock out, he shall within how many days thereof report to the appropriate Government and to the conciliation officer, the number of such notices received or given on that day?",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, if on any day an employer receives from any person employed by him any notices with respect to strike or gives to any person employed by him any such notices with respect to lock out, he shall within how many days thereof report to the appropriate Government and to the conciliation officer, the number of such notices received or given on that day?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3 days"
+      },
+      {
+        "letter": "B",
+        "text": "5 days"
+      },
+      {
+        "letter": "C",
+        "text": "7 days"
+      },
+      {
+        "letter": "D",
+        "text": "10 days"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020, if on any day an employer receives from any person</p><p>employed by him any notices with respect to strike or</p><p>gives to any person employed by him any such notices</p><p>with respect to lock out, he shall within 5 days thereof</p><p>report to the appropriate Government and to the</p><p>conciliation officer, the number of such notices received or</p><p>given on that day.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 31,
+    "global_number": 31,
+    "number": 31,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, the number of days on which a worker has actually worked under an employer shall include which of the following?",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, the number of days on which a worker has actually worked under an employer shall include which of the following?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "he has been laid-off under an agreement or as permitted by or under this Code or any other law applicable to the industrial establishment for the time being in force"
+      },
+      {
+        "letter": "B",
+        "text": "he has been on leave on full wages earned in the previous years"
+      },
+      {
+        "letter": "C",
+        "text": "he has been absent due to temporary disablement caused by accident arising out of and in the course of his employment"
+      },
+      {
+        "letter": "D",
+        "text": "All of the above"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020, the number of days on which a worker has actually</p><p>worked under an employer shall include the days on which</p><p>-</p><ul><li>he has been laid-off under an agreement or as</li></ul><p>permitted by or under this Code or any other law</p><p>applicable to the industrial establishment for the time</p><p>being in force; or</p><ul><li>he has been on leave on full wages earned in the</li></ul><p>previous years; or</p><ul><li>he has been absent due to temporary disablement</li></ul><p>caused by accident arising out of and in the course of his</p><p>employment; or</p><ul><li>in the case of a female, she has been on maternity</li></ul><p>leave, so however, that the total period of such maternity</p><p>leave does not exceed the period as specified in the</p><p>Maternity Benefit Act, 1961.</p><p>=== PAGE 11 ===</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 32,
+    "global_number": 32,
+    "number": 32,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, how much compensation is to be paid by the employer to the worker who has been laid-off?",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, how much compensation is to be paid by the employer to the worker who has been laid-off?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Equal to 30% of the total of the basic wages and dearness allowance that would have been payable to him, had he not been so laid-off"
+      },
+      {
+        "letter": "B",
+        "text": "Equal to 50% of the total of the basic wages and dearness allowance that would have been payable to him, had he not been so laid-off"
+      },
+      {
+        "letter": "C",
+        "text": "Equal to 60% of the total of the basic wages and dearness allowance that would have been payable to him, had he not been so laid-off"
+      },
+      {
+        "letter": "D",
+        "text": "Equal to 75% of the total of the basic wages and dearness allowance that would have been payable to him, had he not been so laid-off"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020, whenever a worker (other than a badli worker or a</p><p>casual worker) whose name is borne on the muster rolls of</p><p>an industrial establishment and who has completed not</p><p>less than one year of continuous service under an</p><p>employer is laid-off, whether continuously or intermittently,</p><p>he shall be paid by the employer for all days during which</p><p>he is so laid-off, except for such weekly holidays as may</p><p>intervene, compensation which shall be equal to fifty per</p><p>cent. of the total of the basic wages and dearness</p><p>allowance that would have been payable to him, had he</p><p>not been so laid-off:</p><p>Provided that if during any period of twelve months, a</p><p>worker is so laid-off for more than forty-five days, no such</p><p>compensation shall be payable in respect of any period of</p><p>the lay-off after the expiry of the first forty-five days, if</p><p>there is an agreement to that effect between the worker</p><p>and the employer.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 33,
+    "global_number": 33,
+    "number": 33,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, in which of the following circumstances a worker shall not be entitled for compensation in case of lay-off?",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, in which of the following circumstances a worker shall not be entitled for compensation in case of lay-off?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "If he refuses to accept any alternative employment in the same establishment from which he has been laid-off"
+      },
+      {
+        "letter": "B",
+        "text": "if he does not present himself for work at the establishment at the appointed time during normal working hours at least once a day"
+      },
+      {
+        "letter": "C",
+        "text": "if he does not present himself for work at the establishment at the appointed time during normal working hours at least once a day"
+      },
+      {
+        "letter": "D",
+        "text": "All of the above"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020 - Workers not entitled for compensation in certain</p><p>cases -</p><p>No compensation shall be paid to a worker who has been</p><p>laid-off -</p><ul><li>if he refuses to accept any alternative employment in</li></ul><p>the same establishment from which he has been laid-off,</p><p>or in any other establishment belonging to the same</p><p>employer situate in the same town or village or situate</p><p>within a radius of eight kilometres from the establishment</p><p>to which he belongs, if, in the opinion of the employer,</p><p>such alternative employment does not call for any special</p><p>skill or previous experience and can be done by the</p><p>worker, provided that the wages which would normally</p><p>have been paid to the worker are offered for the</p><p>alternative employment also;</p><ul><li>if he does not present himself for work at the</li></ul><p>establishment at the appointed time during normal</p><p>working hours at least once a day;</p><ul><li>if such laying-off is due to a strike or slowing-down of</li></ul><p>production on the part of workers in another part of the</p><p>establishment.</p><p>=== PAGE 12 ===</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 34,
+    "global_number": 34,
+    "number": 34,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, how much retrenchment compensation to be paid to a retrenched worker?",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, how much retrenchment compensation to be paid to a retrenched worker?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Compensation which shall be equivalent to 15 days' average pay"
+      },
+      {
+        "letter": "B",
+        "text": "Compensation which shall be equivalent to 30 days' average pay"
+      },
+      {
+        "letter": "C",
+        "text": "Compensation which shall be equivalent to 21 days' average pay"
+      },
+      {
+        "letter": "D",
+        "text": "Compensation which shall be equivalent to 10 days' average pay"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020, no worker employed in any industry who has been</p><p>in continuous service for not less than one year under an</p><p>employer shall be retrenched by that employer until -</p><ul><li>the worker has been given one month's notice in</li></ul><p>writing indicating the reasons for retrenchment and the</p><p>period of notice has expired, or the worker has been paid</p><p>in lieu of such notice, wages for the period of the notice;</p><ul><li>the worker has been paid, at the time of retrenchment,</li></ul><p>compensation which shall be equivalent to fifteen days'</p><p>average pay, or average pay of such days as may be</p><p>notified by the appropriate Government, for every</p><p>completed year of continuous service or any part thereof</p><p>in excess of six months; and</p><ul><li>notice in such manner as may be prescribed is served</li></ul><p>on the appropriate Government or such authority as may</p><p>be specified by the appropriate Government by</p><p>notification.</p>"
+  },
+  {
+    "test": 1,
+    "number_in_test": 35,
+    "global_number": 35,
+    "number": 35,
+    "question": "As per the provisions of the Industrial Relations Code, 2020, how many minimum days notice to be given for closure of undertaking?",
+    "formatted_html": "<p class='q-lead'>As per the provisions of the Industrial Relations Code, 2020, how many minimum days notice to be given for closure of undertaking?</p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "30 days"
+      },
+      {
+        "letter": "B",
+        "text": "15 days"
+      },
+      {
+        "letter": "C",
+        "text": "60 days"
+      },
+      {
+        "letter": "D",
+        "text": "90 days"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p>As per the provisions of the Industrial Relations Code,</p><p>2020 - Notice for closing down of undertaking</p><p>(1) An employer who intends to close down an</p><p>undertaking shall serve, at least sixty days before the date</p><p>on which the intended closure is to become effective, a</p><p>notice, on the appropriate Government stating clearly the</p><p>reasons for the intended closure of the undertaking:</p><p>Provided that nothing in this section shall apply to -</p><ul><li>an industrial establishment in which less than fifty</li></ul><p>workers are employed or were employed on any day in</p><p>the preceding twelve months;</p><ul><li>an industrial establishment set up for the construction</li></ul><p>of buildings, bridges, roads, canals, dams or for other</p><p>construction work or project.</p><p>=== PAGE 13 ===</p><p>Test 2 - 30 questions</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 1,
+    "global_number": 36,
+    "number": 36,
+    "question": "With reference to the Works Committee under the Industrial Relations Code, 2020, consider the following statements: Statement 1: Every industrial establishment must constitute a Works Committee irrespective of the number of workers employed Statement 2: The number of representatives of workers in the Works Committee shall not be less than the number of representatives of employers. Statement 3: The representatives of the workers are chosen in consultation with their registered trade union, if any. Which of the statements given above are correct?",
+    "formatted_html": "<p class='q-lead'>With reference to the Works Committee under the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Every industrial establishment must constitute a Works Committee irrespective of the number of workers employed</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The number of representatives of workers in the Works Committee shall not be less than the number of representatives of employers.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>The representatives of the workers are chosen in consultation with their registered trade union, if any.</span></li></ul><p class='q-closing'><strong>Which of the statements given above are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 and 3 only"
+      },
+      {
+        "letter": "C",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Statement 1 is incorrect: An employer IS required to</strong></p><p>constitute a Works Committee only if the industrial</p><p>establishment employs 100 or more workers in the</p><p>preceding 12 months: and that too upon a general or</p><p>special order from the appropriate Government.</p><p><strong>Statement 2 is correct: The Code explicitly mandates that</strong></p><p>the number of representatives of workers in the committee</p><p>shall not be less than the number of representatives of</p><p>employers.</p><p><strong>Statement 3 is correct: The representatives of the workers</strong></p><p>must be chosen from among the workers of the</p><p>establishment in a manner prescribed and in consultation</p><p>with their trade union.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 2,
+    "global_number": 37,
+    "number": 37,
+    "question": "With reference to the Grievance Redressal Committee (GRC) under the Industrial Relations Code, 2020, consider the following statements: Statement 1: It is mandatory for every industrial establishment employing 20 or more workers to constitute one or more GRCs. Statement 2: The total number of members in a Grievance Redressal Committee must not exceed Statement 3: 3. The Committee must have an equal number of representatives from both the employer and the workers. Which of the statements given above are correct?",
+    "formatted_html": "<p class='q-lead'>With reference to the Grievance Redressal Committee (GRC) under the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>It is mandatory for every industrial establishment employing 20 or more workers to constitute one or more GRCs.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The total number of members in a Grievance Redressal Committee must not exceed</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>3. The Committee must have an equal number of representatives from both the employer and the workers.</span></li></ul><p class='q-closing'><strong>Which of the statements given above are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "B",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "C",
+        "text": "2 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Statement 1 is correct: Every Industrial establishment</strong></p><p>employing 20 or more workers must constitute one or</p><p>more Grievance Redressal Committees to address</p><p>Individual employee grievances.</p><p><strong>Statement 2 is incorrect: The Code strictly provides that</strong></p><p>the total number of members in the Grievance Redressal</p><p>Committee must not exceed 10.</p><p><strong>Statement 3 is correct: The GRC must be balanced,</strong></p><p>having an equal number of representatives from the</p><p>employer and the workers.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 3,
+    "global_number": 38,
+    "number": 38,
+    "question": "Regarding the leadership and composition of the Grievance Redressal Committee under the Industrial Relations Code, 2020, consider the following statements: Statement 1: The Chairperson of the GRC is selected alternately from employer and worker representatives on a rotational basis every year. Statement 2: The Committee must ensure that women workers have at least 50% reservation in total membership. Statement 3: The GRC is empowered to address only individual employee grievances, not collective disputes. Which of the statements given above are correct?",
+    "formatted_html": "<p class='q-lead'>Regarding the leadership and composition of the Grievance Redressal Committee under the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>The Chairperson of the GRC is selected alternately from employer and worker representatives on a rotational basis every year.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The Committee must ensure that women workers have at least 50% reservation in total membership.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>The GRC is empowered to address only individual employee grievances, not collective disputes.</span></li></ul><p class='q-closing'><strong>Which of the statements given above are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 and 3 only"
+      },
+      {
+        "letter": "C",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Statement 1 is correct: The Chairperson must be selected</strong></p><p>alternately from employer and worker representatives on a</p><p>rotational basis every year</p><p><strong>Statement 2 is incorrect: The Code states that the</strong></p><p>committee must ensure adequate representation of</p><p>women workers, which shall be at least proportionate to</p><p>their share in the total workforce, not a fixed 50%</p><p>reservation.</p><p><strong>Statement 3 is correct: The GRC is specifically constituted</strong></p><p>to solve individual employee grievances.</p><p>=== PAGE 14 ===</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 4,
+    "global_number": 39,
+    "number": 39,
+    "question": "With reference to the time limits for dispute filing and resolution by the GRC under the Industrial Relations Code, 2020, consider the following statements: Statement 1: An aggrieved worker can submit an application to the GRC within one year from the date on which the cause of action arises. Statement 2: The GRC must complete its proceedings within 45 days from the date of receipt of the application. Statement 3: If the GRC fails to resolve the issue within the timeline, the worker can directly approach the Conciliation Officer. Which of the statements given above are correct?",
+    "formatted_html": "<p class='q-lead'>With reference to the time limits for dispute filing and resolution by the GRC under the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>An aggrieved worker can submit an application to the GRC within one year from the date on which the cause of action arises.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The GRC must complete its proceedings within 45 days from the date of receipt of the application.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>If the GRC fails to resolve the issue within the timeline, the worker can directly approach the Conciliation Officer.</span></li></ul><p class='q-closing'><strong>Which of the statements given above are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "C",
+        "text": "2 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct: The application before the GRC</strong></p><p>must be submitted by the aggrieved worker within one</p><p>year from the date the cause of action arises.</p><p><strong>Statement 2 is incorrect: The GRC is required to complete</strong></p><p>its proceedings within 30 days (not 45 days) from the date</p><p>of receipt of the application.</p><p><strong>Statement 3 is incorrect: While the core text highlights the</strong></p><p>30-day window: the choice to move to conciliation is</p><p>standard: but statement 2 remains explicitly wrong based</p><p>on the 30-day mandate in the text.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 5,
+    "global_number": 40,
+    "number": 40,
+    "question": "With reference to Standing Orders under the Industrial Relations Code, 2020, consider the following statements: Statement 1: The provisions on Standing Orders apply to all industrial establishments employing 100 or more workers. Statement 2: The Central Government is responsible for notifying Model Standing Orders for uniform application. Statement 3: Employers have the option to adopt the Model Standing Orders directly by merely intimating the Certifying Officer. Which of the statements given above are correct?",
+    "formatted_html": "<p class='q-lead'>With reference to Standing Orders under the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>The provisions on Standing Orders apply to all industrial establishments employing 100 or more workers.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The Central Government is responsible for notifying Model Standing Orders for uniform application.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>Employers have the option to adopt the Model Standing Orders directly by merely intimating the Certifying Officer.</span></li></ul><p class='q-closing'><strong>Which of the statements given above are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 and 3 only"
+      },
+      {
+        "letter": "C",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Statement 1 is incorrect: The provisions regarding</strong></p><p>Standing Orders apply to industrial establishments</p><p>employing 300 or more workers (up from 100 under the</p><p>old law).</p><p><strong>Statement 2 is correct: The Central Government will notify</strong></p><p>Model Standing Orders to maintain uniformity across</p><p>establishments.</p><p><strong>Statement 3 is correct: If an employer chooses to adopt</strong></p><p>the Model Standing Orders: they only need to intimate the</p><p>Certifying Officer without going through a long certification</p><p>draft process.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 6,
+    "global_number": 41,
+    "number": 41,
+    "question": "Regarding the draft Standing Orders formulation and submission under the Industrial Relations Code, 2020, consider the following statements: Statement 1: If Model Standing Orders are not adopted, employers must prepare draft Standing Orders within six months of the commencement of the Code. Statement 2: Employers must consult the Trade Unions or the recognized negotiating union before finalizing the draft. Statement 3: The draft Standing Orders can only be submitted in physical form to the Certifying Officer. Which of the statements given above are correct?",
+    "formatted_html": "<p class='q-lead'>Regarding the draft Standing Orders formulation and submission under the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>If Model Standing Orders are not adopted, employers must prepare draft Standing Orders within six months of the commencement of the Code.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>Employers must consult the Trade Unions or the recognized negotiating union before finalizing the draft.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>The draft Standing Orders can only be submitted in physical form to the Certifying Officer.</span></li></ul><p class='q-closing'><strong>Which of the statements given above are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 and 3 only"
+      },
+      {
+        "letter": "C",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct: Employers who do not adopt the</strong></p><p>model orders must prepare and submit draft Standing</p><p>Orders within six months of the commencement of the</p><p>Code.</p><p><strong>Statement 2 is correct: It is mandatory to consult the</strong></p><p>Trade Unions: the recognized negotiating union, or the</p><p>members of the negotiating council before finalization.</p><p><strong>Statement 3 is incorrect: The draft can be submitted</strong></p><p>electronically or otherwise to the Certifying Officer.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 7,
+    "global_number": 42,
+    "number": 42,
+    "question": "With reference to the certification process of Standing Orders under the Industrial Relations Code, 2020, consider the following statements: Statement 1: The Certifying Officer must certify the Standing Orders or modifications within 60 days. Statement 2: If the Certifying Officer fails to act within 60 days, the draft Standing Orders are deemed to be certified. Statement 3: Deemed certification does not apply to any modifications made to an already certified Standing Order Which of the statements given above are correct?",
+    "formatted_html": "<p class='q-lead'>With reference to the certification process of Standing Orders under the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>The Certifying Officer must certify the Standing Orders or modifications within 60 days.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>If the Certifying Officer fails to act within 60 days, the draft Standing Orders are deemed to be certified.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>Deemed certification does not apply to any modifications made to an already certified Standing Order</span></li></ul><p class='q-closing'><strong>Which of the statements given above are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "C",
+        "text": "2 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Statement 1 is correct: The timeline given to the Certifying</strong></p><p>Officer to complete the process or suggest modifications is</p><p>60 days.</p><p><strong>Statement 2 is correct: If the officer fails to certify or object</strong></p><p>within 60 days, the draft Standing Orders or modifications</p><p>shall be deemed to be certified</p><p><strong>Statement 3 is incorrect: The Code treats both initial draft</strong></p><p>Standing Orders and subsequent modifications equally</p><p>under the 60-day deemed certification rule.</p><p>=== PAGE 15 ===</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 8,
+    "global_number": 43,
+    "number": 43,
+    "question": "Concerning the recognition of a Negotiating Union under the Industrial Relations Code, 2020, consider the following statements: Statement 1: If only one registered trade union is functioning in an industrial establishment, the employer must recognize it as the sole negotiating union. Statement 2: If multiple registered trade unions operate, the union with at least 10% worker support is recognized as the sole negotiating union. Statement 3: A trade union requires the support of 51% or more workers on the muster roll to be recognized as the sole negotiating union when multiple unions exist. Which of the statements given above are correct?",
+    "formatted_html": "<p class='q-lead'>Concerning the recognition of a Negotiating Union under the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>If only one registered trade union is functioning in an industrial establishment, the employer must recognize it as the sole negotiating union.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>If multiple registered trade unions operate, the union with at least 10% worker support is recognized as the sole negotiating union.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>A trade union requires the support of 51% or more workers on the muster roll to be recognized as the sole negotiating union when multiple unions exist.</span></li></ul><p class='q-closing'><strong>Which of the statements given above are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "B",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "C",
+        "text": "2 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Statement 1 is correct: If there is only one registered trade</strong></p><p>union: the employer must recognize that union as the sole</p><p>negotiating union.</p><p><strong>Statement 2 is incorrect and Statement 3 is correct: When</strong></p><p>multiple unions are present, a single union can be</p><p>recognized as the sole negotiating union only if it</p><p>commands the support of 51% or more of the workers on</p><p>the muster roll.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 9,
+    "global_number": 44,
+    "number": 44,
+    "question": "With reference to the Negotiating Council under the Industrial Relations Code, 2020, consider the following statements: Statement 1: A Negotiating Council is constituted by the employer when no single registered trade union enjoys 51% or more worker support. Statement 2: The council includes representatives from registered trade unions that have the support of at least 20% of the total workers. Statement 3: Each qualified union gets one representative for each 20% of membership support. Which of the statements given above are correct?",
+    "formatted_html": "<p class='q-lead'>With reference to the Negotiating Council under the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>A Negotiating Council is constituted by the employer when no single registered trade union enjoys 51% or more worker support.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The council includes representatives from registered trade unions that have the support of at least 20% of the total workers.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>Each qualified union gets one representative for each 20% of membership support.</span></li></ul><p class='q-closing'><strong>Which of the statements given above are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 and 3 only"
+      },
+      {
+        "letter": "C",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p><strong>Statements 1, 2, and 3 are all correct: If no single trade</strong></p><p>union clears the 51% threshold, a Negotiating Council is</p><p>set up. It consists of representatives from unions having at</p><p>least 20% support of the total workers: with one</p><p>representative allocated for each 20% of membership</p><p>(including proportionate representation for any remaining</p><p>fraction).</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 10,
+    "global_number": 45,
+    "number": 45,
+    "question": "Regarding the validity and tenure of the Negotiating Council/Union under the Industrial Relations Code, 2020, consider the following statements: Statement 1: The recognition of a Negotiating Council is initially valid for a period of three years from its constitution. Statement 2: The validity period can be extended by mutual agreement between the employer and the trade unions up to a maximum of five years in total. Statement 3: The appropriate government can extend the validity indefinitely during a pending dispute. Which of the statements given above are correct?",
+    "formatted_html": "<p class='q-lead'>Regarding the validity and tenure of the Negotiating Council/Union under the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>The recognition of a Negotiating Council is initially valid for a period of three years from its constitution.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The validity period can be extended by mutual agreement between the employer and the trade unions up to a maximum of five years in total.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>The appropriate government can extend the validity indefinitely during a pending dispute.</span></li></ul><p class='q-closing'><strong>Which of the statements given above are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 and 3 only"
+      },
+      {
+        "letter": "C",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct: The recognition of the Negotiating</strong></p><p>Council remains valid for three years from the date of its</p><p>constitution.</p><p><strong>Statement 2 is correct: This period can be extended</strong></p><p>through mutual agreement up to a maximum of five years</p><p>in total.</p><p><strong>Statement 3 is incorrect: The text does not provide for an</strong></p><p>Indefinite extension by the government; the strict ceiling is</p><p>five years via mutual agreement.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 11,
+    "global_number": 46,
+    "number": 46,
+    "question": "With reference to the notice for change in conditions of service under the Industrial Relations Code, 2020, consider the following statements: Statement 1: An employer must give a prescribed notice before changing any service condition listed in the Third Schedule. Statement 2: The intended change can take effect immediately on the date of publication of the notice. Statement 3: The notice must be served to all affected workers in the establishment. Which of the statements given above are correct?",
+    "formatted_html": "<p class='q-lead'>With reference to the notice for change in conditions of service under the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>An employer must give a prescribed notice before changing any service condition listed in the Third Schedule.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The intended change can take effect immediately on the date of publication of the notice.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>The notice must be served to all affected workers in the establishment.</span></li></ul><p class='q-closing'><strong>Which of the statements given above are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "B",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "C",
+        "text": "2 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1,2and3"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Statement 1 is correct: A notice of change under Section</strong></p><p>40 is mandatory for items specified in the Third Schedule</p><p>(Annexure 3).</p><p><strong>Statement 2 is incorrect: The proposed change can take</strong></p><p>effect only after 21 days from the date of giving the notice.</p><p><strong>Statement 3 is correct: The code specifies that the</strong></p><p>employer must give the notice to the affected workers.</p><p>=== PAGE 16 ===</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 12,
+    "global_number": 47,
+    "number": 47,
+    "question": "Regarding the lay-off, retrenchment, and closure provisions for mid-sized establishments (employing 50 to 299 workers) under Chapter IX of the Industrial Relations Code, 2020, consider the following statements: Statement 1: Establishments must serve prior notice on the appropriate government before carrying out any lay-off, retrenchment, or closure. Statement 2: A laid-off worker is entitled to compensation equal to 75% of the basic wages plus dearness allowance. Statement 3: The employer must give at least one month's prior notice to a worker before retrenchment. Which of the statements given above are correct?",
+    "formatted_html": "<p class='q-lead'>Regarding the lay-off, retrenchment, and closure provisions for mid-sized establishments (employing 50 to 299 workers) under Chapter IX of the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Establishments must serve prior notice on the appropriate government before carrying out any lay-off, retrenchment, or closure.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>A laid-off worker is entitled to compensation equal to 75% of the basic wages plus dearness allowance.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>The employer must give at least one month's prior notice to a worker before retrenchment.</span></li></ul><p class='q-closing'><strong>Which of the statements given above are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "B",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "C",
+        "text": "2 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Statement 1 is correct: Establishments under Chapter IX</strong></p><p>(50-299 workers) must serve a notice to the appropriate</p><p>government or specified authority.</p><p><strong>Statement 2 is incorrect: The lay-off compensation is</strong></p><p>equal to 50% (not 75%) of the basic wages plus dearness</p><p>allowance.</p><p><strong>Statement 3 is correct: Employers must provide one</strong></p><p>month's prior notice (or wages in lieu thereof) before</p><p>retrenching a worker.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 13,
+    "global_number": 48,
+    "number": 48,
+    "question": "With reference to retrenchment compensation and the Workers' Re-Skilling Fund under Chapter IX of the Industrial Relations Code, 2020, consider the following statements: Statement 1: Retrenchment compensation must be paid at the rate of 15 days' average pay for each completed year of continuous service. Statement 2: Employers must contribute an amount equal to 15 days' wages for each retrenched employee to the Workers' Re-Skilling Fund. Statement 3: The Re-Skilling Fund contribution is deducted directly from the worker's final retrenchment compensation package. Which of the statements given above are correct?",
+    "formatted_html": "<p class='q-lead'>With reference to retrenchment compensation and the Workers' Re-Skilling Fund under Chapter IX of the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Retrenchment compensation must be paid at the rate of 15 days' average pay for each completed year of continuous service.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>Employers must contribute an amount equal to 15 days' wages for each retrenched employee to the Workers' Re-Skilling Fund.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>The Re-Skilling Fund contribution is deducted directly from the worker's final retrenchment compensation package.</span></li></ul><p class='q-closing'><strong>Which of the statements given above are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 and 3 only"
+      },
+      {
+        "letter": "C",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct: Retrenchment compensation IS</strong></p><p>calculated at 15 days' average pay for every completed</p><p>year of continuous service.</p><p><strong>Statement 2 is correct: Employers are legally bound to</strong></p><p>contribute 15 days' wages per retrenched employee to the</p><p>Workers' Re-Skilling Fund.</p><p><strong>Statement 3 is incorrect: The contribution is an additional</strong></p><p>obligation on the employer and is not deducted from the</p><p>employee's compensation.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 14,
+    "global_number": 49,
+    "number": 49,
+    "question": "Regarding closure and ownership transfer rules under Chapter IX of the Industrial Relations Code, 2020, consider the following statements: Statement 1: An employer planning to close an establishment must serve prior notice on the appropriate government at least 60 days in advance. Statement 2: A copy of the closure application must simultaneously be served to the workers' representatives. Statement 3: In case of transfer of ownership, workers are entitled to notice and compensation only if they have completed 3 years of continuous service. Which of the statements given above are correct?",
+    "formatted_html": "<p class='q-lead'>Regarding closure and ownership transfer rules under Chapter IX of the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>An employer planning to close an establishment must serve prior notice on the appropriate government at least 60 days in advance.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>A copy of the closure application must simultaneously be served to the workers' representatives.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>In case of transfer of ownership, workers are entitled to notice and compensation only if they have completed 3 years of continuous service.</span></li></ul><p class='q-closing'><strong>Which of the statements given above are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 and 3 only"
+      },
+      {
+        "letter": "C",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct: A 60 days' prior notice stating</strong></p><p>reasons for closure must be served on the appropriate</p><p>government.</p><p><strong>Statement 2 is correct: A copy of this application must be</strong></p><p>given simultaneously to the workers' representatives.</p><p><strong>Statement 3 is incorrect: Workers are entitled to notice</strong></p><p>and compensation if they have completed at least one</p><p>year (not 3 years) of continuous service.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 15,
+    "global_number": 50,
+    "number": 50,
+    "question": "With reference to reporting strikes and lockouts under Section 62 of the Industrial Relations Code, 2020, consider the following statements: Statement 1: If an employer receives a strike notice, they must report it within 5 days to the appropriate Government and the Conciliation Officer. Statement 2: If an employer issues a lockout notice, it must be reported within 10 days to the Conciliation Officer. Statement 3: If a strike or lockout is already in existence, the employer must inform the Conciliation Officer on the very same day it is declared. Which of the statements given above are correct?",
+    "formatted_html": "<p class='q-lead'>With reference to reporting strikes and lockouts under Section 62 of the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>If an employer receives a strike notice, they must report it within 5 days to the appropriate Government and the Conciliation Officer.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>If an employer issues a lockout notice, it must be reported within 10 days to the Conciliation Officer.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>If a strike or lockout is already in existence, the employer must inform the Conciliation Officer on the very same day it is declared.</span></li></ul><p class='q-closing'><strong>Which of the statements given above are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 and 2 only"
+      },
+      {
+        "letter": "B",
+        "text": "1 and 3 only"
+      },
+      {
+        "letter": "C",
+        "text": "2 and 3 only"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2 and 3"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Statement 1 is correct: A strike notice received by the</strong></p><p>employer must be reported within 5 days to the</p><p>appropriate government/prescribed authority and the</p><p>Conciliation Officer</p><p><strong>Statement 2 is incorrect: A lockout notice must also be</strong></p><p>reported within 5 days (not 10</p><p>days).</p><p><strong>Statement 3 is correct: If a strike/lockout is already in</strong></p><p>existence, the employer must inform the Conciliation</p><p>Officer on the same day it is declared.</p><p>=== PAGE 17 ===</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 16,
+    "global_number": 51,
+    "number": 51,
+    "question": "With reference to the statutory coverage of Chapter X (Special provisions relating to lay-off, retrenchment, and closure) of the Industrial Relations Code, 2020, consider the following statements: Statement 1: Chapter X applies only to industrial establishments such as factories, mines, and plantations. Statement 2: It is applicable to those specified establishments that employ 300 or more workers. Which of the statements given above is/are correct?",
+    "formatted_html": "<p class='q-lead'>With reference to the statutory coverage of Chapter X (Special provisions relating to lay-off, retrenchment, and closure) of the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Chapter X applies only to industrial establishments such as factories, mines, and plantations.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>It is applicable to those specified establishments that employ 300 or more workers.</span></li></ul><p class='q-closing'><strong>Which of the statements given above is/are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Statements 1 and 2 are both correct: Chapter X contains</strong></p><p>stringent provisions that apply specifically to factories,</p><p>mines, and plantations employing 300 or more workers.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 17,
+    "global_number": 52,
+    "number": 52,
+    "question": "Regarding prior government permissions under Chapter X of the Industrial Relations Code, 2020, consider the following statements: Statement 1: Establishments employing 300 or more workers must obtain prior permission from the appropriate Government before any lay-off, retrenchment, or closure. Statement 2: If a worker is laid off under this chapter, the employer is exempted from paying any basic wage compensation. Which of the statements given above is/are correct?",
+    "formatted_html": "<p class='q-lead'>Regarding prior government permissions under Chapter X of the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Establishments employing 300 or more workers must obtain prior permission from the appropriate Government before any lay-off, retrenchment, or closure.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>If a worker is laid off under this chapter, the employer is exempted from paying any basic wage compensation.</span></li></ul><p class='q-closing'><strong>Which of the statements given above is/are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct: Obtaining prior permission IS a</strong></p><p>strict statutory requirement under Chapter X</p><p><strong>Statement 2 is incorrect: Just like Chapter IX- the</strong></p><p>employer must pay compensation equal to 50% of basic</p><p>wages plus dearness allowance during the lay-off period.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 18,
+    "global_number": 53,
+    "number": 53,
+    "question": "Concerning retrenchment parameters under Chapter X of the Industrial Relations Code, 2020, consider the following statements: Statement 1: Employers under Chapter X must give three months' prior notice or wages in lieu thereof before retrenching a worker. Statement 2: The retrenchment compensation rate is higher under Chapter X, being 30 days' average pay per completed year of service compared to Chapter IX. Which of the statements given above is/are correct?",
+    "formatted_html": "<p class='q-lead'>Concerning retrenchment parameters under Chapter X of the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Employers under Chapter X must give three months' prior notice or wages in lieu thereof before retrenching a worker.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The retrenchment compensation rate is higher under Chapter X, being 30 days' average pay per completed year of service compared to Chapter IX.</span></li></ul><p class='q-closing'><strong>Which of the statements given above is/are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct: The notice period for retrenchment</strong></p><p>under Chapter X is three months (compared to one month</p><p>under Chapter IX)</p><p><strong>Statement 2 is incorrect: The rate of retrenchment</strong></p><p>compensation remains identical at 15 days' average pay</p><p>for each completed year of continuous service under both</p><p>chapters.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 19,
+    "global_number": 54,
+    "number": 54,
+    "question": "With reference to closure procedures for large establishments under Chapter X of the Industrial Relations Code, 2020, consider the following statements: Statement 1: An employer intending to close an establishment must apply for prior permission at least 90 days in advance. Statement 2: The reasons for closure must be clearly stated in the application submitted to the appropriate government. Which of the statements given above is/are correct?",
+    "formatted_html": "<p class='q-lead'>With reference to closure procedures for large establishments under Chapter X of the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>An employer intending to close an establishment must apply for prior permission at least 90 days in advance.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The reasons for closure must be clearly stated in the application submitted to the appropriate government.</span></li></ul><p class='q-closing'><strong>Which of the statements given above is/are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Statements 1 and 2 are both correct: An application for</strong></p><p>closure under Chapter X requires a prior notice/application</p><p>of at least 90 days in advance (unlike 60 days in Chapter</p><p>IX), and must clearly state the reasons for the closure.</p><p>=== PAGE 18 ===</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 20,
+    "global_number": 55,
+    "number": 55,
+    "question": "Regarding conciliation proceedings under Section 60 of the Industrial Relations Code, 2020, consider the following statements: Statement 1: A conciliation proceeding is deemed to commence on the date the strike or lockout actually begins. Statement 2: It is deemed to commence on the date on which the first meeting is held by the Conciliation Officer after receiving the notice. Which of the statements given above is/are correct?",
+    "formatted_html": "<p class='q-lead'>Regarding conciliation proceedings under Section 60 of the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>A conciliation proceeding is deemed to commence on the date the strike or lockout actually begins.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>It is deemed to commence on the date on which the first meeting is held by the Conciliation Officer after receiving the notice.</span></li></ul><p class='q-closing'><strong>Which of the statements given above is/are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Statement 1 is incorrect and Statement 2 is correct:</strong></p><p>Section 60 clarifies that conciliation proceedings are</p><p>deemed to have commenced on the date on which the</p><p>first meeting is held by the Conciliation Officer following</p><p>the receipt of the strike or lockout notice.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 21,
+    "global_number": 56,
+    "number": 56,
+    "question": "With reference to the statutory definition of a worker under Annexure 2 of the Industrial Relations Code, 2020, consider the following statements: Statement 1: The term includes working journalists and sales promotion employees. Statement 2: It excludes any apprentice engaged under the Apprentices Act, Statement 3:  Which of the statements given above is/are correct?",
+    "formatted_html": "<p class='q-lead'>With reference to the statutory definition of a worker under Annexure 2 of the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>The term includes working journalists and sales promotion employees.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>It excludes any apprentice engaged under the Apprentices Act,</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'></span></li></ul><p class='q-closing'><strong>Which of the statements given above is/are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Statements 1 and 2 are both correct: The definition of a</strong></p><p>worker explicitly includes working journalists and sales</p><p>promotion employees, while explicitly excluding</p><p>apprentices defined under the Apprentices Act, 1961.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 22,
+    "global_number": 57,
+    "number": 57,
+    "question": "Regarding the defense and security exclusions from the definition of a worker under the Industrial Relations Code, 2020, consider the following statements: Statement 1: Persons subject to the Air Force Act, 1950, the Army Act, 1950, and the Navy Act, 1957 are excluded. Statement 2: Personnel employed in the police service or as an officer or employee of a prison are fully covered under the definition. Which of the statements given above is/are correct?",
+    "formatted_html": "<p class='q-lead'>Regarding the defense and security exclusions from the definition of a worker under the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Persons subject to the Air Force Act, 1950, the Army Act, 1950, and the Navy Act, 1957 are excluded.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>Personnel employed in the police service or as an officer or employee of a prison are fully covered under the definition.</span></li></ul><p class='q-closing'><strong>Which of the statements given above is/are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct: Members of the Armed Forces</strong></p><p>(Army, Navy: Air Force) are completely excluded.</p><p><strong>Statement 2 is incorrect: Persons employed in the police</strong></p><p>service or as an officer employee of a prison are also</p><p>explicitly excluded from the definition of a worker.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 23,
+    "global_number": 58,
+    "number": 58,
+    "question": "Concerning the managerial and supervisory wage thresholds under Annexure 2 of the Industrial Relations Code, 2020, consider the following statements: Statement 1: Any person employed mainly in a managerial or administrative capacity is excluded from being a worker. Statement 2: A person in a supervisory capacity is excluded if their monthly wages exceed fifteen thousand rupees. Which of the statements given above is/are correct?",
+    "formatted_html": "<p class='q-lead'>Concerning the managerial and supervisory wage thresholds under Annexure 2 of the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Any person employed mainly in a managerial or administrative capacity is excluded from being a worker.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>A person in a supervisory capacity is excluded if their monthly wages exceed fifteen thousand rupees.</span></li></ul><p class='q-closing'><strong>Which of the statements given above is/are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct: Managerial or administrative</strong></p><p>employees are excluded.</p><p><strong>Statement 2 is incorrect: A supervisor is excluded if they</strong></p><p>draw wages exceeding eighteen thousand rupees per</p><p>month: not fifteen thousand rupees.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 24,
+    "global_number": 59,
+    "number": 59,
+    "question": "With reference to the expanded definition of a worker for Chapter III (Trade Unions) under the Industrial Relations Code, 2020, consider the following statements: Statement 1: For the purpose of Chapter III, worker means all persons employed in a trade or industry. Statement 2: It also includes unorganized workers as defined under the Unorganized Workers' Social Security Act, Statement 3:  Which of the statements given above is/are correct?",
+    "formatted_html": "<p class='q-lead'>With reference to the expanded definition of a worker for Chapter III (Trade Unions) under the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>For the purpose of Chapter III, worker means all persons employed in a trade or industry.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>It also includes unorganized workers as defined under the Unorganized Workers' Social Security Act,</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'></span></li></ul><p class='q-closing'><strong>Which of the statements given above is/are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Statements 1 and 2 are both correct: The proviso under</strong></p><p>Annexure 2 states that for Chapter III, \"worker\" expands to</p><p>mean all persons in trade or industry and explicitly</p><p>includes unorganized workers under the 2008 Act.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 25,
+    "global_number": 60,
+    "number": 60,
+    "question": "Regarding item inclusions in the Third Schedule (Conditions of service requiring notice of change) under the Industrial Relations Code, 2020, consider the following statements: Statement 1: Any change in the employer's contribution to a provident fund or pension fund requires prior notice. Statement 2: Changes in hours of work and rest intervals are exempted from the notice requirement if they match government rules. Which of the statements given above is/are correct?",
+    "formatted_html": "<p class='q-lead'>Regarding item inclusions in the Third Schedule (Conditions of service requiring notice of change) under the Industrial Relations Code, 2020, consider the following statements:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Any change in the employer's contribution to a provident fund or pension fund requires prior notice.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>Changes in hours of work and rest intervals are exempted from the notice requirement if they match government rules.</span></li></ul><p class='q-closing'><strong>Which of the statements given above is/are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 only"
+      },
+      {
+        "letter": "B",
+        "text": "2 only"
+      },
+      {
+        "letter": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "letter": "D",
+        "text": "Neither 1 nor 2"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct: Contributions paid or payable to</strong></p><p>PF or pension funds are covered under Item 2 of the Third</p><p>Schedule.</p><p><strong>Statement 2 is incorrect: Hours of work and rest intervals</strong></p><p>(Item 5) strictly require prior notice under Section 40; they</p><p>are not automatically exempted.</p><p>=== PAGE 19 ===</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 26,
+    "global_number": 61,
+    "number": 61,
+    "question": "Consider the following items mentioned in the Third Schedule of the Industrial Relations Code, 2020, regarding conditions of service that require a notice of change: Statement 1: Leave with wages and holidays. Statement 2: Starting, alteration, or discontinuance of shift working otherwise than in accordance with standing orders. Statement 3: Classification by grades. Statement 4: Introduction of new rules of discipline, or alteration of existing rules. How many of the above statements are correct?",
+    "formatted_html": "<p class='q-lead'>Consider the following items mentioned in the Third Schedule of the Industrial Relations Code, 2020, regarding conditions of service that require a notice of change:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Leave with wages and holidays.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>Starting, alteration, or discontinuance of shift working otherwise than in accordance with standing orders.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>Classification by grades.</span></li><li><span class='stmt-num'>4.</span> <span class='stmt-text'>Introduction of new rules of discipline, or alteration of existing rules.</span></li></ul><p class='q-closing'><strong>How many of the above statements are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Only one"
+      },
+      {
+        "letter": "B",
+        "text": "Only two"
+      },
+      {
+        "letter": "C",
+        "text": "Only three"
+      },
+      {
+        "letter": "D",
+        "text": "All four"
+      }
+    ],
+    "correctAnswer": "D",
+    "explanation": "<p><strong>Statement 1 is correct: Leave with wages and holidays is</strong></p><p>item number 6 of the Third Schedule.</p><p><strong>Statement 2 is correct: Shift working alterations outside</strong></p><p>standing orders require notice under item 7.</p><p><strong>Statement 3 is correct: Classification by grades is item 8.</strong></p><p><strong>Statement 4 is correct: Introduction or alteration of</strong></p><p>discipline rules is item 10. Thus: all four items are correctly</p><p>extracted from the Third Schedule.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 27,
+    "global_number": 62,
+    "number": 62,
+    "question": "Consider the following statements regarding the Workers' Re-Skilling Fund and Retrenchment under the Industrial Relations Code, 2020: Statement 1: The requirement to contribute 15 days' wages to the Re-skilling fund applies to establishments with 50-299 workers. Statement 2: The requirement to contribute 15 days' wages to the Re-skilling fund applies to establishments with 300 or more workers. Statement 3: The fund is used exclusively for re-skilling the specific workers who have been retrenched. How many of the above statements are correct?",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the Workers' Re-Skilling Fund and Retrenchment under the Industrial Relations Code, 2020:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>The requirement to contribute 15 days' wages to the Re-skilling fund applies to establishments with 50-299 workers.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The requirement to contribute 15 days' wages to the Re-skilling fund applies to establishments with 300 or more workers.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>The fund is used exclusively for re-skilling the specific workers who have been retrenched.</span></li></ul><p class='q-closing'><strong>How many of the above statements are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "only one"
+      },
+      {
+        "letter": "B",
+        "text": "only two"
+      },
+      {
+        "letter": "C",
+        "text": "All three"
+      },
+      {
+        "letter": "D",
+        "text": "None"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Statement 1 is correct: Chapter IX (50-299 workers)</strong></p><p>mandates a 15 days' wages contribution per retrenched</p><p>employee to the Workers' Re-Skilling Fund.</p><p><strong>Statement 2 is correct: Chapter X (300+ workers)</strong></p><p>replicates this exact provision: making it mandatory for</p><p>large units too.</p><p><strong>Statement 3 is correct: The statutory purpose of this</strong></p><p>specialized fund is to facilitate the re-skilling of retrenched</p><p>employees to enhance their employability.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 28,
+    "global_number": 63,
+    "number": 63,
+    "question": "Consider the following categories of persons working in an industrial establishment under the Industrial Relations Code, 2020: Statement 1: An apprentice undergoing training under a valid contract under the Apprentices Act, Statement 2: 2. A chief supervisor drawing a salary of twenty-five thousand rupees per month. Statement 3: A operations manager handling core corporate administrative portfolios. How many of the above categories are excluded from the core definition of a worker?",
+    "formatted_html": "<p class='q-lead'>Consider the following categories of persons working in an industrial establishment under the Industrial Relations Code, 2020:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>An apprentice undergoing training under a valid contract under the Apprentices Act,</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>2. A chief supervisor drawing a salary of twenty-five thousand rupees per month.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>A operations manager handling core corporate administrative portfolios.</span></li></ul><p class='q-closing'><strong>How many of the above categories are excluded from the core definition of a worker?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "only one"
+      },
+      {
+        "letter": "B",
+        "text": "only two"
+      },
+      {
+        "letter": "C",
+        "text": "All three"
+      },
+      {
+        "letter": "D",
+        "text": "None"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "<p><strong>Statement 1 is correct (Excluded): The text explicitly</strong></p><p>excludes an apprentice from the definition of a worker</p><p><strong>Statement 2 is correct (Excluded): Supervisors drawing</strong></p><p>wages exceeding eighteen thousand rupees per month</p><p>are excluded; ₹25,000 exceeds this limit.</p><p><strong>Statement 3 is correct (Excluded): Anyone employed in a</strong></p><p>managerial or administrative capacity is entirely excluded.</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 29,
+    "global_number": 64,
+    "number": 64,
+    "question": "Consider the following items from the Third Schedule of the Industrial Relations Code, 2020, which require an employer to issue a 21-day notice before implementation: Statement 1: Compensatory and other allowances. Statement 2: Rationalization, standardization, or improvement of plant or technique likely to lead to retrenchment. Statement 3: Any casual increase or reduction in the number of persons employed in any process. How many of the above statements are correct?",
+    "formatted_html": "<p class='q-lead'>Consider the following items from the Third Schedule of the Industrial Relations Code, 2020, which require an employer to issue a 21-day notice before implementation:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Compensatory and other allowances.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>Rationalization, standardization, or improvement of plant or technique likely to lead to retrenchment.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>Any casual increase or reduction in the number of persons employed in any process.</span></li></ul><p class='q-closing'><strong>How many of the above statements are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Only one"
+      },
+      {
+        "letter": "B",
+        "text": "Only two"
+      },
+      {
+        "letter": "C",
+        "text": "All three"
+      },
+      {
+        "letter": "D",
+        "text": "None"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "<p><strong>Statement 1 is correct: Compensatory and other</strong></p><p>allowances constitute item 4 of the Third Schedule.</p><p><strong>Statement 2 is correct: Rationalization or technique</strong></p><p>changes likely to lead to retrenchment constitute item 11.</p><p><strong>Statement 3 is incorrect: Item 12 covers any Increase or</strong></p><p>reduction in the workforce, but explicitly excludes casual</p><p>changes (it applies only to \"other than casual\" changes).</p><p>=== PAGE 20 ===</p>"
+  },
+  {
+    "test": 2,
+    "number_in_test": 30,
+    "global_number": 65,
+    "number": 65,
+    "question": "Consider the following statements regarding the Grievance Redressal Committee (GRC) under the Industrial Relations Code, 2020: Statement 1: Multiple Grievance Redressal Committees can be set up within a single large industrial establishment. Statement 2: The total membership cannot fall below 5 members. Statement 3: A worker must file a grievance within 6 months of the incident. How many of the above statements are correct?",
+    "formatted_html": "<p class='q-lead'>Consider the following statements regarding the Grievance Redressal Committee (GRC) under the Industrial Relations Code, 2020:</p><ul class='stmt-list'><li><span class='stmt-num'>1.</span> <span class='stmt-text'>Multiple Grievance Redressal Committees can be set up within a single large industrial establishment.</span></li><li><span class='stmt-num'>2.</span> <span class='stmt-text'>The total membership cannot fall below 5 members.</span></li><li><span class='stmt-num'>3.</span> <span class='stmt-text'>A worker must file a grievance within 6 months of the incident.</span></li></ul><p class='q-closing'><strong>How many of the above statements are correct?</strong></p>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Only one"
+      },
+      {
+        "letter": "B",
+        "text": "Only two"
+      },
+      {
+        "letter": "C",
+        "text": "All three"
+      },
+      {
+        "letter": "D",
+        "text": "None"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "<p><strong>Statement 1 is correct: The Code allows an establishment</strong></p><p>to constitute one or more GRCs based on its</p><p>requirements.</p><p><strong>Statement 2 is incorrect: The Code outlines a maximum</strong></p><p>ceiling (not to exceed 10</p><p>members) but does not stipulate a statutory minimum floor</p><p>of 5 members in this specific text.</p><p><strong>Statement 3 is incorrect: A worker is given one year (not 6</strong></p><p>months) to submit an application from the date the cause</p><p>of action arises.</p>"
+  }
+];
+
+        let userAnswers = {};
+        let currentTestFilter = 'all';
+        let currentStatusFilter = 'all';
+
+        // Audio State
+        let currentAudio = null;
+        let currentUtterance = null;
+        let currentPlayingId = null;
+        let playbackSpeed = 1.0;
+        const availableSpeeds = [0.25, 0.5, 0.75, 1.0, 1.25, 1.5];
+
+        // Initialize Quiz
+        document.addEventListener('DOMContentLoaded', () => {
+            renderQuestions();
+            renderPalette();
+            updateStats();
+            updateThemeButtonText();
+        });
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', nextTheme);
+            try { localStorage.setItem('quizTheme', nextTheme); } catch (e) {}
+            updateThemeButtonText();
+        }
+
+        function updateThemeButtonText() {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            const btn = document.getElementById('themeToggleBtn');
+            if (btn) {
+                btn.textContent = currentTheme === 'dark' ? '☀️ Light' : '🌙 Dark';
+            }
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+
+            const filteredQuestions = quizData.filter(q => {
+                // Test filter
+                if (currentTestFilter !== 'all' && q.test.toString() !== currentTestFilter) {
+                    return false;
+                }
+                // Status filter
+                const ans = userAnswers[q.number];
+                if (currentStatusFilter === 'unattempted' && ans) return false;
+                if (currentStatusFilter === 'correct' && (!ans || !ans.isCorrect)) return false;
+                if (currentStatusFilter === 'wrong' && (!ans || ans.isCorrect)) return false;
+                return true;
+            });
+
+            if (filteredQuestions.length === 0) {
+                container.innerHTML = `
+                    <div style="background: white; border-radius: var(--radius-md); padding: 40px 20px; text-align: center; color: var(--neutral-600); border: 1px solid var(--neutral-200);">
+                        <p style="font-size: 1.1rem; font-weight: 600;">No questions match the current filter selection.</p>
+                        <p style="font-size: 0.88rem; margin-top: 6px;">Try selecting "All" in the status tabs above.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredQuestions.forEach(q => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `qCard_${q.number}`;
+
+                const ans = userAnswers[q.number];
+                let statusClass = '';
+                let statusTagHtml = '<span class="q-tag" id="tag_' + q.number + '">Unattempted</span>';
+
+                if (ans) {
+                    if (ans.isCorrect) {
+                        statusClass = 'status-correct';
+                        statusTagHtml = '<span class="q-tag answered-correct" id="tag_' + q.number + '">✓ Correct</span>';
+                    } else {
+                        statusClass = 'status-wrong';
+                        statusTagHtml = '<span class="q-tag answered-wrong" id="tag_' + q.number + '">✗ Incorrect</span>';
+                    }
+                }
+                if (statusClass) card.classList.add(statusClass);
+
+                // Options HTML
+                const optionsHtml = q.options.map(opt => {
+                    let optClass = 'option-button';
+                    let disabledAttr = '';
+                    let statusIcon = '';
+
+                    if (ans) {
+                        disabledAttr = 'disabled';
+                        if (opt.letter === q.correctAnswer) {
+                            optClass += ' is-correct';
+                            statusIcon = '<span class="option-status-icon">✓</span>';
+                        } else if (opt.letter === ans.chosenLetter) {
+                            optClass += ' is-wrong';
+                            statusIcon = '<span class="option-status-icon">✗</span>';
+                        }
+                    }
+
+                    return `
+                        <button class="${optClass}" id="opt_${q.number}_${opt.letter}" ${disabledAttr} onclick="selectOption(${q.number}, '${opt.letter}')">
+                            <span class="option-badge">${opt.letter}</span>
+                            <span class="option-text">${opt.text}</span>
+                            ${statusIcon}
+                        </button>
+                    `;
+                }).join('');
+
+                // Result banner & explanation HTML
+                let bannerClass = 'result-banner';
+                let bannerText = '';
+                let expShowClass = '';
+
+                if (ans) {
+                    bannerClass += ans.isCorrect ? ' correct' : ' wrong';
+                    bannerText = ans.isCorrect ? '✓ Correct Answer! Well done.' : `✗ Incorrect. The correct answer is Option ${q.correctAnswer}.`;
+                    expShowClass = 'show';
+                }
+
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div class="card-meta">
+                            <span class="q-number-pill">Q${q.number}</span>
+                            <span class="test-badge">Test ${q.test} • Q${q.number_in_test}</span>
+                            ${statusTagHtml}
+                        </div>
+                        <div class="card-actions">
+                            <button class="audio-btn" id="audioBtn_q_${q.number}" onclick="playAudio(${q.number}, 'question', this)" title="Listen to question narration">
+                                <span class="audio-icon">🔊</span>
+                                <span class="audio-text">Listen</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="question-body">
+                        ${q.formatted_html || `<p class="q-lead">${q.question}</p>`}
+                    </div>
+
+                    <div class="options-list">
+                        ${optionsHtml}
+                    </div>
+
+                    <div class="${bannerClass}" id="banner_${q.number}">
+                        <span>${bannerText}</span>
+                    </div>
+
+                    <div class="explanation-box ${expShowClass}" id="exp_${q.number}">
+                        <div class="explanation-header">
+                            <span>💡 Detailed Explanation:</span>
+                            <button class="audio-btn audio-btn-exp" id="audioBtn_exp_${q.number}" onclick="playAudio(${q.number}, 'explanation', this)" title="Listen to explanation">
+                                <span class="audio-icon">🔊</span>
+                                <span class="audio-text">Listen Explanation</span>
+                            </button>
+                        </div>
+                        <div class="explanation-body">
+                            ${q.explanation}
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function renderPalette() {
+            const grid = document.getElementById('paletteGrid');
+            grid.innerHTML = '';
+
+            const label = document.getElementById('paletteTestLabel');
+            if (currentTestFilter === '1') {
+                label.textContent = 'Test 1 Questions (1-35)';
+            } else if (currentTestFilter === '2') {
+                label.textContent = 'Test 2 Questions (36-65)';
+            } else {
+                label.textContent = 'All Questions (1-65)';
+            }
+
+            quizData.forEach(q => {
+                // Skip if not matching current test filter
+                if (currentTestFilter !== 'all' && q.test.toString() !== currentTestFilter) {
+                    return;
+                }
+
+                const btn = document.createElement('button');
+                btn.className = 'palette-btn';
+                btn.id = `palette_${q.number}`;
+                btn.textContent = q.number;
+
+                const ans = userAnswers[q.number];
+                if (ans) {
+                    btn.classList.add(ans.isCorrect ? 'correct' : 'wrong');
+                }
+
+                btn.onclick = () => scrollToQuestion(q.number);
+                grid.appendChild(btn);
+            });
+        }
+
+        function scrollToQuestion(qNumber) {
+            // If the question is currently filtered out, switch filter to 'all'
+            const q = quizData.find(item => item.number === qNumber);
+            if (currentTestFilter !== 'all' && q.test.toString() !== currentTestFilter) {
+                currentTestFilter = 'all';
+                document.querySelectorAll('.test-btn').forEach(b => b.classList.toggle('active', b.dataset.test === 'all'));
+                renderQuestions();
+                renderPalette();
+            }
+
+            const el = document.getElementById(`qCard_${qNumber}`);
+            if (!el) {
+                currentStatusFilter = 'all';
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+                renderQuestions();
+            }
+
+            setTimeout(() => {
+                const target = document.getElementById(`qCard_${qNumber}`);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    target.style.transition = 'transform 0.25s ease';
+                    target.style.transform = 'scale(1.015)';
+                    setTimeout(() => target.style.transform = 'scale(1)', 400);
+                }
+            }, 50);
+        }
+
+        function selectOption(qNumber, letter) {
+            if (userAnswers[qNumber]) return; // Already answered
+
+            const q = quizData.find(item => item.number === qNumber);
+            const isCorrect = (letter === q.correctAnswer);
+
+            userAnswers[qNumber] = {
+                chosenLetter: letter,
+                isCorrect: isCorrect
+            };
+
+            // Update Card Visuals
+            const card = document.getElementById(`qCard_${qNumber}`);
+            if (card) {
+                card.classList.remove('status-correct', 'status-wrong');
+                card.classList.add(isCorrect ? 'status-correct' : 'status-wrong');
+
+                // Tag
+                const tag = document.getElementById(`tag_${qNumber}`);
+                if (tag) {
+                    tag.className = 'q-tag ' + (isCorrect ? 'answered-correct' : 'answered-wrong');
+                    tag.textContent = isCorrect ? '✓ Correct' : '✗ Incorrect';
+                }
+
+                // Options
+                q.options.forEach(opt => {
+                    const optBtn = document.getElementById(`opt_${qNumber}_${opt.letter}`);
+                    if (optBtn) {
+                        optBtn.disabled = true;
+                        if (opt.letter === q.correctAnswer) {
+                            optBtn.classList.add('is-correct');
+                            if (!optBtn.querySelector('.option-status-icon')) {
+                                const icon = document.createElement('span');
+                                icon.className = 'option-status-icon';
+                                icon.textContent = '✓';
+                                icon.style.display = 'inline-block';
+                                optBtn.appendChild(icon);
+                            }
+                        } else if (opt.letter === letter) {
+                            optBtn.classList.add('is-wrong');
+                            if (!optBtn.querySelector('.option-status-icon')) {
+                                const icon = document.createElement('span');
+                                icon.className = 'option-status-icon';
+                                icon.textContent = '✗';
+                                icon.style.display = 'inline-block';
+                                optBtn.appendChild(icon);
+                            }
+                        }
+                    }
+                });
+
+                // Result banner
+                const banner = document.getElementById(`banner_${qNumber}`);
+                if (banner) {
+                    banner.className = 'result-banner ' + (isCorrect ? 'correct' : 'wrong');
+                    banner.innerHTML = `<span>${isCorrect ? '✓ Correct Answer! Well done.' : `✗ Incorrect. The correct answer is Option ${q.correctAnswer}.`}</span>`;
+                }
+
+                // Show Explanation
+                const expBox = document.getElementById(`exp_${qNumber}`);
+                if (expBox) {
+                    expBox.classList.add('show');
+                }
+            }
+
+            // Update palette button
+            const palBtn = document.getElementById(`palette_${qNumber}`);
+            if (palBtn) {
+                palBtn.classList.remove('correct', 'wrong');
+                palBtn.classList.add(isCorrect ? 'correct' : 'wrong');
+            }
+
+            updateStats();
+        }
+
+        function updateStats() {
+            const total = quizData.length;
+            const answeredKeys = Object.keys(userAnswers);
+            const answeredCount = answeredKeys.length;
+
+            let correctCount = 0;
+            let wrongCount = 0;
+
+            answeredKeys.forEach(k => {
+                if (userAnswers[k].isCorrect) correctCount++;
+                else wrongCount++;
+            });
+
+            const unattemptedCount = total - answeredCount;
+
+            document.getElementById('statCorrect').textContent = correctCount;
+            document.getElementById('statWrong').textContent = wrongCount;
+            document.getElementById('statScore').textContent = `${correctCount} / ${answeredCount}`;
+            document.getElementById('statProgress').textContent = `${answeredCount} / ${total}`;
+
+            const pct = total > 0 ? (answeredCount / total) * 100 : 0;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+
+            document.getElementById('countTotal').textContent = total;
+            document.getElementById('countUnattempted').textContent = unattemptedCount;
+            document.getElementById('countCorrect').textContent = correctCount;
+            document.getElementById('countWrong').textContent = wrongCount;
+
+            // Check if test completed
+            if (answeredCount === total) {
+                const summary = document.getElementById('finalSummarySection');
+                summary.style.display = 'block';
+                document.getElementById('summaryFinalScore').textContent = correctCount;
+                document.getElementById('summaryTotalQuestions').textContent = total;
+                document.getElementById('summaryCorrectCount').textContent = correctCount;
+                document.getElementById('summaryWrongCount').textContent = wrongCount;
+                const accuracy = Math.round((correctCount / total) * 100);
+                document.getElementById('summaryAccuracy').textContent = `${accuracy}%`;
+                summary.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function filterByTest(testVal, btn) {
+            currentTestFilter = testVal;
+            document.querySelectorAll('.test-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderQuestions();
+            renderPalette();
+        }
+
+        function filterByStatus(statusVal, btn) {
+            currentStatusFilter = statusVal;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderQuestions();
+        }
+
+        function resetQuiz() {
+            if (Object.keys(userAnswers).length > 0) {
+                if (!confirm("Are you sure you want to reset all answers and retake the test?")) {
+                    return;
+                }
+            }
+            stopAllAudio();
+            userAnswers = {};
+            document.getElementById('finalSummarySection').style.display = 'none';
+            renderQuestions();
+            renderPalette();
+            updateStats();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ====================================================================
+        // Audio Narration & Speech Synthesis
+        // ====================================================================
+        function playAudio(qNumber, type, btn) {
+            const q = quizData.find(item => item.number === qNumber);
+            if (!q) return;
+
+            const trackId = `${type}_${qNumber}`;
+
+            // If same track is already playing -> toggle pause/resume
+            if (currentPlayingId === trackId) {
+                togglePlayPauseAudio();
+                return;
+            }
+
+            stopAllAudio();
+
+            const trackTitle = type === 'question' ? `Question ${q.number} (Test ${q.test} • Q${q.number_in_test})` : `Q${q.number} Explanation`;
+            playWebSpeech(q, type, trackId, btn, trackTitle);
+        }
+
+        function playWebSpeech(q, type, trackId, btn, trackTitle) {
+            if (!('speechSynthesis' in window)) {
+                alert("Speech synthesis is not supported in this browser.");
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+
+            let textToSpeak = '';
+            if (type === 'question') {
+                const optText = q.options.map(o => `Option ${o.letter}: ${o.text}`).join('. ');
+                textToSpeak = `Question ${q.number}. ${q.question}. Options are: ${optText}`;
+            } else {
+                // Strip HTML tags from explanation
+                const cleanExp = q.explanation.replace(/<[^>]*>/g, ' ');
+                textToSpeak = `Explanation for Question ${q.number}. Correct answer is Option ${q.correctAnswer}. ${cleanExp}`;
+            }
+
+            // Clean text for speech synthesis
+            textToSpeak = textToSpeak.replace(/₹\s*(\d[\d,]*)/g, '$1 Rupees');
+            textToSpeak = textToSpeak.replace(/Rs\.?\s*(\d[\d,]*)/g, '$1 Rupees');
+            textToSpeak = textToSpeak.replace(/GRC/g, 'Grievance Redressal Committee');
+            textToSpeak = textToSpeak.replace(/PF/g, 'Provident Fund');
+            textToSpeak = textToSpeak.replace(/Sec\.\s*(\d+)/g, 'Section $1');
+            textToSpeak = textToSpeak.replace(/No\.\s*(\d+)/g, 'Number $1');
+            textToSpeak = textToSpeak.replace(/1st/g, 'First');
+            textToSpeak = textToSpeak.replace(/2nd/g, 'Second');
+            textToSpeak = textToSpeak.replace(/3rd/g, 'Third');
+            textToSpeak = textToSpeak.replace(/4th/g, 'Fourth');
+
+            const utterance = new SpeechSynthesisUtterance(textToSpeak);
+            utterance.rate = playbackSpeed;
+            utterance.lang = 'en-US';
+
+            utterance.onstart = () => {
+                currentUtterance = utterance;
+                currentPlayingId = trackId;
+                showGlobalAudioBar(trackTitle, true);
+                setBtnState(btn, true);
+            };
+
+            utterance.onend = () => {
+                stopAllAudio();
+            };
+
+            utterance.onerror = () => {
+                stopAllAudio();
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function togglePlayPauseAudio() {
+            if (window.speechSynthesis) {
+                if (window.speechSynthesis.paused) {
+                    window.speechSynthesis.resume();
+                    updatePlayPauseUI(true);
+                } else {
+                    window.speechSynthesis.pause();
+                    updatePlayPauseUI(false);
+                }
+            }
+        }
+
+        function cycleAudioSpeed() {
+            let nextIndex = (availableSpeeds.indexOf(playbackSpeed) + 1) % availableSpeeds.length;
+            setAudioSpeed(availableSpeeds[nextIndex]);
+        }
+
+        function setAudioSpeed(newSpeed) {
+            playbackSpeed = parseFloat(newSpeed);
+            const label = `${playbackSpeed}x`;
+            const btn = document.getElementById('audioSpeedBtn');
+            if (btn) btn.textContent = label;
+            
+            const select = document.getElementById('audioSpeedSelect');
+            if (select) select.value = playbackSpeed.toString();
+            
+            const topSelect = document.getElementById('topAudioSpeedSelect');
+            if (topSelect) topSelect.value = playbackSpeed.toString();
+
+            if (currentAudio) {
+                currentAudio.playbackRate = playbackSpeed;
+            }
+        }
+
+        function stopAllAudio() {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+            if (window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+                currentUtterance = null;
+            }
+            document.querySelectorAll('.audio-btn').forEach(b => setBtnState(b, false));
+            currentPlayingId = null;
+            hideGlobalAudioBar();
+        }
+
+        function showGlobalAudioBar(title, isPlaying) {
+            const bar = document.getElementById('globalAudioBar');
+            document.getElementById('audioTrackTitle').textContent = title;
+            updatePlayPauseUI(isPlaying);
+            bar.classList.add('show');
+        }
+
+        function hideGlobalAudioBar() {
+            const bar = document.getElementById('globalAudioBar');
+            bar.classList.remove('show');
+        }
+
+        function updatePlayPauseUI(isPlaying) {
+            const btn = document.getElementById('audioPlayPauseBtn');
+            if (btn) btn.textContent = isPlaying ? '⏸️ Pause' : '▶️ Play';
+        }
+
+        function setBtnState(btn, isPlaying) {
+            if (!btn) return;
+            const textSpan = btn.querySelector('.audio-text');
+            const iconSpan = btn.querySelector('.audio-icon');
+            if (isPlaying) {
+                btn.classList.add('is-playing');
+                if (iconSpan) iconSpan.textContent = '⏸️';
+                if (textSpan) textSpan.textContent = 'Pause';
+            } else {
+                btn.classList.remove('is-playing');
+                if (iconSpan) iconSpan.textContent = '🔊';
+                if (textSpan) textSpan.textContent = textSpan.textContent.includes('Explanation') ? 'Listen Explanation' : 'Listen';
+            }
+        }
+    
+    window.__PORTAL_DATA__ = { kind: "quizData", data: quizData };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfo_ir_code", "title": "Industrial Relations Code, 2020 Quiz", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "epfo.pdf", "href": "../pdfs/f03/epfo.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>
+</html>

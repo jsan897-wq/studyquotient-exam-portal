@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industrial Conflicts Questions and Answers (Ch- 7 IndustrialConflictsand test 1)</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Industrial Conflicts Questions and Answers (Ch- 7 IndustrialConflictsand test 1)</h1>
+          <p>30 EPFO Questions • 30 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Industrial Conflicts Questions and Answers (Ch- 7 IndustrialConflictsand test 1)", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the nature of conflict within an organization:\n1. Conflict is an inherent, structural feature of any complex organization due to differing goals, values, and scarce\nresource allocation.\n2. Industrial dispute is a broader concept that encompasses all forms of organizational friction, while industrial conflict is\nthe formal manifestation of that friction.\n3. Multiplicity of trade unions and communication gaps are primarily categorized as organizational factors rather than\nbehavioral factors.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "1 and 3 only\nStatement 1 is correct: Modern organizational theory recognizes that because resources are limited and departments\nhave differing functional goals: conflict is a structural reality\nStatement 2 is incorrect: It is exactly the reverse. Industrial Conflict is the broader: latent state of friction or\ndisagreement. Industrial Dispute is the specific: formalized manifestation of that conflict (e.g., when a demand is\nofficially rejected and a legal dispute arises under the Industrial Disputes Act).\nStatement 3 is correct: Structural flaws like union multiplicity and systemic communication failures are categorized as\norganizational or structural factors leading to conflict.", "page": 1}, {"id": 2, "qnum": 2, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the \"Traditional View\" of organizational conflict, consider the following statements:\n1. It perceives conflict as a natural, inevitable, and fundamentally functional element necessary for organizational\nperformance.\n2. Conflict is viewed as a dysfunctional outcome resulting from poor communication, lack of trust, or failure of managers\nto respond to employee needs.\n3. The primary managerial prescription under this view is to resolve, suppress, or eliminate conflict as soon as it arises.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "2 and 3 only\nStatement 1 is incorrect: The Modern/Interactionist View treats conflict as natural and functional. The Traditional View\ntreats it as purely destructive and negative.\nStatement 2 is correct: The Traditional View assumes that if management communicates perfectly and workers are\nloyal, conflict will not happen; hence: its presence Indicates a failure.\nStatement 3 is correct: Since it is seen as entirely harmful, the ultimate goal under this view is absolute elimination.", "page": 1}, {"id": 3, "qnum": 3, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements align with the \"Modern/Interactionist View\" of organizational conflict?\n1. An entirely peaceful, harmonious, and cooperative organization is prone to becoming static, apathetic, and\nnon-responsive to change.\n2. A minimal level of conflict is actively encouraged to keep the group viable, self-critical, and creative.\n3. All forms of conflict - whether task-oriented or relationship-oriented - are considered constructive under this\napproach.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "1 and 2 only\nStatements 1 and 2 are correct: These form the core tenets of the Interactionist view. It argues that absolute harmony\nbreeds complacency: and optimum conflict drives innovation.\nStatement 3 is incorrect: Even the modern view distinguishes between Functional Conflict (task/process conflict that\nimproves performance) and Dysfunctional Conflict (relationship interpersonal friction that destroys morale). It does not\nendorse all forms of conflict.", "page": 1}, {"id": 4, "qnum": 4, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Industrial Conflicts and Industrial Disputes:\n1. Industrial conflict represents a state of mind or a general environment of dissatisfaction, whereas an industrial\ndispute is a clear-cut disagreement on a specific issue.\n2. Every industrial dispute necessarily stems from an underlying industrial conflict, but not all industrial conflicts\nescalate into formal industrial disputes.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1 is correct: Conflict can be passive, underlying: or latent (like low morale or unexpressed resentment). A\ndispute is active and specific (e.g.: a union formally filing a demand for a 15% bonus).\nStatement 2 is correct: A dispute cannot exist without some prior friction (conflict). However, workers may feel\nconflicted or unhappy without ever converting that into an official strike: lock-out: or legal dispute.", "page": 2}, {"id": 5, "qnum": 5, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "In the context of industrial relations, classify the following causes of conflict:\n1. Scarcity of common resources - Structural Factor\n2. Differences in value systems and personalities - Behavioral Factor\n3. Role ambiguity and overlapping jurisdictions - Structural Factor\nWhich of the pairs given above are correctly matched?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "1, 2 and 3\nAll pairs are correctly matched:\nStructural/Organizational factors are built into the design of the work environment (how resources are split: how clear\nroles are).\nBehavioral/Personal factors stem from individual human characteristics (perceptions, values: background, attitude).", "page": 2}, {"id": 6, "qnum": 6, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "According to modern organizational behavior principles, which of the following scenarios illustrates a \"Functional\nConflict\"?\n1. Two departments debating aggressively over the ethical implementation of an AI data policy, leading to a more\nsecure system.\n2. Friction between a supervisor and a subordinate due to personal political differences, resulting in delayed project\napprovals.\n3. Healthy competition between sales teams that pushes both teams to beat their targets without sabotaging each\nother.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "1 and 3 only\nScenarios 1 and 3 are functional: They are task-oriented or performance-driven and lead to a positive organizational\noutcome (better security: higher sales).\nScenario 2 is dysfunctional: This is a relationship Interpersonal conflict based on personal animosity, which hinders\norganizational productivity and has no redeeming value.", "page": 2}, {"id": 7, "qnum": 7, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following assertions regarding the evolution of thoughts on conflict:\n1. The Classical Management School (Taylorism) viewed conflict as an engineering or systemic failure that could be\ncompletely programmed out through scientific task design.\n2. The Human Relations School (Mayo) recognized conflict but attributed it primarily to psychological maladjustments or\nfaulty group dynamics that social skills could fix.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1 is correct: Frederick Taylor believed if work was scientifically broken down and wages were fair, there\nwould be no reason for conflict.\nStatement 2 is correct: Elton Mayo and the Human Relations movement looked at psychological factors but still\nmaintained that harmony was the natural state, viewing conflict as a correctable pathology.", "page": 2}, {"id": 8, "qnum": 8, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following are categorized under \"Organizational/Management Factors\" that trigger industrial conflicts?\n1. Unfair labor practices such as victimisation of union workers.\n2. Introduction of sudden automation without consulting workers.\n3. Ineffective and biased grievance redressal mechanisms.\nSelect the correct answer using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "1, 2 and 3\nAll three points represent systemic issues coming directly from managerial policies and organizational framework\nerrors. They directly frustrate employees and lay the groundwork for institutionalized conflict.", "page": 3}, {"id": 9, "qnum": 9, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The Modern View of conflict posits a curvilinear relationship between conflict intensity and organizational performance.\nBased on this concept, consider the following statements:\n1. At Level A (low or no conflict), the organization is characterized by apathy, stagnation, and vulnerability to\nenvironmental changes.\n2. At Level B (optimal conflict), the organization reaches peak performance characterized by high creativity,\nself-criticism, and innovation.\n3. At Level C (high conflict), the performance plummets due to chaos, lack of cooperation, and disruption of activities.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "1, 2 and 3\nThe Modern View of Conflict (also known as the Interactionist Perspective) completely rejects the traditional notion that\nall conflict is inherently destructive. Instead: it argues that a completely peaceful, cooperative: and harmonious\norganization is prone to becoming static: complacent, and non-responsive to environmental changes and innovation.\nAccording to this view, there is an inverted-U shaped (curvilinear) relationship between conflict intensity and\norganizational performance: spanning across three distinct levels:\n1. Level A: Low or No Conflict (Dysfunctional)\nCharacteristics: Apathy, stagnation: complacency: non-responsiveness to changes: and lack of new ideas.\nImpact on Performance: Low. When there is absolute harmony or a total absence of conflict, employees suffer from\n\"groupthink.\" No one challenges existing methodologies, which makes the organization highly vulnerable to market\nchanges and structural decay.\nHence, Statement 1 is correct.\n2. Level B: Optimal Conflict (Functional)\nCharacteristics: High creativity: healthy self-criticism: active problem-solving: and continuous Innovation.\nImpact on Performance: High (Peak Performance). This level introduces an optimal amount of functional conflict\n(constructive debate and task-related disagreement). It provides enough tension to stimulate creative thinking:\nchallenge deep-seated assumptions, and drive performance to its absolute peak without boiling over Into animosity.\nHence, Statement 2 is correct.\n3. Level C: High Conflict (Dysfunctional)\nCharacteristics: Chaos, hostility: infighting: mutual distrust, non-cooperation: and operational paralysis.\nImpact on Performance: Low. When conflict crosses the optimal threshold and turns into dysfunctional conflict\n(personal attacks: emotional warfare: or political power struggles): teamwork disintegrates. Coordination plummets: and\norganizational energy is wasted on internal warfare rather than achieving collective goals\nHence, Statement 3 is correct.\nComparative Matrix for Revision\nLeve\nl\nIntensity\nType\nCharacteristics\nPerformance\nA\nLow or none\nDysfunctional\nApathetic, stagnant, complacent, slow to\nadapt\nLow\nB\nOptimal\nFunctional\nViable, self-critical, innovative, creative\nHigh (peak)\nC\nHigh\nDysfunctional\nDisruptive, chaotic, uncooperative, fractured\nLow", "page": 3}, {"id": 10, "qnum": 10, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the behavioral and communication-based sources of conflict, consider the following statements:\n1. Semantic difficulties, jargon, and selective perception act as cognitive barriers that escalate industrial conflict.\n2. Value differences are highly malleable and can be easily resolved through simple communication channels.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: Communication distortions (semantic issues, decoding errors: filtered listening) create false\nassumptions: accelerating conflict.\nStatement 2 is incorrect: Value differences (deep-seated beliefs about fairness: ethics, politics: rights) are notoriously\nrigid and deeply rooted. They cannot be easily or simply resolved through basic communication; they often require\ndeep structural adjustments or structural accommodation.", "page": 4}, {"id": 11, "qnum": 11, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the introduction and fundamental nature of industrial conflict:\n1. Industrial conflict represents a broad, ongoing, and often latent state of structural friction born out of divergent\nbaseline objectives between labor and capital.\n2. An industrial dispute is conceptually synonymous with industrial conflict, and both terms can be used interchangeably\nin statutory legal filings under labor laws.\n3. Much of organizational conflict remains passive, subterranean, or unexpressed, meaning it does not automatically\ncrystallizes into an official dispute.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two\nStatement 1 is correct: As per the foundational principles of Industrial Relations (IR), conflict is an inherent, structural\nreality of the workplace. Employers naturally pursue maximum efficiency: productivity: and managerial control, whereas\nemployees seek maximum economic compensation: safety: and operational autonomy.\nStatement 2 is incorrect: They are not exact synonyms. Conflict is the genus (the general: underlying state of divergent\ninterests): while a Dispute is the species (a specific, formalized, and manifested point of contention over a clear\ndemand: such as a rejected wage revision charter).\nStatement 3 is correct: Latent discontent can simmer indefinitely within an enterprise without ever breaking out Into a\nformal trade union strike: a management lockout: or a legal case before a Labor Court. Therefore: conflict does not\nautomatically equal an official dispute.", "page": 4}, {"id": 12, "qnum": 12, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the historical, Traditional View of workplace conflict:\n1. The Traditional View is structurally anchored in a \"Unitary Perspective,\" which treats the organization as a single,\nharmonious family bound by shared, common goals.\n2. Within this framework, any emergence of conflict is treated as a highly functional indicator that the workforce is\nactively communicating its grievances.\n3. The prescriptive remedy to conflict under this school of thought is immediate structural suppression or absolute\nelimination to restore the natural baseline of harmony.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two\nStatement 1 is correct: The early classical management and human relations schools operated on the Unitary model.\nThey assumed that managers and workers have the exact same long-term Interests: and any disruption is a complete\naberration.\nStatement 2 is incorrect: Under the Traditional View, conflict is seen as purely dysfunctional: destructive: and harmful. It\nis interpreted as a clear sign of managerial failure: poor communication, or toxic agitation by external troublemakers. It\nis never viewed as functional or positive.\nStatement 3 is correct: Because conflict is viewed as a dangerous disease Inside a healthy organizational body, early\ntheories demanded that management completely uproot- ignore: or suppress it to return the corporate environment to\nabsolute peace.", "page": 4}, {"id": 13, "qnum": 13, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding organizational design flaws that trigger internal friction:\n1. \"Role Ambiguity\" occurs when a worker is placed in a position where the performance expectations from two or more\nimmediate supervisors are directly contradictory.\n2. \"Goal Incompatibility\" arises when the structural, performance-linked objectives of one department directly collide\nwith or disrupt the operational mandates of another department within the same firm.\n3. Resource interdependence functions as a major structural driver of conflict because departments must compete\nagainst each other for a finite pool of shared corporate capital, space, or technical assets.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two\nStatement 1 is incorrect: This statement describes Role Conflict, not Role Ambiguity. Role Ambiguity happens when a\nworker's job responsibilities, authority limits: and performance metrics are vague: unwritten: or poorly communicated.\nRole Conflict occurs when expectations are clear but mutually exclusive (e.g.: being caught between opposing orders\nfrom a production manager and a quality inspector).\nStatement 2 is correct: Goal Incompatibility is common in structural design. For example: a sales department is\nIncentivized on high sales volume (offering customized product features to clients): which directly clashes with the\nmanufacturing department's goal of standardization and cost minimization.\nStatement 3 is correct: When departments must share a limited pool of money, equipment, or manpower: it naturally\ncreates a win-lose environment. The success of one team often means a resource deficit for another, driving systemic\ninternal conflict.", "page": 5}, {"id": 14, "qnum": 14, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding specific operational tactics used to halt work:\n1. In both \"Pen-Down\" and \"Tool-Down\" strikes, workers enter the factory or office premises and physically occupy their\nworkstations but explicitly refuse to perform their core job duties.\n2. These tactics are classified as forms of external boycotts because workers must remain outside the physical\nperimeter of the establishment to execute them.\n3. By remaining physically present at their desks or machinery while refusing to work, employees use these tactics to\nprevent management from easily bringing in replacement or temporary labor.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two\nStatement 1 is correct: Pen-down (for white-collar employees) and tool-down (for blue-collar workers) strikes involve\nentering the workplace: taking possession of the workspace: and maintaining an organized: silent refusal to execute\ntasks\nStatement 2 is incorrect: These are distinct forms of sit-down or internal strikes: not external boycotts. Workers\ndeliberately stay inside the premises rather than picketing outside.\nStatement 3 is correct: A primary strategic objective of an Internal stay-in strike (like a tool-down strike) is to sit directly\nat the machinery: making it logistically difficult for the employer to deploy blacklegs (scab labor) to keep production\nrunning.", "page": 5}, {"id": 15, "qnum": 15, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the nature and definition of lockouts:\n1. A lockout represents the ultimate adversarial weapon in the hands of management, functioning as the direct\nemployer-driven counterpart to a workers' strike.\n2. In a lockout, the employer completely terminates the employment contracts of the workforce and permanently closes\ndown the business operation.\n3. A lockout involves the temporary closure of a place of employment, or the suspension of work, or the refusal by an\nemployer to continue to employ any number of persons employed by them.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two\nStatement 1 is correct: Just as a strike is a collective withdrawal of labor by workers to pressure management: a lockout\nis a management-driven withholding of work to pressure employees Into accepting terms of employment.\nStatement 2 is incorrect: A lockout is strictly a temporary measure used as a bargaining leverage tool. The employer\nhas no intention of permanently closing down the enterprise or completely severing the employment relationship; they\nintend to resume normal operations once the labor dispute is resolved. Permanent closure is classified legally as a\n\"Closure.\"\nStatement 3 is correct: This statement precisely tracks the statutory and conceptual definition of a lockout - it is a\ntemporary suspension of work and a physical barring of employees from entering the premises.", "page": 5}, {"id": 16, "qnum": 16, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding management actions under industrial relations frameworks:\n1. A lockout is a weapon of industrial warfare intended to exert coercive pressure on workers to force them to accept\nmanagement's terms, whereas a lay-off is forced by objective economic or structural reasons (e.g., shortage of raw\nmaterials, power failure).\n2. During a lockout, management's actions are driven by a malicious intent to permanently downsize the company's\nworkforce without paying statutory severance.\n3. Unlike a lay-off, which is non-adversarial and stems from operational incapacities, a lockout is inherently adversarial\nand directly linked to an ongoing industrial dispute.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two\nStatement 1 is correct: This highlights a fundamental distinction in IR. Lockouts are tactical: coercive: and motivational\nmaneuvers in a dispute. Lay-offs are situational and Involuntary: caused by breakdown factors like supply chain\ndisruptions: market crashes, or power outages.\nStatement 2 is incorrect: Lockouts do not Involve an Intent to downsize or permanently terminate staff. The employment\nrelationship remains intact but suspended. Permanent workforce reduction falls under \"Retrenchment.\"\nStatement 3 is correct: A lay-off does not Imply an active battle of wills between labor and management; it is a\ndeclaration of operational inability to provide work. A lockout is an aggressive, tactical choice made within an ongoing\ndispute.", "page": 6}, {"id": 17, "qnum": 17, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the conceptual distinction between \"Industrial Conflict\" and \"Industrial\nDispute\":\n1. Industrial conflict is a broad, continuous, and often latent state of structural friction, whereas an industrial dispute is a\ncrystallized, formalized manifestation over specific demands.\n2. All latent industrial conflicts inevitably mature and convert into formal industrial disputes under labor law.\n3. While industrial conflict relates to the broad divergence of strategic interests between labor and capital, an industrial\ndispute requires a clear-cut point of contention that can be adjudicated.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "1 and 3 only\nStatement 1 is correct: Industrial conflict represents the underlying genus - the persistent state of opposition or friction\nborn out of divergent goals (management's desire for control/profit vs. workers' desire for autonomy/wages). A dispute\nis the species - the official manifestation of that conflict.\nStatement 2 is incorrect: Not all conflicts become disputes. An organization can suffer from severe latent conflict (low\nmorale, passive resistance, high turnover) without it ever crystallizing into a formal, legally filed industrial dispute.\nStatement 3 is correct: A dispute requires a definitive, tangible issue (such as a rejected charter of demands regarding\nbonuses or working hours) that a statutory machinery (like a Conciliation Officer or Tribunal) can handle and resolve.", "page": 6}, {"id": 18, "qnum": 18, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the classification of strikes based on the consent of the trade union:\n1. An Official Strike is one that is formally organized, sanctioned, and backed by a registered trade union after following\ninternal constitutional secret ballots or executive notices.\n2. A Wildcat Strike is a spontaneous work stoppage initiated by a group of workers without the formal approval,\nauthorization, or knowledge of their recognized trade union leadership.\n3. Wildcat strikes are structurally stable and are highly encouraged by central trade union federations to maximize\nbargaining leverage.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct: Official strikes follow the formal organizational protocols of the union- ensuring statutory\nalignment with regular labor frameworks.\nStatement 2 is correct: Wildcat strikes (also known as unofficial strikes) bypass the union hierarchy entirely. Workers\nwalk off the job suddenly due to Immediate floor-level grievances.\nStatement 3 is incorrect: Wildcat strikes erode institutional bargaining authority and often violate collective agreements:\nmaking them a major challenge for both management and central union leadership.", "page": 7}, {"id": 19, "qnum": 19, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding strikes classified by the specific tactics used to halt work:\n1. In a Sit-down Strike, workers enter the factory premises, take physical possession of their workstations, but refuse to\nperform work or vacate the plant.\n2. In a Stay-in Strike, workers remain inside the enterprise overnight or for extended periods, effectively blocking\nmanagement from bringing in strike-breakers or replacement labor.\n3. Both sit-down and stay-in strikes are legally recognized as peaceful picketing actions that enjoy complete statutory\nimmunity under all circumstances.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct: Sit-down strikes involve physical presence without economic production: making it Impossible\nfor management to utilize machinery.\nStatement 2 is correct: Stay-in strikes add an element of physical occupation over extended hours to systematically\ndeny management operational access to the premises.\nStatement 3 is incorrect: While these are distinct tactical methods: physical occupation of an employer's property\nwithout working has been held by various courts to cross the line into trespass: stripping workers of automatic statutory\nimmunity if property rights are violated.", "page": 7}, {"id": 20, "qnum": 20, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding subtle operational strike tactics:\n1. A Go-Slow (or Slowdown) strike involves workers remaining at their stations and pretending to work, but deliberately\nreducing their output pace to damage corporate revenue.\n2. In a Work-to-Rule strike, employees follow the absolute literal interpretation of safety manuals, rules, and\nbureaucratic protocols, which paradoxically cripples operational efficiency and causes systemic delays.\n3. Under the Industrial Disputes Act, a \"Go-Slow\" action is legally treated as an identical equivalent to a regular total\nstrike, and workers are fully entitled to wages for that period.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct: A Go-Slow is a subtle tactic where workers draw full attendance benefits but Intentionally\nsuppress productivity.\nStatement 2 is correct: Work-to-Rule weaponizes the organization's own bureaucratic rulebook By refusing any informal\nflexibility or overtime and executing rules to an absurdly strict degree, production grinds to a halt.\nStatement 3 is incorrect: In industrial jurisprudence, a \"Go-Slow\" is viewed as a serious misconduct rather than a\nlegitimate form of strike: as workers continue to occupy positions while secretly sabotaging production. Courts have\nruled that wages can be legitimately deducted for Go-Slow periods", "page": 7}, {"id": 21, "qnum": 21, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding strikes organized for miscellaneous or broader purposes:\n1. A Sympathetic Strike occurs when workers of one industry walk out not because they have a grievance against their\nown employer, but to express solidarity with striking workers of another enterprise.\n2. A General Strike is an extended, macro-level work stoppage that spans across an entire economic sector, region, or\nnation, aimed at pressuring the political government or an entire employing class.\n3. A Sympathetic Strike is a direct economic tool used to resolve a localized, internal dispute regarding an enterprise's\nspecific promotion policies.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct: Sympathetic strikes are rooted in collective worker solidarity across corporate boundaries.\nStatement 2 is correct: General strikes are political-economic instruments designed to mobilize mass labor power\nacross an entire territory or industry to enforce broad class demands\nStatement 3 is incorrect: Sympathetic strikes are, by definition: external to the Immediate employer-employee\nrelationship of the striking unit. They are not used to settle localized internal promotions; they are used to add\nsecondary pressure to a primary dispute taking place elsewhere.", "page": 8}, {"id": 22, "qnum": 22, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding specific functional variants of strikes:\n1. A Token Strike is a short, pre-announced work stoppage (usually lasting an hour or a single day) intended as a\nwarning signal to management before a full-scale, indefinite strike is launched.\n2. A Pen-Down (or Tool-Down) Strike involves clerical or industrial workers entering their offices or factory floors,\noccupying their seats, but refusing to touch their pens, computers, or tools.\n3. A Token Strike cannot legally be converted into an indefinite strike under any circumstances.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct: Token strikes serve as a diagnostic tool for unions to test worker solidarity and signal their\nresolve to management without Immediately inflicting maximum economic damage on either side.\nStatement 2 is correct: Pen-down/Tool-down strikes are variations of the sit-down strike: adapted for white-collar\n(clerical) and blue-collar setups respectively.\nStatement 3 is incorrect: A token strike is merely a preliminary step. If negotiations fail following the token strike: unions\nroutinely upgrade the agitation to an indefinite strike.", "page": 8}, {"id": 23, "qnum": 23, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the legal and operational nature of a Lockout:\n1. A lockout is the management's counterpart to the workers' right to strike, serving as an aggressive or defensive\neconomic weapon in the process of collective bargaining.\n2. A lockout involves the unilateral, temporary closure of a place of employment or the suspension of work by the\nemployer to compel employees to accept certain terms of employment.\n3. A lockout results in the permanent termination of the employer-employee contract and the complete liquidation of the\nbusiness entity.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct: Just as workers use strikes to withhold labor: employers use lockouts to withhold access to\nphysical workplaces during severe industrial disputes to balance bargaining leverage.\nStatement 2 is correct: The primary intent of a lockout is to bring economic pressure on workers so they agree to\nmanagement's operational terms or drop their own demands.\nStatement 3 is incorrect: A lockout is strictly a temporary suspension of work The employment contracts are merely\nfrozen, not severed. It is fundamentally different from retrenchment: closure: or permanent corporate liquidation.\nSource discrepancy: The screenshot highlights A (1 and 2 only), and its explanation supports statements 1 and 2. Its\nconcluding sentence instead says, \"Hence, Option C is the correct answer.\"", "page": 8}, {"id": 24, "qnum": 24, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding how a lockout is distinguished from other management actions:\n1. A Lockout is prompted by an active industrial dispute with an adversarial intent to compel workers, whereas a Lay-off\nis caused by purely objective business issues like shortages of raw materials, power breakdown, or accumulation of\nstocks.\n2. In a Lay-off, the employer actively locks the gates out of malice to punish workers for joining a trade union.\n3. A Closure represents the permanent shutting down of a business place or a department, whereas a Lockout is\ninherently temporary and implies that business will resume once the dispute is settled.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "1 and 3 only\nStatement 1 is correct: The differentiating element is intent. Lockouts are coercive bargaining tools linked directly to\ndisputes. Lay-offs are non-intentional results of supply-chain or operational breakdowns.\nStatement 2 is incorrect: Lay-offs occur because the employer cannot provide work due to genuine external resource\nshortages, not because they will not provide work due to an industrial dispute. Punishing workers by locking gates is a\nlockout (and potentially an unfair labor practice): not a lay-off.\nStatement 3 is correct: Closure ends the legal existence of the workplace permanently. Lockouts keep the structural\nframework intact, waiting for an agreement to restart operations.", "page": 9}, {"id": 25, "qnum": 25, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the legal execution of strikes and lockouts:\n1. The legal definitions of both strikes and lockouts require that the actions must be maintained indefinitely for a\nminimum period of 30 days to be cognizable under industrial dispute laws.\n2. Both strikes and lockouts represent a temporary cessation of the normal operational status quo of an industrial\nestablishment.\n3. While a strike is an act initiated collectively by the workforce or trade unions, a lockout is an act initiated solely by the\nentrepreneurial or managerial authority.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "2 and 3 only\nStatement 1 is incorrect: There is absolutely no minimum statutory duration requirement (like 30 days) for a strike or\nlockout to be recognized A strike or lockout lasting even an hour is legally cognizable under industrial relations\nframeworks.\nStatement 2 is correct: Both instruments pause the active production cycle of an enterprise while keeping the\nunderlying structural relationship intact.\nStatement 3 is correct: They are opposite sides of the same coin: one represents labor power withholding its capacity to\nproduce, and the other represents capital power withholding access to production tools.", "page": 9}, {"id": 26, "qnum": 26, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding unconventional forms of industrial protest:\n1. A Hunger Strike is a form of protest where workers or union leaders fast at or near the workplace to exert moral and\npublic pressure on management to concede to their demands.\n2. A Bandh is a forms of protest that goes beyond a regular industrial strike by coercively shutting down civic life,\ntransport, and commercial shops across a city or state, and has been declared unconstitutional by higher courts in\nIndia.\n3. A hunger strike automatically qualifies as a \"Lockout\" because management refuses to serve food inside the\ncorporate cafeteria during the protest.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct: Hunger strikes function through moral, psychological: and public relations pressure, focusing\nattention on the dispute.\nStatement 2 is correct: The judiciary distinguishes a peaceful strike from a \"Bandh.\" Because a Bandh involves the\nrestriction of citizens' fundamental rights to travel and work through intimidation or force, it has been declared illegal\nand unconstitutional.\nStatement 3 is incorrect: A hunger strike is an action taken by workers. A lockout is an action taken by management to\nclose the factory gates. The status of a company cafeteria has nothing to do with the legal definition of a lockout.", "page": 9}, {"id": 27, "qnum": 27, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the maintenance and statistical tracking of records of industrial conflicts:\n1. Records of industrial conflicts strictly capture institutional strikes and lockouts, while ignoring micro-indicators like\nabsenteeism, labor turnover, and passive grievances.\n2. The Labour Bureau (under the Ministry of Labour and Employment) is the central nodal agency in India responsible\nfor compiling, processing, and publishing statistics on industrial disputes.\n3. For an industrial dispute to be officially recorded in national labor statistics, it must involve a minimum threshold of\nworkers or result in a minimum number of total mandays lost.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "2 and 3 only\nStatement 1 is incorrect: While official public registers focus heavily on overt disputes (strikes and lockouts),\ncomprehensive organizational records of industrial conflict must account for both manifest/overt conflict (strikes,\nlockouts, gheraos) and latent/covert conflict (skyrocketing employee absenteeism- structural labor turnover: and a\nsurge in individual grievance filings). Restricting records strictly to strikes provides an incomplete picture of industrial\nhealth.\nStatement 2 is correct: In India: the Labour Bureau collects, collates, and publishes comprehensive annual statistics\nregarding industrial disputes, mandays lost, and work stoppages across various sectors.\nStatement 3 is correct: For statistical uniformity, official data collection frameworks generally specify a floor threshold\n(e.g., in India: statistics usually capture work stoppages involving 10 or more workers directly or Indirectly) to distinguish\ntrivial floor-level issues from macro-economically significant industrial disputes.", "page": 10}, {"id": 28, "qnum": 28, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the socio-economic impact of industrial disputes specifically on the\nworking class:\n1. The most immediate economic consequence of an unjustified or illegal strike for workers is the dynamic loss of\nregular wages and subsequent depletion of personal or family savings.\n2. Protracted industrial disputes frequently result in severe psychological stress, reduced morale, and erosion of\nlong-term job security among the workforce.\n3. During an official strike period, trade unions in India are legally mandated by statutory law to fully reimburse 100% of\nthe lost salaries of all participating workers out of state funds.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only\nStatement 1 is correct: Under the principle of \"No Work, No Pay,\" workers participating in a strike face a direct financial\npenalty: causing immediate economic hardship.\nStatement 2 is correct: Beyond financial parameters, ongoing friction with management creates an adversarial\nworkplace atmosphere: resulting in psychological strain: anxiety: polarization between striking and non-striking workers:\nand potential disciplinary retrenchment.\nStatement 3 is incorrect: There is absolutely no statutory requirement or state fund in India that guarantees or\nmandates the reimbursement of wages to striking workers. While some highly organized unions maintain a voluntary\n\"Strike Fund\" to provide minor subsistence relief to their members, these are completely private, limited, and\nnon-statutory.", "page": 10}, {"id": 29, "qnum": 29, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the direct effects of protracted industrial disputes on the working class:\n1. Beyond direct wage loss during an unapproved strike period, prolonged industrial disputes structurally diminish\nworkers’ economic security through high personal indebtedness.\n2. The psychological spillover of an active industrial dispute often manifests as a breakdown of social cohesion, causing\npersistent intra-household friction and diminished floor-level morale.\n3. Every prolonged industrial dispute guarantees a proportional statutory financial payout to the workers from state\nwelfare funds, neutralizing individual economic distress.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two\nStatement 1 is correct: When workers go on prolonged strikes, the complete cessation of earnings forces them to dip\ninto personal savings or borrow from informal: high-interest moneylenders: locking them into cycles of high personal\ndebt.\nStatement 2 is correct: Industrial disputes are mentally taxing. The prolonged economic insecurity: fear of job\ntermination: and workplace hostility create cognitive stress that spills over into the personal domain, eroding floor\nmorale and fracturing family/community relationships.\nStatement 3 is incorrect: There is no absolute statutory guarantee of financial compensation from state welfare funds to\nsupport striking workers. If a strike is declared illegal under the Industrial Disputes Act, workers suffer a complete loss\nof wages without state-sponsored relief.", "page": 10}, {"id": 30, "qnum": 30, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the impact of industrial disputes on management and employers:\n1. The organizational impact of an industrial dispute is limited entirely to direct short-term production loss, leaving\nlong-term fixed capital completely unaffected.\n2. Prolonged workplace friction creates a strategic deficit by driving away high-skilled human talent and severely\naltering the firm's brand reputation in product markets.\n3. Industrial disputes compromise an employer's financial position by generating high legal costs through prolonged\nlitigation before labor tribunals and courts.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "2 and 3 only\nStatement 1 is incorrect: The impact goes far beyond short-term production drops. Extended stoppages can result in\nfixed machinery deteriorating from disuse, missed delivery deadlines that trigger heavy financial penalties: and a total\nloss of future supply contracts.\nStatement 2 is correct: An enterprise known for constant labor disputes faces severe corporate Image damage.\nHigh-performing talent avoids joining such firms: and consumers may boycott their products due to a perception of poor\ncorporate governance.\nStatement 3 is correct: Disputes force employers to divert substantial financial resources toward legal retainers, court\nappearances: and advisory consultations before Conciliation Officers- Labor Courts, and Industrial Tribunals", "page": 11}];
+    const STORE_KEY = 'visionias_state_industrial_conflicts_questions_and_answers__industrialconflictsand_test_1_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_032_industrial_conflicts_questions_and_answers", "title": "Industrial Conflicts Questions and Answers (Ch- 7 IndustrialConflictsand test 1)", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Industrial_Conflicts_Questions_and_Answers.pdf", "href": "../pdfs/f17/Industrial_Conflicts_Questions_and_Answers.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

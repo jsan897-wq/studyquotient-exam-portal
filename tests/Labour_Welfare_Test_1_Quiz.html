@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Labour Welfare Test 1</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Labour Welfare Test 1</h1>
+          <p>36 EPFO Questions • 36 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Labour Welfare Test 1", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nintroduction and constitutional basis of Labour\nWelfare in India:\n1. Article 38 of the Directive Principles of State Policy\n(DPSP) mandates the State to secure a social order for\nthe promotion of the welfare of the people, which\nserves as a cornerstone for labor welfare legislation.\n2. Article 41 explicitly guarantees a fundamental right to\na living wage and a decent standard of life to all\nindustrial workers.\n3. The modern concept of labor welfare is dynamic and\nelastic, changing its boundaries according to the socio-\neconomic development of the society.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: Article 38 is a foundational\npillar for welfare in India. It directs the State to strive to\npromote the welfare of the people by securing and\nprotecting a social order in which justice—social,\neconomic, and political—shall inform all institutions of\nnational life, aiming to minimize inequalities in income,\nstatus, and opportunities among workers.\nStatement 2 is incorrect: While the concept\nmentioned is part of the Indian Constitution, it contains\ntwo errors: First, Article 43 (not Article 41) deals with\nsecuring a living wage, conditions of work ensuring a\ndecent standard of life, and full enjoyment of leisure.\nSecond, these provisions are part of the Directive\nPrinciples of State Policy (Part IV), which are legally\nnon-enforceable guidelines for the State, not justiciable\nFundamental Rights (Part Ill). Article 41 instead focuses\non the right to work, to education, and to public\nassistance in certain cases.\nStatement 3 is correct: Labour welfare is\nfundamentally an elastic and dynamic concept. It\ncannot be rigidly defined for all times. What is looked\nupon as a luxury or an additional amenity today (e.g.,\nair-conditioned workspaces, digital mental health\ncounseling) becomes an absolute minimum necessity\ntomorrow as industrial civilization progresses and\neconomic baselines elevate.", "page": 1}, {"id": 2, "qnum": 2, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\ndefinitions and nature of Labour Welfare:\n1. According to the International Labour Organization\n(ILO), labor welfare services are strictly restricted to the\ninternal boundaries of a factory floor and exclude\ncommunity or family-level amenities.\n2. Labour welfare is fundamentally a one-dimensional\nconcept aimed exclusively at increasing the raw\nphysical productivity of the workforce for corporate\nprofitability.\n3. Welfare measures are designed to counteract the\nnegative social and physical side-effects of rapid\nindustrialization on the working class.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 and 2 only", "B": "3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: The ILO broadens the scope\nof labor welfare into intra-mural (inside the undertaking)\nand extra-mural (outside the undertaking) amenities.\nThe ILO explicitly includes services such as housing,\nmedical care, education, and recreational facilities that\nextend to the workers' families and communities,\nmeaning it is not strictly restricted to internal factory\nboundaries.\nStatement 2 is incorrect: Labour welfare is\nmultidimensional, not one-dimensional. While it does\nimprove industrial efficiency as a secondary effect, its\nprimary goals are humanitarian, social, and civic—\nfocused on protecting the dignity of workers, ensuring\nsocial justice, and developing the complete personality\nof the worker. Reducing it purely to \"raw physical\nproductivity for corporate profit\" overlooks its core social\nsecurity and welfare components.\nStatement 3 is correct: Industrialization brings\nstructural challenges: congested urban slums,\noccupational diseases, family alienation, and\npsychological stress. Labour welfare operates as an\ninstitutional counter-force to soften these harsh side-\neffects, providing workers with a clean environment,\nhealth safeguards, and social support systems.\nChapter 9: Labour Welfare — Test 1 • 36 Questions | Marks: 90.0\nFont Size 10 Edition • Full Solutions", "page": 1}, {"id": 3, "qnum": 3, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nevolution of labor welfare frameworks in India:\n1. Article 43A of the Constitution was inserted via an\namendment to encourage the state to secure the\nparticipation of workers in the management of\nundertakings.\n2. Article 24 serves as a strict prohibition framework by\nbanning the employment of children below the age of\n14 years in any factory, mine, or other hazardous\nemployment.\n3. The implementation of labor welfare in India relies\nentirely on voluntary corporate philanthropy, with no\nstatutory or mandatory obligations placed on\nemployers.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Added by the 42nd\nConstitutional Amendment Act of 1976, Article 43A is an\nextension of industrial democracy and labor welfare. It\ndirects the State to take steps, by suitable legislation or\nin any other way, to secure the participation of workers\nin the management of undertakings, establishments, or\nother organizations engaged in any industry.\nStatement 2 is correct: Article 24 is a Fundamental\nRight under the Rights Against Exploitation. It provides\nthat \"No child below the age of fourteen years shall be\nemployed to work in any factory or mine or engaged in\nany other hazardous employment.\" This forms the\nconstitutional baseline for child labor welfare laws.\nStatement 3 is incorrect: Labour welfare in India is\nhighly structured through both statutory and non-\nstatutory measures. The state does not leave welfare to\nthe whims of voluntary corporate philanthropy alone.\nMajor legislations like the Factories Act, 1948, Mines\nAct, 1952, and the modern Labour Codes impose strict\nstatutory, legally enforceable obligations on employers\nto provide basic welfare, safety, and health\ninfrastructure.", "page": 1}, {"id": 4, "qnum": 4, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Welfare definitions often split amenities into\ndistinct categories. Consider the following\nstatements regarding these divisions:\n1. Intra-mural welfare amenities refer to those\nprovisions given to the workers outside the walls of the\nindustrial establishment.\n2. Extra-mural welfare amenities include creches,\ndrinking water systems, canteens, and specialized\nsafety goggles provided directly on the shop floor.\n3. The provision of subsidized housing, cooperative\nconsumer societies, and schooling for workers' children\nfall under the domain of extra-mural welfare.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 and 2 only", "B": "3 only", "C": "2 and 3 only", "D": "1, 2 and 3 Chapter 9: Labour Welfare — Test 1 • 36 Questions | Marks: 90.0 Font Size 10 Edition • Question Paper"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: This statement reverses the\nactual definition. Intra-mural welfare amenities are\nthose provided within the boundaries of the industrial\nestablishment (inside the factory walls), such as\nventilation, lighting, first-aid boxes, and rest sheds.\nStatement 2 is incorrect: Creches, drinking water,\ncanteens, and shop-floor safety gear are classic\nexamples of intra-mural amenities because they are\nutilized by workers inside the plant during working\nhours. They do not fall under extra-mural welfare.\nStatement 3 is correct: Extra-mural welfare amenities\nextend beyond the workspace into the daily life of the\nworker. Educational institutions for youth, cooperative\ncredit societies, athletic fields, and worker housing\ndevelopments are situated outside the factory gates\nand qualify as extra-mural infrastructure.", "page": 1}, {"id": 5, "qnum": 5, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nspecific Constitutional Articles that guide labor\nwelfare and living conditions in India:\n1. Article 42 directs the State to make provisions for\nsecuring just and humane conditions of work and for\nmaternity relief.\n2. Article 47 links labor welfare with public health,\ndirecting the State to raise the level of nutrition and the\nstandard of living of its people.\n3. The Directive Principles of State Policy relating to\nlabor welfare are enforceable in courts of law, allowing\nworkers to file writs to immediately implement higher\nwelfare standards.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Article 42 explicitly targets the\nmicro-environment of the workplace and gender-\nspecific social security. It mandates that the State shall\nmake provision for securing just and humane conditions\nof work and for maternity relief, which forms the\nconstitutional basis for acts like the Maternity Benefit\nAct.\nStatement 2 is correct: Article 47 treats public health\nand vitality as a duty of the State. It states that the State\nshall regard the raising of the level of nutrition and the\nstandard of living of its people and the improvement of\npublic health as among its primary duties, which\nindirectly covers industrial workers' dietary baselines\nand health access.\nStatement 3 is incorrect: According to Article 37, the\nDirective Principles of State Policy (DPSPs) are\nexplicitly non-justiciable/non-enforceable in a court of\nlaw. Workers cannot file a writ petition to force the state\nto immediately create new welfare laws based on these\narticles. Instead, these principles are fundamental to\nthe governance of the country, and the legislature\napplies them when drafting statutory acts.", "page": 2}, {"id": 6, "qnum": 6, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nfirst phase of the evolution of labor welfare in India:\n1. This phase was characterized by a complete\nabsence of any statutory labor enactments due to the\nlaissez-faire policy of the colonial government.\n2. The primary driver behind the enactment of the early\nFactories Acts was pressure from Lancashire cotton mill\nowners in Britain who feared cheap Indian labor\ncompetition.\n3. Early welfare measures during this period were\nlargely limited to basic regulations regarding the\nworking hours of women and children, rather than\npositive amenities.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: While the colonial\ngovernment generally followed a policy of non-\ninterference, this phase was not completely devoid of\nstatutory laws. Notable enactments included the\nFactories Act of 1881 and the Factories Act of 1891.\nTherefore, saying there was a \"complete absence\" is\nfactually wrong.\nStatement 2 is correct: The historical trigger for early\nlabor regulations in India was not pure altruism. British\nmanufacturers in Lancashire were alarmed by the rapid\ngrowth of the Indian cotton textile industry operating\nwith cheap, unregulated labor. They pressured the\nBritish Parliament to introduce labor restrictions in India\nto create a level playing field.\nStatement 3 is correct: The early Acts (1881 and\n1891) focused almost strictly on regulatory boundaries\n—such as limiting the hours of work for children and\nwomen, and providing basic fencing for dangerous\nmachinery. Positive welfare amenities (like canteens,\ncreches, or medical benefits) were completely missing\nduring this phase.\nChapter 9: Labour Welfare — Test 1 • 36 Questions | Marks: 90.0\nFont Size 10 Edition • Full Solutions", "page": 2}, {"id": 7, "qnum": 7, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nsecond phase of labor welfare development in\nIndia:\n1. The onset of World War I and the subsequent\nestablishment of the International Labour Organization\n(ILO) in 1919 provided a massive global impetus to\nlabor welfare practices in India.\n2. The Royal Commission on Labour recommended a\nhighly restrictive approach, arguing that welfare\nmeasures should be delayed until India achieved\nindustrial self-sufficiency.\n3. The Factories Act of 1934, passed during this phase,\nsystematically expanded welfare provisions by reducing\nstatutory weekly working hours to 54 hours.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: World War I created an\nintense demand for production, highlighting the need for\na stable, healthy labor force. Simultaneously, India\nbecoming a founding member of the ILO in 1919 forced\nboth the government and employers to align national\nframeworks with international labor standards.\nStatement 2 is incorrect: The Royal Commission on\nLabour (Whitley Commission) did not recommend\ndelaying welfare. On the contrary, it strongly advocated\nfor expansive labor welfare amenities, health\nprotections, and housing. It serves as a cornerstone\ndocument that shaped modern Indian industrial\nrelations policy.\nStatement 3 is correct: Drawing directly from the\nRoyal Commission's recommendations, the Factories\nAct of 1934 was passed. It introduced much better\nstatutory safety grids and reduced the legal weekly\nworking hour ceiling for perennial factories to 54 hours.", "page": 2}, {"id": 8, "qnum": 8, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\npost-independence era of labor welfare:\n1. The Directive Principles of State Policy (DPSP) in the\nConstitution of India explicitly lay down the state's\nobligation to secure a living wage and decent conditions\nof work.\n2. The Factories Act of 1948 made it legally mandatory\nfor the first time to appoint qualified Welfare Officers in\nany factory employing 250 or more workers.\n3. Post-independence labor welfare shifted\nconceptually from a purely voluntary •charity-based\"\nparadigm to a statutory \"right-based\" paradigm.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None Chapter 9: Labour Welfare — Test 1 • 36 Questions | Marks: 90.0 Font Size 10 Edition • Question Paper"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Articles such as Article 39, 42,\nand 43 of the DPSP mandate that the state must direct\nits policy toward securing the health and strength of\nworkers, ensuring just and humane conditions of work,\nand providing a living wage.\nStatement 2 is incorrect: While the Factories Act of\n1948 did introduce the mandatory statutory\nappointment of specialized Welfare Officers, the\nemployment threshold required to trigger this mandate\nis 500 or more workers, not 250. (The 250-worker\nthreshold applies to setting up a mandatory canteen).\nStatement 3 is correct: With a democratic constitution\nand the declaration of a \"Welfare State,\" labor\namenities ceased to be mere tokens of employer\ngenerosity. They became statutory rights heavily\nbacked by extensive inspection enforcement systems.", "page": 2}, {"id": 9, "qnum": 9, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following descriptions of core\nphilosophical approaches to labor welfare:\n1. The Humanitarian Approach: Grounded on the\nfundamental ethical belief that workers are human\nbeings first and factors of production second, meaning\ntheir physical and mental well-being must be preserved.\n2. The Utilitarian Approach: Based on the economic\ncalculation that providing welfare amenities directly\nincreases worker efficiency, thereby optimizing factory\noutput and overall profitability.\n3. The Paternalistic Approach: Operates on the premise\nthat the state must completely take over the ownership\nof all private industrial assets to protect workers from\ncapitalist exploitation.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statements 1 and 2 are correct: The Humanitarian\napproach appeals to the conscience, stating that since\nlabor spends a huge part of their life inside a factory,\nthey deserve basic human dignity. The Utilitarian (or\nefficiency) approach links welfare to production\neconomics, validating the phrase: 'Happy workers are\nproductive workers.\"\nStatement 3 is incorrect: The Paternalistic approach\nhas nothing to do with state ownership or socialism.\nInstead, it refers to the practice where the individual\nemployer acts as a benevolent father figure toward the\nemployees. The employer provides housing, education,\nand health amenities out of a sense of family-like\nobligation, but often expects absolute obedience and\nnon-unionization in return.", "page": 3}, {"id": 10, "qnum": 10, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nPolice Theory of Labour Welfare:\n1. It is based on the assumption that employers are\nnaturally selfish and will always seek to maximize\nprofits at the cost of the health and safety of their\nworkmen.\n2. It states that welfare measures will only be\nimplemented when employers are forced to do so under\nthe coercive power of state legislation and penalties.\n3. IJnder this theory, the internal motivation of the\nemployer to provide welfare is purely driven by religious\npenance and spiritual salvation.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statements 1 and 2 are correct: The Police Theory\ntreats labor welfare as a pure law-and-order Issue. It\nassumes that without a state \"police\" mechanism\n(factory inspectors, fines, imprisonment clauses),\nmanagement will brutally exploit labor. Hence, any\nwelfare achieved under this theory is due to external\nlegislative compulsion.\nStatement 3 is incorrect: Internal spiritual motivation\nor religious penance describes the Religious Theory of\nlabor welfare, not the Police Theory. The Police Theory\nrelies on fear of state punishment, not religious\ndevotion.", "page": 3}, {"id": 11, "qnum": 11, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nPhilanthropic and Religious theories of labor\nwelfare:\n1. The Philanthropic Theory assumes that man is a\nsocial animal and that wealthy employers possess an\ninherent, instinctive urge to do good for their fellow\nhuman beings out of pure affection.\n2. The Religious Theory treats welfare as an investment\nwhere the employer believes that good deeds\nperformed in this life (like building hospitals or schools\nfor workers) will bring spiritual benefits or cancel out\nsins in the afterlife.\n3. Both theories strongly advocate that labor welfare\nmust be strictly institutionalized through aggressive,\ncoercive trade union strikes.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statements 1 and 2 are correct: The Philanthropic\ntheory relies on humanitarian love (philanthropy) \"here\nan employer voluntarily introduces clean drinking water,\nschools, or recreational clubs simply because they want\nto help. The Religious theory is built on institutional\nreligious tenets (such as Karma or charity commands),\nwhere the employer views welfare as a spiritual duty to\nsecure salvation.\nStatement 3 is incorrect: Both of these theories are\nentirely dependent on the voluntary, internal mindset of\nthe employer. They do not rely on trade union agitation,\ncollective bargaining, or worker strikes to enforce\nwelfare.", "page": 3}, {"id": 12, "qnum": 12, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nPaternalistic / Trusteeship Theory of labor welfare:\n1. It holds that the industrialist holds the entire capital\nand business assets in trust for the welfare of t he\nsociety and the workforce.\n2. It assumes that workers are fully mature, highly\neducated partners who should completely dominate the\nfinancial decision-making process of the company.\n3. This theory was heavily championed by Mahatma\nGandhi as a peaceful alternative to violent Marxist class\nstruggle.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3 Chapter 9: Labour Welfare — Test 1 • 36 Questions | Marks: 90.0 Font Size 10 Edition • Question Paper"}, "correctAnswer": "C", "explanation": "Statements 1 and 3 are correct: The Trusteeship\ntheory (closely linked to paternalism) assumes that the\ncapitalist does not truly \"own\" wealth but is merely a\n\"trustee\" of social property. Mahatma Gandhi\npopularized this model, arguing that employers should\ntake care of their workers' lives like family members,\navoiding hostile industrial disputes.\nStatement 2 is incorrect: On the contrary, this theory\nassumes a certain level of worker dependence. It treats\nworkers like minors or children who lack the capacity to\nlook after themselves, meaning the paternalistic\nemployer must step in to make decisions for their well-\nbeing.", "page": 3}, {"id": 13, "qnum": 13, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nstrategic use of labor welfare:\n1. The Placating Theory operates on the premise that\nlabor is organized, militant, and conscious of its rights,\nmeaning employers provide timely welfare concessions\nto appease them and prevent strikes.\n2. The Public Relations Theory states that providing\nhigh-profile welfare amenities (like clean colonies or\ncompany hospitals) is primarily done to build a pristine\nimage of the company in the eyes of consumers and\ncivil society.\n3. Both theories assume that the employer's core\nmotivation for introducing welfare is purely selfless and\nethical.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statements 1 and 2 are correct: Under the Placating\ntheory, welfare is used as a tactical shield to prevent\nlabor unrest. You \"placate\" (appease) militant trade\nunions by giving them facilities before they launch an\nindustrial dispute. Under the Public Relations theory,\nwelfare is used as an advertising tool. It helps recruit\ntop talent and creates a positive corporate brand\nidentity in the market.\nStatement 3 is incorrect: Both theories are clearly\negoistic and utilitarian. Welfare is used as a tool to\nachieve secondary business goals (preventing union\nstrikes or boosting corporate image), rather than out of\npure, selfless care for the workers.", "page": 4}, {"id": 14, "qnum": 14, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nFunctional (or Efficiency) Theory of Labour Welfare:\n1. It argues that welfare is a mechanism to secure the\npreservation and efficiency of labor, directly\ntransforming it into a tool for higher industrial\nproductivity.\n2. According to this theory, money spent on labor\nwelfare is not a wasteful expenditure or a structural\nloss, but a highly sound capital investment.\n3. This theory argues that physical health,\npsychological peace, and clean housing directly reduce\nabsenteeism and workplace accidents.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "C", "explanation": "Statements 1, 2, and 3 are correct: The Functional\ntheory is the most modern, scientifically accepted\ntheory of labor welfare. It bridges the gap between\nmanagement and labor by proving that welfare has an\neconomic function. When an employer provides\nnutritious food in a canteen, safe housing, and rest\nintervals, the worker's fatigue decreases. This directly\nleads to lower absenteeism, fewer accidents, and a\ndramatic jump in production output. Thus, welfare pays\nfor itself.", "page": 4}, {"id": 15, "qnum": 15, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\ninherent nature and scope of labor welfare:\n1. Labor welfare is a dynamic and flexible concept that\nchanges across different time periods, regions, and\nsocio- economic setups.\n2. Welfare measures are strictly limited to the interior\nphysical boundaries of the factory floor, explicitly\nexcluding the worker's family life.\n3. The core purpose of labor welfare is to help develop\nthe worker as a whole person, addressing both their\nphysical and mental well-being.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Labor welfare is not fixed or\nstatic. What was considered a luxury welfare measure\nin 1920 (e.g., basic clean drinking water) is now a\nmandatory minimum requirement. It varies across\ncountries based on their economic development.\nStatement 2 is incorrect: The scope of labor welfare\nincludes both intra-mural (inside the factory, like\nventilation or canteens) and extra-mural measures\n(outside the factory, like cooperative housing, schools\nfor workers' children, and family holiday homes).\nTherefore, it does not exclude their family life.\nStatement 3 is correct: Labor welfare is holistic. It\naims to cushion the harsh impacts of industrial work,\nensuring that the worker's health, social life, and mental\nstate remain stable.", "page": 4}, {"id": 16, "qnum": 16, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\ntheoretical foundations of labor welfare:\n1. The Religious Theory relies on the psychological\nmechanism of guilt, fear of divine punishment, and the\nspiritual quest for redemption.\n2. The Placating Theory treats labor welfare as a\ntactical expense to counter union militancy, rather than\na genuine tool for human development.\n3. The Functional Theory rejects all forms of physical\nand psychological well-being, focusing entirely on\nmechanical automation.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3 Chapter 9: Labour Welfare — Test 1 • 36 Questions | Marks: 90.0 Font Size 10 Edition • Question Paper"}, "correctAnswer": "A", "explanation": "Statements 1 and 2 are correct: The Religious theory\nutilizes spiritual motivations like doing good deeds to\nearn blessings or avoid divine displeasure. The\nPlacating theory sees welfare as a defensive strategy to\nminimize strikes and handle union demands, rather\nthan a program for true worker empowerment.\nStatement 3 is incorrect: The Functional theory does\nnot reject human well-being. On the contrary, it\nemphasizes that a worker's physical health and\npsychological peace are the absolute keys to\nmaximizing industrial output. It treats human capital as\na vital asset that requires regular maintenance and\ncare.", "page": 4}, {"id": 17, "qnum": 17, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following Labour Welfare Theories\nwith their core operational principles:\nI. Police Theory — Q. Coercive legislative enforcement\nby the state.\nII. Placating Theory — P. Appeasing organized labor to\npreserve peace.\nIII. Functional Theory — S. Direct correlation between\nworker health and productivity.\nIV. Public Relations Theory — R. Building a positive\ncorporate brand image.\nWhich of the following options represents the\ncorrect operational match?", "options": {"A": "I-P, II-Q, III-R, IV-S", "B": "I-Q, II-P, III-S, IV-R", "C": "I-Q, II-S, III-P, IV-R", "D": "I-R, II-P, III-S, IV-Q"}, "correctAnswer": "B", "explanation": "l. Police Theory — Q. Coercive legislative enforcement\nby the state\nThe Concept: This theory is built on a pessimistic view\nof human nature, assuming that employers are naturally\nselfish and profit-driven. It suggests they will choose to\nexploit workers unless an external authority steps in.\nThe Principle: Welfare is treated strictly as a law-and-\norder issue. The state must act as a \"police force,\"\nusing coercive legislation, mandatory acts, factory\ninspectors, and heavy penalties to legally compel\nemployers to provide basic safety and health amenities.\nII. Placating Theory — P. Appeasing organized labor\nto preserve peace\nThe Concept: As trade unions grow more organized,\nvocal, and militant, they gain the collective power to\ndisrupt operations through strikes and agitations.\nThe Principle: \"Placating\" means to appease or pacify.\nUnder this model, management uses timely welfare\nconcessions (like sudden bonuses or better rest rooms)\nas a defensive tactical shield to appease dissatisfied\nworkers and buy industrial peace before unrest turns\ninto a costly strike. Ill. Functional Theory — S. Direct\ncorrelation between worker health and productivity\nThe Concept: Also recognized as the Efficiency\nTheory, this is the most modern, scientifically validated\napproach to labor welfare. It treats welfare expenditure\nnot as a loss or simple charity, but as a strategic capital\ninvestment.\nThe Principle: It highlights a direct correlation between\nworker well—being and output. When an employer\ninvests in clean housing, proper nutrition, and fatigue\nmanagement, worker health improves. This directly\nreduces absenteeism and accidents while optimizing\noverall industrial productivity. M. Public Relations\nTheory — R. Building a positive corporate brand image\nThe Concept: In a competitive market, a company's\npublic reputation matters to consumers, investors, and\npotential job candidates.\nThe Principle: This theory treats welfare activities as a\npowerful public relations or advertising mechanism. By\nsetting up high-visibility amenities—such as beautiful\nworker colonies, schools for employees' children, and\nclean corporate hospitals—the management projects a\npositive, socially responsible corporate brand image to\nthe outside world.\nChapter 9: Labour Welfare — Test 1 • 36 Questions | Marks: 90.0\nFont Size 10 Edition • Full Solutions", "page": 5}, {"id": 18, "qnum": 18, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\ninstitutional agencies that execute labor welfare:\n1. Statutory welfare comprises those provisions that\nemployers are legally bound to implement under state-\nenforced, central, or provincial legislations.\n2. Voluntary welfare refers exclusively to welfare\nactivities initiated out of philanthropic benevolence or\nhumanitarian care by the employer, completely\nindependent of legal coercion.\n3. Mutual welfare is a unique bipartite system entirely\nfunded and managed by corporate employers, where\ntrade unions are explicitly barred from decision-making.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Statutory welfare is\nmandatory. It is backed by the coercive sovereign\npower of the state. Failure to comply with these\nprovisions (such as the welfare standards in the\nFactories Act) results in prosecution, fines, or\nimprisonment.\nStatement 2 is correct: Voluntary welfare represents\nthe optional programs that progressive employers\nintroduce on their own. These stem from advanced\nhuman resource philosophies, religious charity, or\ncorporate social responsibility, going above and beyond\nthe minimum baseline set by law.\nStatement 3 is incorrect: Mutual welfare is not\nmanaged exclusively by employers. It is a collaborative,\nworker-centric or union-driven mechanism. It involves\nmutual help where workers themselves form collectives,\nfriendly societies, or trade union funds to support one\nanother during periods of illness, accidents, or\nunemployment through shared contributions.", "page": 5}, {"id": 19, "qnum": 19, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nstructural classification of labor welfare measures:\n1. Intra-mural welfare measures are strictly limited to\namenities provided outside the physical boundaries of\nthe establishment to support the worker's social life.\n2. Créches, rest shelters, canteens, and clean drinking\nwater facilities are classified as standard intra-mural\namenities under industrial welfare frameworks.\n3. Cooperative credit societies, employee housing\nschemes, holiday homes, and educational facilities for\nworkers' children are classic examples of extra-mural\nwelfare.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: The statement has reversed\nthe definitions. Intra-mural welfare measures are\nservices and amenities provided inside or within the\nphysical walls of the industrial plant or factory floor\n(e.g., ventilation, lighting, canteens). Facilities provided\noutside the factory to improve the community life of\nworkers are classified as extra-mural.\nStatement 2 is correct: Because creches, rest\nshelters, canteens, and drinking water are structural\nfacilities utilized by workers during their active shift\nhours inside the industrial enterprise, they are formally\ngrouped as intra-mural.\nStatement 3 is correct: Extra-mural amenities look\nbeyond the immediate shop floor. Programs like micro-\ncredit, residential housing townships, holiday getaways,\nand schooling target the holistic upliftment of the\nworker's family life outside working hours.", "page": 5}, {"id": 20, "qnum": 20, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following specific statutory welfare\nthresholds mandated under traditional Indian\nfactory legislation:\n1. The appointment of a specialized, qualified Welfare\nOfficer becomes legally compulsory in any factory\nwhere 500 or more workers are ordinarily employed.\n2. A clean, well-lit Canteen facility must be structurally\nprovided and maintained by the management if the\nfactory employs more than 250 workers.\n3. A suitable Creche room for the children of women\nworkers (under the age of six years) must be provided if\nthe factory employs more than 30 women workers.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None Chapter 9: Labour Welfare — Test 1 • 36 Questions | Marks: 90.0 Font Size 10 Edition • Question Paper"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: Section 49 of the traditional\nFactories Act establishes that any industrial unit\nemploying 500 or more workers must appoint a\ndedicated Welfare Officer to act as a bridge between\nmanagement, labor, and state regulations.\nStatement 2 is correct: Section 46 mandates that the\nstate government can make rules requiring the\nemployer to construct a fully functioning canteen if the\nemployment roster crosses the 250- worker mark.\nStatement 3 is correct: Section 48 focuses on gender-\nspecific welfare, establishing that a clean, safe creche\nfor kids under six must be operational if the number of\nwomen workers exceeds 30.", "page": 5}, {"id": 21, "qnum": 21, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nsocio-legal framework of Social Security:\n1. Unlike general labor welfare, social security is a\ntargeted security net designed to protect individuals\nagainst specific life contingencies such as sickness,\nmaternity, invalidity, old age, and unemployment.\n2. Social security measures can be broadly divided into\ntwo structural categories: Social Assistance (entirely\nfinanced by the state from general taxation) and Social\nInsurance (financed via joint contributions from\nemployers and\n3. employees). The International Labour Organization\n(ILO) completely excludes medical care and healthcare\naccess from its official conventions on the minimum\nstandards of social security.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: General labor welfare is broad\nand continuous (e.g., clean air, rest rooms), whereas\nsocial security acts as an insurance or financial cushion\nactivated only when a worker faces a specific crisis or\ncontingency that threatens their earning capacity.\nStatement 2 is correct: Social security relies on these\ntwo distinct pillars. Social Assistance is a non-\ncontributory benefit provided to poor citizens out of\npublic funds (e.g., old-age pensions). Social Insurance\nis a contributory pool where workers and employers co-\npay into a fund (e.g., ESI or Provident Fund scheme) to\nclaim benefits later as a right.\nStatement 3 is incorrect: Medical care is a\ncornerstone of global social security. The ILOs\nlandmark Social Security (Minimum Standards)\nConvention, 1952 (No. 102) explicitly lists medical care\nas the very first of its nine core branches of social\nprotection.", "page": 6}, {"id": 22, "qnum": 22, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nclassification of labor welfare measures based on\ntheir location:\n1. Intra-mural welfare measures include safety\ninfrastructure, occupational health checks, provisions\nfor clean drinking water, and operational rest rooms\nwithin the industrial precinct.\n2. Extra-mural welfare measures focus entirely on the\nworker's socio-communal footprint outside the factory\nwalls, including subsidized residential housing,\ncooperative consumer stores, and holiday homes.\n3. Provisions for industrial ventilation, lighting, and\nwaste disposal systems are officially grouped as extra-\nmural welfare since they clear pollutants away from the\nworkspace.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Intra-mural welfare\nencompasses all facilities, amenities, and protective\nenvironments provided inside the physical layout of the\nfactory, directly aimed at easing physical strain and\nensuring basic dignity during active shifts.\nStatement 2 is correct: Extra-mural welfare addresses\nthe holistic environment of the workforce outside the\nimmediate workspace. It seeks to elevate their general\nstandard of living through communal, educational,\nrecreational, and financial amenities.\nStatement 3 is incorrect: Industrial ventilation,\nworkspace lighting, and internal waste management are\narchitectural necessities operated inside the factory\nfloor. They are core intra-mural welfare features, not\nextra-mural, because they directly condition the interior\nshop floor environment where laborers perform their\ndaily tasks.", "page": 6}, {"id": 23, "qnum": 23, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\norganizational agencies driving labor welfare\nprograms:\n1. Statutory welfare operates under legal coercion,\nmaking non-compliance a prosecutable offense backed\nby the penal authority of the state.\n2. Voluntary welfare is completely non-legislative and\noccurs solely when progressive management\nintroduces welfare schemes entirely out of their own\nfinancial initiative or philanthropic intent.\n3. Mutual welfare is a tripartite system legally managed\nby state labor inspectors where trade unions are\nexplicitly prohibited from financial contribution.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Statutory welfare is\nmandatory, rule-based, and legally enforceable. It sets\na mandatory minimum standard across industries (such\nas the welfare standards in the Factories Act or modern\nOSH Codes).\nStatement 2 is correct: Voluntary welfare represents\nvoluntary corporate citizenship. It reflects an employer's\nbelief in humanitarian approaches, paternalistic care, or\nadvanced human resource models, operating above\nand beyond the legal minimums.\nStatement 3 is incorrect: Mutual welfare is bipartite\nand worker-driven, not a state-administered tripartite\nsystem. It functions on the concept of mutual self-help,\nwhere workers voluntarily form friendly societies, co-\noperatives, or trade union mutual-aid funds to protect\nthemselves against structural hardships.\nChapter 9: Labour Welfare — Test 1 • 36 Questions | Marks: 90.0\nFont Size 10 Edition • Full Solutions", "page": 6}, {"id": 24, "qnum": 24, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statutory thresholds\nestablished under traditional factory legislation in\nIndia:\n1. The legal requirement to construct and maintain a\nfunctioning Canteen is triggered only when an industrial\nestablishment ordinarily employs more than 150\nworkers.\n2. A separate, structurally sound Rest Room and Lunch\nRoom facility becomes mandatory when a factory\nemploys more than 150 workers.\n3. A suitable Creche room must be maintained for the\ninfants of women workers in any establishment\nemploying more than 30 women workers.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3 Chapter 9: Labour Welfare — Test 1 • 36 Questions | Marks: 90.0 Font Size 10 Edition • Question Paper"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: The statutory employment\nthreshold required to trigger the mandatory provision of\na Canteen is more than 250 workers, not 150. Setting\nthe threshold at 150 is factually wrong.\nStatement 2 is correct: Under the statutory welfare\nframework, any factory employing more than 150\nworkers must provide adequate, clean, well-ventilated\nshelters, rest rooms, and lunch rooms \"here workers\ncan eat meals they brought themselves.\nStatement 3 is correct: To protect working mothers\nand ensure infant safety, a creche facility managed by\ntrained caregivers is legally required if the workforce\nincludes more than 30 women workers.", "page": 6}, {"id": 25, "qnum": 25, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nposition of a Welfare Officer in an industrial unit:\n1. The statutory appointment of a qualified, specialized\nWelfare Officer becomes legally compulsory when an\nenterprise ordinarily employs 500 or more workers.\n2. The primary operational role of the Welfare Officer is\nto act as a legal prosecutor for the management to\nmaximize disciplinary actions against trade union\nleaders.\n3. The qualifications, service conditions, and specific\nduties of a Welfare Officer are explicitly determined and\nregulated by the respective State Governments.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Both traditional factory\nlegislation and modernized labor codes place the\noperational trigger for a mandatory, full-time, dedicated\nWelfare Officer at a minimum of 500 or more\nemployees.\nStatement 2 is incorrect: A Welfare Officer is explicitly\nenvisioned as a neutral mediator, counselor, and\nbipartite bridge between management and labor. Their\nduty is to oversee health, safety, and recreation\nfacilities, maintain harmonious labor relations, and\nresolve worker grievances—not to serve as a legal tool\nfor management to suppress union organizing.\nStatement 3 is correct: While the core requirement is\nset by central framework legislation, the operational\nrules, specific degrees required, payroll baselines, and\nexact working dynamics are detailed and governed by\nregional State Government Rules.", "page": 7}, {"id": 26, "qnum": 26, "section": "Questions 26–36", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nstructural pillars of Social Security:\n1. Social Assistance is entirely non-contributory,\nfinanced entirely from general state taxation, and\ndirected toward the most vulnerable or impoverished\nsegments of society based on a means test.\n2. Social Insurance is a contributory safety net where\nbenefits are claimed as a statutory right, financed via\npooled premium contributions from employers,\nemployees, and occasionally the state.\n3. Sickness benefits under the Employees' State\nInsurance (ESI) framework are a classic example of\nSocial Assistance since the state manages the\nhospitals.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Social Assistance programs\nrequire zero financial contributions from the beneficiary.\nThe state carries the entire fiscal load out of the public\ntreasury to provide basic survival safety nets (e.g.,\nnational old-age pensions).\nStatement 2 is correct: Social Insurance relies on\ncollective risk pooling. Rights to cash medical benefits,\nmaternity pay, or employment injury relief are tied\ndirectly to an individual's historical contributions into a\nfund during their active employment.\nStatement 3 is incorrect: The ESI scheme is the\ncornerstone of Social Insurance in India, not Social\nAssistance. Both the employer and the employee are\nlegally required to contribute a fixed percentage of\nwages into the ESI corpus monthly. The right to medical\ntreatment is earned through these financial\ncontributions, not distributed as a free tax-funded public\nassistance handout.", "page": 7}, {"id": 27, "qnum": 27, "section": "Questions 26–36", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nsocial security frameworks designed for\nunorganized sector workers in India:\n1. The unorganized sector is broadly characterized by\nfragmented employment, a lack of formal contract\nstructures, and low unionization density.\n2. Under statutory frameworks for unorganized workers,\nthe Central Government is empowered to formulate\nwelfare schemes covering life and disability cover,\nhealth benefits, and old-age protection.\n3. State Governments are legally barred from\nintroducing independent social security schemes for\nunorganized workers, making all such welfare initiatives\nan exclusive monopoly of the Central National Board.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: The informal economy\n(comprising millions of construction workers,\nagricultural laborers, street vendors, and home-based\nartisans) operates without corporate payroll security or\nautomatic access to institutional safety nets.\nStatement 2 is correct: To balance this vulnerability,\ncentral welfare laws explicitly assign responsibility to\nthe Central Government to design, finance, and\nexecute micro-insurance, health support, and pension\nprograms for these workers.\nStatement 3 is incorrect: State Governments are\nactively encouraged and mandated to design and\nexecute parallel or supplementary localized welfare\nschemes (covering housing, provident funds,\nemployment injury relief, and general welfare) via their\nown State Social Security Boards. The unorganized\nsector safety net is a shared responsibility, not a central\nmonopoly.", "page": 7}, {"id": 28, "qnum": 28, "section": "Questions 26–36", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nfinancial and structural working of statutory Labour\nWelfare Funds\n1. (LWFs) in India: LWFs operate on the principle of\npooling small, regular financial contributions from\nemployers, employees, and state\n2. subsidies into an independent collective fund. To\nmaintain financial fairness, the entire fiscal corpus of an\nLWF must be funded exclusively by extracting a\n3. deduction from the workers' wages, placing zero\nfinancial liability on the employer. Unclaimed wages and\naccumulations of fines collected from employees by the\nmanagement are legally required to be transferred\ndirectly into the State Labour Welfare Fund corpus.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3 Chapter 9: Labour Welfare — Test 1 • 36 Questions | Marks: 90.0 Font Size 10 Edition • Question Paper"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: LWFs create an economy of\nscale. By combining modest contributions from multiple\nstakeholders, the funds can finance large-scale extra-\nmural community amenities like industrial housing\nblocks, holiday centers, and vocational schools for\nworkers' families across an entire region or industry.\nStatement 2 is incorrect: LWFs are joint contributory\nsystems. Both the worker and the employer must\ncontribute. Crucially, the employer's statutory share is\ntypically double or multiple times the amount deducted\nfrom the individual worker's pay.\nStatement 3 is correct: To maximize funding efficiency\nand prevent corporate profiteering from workers'\noversights, LWF statutes mandate that any unclaimed\nwages, unpaid bonuses, or disciplinary fines collected\nfrom workers cannot be retained by management. They\nmust be deposited into the public LWF corpus to fund\nworker welfare programs.\nChapter 9: Labour Welfare — Test 1 • 36 Questions | Marks: 90.0\nFont Size 10 Edition • Full Solutions", "page": 7}, {"id": 29, "qnum": 29, "section": "Questions 26–36", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding\nhistorical industry-specific statutory welfare funds\nin India:\n1. These funds were traditionally financed by levying a\nspecialized tax or cess on the production, export, or\nconsumption of specific commodities like mica, iron ore,\nlimestone, and cine-production.\n2. The administrative control of these cess-based funds\nis assigned directly to private industry cartels,\ncompletely removing the Ministry of Labour from\noversight.\n3. The primary benefit of these funds was providing\ntargeted housing, clean water systems, and specialized\nmedical facilities directly to clusters of mining and rural\nworkers.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: India developed a unique\nmodel of industry-specific welfare funds (e.g., The Iron\nOre Mines Labour Welfare Cess Act). The state levied a\nsmall tax on every ton of ore mined or processed to\nfund targeted welfare initiatives.\nStatement 2 is incorrect: These funds are strictly\nmanaged by the Central Government through Welfare\nCommissioners and Tripartite Advisory Committees\noperating under the direct control of the Ministry of\nLabour and Employment. Private owners are not given\nautonomous control over these tax revenues.\nStatement 3 is correct: Because mining sites and\ncinematic productions often operate in remote or\ninformal environments, these funds directly filled the\ninfrastructure gap by funding mobile medical vans,\nhousing projects, and schools where traditional\nmunicipal setups were missing.", "page": 8}, {"id": 30, "qnum": 30, "section": "Questions 26–36", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nstructural shift of welfare and social security under\nthe modern Code on Social Security:\n1. The modern Code consolidates multiple fragmented,\nlegacy welfare fund acts into a unified, streamlined\nadministrative network.\n2. The scope of statutory beneficiaries under the new\nsocial security fund architecture has been expanded to\nexplicitly include gig workers and platform workers.\n3. Under the modern Code, the establishment of\ncanteens and creches has been completely deleted\nfrom industrial law, leaving all workplace amenities\nentirely to voluntary market competition.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3 only"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: To reduce bureaucratic\noverlap, the modern Code on Social Security\nrationalized and folded several distinct, archaic central\nlabor acts and cess funds into a simplified,\ncomprehensive code.\nStatement 2 is correct: In a major legislative update\nrecognizing the digital delivery economy, the modern\nCode explicitly brings gig and platform workers (such as\ne-commerce delivery drivers and freelance software\nworkers) into the statutory social security umbrella,\ncreating dedicated welfare schemes funded by\naggregator contributions.\nStatement 3 is incorrect: The new codes do not\nremove these essential safety nets. The core rules for\ncanteens, creches, first-aid stations, and rest rooms\nwere preserved and integrated into the Occupational\nSafety, Health, and Working Conditions Code (OSH\nCode), maintaining clear statutory employer obligations.", "page": 8}, {"id": 31, "qnum": 31, "section": "Questions 26–36", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following matches between social\nsecurity frameworks and their guiding\nphilosophical principles:\n1. The Principle of Universal Coverage: Ensures that\nsocial security safety nets are extended to every citizen\nor worker as an absolute human right, regardless of\nincome, sector, or employment type.\n2. The Contributory Principle: Links an individual's right\nto access premium benefits (such as pension amounts\nor specialized health coverage) directly to their record\nof active financial contributions into a shared pool.\n3. The Means-Tested Assistance Principle: Restricts\nstate financial aid exclusively to individuals who can\nempirically prove their income falls below a statutory\nthreshold.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: Universal coverage represents\nthe highest goal of a social welfare state, moving away\nfrom fragmented, sector-specific eligibility criteria to\ncover all workers, including formal, informal, rural, and\nurban.\nStatement 2 is correct: The contributory framework\nforms the basis of all modern social insurance schemes\n(like the Employees' Provident Fund or ESI). It\nestablishes an earned right to benefits, distinguishing\nsocial insurance from charity or general state welfare.\nStatement 3 is correct: Means-testing is the primary\nadministrative mechanism used in social assistance\nprograms. It ensures that non-contributory, tax-funded\npublic resources are directed toward those who need\nthem most by screening out applicants who exceed\nspecific asset or income limits.", "page": 8}, {"id": 32, "qnum": 32, "section": "Questions 26–36", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nstatutory definition and mechanisms of\n\"Retrenchment • under the Industrial Disputes Act,\n1947:\n1. Retrenchment is broadly defined as the termination\nby the employer of the service of a workman for any\nreason whatsoever, including termination inflicted as a\ndisciplinary punishment.\n2. The statutory definition of retrenchment explicitly\nexcludes voluntary retirement of the workman or\ntermination of service due to continued ill-health.\n3. Under standard legal procedures, when retrenching a\nworker, the employer must strictly adhere to the \"last\ncome, first go- rule, unless there are recorded reasons\nto deviate.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3 Chapter 9: Labour Welfare — Test 1 • 36 Questions | Marks: 90.0 Font Size 10 Edition • Question Paper"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: Under Section 2(oo) of the\nIndustrial Disputes Act, 1947, retrenchment means the\ntermination of service for any reason whatsoever, but it\nexplicitly excludes termination inflicted as a way of\ndisciplinary action/punishment. Disciplinary dismissals\nare governed by separate standing orders and inquiry\nprocedures.\nStatement 2 is correct: Section 2(oo) specifically\nmarks out exceptions that do not amount to\nretrenchment: voluntary retirement, retirement upon\nreaching the age of superannuation, termination due to\nthe non-renewal of an employment contract, or\ntermination on grounds of continued ill-health.\nStatement 3 is correct: Section 25G of the Act\nmandates the \"Last Come, First Go\" (LCFG) principle.\nWhen retrenching workmen who belong to a particular\ncategory, the employer must lay off the worker who was\nthe last person to be hired in that category, unless the\nmanagement records valid, justifiable reasons for\nretaining them.\nChapter 9: Labour Welfare — Test 1 • 36 Questions | Marks: 90.0\nFont Size 10 Edition • Full Solutions", "page": 8}, {"id": 33, "qnum": 33, "section": "Questions 26–36", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nspecial provisions relating to Layoff, Retrenchment,\nand Closure in industrial establishments:\n1. Establishments covered under Chapter V-B must\nsecure mandatory prior permission from the appropriate\ngovernment authority before executing any collective\nretrenchment or industrial closure.\n2. Under traditional legacy legislation, the worker\nthreshold required to trigger these strict prior-\npermission provisions was fixed at establishments\nemploying 100 or more workers.\n3. If an employer retrenches workers under Chapter V-\nB without obtaining mandatory prior permission, the\nretrenchment is legally valid, but the employer is\nsubject only to a minor administrative token fine.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Chapter V-B introduces a\nstricter regulatory layer. Unlike regular establishments\nthat only need to serve a notice and pay compensation,\nunits covered under Chapter V-B must submit a formal\napplication to the government and await explicit prior\npermission before laying off, retrenching, or closing\ndown.\nStatement 2 is correct: In the Industrial Disputes Act,\n1947, the applicability threshold for Chapter V-B was\nhistorically set at industrial establishments (factories,\nmines, and plantations) employing 100 or more\nworkmen on an average per working day.\nStatement 3 is incorrect: If an employer proceeds\nwithout prior permission, Section 25M and 25N\nestablish that the layoff or retrenchment is illegal, void\nab initio (invalid from the beginning), and non-existent\nin the eyes of law. As a consequence, the affected\nworkers remain legally entitled to all their normal wages\nand benefits as if no such termination had ever taken\nplace.", "page": 9}, {"id": 34, "qnum": 34, "section": "Questions 26–36", "type": "EPFO Practice MCQ", "passage": null, "question": "The Second National Commission on Labour\n(SNCL), made significant observations regarding\nemployment security. Consider the following\nstatements regarding its recommendations:\n1. The SNCL noted that rigid, defensive labor laws\ncompletely prohibiting structural adjustments prevent\nbusinesses from maintaining competitive efficiency in a\nglobalized market.\n2. To balance flexibility with security, the SNCL\nrecommended that the worker threshold for requiring\nmandatory prior government permission for\nretrenchment (Chapter V-B) should be raised from 100\nto 300 workers.\n3. The Commission recommended that if an\nestablishment is permitted to close down, the rate of\nclosure compensation paid to workers must remain\nidentical to normal retrenchment pay, without any\nincrease.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: The SNCL observed that in a\nfast-evolving economic landscape, enterprises must\nhave the operational agility to restructure, shift lines of\nproduction, or size down excess labor during economic\ndownturns to avoid complete corporate bankruptcy.\nStatement 2 is correct: To reduce excessive\nbureaucratic bottlenecks for mid-sized firms, the SNCL\nstrongly recommended raising the Chapter V-B\npermission threshold to 300 workers. This foundational\nrecommendation has been directly integrated into the\nmodern Industrial Relations Code.\nStatement 3 is incorrect: The SNCL argued that if\nemployers are given greater freedom to downsize or\nclose down, the compensation paid to affected workers\nmust be significantly enhanced to provide an adequate\nfinancial cushion. It recommended higher compensation\nrates for closures and separations rather than keeping\nthem flatly identical to old, basic statutory minimums.", "page": 9}, {"id": 35, "qnum": 35, "section": "Questions 26–36", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nmanagement of structural redundancies and the\nprotection of\n1. separated workers: Under traditional labor laws, an\nemployer who has retrenched a worker is under no\nstatutory obligation to offer any\n2. future processing preference to that worker if new\nvacancies open up later. In line with the welfare\nprinciples highlighted by the SNCL, modern labor code\nreforms have introduced a dedicated\n3. Worker Reskilling Fund to help retrenched\nemployees learn new skills. The financial corpus of the\nmodern Worker Reskilling Fund is built via joint, equal\ncontributions extracted from the workers' monthly\nwages over their active tenure.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "A", "explanation": "Statement 1 is incorrect: Section 25H of the\ntraditional Industrial Disputes Act explicitly provides for\nthe Re-employment of retrenched workmen. It\nmandates that where any new vacancies arise, the\nemployer must give an opportunity to the retrenched\nworkmen who offer themselves for re- employment, and\nthese citizens must have preference over other\napplicants.\nStatement 2 is correct: To modernize redundancy\nmanagement, contemporary labor frameworks\nintroduce the Worker Reskilling Fund. This provides a\nvital safety net, ensuring that when an individual loses a\njob due to redundant business models, they receive\ninstitutional support to reskill and find alternative work.\nStatement 3 is incorrect: The fund is not built via\ndeductions from workers' wages. It is financed entirely\nby the employer, who must contribute an amount\nequivalent to 15 days of the last drawn wages of the\nretrenched worker into the designated public fund within\na statutory timeline of termination.", "page": 9}, {"id": 36, "qnum": 36, "section": "Questions 26–36", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\noverarching approach of the Second National\nCommission on Labour (2002) toward labor policy\nrestructuring:\n1. The SNCL strongly recommended that the massive,\nchaotic maze of existing central labor laws should be\nsystematically rationalized and simplified into broader,\ncohesive functional codes.\n2. The Commission advocated for a binary classification\nof labor laws, proposing one simplified set of\nregulations for establishments employing over 20\nworkers, and leaving all smaller units completely\nunregulated.\n3. The philosophy of the SNCL emphasized a transition\nfrom an environment of rigid, adversarial legal battles to\nan industrial relations ecosystem based on social\ndialogue, bipartite trust, and shared productivity goals.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3 Chapter 9: Labour Welfare — Test 1 • 36 Questions | Marks: 90.0 Font Size 10 Edition • Question Paper"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: The SNCL laid the actual\nblueprint for modern legislative change. It\nrecommended grouping, modifying, and unifying over\n40 distinct, overlapping central labor statutes into\nsimplified core codes (such as Industrial Relations,\nWages, and Social Security) to eliminate legal\ncontradictions.\nStatement 2 is incorrect: The SNCL did not suggest\nleaving smaller units completely outside the rule of law.\nWhile it acknowledged the need for simplified\ncompliance paths for small businesses to avoid\ninspections harassment, it strongly advocated for basic\nlabor rights, minimum safety guidelines, and an\numbrella legislation to secure minimum social security\nprotection for all informal and unorganized workers,\nregardless of enterprise size.\nStatement 3 is correct: A core conclusion of the\nVarma Commission report was that economic\ndevelopment requires collaborative growth. It\nhighlighted that safety nets should be decoupled from\nrigid litigation, encouraging employers and unions to\nresolve structural redundancies through upfront,\ntransparent bipartite consultation.\nChapter 9: Labour Welfare — Test 1 • 36 Questions | Marks: 90.0\nFont Size 10 Edition • Full Solutions", "page": 9}];
+    const STORE_KEY = 'visionias_state_labour_welfare_test_1_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_039_labour_welfare_test_1_quiz", "title": "Labour Welfare Test 1", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Labour_Welfare_Test_1.pdf", "href": "../pdfs/f05/Labour_Welfare_Test_1.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

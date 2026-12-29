@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accountancy Chapter 2 Theory Base of Accounting</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Accountancy Chapter 2 Theory Base of Accounting</h1>
+          <p>35 EPFO Questions • 35 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Accountancy Chapter 2 Theory Base of Accounting", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is/are other names for Accounting\nPrinciples?", "options": {"A": "Accounting Concepts", "B": "Accounting Conventions C. Accounting Postulates D. Both A and B"}, "correctAnswer": "D", "explanation": "Both A and B\nAccounting principles refer to the rules or guidelines\nadopted for recording and reporting business transactions\nand to bring uniformity in preparing and presenting\nfinancial statements. From the practical viewpoint, these\nprinciples are also referred to as principles, postulates,\nconventions modifying principles, assumptions, etc., and\nhave been used interchangeably.", "page": 1}, {"id": 2, "qnum": 2, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Mr Rao incorporated ABC Ltd. by contributing capital of\nRs 1,00,000. The accountant recorded this amount on the\nliabilities side of the balance sheet rather than treating it\nas income. During the year, Mr Rao withdrew Rs 10,000\nfor personal use, which was deducted from capital and not\ncharged to business expenses. Such accounting\ntreatment is based on the assumption that the business\nand the owner are ______ entities and the capital\nintroduced represents a ______ of the business.", "options": {"A": "separate, liability", "B": "same, expense", "C": "dependent, income D. identical, asset"}, "correctAnswer": "A", "explanation": "separate, liability\nThe Business Entity Concept states that the business and\nits owner are treated as separate accounting units.\nTherefore, capital introduced by the owner is not business\nincome but represents the owner's claim against the\nbusiness and is recorded as a liability. Similarly, drawings\nare not business expenses and reduce capital only. This\nseparation ensures correct computation of profit and\nprevents mixing of personal and business transactions.", "page": 1}, {"id": 3, "qnum": 3, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements is incorrect with respect\nto the Business Entity Concept?", "options": {"A": "Only those assets and liabilities which belong to the business are recorded in the books of accounts of the business.", "B": "Personal transactions of the proprietor are excluded from business records unless they involve inflow or outflow of business funds.", "C": "Capital introduced by the owner is treated as income of the business since it increases the cash balance of the firm.", "D": "Drawings made by the owner for personal use are treated as reduction of capital and not as business expenses."}, "correctAnswer": "C", "explanation": "The Business Entity Concept states that the business and\nits owner are separate accounting entities. Therefore, only\nbusiness related assets, liabilities and transactions are\nrecorded in the books. Capital introduced by the owner is\nnot treated as income but as a liability because it\nrepresents the owner's claim against the business.\nDrawings reduce capital and are not expenses. Financial\nstatements are prepared from the viewpoint of the\nbusiness and not the proprietor. Treating capital as\nincome would overstate profit and violate the separation\nprinciple.\nChapter 2 | Theory Base of Accounting", "page": 1}, {"id": 4, "qnum": 4, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statement is incorrect?", "options": {"A": "As per the money measurement concept, non-monetary transactions are recorded in the books of accounts.", "B": "Going Concern assumes that business would not be liquidated in the foreseeable future.", "C": "The Business Entity Principle is also known as the Separate Entity Principle.", "D": "The Cash Basis of accounting violates GAAP."}, "correctAnswer": "A", "explanation": "Money Measurement Concept The money measurement\nconcept says that a business should record only those\ntransactions which can be expressed in monetary terms. It\nmeans that transactions like purchase and sale of goods,\nrent payment, expenses payment, earning of revenue,\netc., will be recorded in the books of accounts of the firm.\nHowever, transactions or happenings, like the research\ndepartment's creativity, machinery breakdown, etc., will\nnot be recorded in the books of accounts of the firm.\nAnother important aspect of the money measurement\nconcept is that the transactions' records are to be kept not\nin the physical units but in the monetary unit. Example: An\norganization, on a particular day, have a factory or a piece\nof land measuring 2 acres, an office building containing 10\nrooms, 30 personal computers, 30 office chairs and\ntables, a bank balance of Rs 5 lakh, raw material weighing\n20-tons, and 100 cartons of finished goods. These assets\nare expressed in different units, so can not be added to\ngive any meaningful information about the total worth of\nthe business.\nHence, for accounting purposes, these are shown in\nmoney terms and recorded in rupees and paisa. In this\ncase, the cost of factory land is Rs 2 crores; office building\nRs 1 crore; computers Rs 15 lakh; office chairs and tables\nRs 2 lakh; raw material Rs 33 lakh and finished goods Rs\n4 lakh. Thus, the total assets of the enterprise are valued\nat Rs 3 crores and Rs 54 lakhs.", "page": 2}, {"id": 5, "qnum": 5, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "XYZ Ltd. prepared its financial statements for the year\nended 31 March. While recording transactions, the\naccountant assumed that the business would continue its\noperations for the foreseeable future and therefore did not\nvalue assets at liquidation prices. Personal and business\ntransactions of the proprietor were recorded separately.\nFurther, all fixed assets were recorded at their original\npurchase price including transportation and installation\ncosts. The assumption of continuity of operations is based\non the ______ concept, separation of owner and business\nis governed by the ______ concept, and recording assets\nat purchase price is required under the ______ concept.", "options": {"A": "Going Concern, Business Entity, Cost", "B": "Accrual, Matching, Conservatism", "C": "Materiality, Revenue Recognition, Cost", "D": "Consistency, Entity, Realisation"}, "correctAnswer": "A", "explanation": "Going Concern, Business Entity,\nCost\nThe Going Concern Concept assumes that the business\nwill continue operations in the foreseeable future,\ntherefore assets are not valued at liquidation prices. The\nBusiness Entity Concept treats the business and owner as\nseparate accounting units, so personal transactions are\nexcluded from business books. The Cost Concept\nrequires assets to be recorded at historical purchase\nprice, including all costs necessary to make them ready\nfor use. These principles ensure proper measurement of\nprofit and correct presentation of financial position.", "page": 2}, {"id": 6, "qnum": 6, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "When a person invests money in his business as capital, it\nis recorded in the accounting records as ______ of the\nbusiness to the owner.", "options": {"A": "Asset", "B": "Liability", "C": "Income", "D": "Loss"}, "correctAnswer": "B", "explanation": "Liability\nBusiness Entity Concept The Business Entity Concept\nassumes that a business has a distinct and separate entity\nfrom its owners. It means that for the purposes of\naccounting, the business and its owners are to be treated\nas two separate entities. If an owner invests money in the\nbusiness, it will be treated as a liability (capital) for the\nbusiness.\nHowever, if the owner takes out some money from the\nbusiness for personal use, it will be considered drawings.\nThe accounting records are made in the books of\naccounts from the point of view of the business unit and\nnot that of the owner. Example: The amount of\nRs.1,00,000 invested in ABC Ltd. by its owner will be\nconsidered a liability to the business.\nChapter 2 | Theory Base of Accounting", "page": 2}, {"id": 7, "qnum": 7, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statement is correct?", "options": {"A": "CEO-delivered lectures to employees will be recorded in the books of accounts.", "B": "Changes in managerial policies will be recorded in the books of accounts", "C": "Unfavorable Government Policies will be recorded in the books of accounts", "D": "Paid salaries to employees worth Rs 1 Lakh will be recorded in the books of accounts"}, "correctAnswer": "D", "explanation": "Money Measurement Concept The money measurement\nconcept says that a business should record only those\ntransactions which can be expressed in monetary terms. It\nmeans that transactions like purchase and sale of goods,\nrent payment, expenses payment, earning of revenue,\netc., will be recorded in the books of accounts of the firm.\nHowever, transactions or happenings, like the research\ndepartment's creativity, machinery breakdown, etc., will\nnot be recorded in the books of accounts of the firm. Also,\nthe records of transactions of a firm should not be\nrecorded in physical units, such as 3-acre land, 20\ncomputers, 40 chairs, etc., instead, they should be\nrecorded in monetary terms, such as Rs 13 lakh for land,\n15 lakh for computers, and Rs 2 lakh for chairs, etc., in the\nbooks of accounts.\nTherefore Only Option D would be recorded in books of\naccounts as it provides Rs 1 Lakh in monetary units. All\nother options, cannot be expressed in monetary terms.", "page": 3}, {"id": 8, "qnum": 8, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "What is the full form of GAAP?", "options": {"A": "Good Accountable Accuracy Prize", "B": "Generally Accepted Accounting Principles", "C": "General Acceptable Accountancy Principles", "D": "Good Accounting Accuracy Practices"}, "correctAnswer": "B", "explanation": "Generally Accepted Accounting\nPrinciples\nGAAP or Generally Accepted Accounting Principles are\nthe rules and procedures defined and developed by the\nFinancial Accounting Standards Board (FASB) that an\norganization has to follow for the proper creation of\nfinancial statements consistent with the industry\nstandards.", "page": 3}, {"id": 9, "qnum": 9, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "ABC Ltd. carries on its business continuously for many\nyears. However, instead of preparing financial statements\nonly at the end of its entire life, the accountant divides the\nlife of the business into regular intervals such as quarterly\nand annual periods to measure profit and financial position\nperiodically. This practice of dividing the life of the\nbusiness into artificial time intervals for reporting purposes\nis based on the ______ concept.", "options": {"A": "Accounting Period Concept", "B": "Materiality Concept C. Conservatism Concept D. Matching Concept"}, "correctAnswer": "A", "explanation": "Accounting Period Concept\nAccounting does not wait for the end of the entire life of a\nbusiness to determine profit. Instead, the life of the entity\nis divided into regular time intervals such as months or\nyears. This is known as the Accounting Period Concept,\nwhich enables periodic measurement of profit and\nfinancial position. Without this concept, timely reporting\nand comparison of performance would not be possible.", "page": 3}, {"id": 10, "qnum": 10, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "A company purchases a new computer for Rs 10,000 in\n2019. The computer is expected to last 10 years, meaning\nit will produce projects for the projected decade. The\ncompany should charge the computer's price tag to the\ndepreciation expense of Rs 1,000 per year, adding up to\n10 years. Which accounting concept is highlighted above?", "options": {"A": "Business Entity Concept", "B": "Materiality Concept C. Going Concern Concept D. Matching Concept"}, "correctAnswer": "D", "explanation": "Matching Concept\nThe Matching Concept requires that expenses incurred to\ngenerate revenue must be recognized in the same\naccounting period as the related revenue. In the given\ncase, the computer is expected to provide benefits for ten\nyears, therefore its cost is not charged fully in one year but\nis allocated through depreciation of Rs 1,000 per year.\nThis systematic allocation ensures that the expense is\nmatched with the revenue earned during each period.\nSuch treatment leads to accurate measurement of\nperiodic profit and avoids overstatement of expenses in a\nsingle year.\nChapter 2 | Theory Base of Accounting", "page": 3}, {"id": 11, "qnum": 11, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "A trader has made a sale of Rs 50,000 out of which cash\nsales amounted to Rs 15,000. He showed trade\nreceivables on 31st March at Rs 35,000. Which concept is\nfollowed by him?", "options": {"A": "Business Entity Concept", "B": "Accrual Basis", "C": "Money Measurement Concept D. Matching Concept"}, "correctAnswer": "B", "explanation": "Accrual Basis\nUnder the Accrual Basis of Accounting, revenues are\nrecognized when they are earned and not when cash is\nactually received. In the given case, the trader recorded\ntotal sales of Rs 50,000 even though only Rs 15,000 was\nreceived in cash, and the remaining Rs 35,000 was shown\nas trade receivables. This indicates that revenue has been\nrecorded based on the right to receive money rather than\nactual collection. Such treatment ensures correct\nmeasurement of income for the accounting period and\nreflects the true financial position of the business.", "page": 4}, {"id": 12, "qnum": 12, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "PQR Ltd. earned revenue of Rs 10,00,000 during the\nfinancial year. While preparing the profit and loss account,\nthe accountant included only those expenses which were\ndirectly related to generating this revenue, such as cost of\ngoods sold, salaries, and rent of the current period.\nExpenses relating to future periods were not charged to\nthe current year but carried forward as assets. The\naccountant followed the principle that costs applicable to\nthe revenue of a period must be charged against that\nrevenue while determining profit. Which accounting\nconcept is primarily applied in the above treatment?", "options": {"A": "Dual Aspect Concept", "B": "Matching Concept C. Conservatism Concept D. Going Concern Concept"}, "correctAnswer": "B", "explanation": "Matching Concept\nThe Matching Concept requires that expenses incurred to\nearn revenue must be recognized in the same accounting\nperiod as that revenue. In the case, only costs relating to\nthe current year's revenue are charged to the profit and\nloss account, while future period expenses are carried\nforward. This ensures accurate measurement of periodic\nprofit and prevents overstatement or understatement of\nincome. Therefore, costs are matched with the\ncorresponding revenues of the same period.", "page": 4}, {"id": 13, "qnum": 13, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statement is incorrect?", "options": {"A": "Sale of Goods worth Rs 5,000 will be recorded in the books of accounts.", "B": "Payment of Rent worth Rs 10,000 will be recorded in the books of accounts.", "C": "The appointment of a manager will not be recorded in the books of accounts.", "D": "The capability of Human Resources will be recorded in the books of accounts."}, "correctAnswer": "D", "explanation": "Money Measurement Concept\nThe money measurement concept states that a business\nshould record only those transactions which can be\nexpressed in monetary terms.\nIt means that transactions like purchase and sale of\ngoods, rent payment, expenses payment, earning of\nrevenue, etc., will be recorded in the books of accounts of\nthe firm.\nHowever, transactions or happenings, like the research\ndepartment's creativity, machinery breakdown, etc., will\nnot be recorded in the books of accounts of the firm.\nAnother important aspect of the concept of money\nmeasurement is that the records of the transactions are to\nbe kept not in the physical units but in the monetary unit.\nOption D cannot be recorded in the books of accounts\nbecause they cannot be expressed in terms of money.", "page": 4}, {"id": 14, "qnum": 14, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statement is/are incorrect?\n1. The Conservatism Concept states that a business\nenterprise will not be sold or liquidated in the near future.\n2. The Dual Aspect Concept states that every transaction\nhas a dual or two-fold effect.\n3. Cost Concept requires that all assets are recorded in\nthe book of accounts at their purchase price.", "options": {"A": "Both 2 and 3", "B": "Both 1 and 2", "C": "Both 1 and 3", "D": "Only 1"}, "correctAnswer": "D", "explanation": "Only 1\nStatement 1: Incorrect : The statement describes the\nGoing Concern Concept, which assumes that the\nbusiness will continue operations and will not be liquidated\nin the near future. However, the Conservatism Concept\ndeals with recognition of losses immediately and gains\nonly when realized. Therefore, this statement wrongly\nlinks conservatism with continuity of business.\nStatement 2: Correct : The Dual Aspect Concept states\nthat every transaction has a two fold effect, affecting at\nleast two accounts and maintaining the accounting\nequation. Hence, this statement is correct.\nStatement 3: Correct : The Cost Concept requires that\nassets are recorded at their historical purchase price,\nincluding costs necessary to make them ready for use.\nHence, this statement is also correct.\nChapter 2 | Theory Base of Accounting", "page": 4}, {"id": 15, "qnum": 15, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "When the owner withdraws any money from the business\nfor his personal expenses, it is treated as a reduction of\nthe owner's capital and consequently a reduction in the\n______ of the business.", "options": {"A": "Assets", "B": "Profits", "C": "Income", "D": "Expenditure"}, "correctAnswer": "A", "explanation": "Assets\nWhen the owner withdraws money from the business for\npersonal use, it is treated as drawings and not as a\nbusiness expense. According to the Business Entity\nConcept, the business and the owner are separate\nentities. Therefore, drawings reduce the owner's capital\nand simultaneously decrease the assets of the business,\nusually cash or bank balance. It does not affect profit,\nincome, or expenditure because the transaction is\npersonal in nature. Thus, the reduction occurs in the\nassets of the business.", "page": 5}, {"id": 16, "qnum": 16, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Mr R is the sole proprietor of a trading business. During\nthe year, he withdrew Rs 20,000 from the business bank\naccount to pay his child's school fees. The accountant did\nnot treat this withdrawal as a business expense. Instead, it\nwas debited to the drawings account and reduced from\nthe owner's capital. Consequently, the cash balance of the\nfirm also decreased. As per accounting principles, such\nwithdrawal is treated as ______, it reduces the owner's\n______, and leads to a decrease in the ______ of the\nbusiness.", "options": {"A": "drawings, capital, assets", "B": "expense, profit, liabilities C. income, capital, revenue D. loss, income, assets"}, "correctAnswer": "A", "explanation": "drawings, capital, assets\nUnder the Business Entity Concept, the business and\nowner are treated as separate entities. Money withdrawn\nfor personal purposes is considered drawings and not a\nbusiness expense. Therefore, it reduces the owner's\ncapital and simultaneously decreases assets such as\ncash or bank balance. It does not affect profit or income\nsince the transaction is personal in nature.", "page": 5}, {"id": 17, "qnum": 17, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statement is/are incorrect?\n1. The Objectivity concept requires that the same\naccounting method should be used from one accounting\nperiod to the next.\n2. The Full Disclosure Principle states that financial\nstatements should disclose all significant information.\n3. The Prudence concept is also known as Consistency\nConcept.", "options": {"A": "Both 1 and 2", "B": "Both 2 and 3", "C": "Both 1 and 3", "D": "Only 2"}, "correctAnswer": "C", "explanation": "Both 1 and 3\nStatement 1: Incorrect : The statement wrongly links the\nrequirement of using the same accounting method to the\nObjectivity Concept. Maintaining uniform accounting\nmethods across periods relates to the Consistency\nConcept, which ensures comparability of financial\nstatements. The Objectivity Concept instead requires\naccounting records to be supported by verifiable evidence\nand documents.\nStatement 2: Correct : The Full Disclosure Principle\nrequires that all material and significant information\naffecting financial performance and position must be\ndisclosed in the financial statements and notes. Hence,\nthis statement is correct.\nStatement 3: Incorrect : The Prudence Concept is also\nknown as Conservatism, not consistency. It requires\nrecognition of anticipated losses immediately and gains\nonly when realized. Therefore, equating prudence with\nconsistency is incorrect.\nChapter 2 | Theory Base of Accounting", "page": 5}, {"id": 18, "qnum": 18, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statement is/are incorrect?\n1. The Cost Concept is also known as the Historical Cost\nConcept.\n2. The concept of Revenue Recognition states that the\npurchase price will remain the same for all years to come.\n3. Going Concern Concept focuses on Material facts.\n4. The Materiality concept assumes that the company\nwould not be liquidated in the foreseeable future.", "options": {"A": "1,2 and 3", "B": "2,3 and4", "C": "Both 1 and 2", "D": "Both 2 and 3"}, "correctAnswer": "B", "explanation": "2,3 and4\nStatement 1: Correct : The Cost Concept is also referred\nto as the Historical Cost Concept. It requires assets to be\nrecorded at their original purchase price, including costs\nnecessary to make them ready for use. Hence, this\nstatement is correct.\nStatement 2: Incorrect : The statement wrongly associates\nthe Revenue Recognition Concept with purchase price\nstability. Revenue recognition deals with timing of revenue\nrecognition, that is, when the right to receive income\narises. The rule about recording assets at purchase price\nbelongs to the Cost Concept, not revenue recognition.\nStatement 3: Incorrect : The Going Concern Concept\nassumes continuity of business operations and not focus\non material facts. Consideration of significant or relevant\ninformation relates to the Materiality Concept. Hence, this\nstatement is incorrect.\nStatement 4: Incorrect : The assumption that the company\nwill not be liquidated in the foreseeable future is the Going\nConcern Concept, not the Materiality Concept. Therefore,\nthis statement is also incorrect.", "page": 6}, {"id": 19, "qnum": 19, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statement is/are Correct?\n1. The Materiality Concept requires that accounting should\nfocus on material facts.\n2. Revenue is assumed to be realized when a legal right\nto receive it arises.\n3. The Revenue Recognition Concept is also known as\nRealisation Concept.\n4. The Matching Concept states that expenses incurred in\nan accounting period should be matched with revenues\nduring that period.\n5. Money Measurement Concept focuses on quantitative\ninformation.", "options": {"A": "1,2 and 3", "B": "2,3 and 4", "C": "1, 3 and 5", "D": "All of the above"}, "correctAnswer": "D", "explanation": "All of the above\nStatement 1: Correct : The Materiality Concept requires\naccounting to focus only on material or significant facts\nthat influence decision making. Immaterial items need not\nbe recorded in detail. Hence, this statement is correct.\nStatement 2: Correct : Under the Revenue Recognition\nConcept, revenue is recognized when the legal right to\nreceive arises, not necessarily when cash is received.\nThis follows the accrual basis of accounting. Hence, this\nstatement is correct.\nStatement 3: Correct : The Revenue Recognition Concept\nis also called the Realisation Concept, as both relate to\nrecognizing revenue when it is realized or earned. Hence,\nthis statement is correct.\nStatement 4: Correct : The Matching Concept states that\nexpenses of a period must be matched with the related\nrevenues of the same period to determine accurate profit.\nHence, this statement is correct.\nStatement 5: Correct : The Money Measurement Concept\nrecords only transactions that can be expressed in\nquantitative monetary terms, ignoring qualitative factors.\nHence, this statement is correct.", "page": 6}, {"id": 20, "qnum": 20, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which accounting concept assumes that a business firm\nwould continue to carry out its operations indefinitely?", "options": {"A": "Consistency Concept", "B": "Conservatism Concept C. Objectivity Concept D. None of the above"}, "correctAnswer": "D", "explanation": "None of the above\nThe assumption that a business will continue its\noperations for the foreseeable future is known as the\nGoing Concern Concept. This concept implies that the firm\nwill not be liquidated or forced to discontinue in the near\nfuture, and therefore assets are recorded at historical cost\nrather than liquidation value. However, the given options\ninclude Consistency, Conservatism, Objectivity, and Cost\nConcept, none of which represent the continuity\nassumption. Since the correct concept is not listed, the\nappropriate answer is None of the above.\nChapter 2 | Theory Base of Accounting", "page": 6}, {"id": 21, "qnum": 21, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "MNO Ltd. purchased machinery worth Rs 2,00,000 by\npaying cash from its bank account. After recording the\ntransaction, the accountant observed that the total value\nof the balance sheet did not change even though one\nasset increased and another asset decreased by the\nsame amount. According to accounting principles, this\ntransaction results in an increase in ______, a decrease in\n______ and the overall ______ of the business remains\nunchanged.", "options": {"A": "machinery, cash, assets", "B": "liabilities, capital, assets C. cash, machinery, liabilities D. revenue, expense, profit"}, "correctAnswer": "A", "explanation": "machinery, cash, assets\nUnder the Dual Aspect Concept, every transaction has a\ntwo fold effect. In this case, purchase of machinery\nincreases the machinery account, while payment reduces\ncash or bank balance, both of which are assets. Since one\nasset increases and another decreases by the same\namount, the total assets remain unchanged and the\nbalance sheet total stays the same. There is no effect on\nliabilities or capital.", "page": 7}, {"id": 22, "qnum": 22, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "X Ltd. recorded the following transactions in its books of\naccounts during the year: Goods worth Rs 500 were sold\nto Y Ltd. on credit. Goods worth Rs 1,000 were sold to Z\nLtd. and recorded as sales at the time of sale, even\nthough cash was not immediately received. Which of the\nfollowing statements correctly explains the accounting\ntreatment adopted by X Ltd.?", "options": {"A": "Revenue is recorded only when cash is received from customers.", "B": "Revenue is recognized when the right to receive arises irrespective of actual cash receipt.", "C": "Sales are recorded only at the end of the accounting year.", "D": "Transactions are recorded only when supported by bank entries."}, "correctAnswer": "B", "explanation": "Under the Accrual Basis of Accounting, revenue is\nrecognized when it is earned or when the legal right to\nreceive payment arises, not when cash is actually\ncollected. Since X Ltd. recorded sales immediately at the\ntime of credit transactions, it has followed the accrual\nprinciple. This method ensures correct measurement of\nincome for the accounting period and reflects outstanding\nreceivables properly.", "page": 7}, {"id": 23, "qnum": 23, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "RST Ltd. follows certain accounting principles while\npreparing its financial statements. The accountant\nensures that every transaction affects at least two\naccounts so that the accounting equation remains\nbalanced. Further, all transactions are supported by\nproper bills and documentary evidence to avoid personal\nbias. At the same time, the firm avoids anticipating profits\nand follows a cautious approach while determining\nincome. These practices reflect the application of the\n______ concept for dual recording of transactions, the\n______ concept for verifiable and unbiased records, and\nthe ______ concept which follows a cautious approach in\nreporting profits.", "options": {"A": "Dual Aspect, Objectivity, Prudence", "B": "Matching, Consistency, Cost", "C": "Entity, Materiality, Accrual", "D": "Revenue Recognition, Prudence, Duality"}, "correctAnswer": "A", "explanation": "Dual Aspect, Objectivity, Prudence\nThe Dual Aspect Concept states that every transaction\nhas a two fold effect and maintains the accounting\nequation.\nThe Objectivity Concept requires transactions to be\nsupported by verifiable evidence to ensure unbiased\nrecording. The Prudence or Conservatism Concept\nfollows a cautious approach, recognizing losses early and\navoiding overstatement of profits. These three principles\ntogether explain the treatment in the case.", "page": 7}, {"id": 24, "qnum": 24, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following equation is incorrect?", "options": {"A": "Assets = Liabilities - Capital", "B": "Capital = Assets - Liabilities C. Liabilities = Assets - Capital D. Assets = Liabilities + Capital"}, "correctAnswer": "A", "explanation": "Assets = Liabilities - Capital\nThe Accounting Equation is Assets = Liabilities + Capital.\nAn Accounting Equation is a mathematical expression that\nshows that the assets and liabilities of a firm are equal. An\nAccounting Equation is based on the dual aspect concept\nof accounting meaning, every transaction has two\naspects-debit and credit. It holds that for every debit there\nis a credit of an equal amount and vice versa. The below\nrelationship is known as Accounting Equation or Balance\nSheet Equation. Assets = Liabilities + Capital Liabilities =\nAssets - Capital Capital = Assets - Liabilities\nHence, Option A correct answer.\nChapter 2 | Theory Base of Accounting", "page": 7}, {"id": 25, "qnum": 25, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Mohan purchased goods for Rs 15,00,000 and sold 4/5th\nof the goods for Rs 18,00,000 and met expenses\namounting Rs 2,50,000 during the year, 2015. He counted\nthe net profit as Rs 3,50,000. Which of the accounting\nconcept was followed by him?", "options": {"A": "Objectivity Concept", "B": "Matching Concept C. Conservatism Concept D. Cost Concept"}, "correctAnswer": "B", "explanation": "Matching Concept\nThe Matching Concept requires that only those expenses\nwhich relate to the revenue of a particular period should\nbe charged while calculating profit. In this case, Mohan\npurchased goods worth Rs 15,00,000 but sold only 4 by\n5th of the goods. Therefore, only the cost of goods sold\nrelating to the sold portion, along with expenses of Rs\n2,50,000, is considered for computing profit. The cost of\nunsold goods is carried forward as inventory and not\ntreated as expense. This ensures accurate determination\nof periodic profit.", "page": 8}, {"id": 26, "qnum": 26, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements correctly explains the\naccounting principle that requires disclosure of all material\nand relevant information in financial statements?", "options": {"A": "Every transaction must have a two fold effect on assets and liabilities to maintain the accounting equation.", "B": "Accounting records must be supported by verifiable documentary evidence to ensure unbiased reporting.", "C": "Revenue should be recognized only when the right to receive arises from sale of goods or services", "D": "All material and significant facts affecting the financial performance and position of the enterprise must be fully disclosed in the financial statements and accompanying notes."}, "correctAnswer": "D", "explanation": "The Full Disclosure Concept requires that all material and\nrelevant information relating to the financial performance\nand position of an enterprise must be completely\ndisclosed in the financial statements and notes. This\nensures transparency and enables users to make\ninformed decisions. Concealing important facts may\nmislead stakeholders and distort true financial position.", "page": 8}, {"id": 27, "qnum": 27, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following:\nList I\nList II\n1. Charging depreciation at a\nfixed rate every year", "options": {"A": "Business Entity Concept 2. Recording only monetary transactions 1-C, 2-D, 3-A, 4-B", "B": "Revenue Recognition Concept 3. Treating owner and business separately 1-D, 2-C, 3-A, 4-B", "C": "Consistency Concept 4. Recognizing revenue when the right to receive arises 1-C, 2-A, 3-D, 4-B D. 1-B, 2-D, 3-A, 4-C", "D": "Money Measurement Concept"}, "correctAnswer": "A", "explanation": "1-C, 2-D, 3-A, 4-B\nCharging depreciation at the same rate every year reflects\nConsistency Concept because the same accounting\nmethod is followed over time.\nRecording only monetary transactions reflects Money\nMeasurement Concept.\nTreating owner and business separately reflects Business\nEntity Concept.\nRecognizing revenue when the right to receive arises\nreflects Revenue Recognition Concept. Thus, correct\nmatching is: 1-C, 2-D, 3-A, 4-B", "page": 8}, {"id": 28, "qnum": 28, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "LMN Ltd. reviews its financial statements at year end. The\naccountant immediately provides for expected losses on\ninventory and doubtful debts. However, he does not\nrecord any anticipated increase in the value of land or\nexpected gains until they are actually realized through\nsale. Which accounting principle is primarily reflected in\nthe above treatment?", "options": {"A": "Recognition of losses immediately but postponement of gains until realization reflects the principle of prudence in reporting income.", "B": "Expenses should be matched with related revenues of the same accounting period.", "C": "Every transaction must have a dual effect on assets and liabilities.", "D": "Assets should always be recorded at their historical purchase price only."}, "correctAnswer": "A", "explanation": "The Prudence or Conservatism Concept follows a\ncautious approach in financial reporting. It requires\nanticipated losses to be recognized immediately, while\ngains are recorded only when realized. This prevents\noverstatement of income and assets and ensures that\nprofits are not exaggerated. In the case, losses are\nprovided for but expected gains are ignored, which clearly\nreflects prudence.\nChapter 2 | Theory Base of Accounting", "page": 8}, {"id": 29, "qnum": 29, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "K Enterprises follows the written down value method of\ndepreciating machinery year after year. Which accounting\nprinciple it is following?", "options": {"A": "Cost Concept", "B": "Materiality Concept", "C": "Business Entity Concept D. Consistency Concept"}, "correctAnswer": "D", "explanation": "Consistency Concept\nThe Consistency Concept requires that an enterprise\nshould follow the same accounting methods and policies\nfrom one accounting period to another so that financial\nresults remain comparable over time. In the given case, K\nEnterprises consistently applies the written down value\nmethod of depreciation every year. This uniform\napplication ensures that profits are measured on the same\nbasis each year and prevents distortion due to frequent\nchanges in method.\nTherefore, the practice reflects adherence to the\nconsistency principle.", "page": 9}, {"id": 30, "qnum": 30, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following given statement is/are correct?\n1. The Objectivity Concept helps financial statements to\nbe trustworthy and useful for evaluation.\n2. As per Going Concern Concept, the Purchase price\nincludes the costs spent by the firm for making the asset\nready to use.\n3. The Conservatism Concept states that a conscious\napproach should be adopted in ascertaining income so\nthat profits of the enterprise are not overstated.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "Only 2"}, "correctAnswer": "C", "explanation": "1 and 3\nStatement 1: Correct : The Objectivity Concept requires\naccounting records to be supported by verifiable evidence\nand documents. This reduces personal bias and makes\nfinancial statements reliable and trustworthy, thereby\nimproving their usefulness for evaluation and decision\nmaking.\nStatement 2: Incorrect : The inclusion of all costs\nnecessary to make an asset ready for use relates to the\nCost Concept, not the Going Concern Concept. The Going\nConcern Concept assumes continuity of business\noperations, whereas purchase price and related costs are\ngoverned by historical cost principles.\nStatement 3: Correct : The Conservatism or Prudence\nConcept advocates a cautious approach by recognizing\nlosses early and avoiding overstatement of profits. Hence,\nprofits are not overstated while determining income.", "page": 9}, {"id": 31, "qnum": 31, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "A company earned consultancy revenue of Rs 5,00,000\nduring March but received payment in April. It recorded\nthe income in March itself and also recognized related\ntelephone and salary expenses of March in the same\nperiod. The combined treatment primarily reflects\napplication of:", "options": {"A": "Cash Basis only", "B": "Matching Concept only", "C": "Accrual Concept only D. Both Accrual and Matching Concepts"}, "correctAnswer": "D", "explanation": "Both Accrual and Matching\nConcepts\nRecognition of revenue when earned and not when cash\nis received reflects the Accrual Concept. Additionally,\ncharging related expenses in the same period as revenue\ndemonstrates the Matching Concept. Both principles work\ntogether to ensure proper determination of periodic profit.\nRecording only revenue without matching expenses would\ndistort profit.\nTherefore, the treatment is not purely accrual or matching\nalone but a combination of both.", "page": 9}, {"id": 32, "qnum": 32, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "ABC Ltd. received Rs 3,00,000 in advance from\ncustomers in March for goods to be delivered next year.\nThe accountant did not treat this amount as current year\nrevenue and instead recorded it as a liability in the\nbalance sheet. Which accounting principle primarily\njustifies this treatment?", "options": {"A": "Matching Concept", "B": "Revenue Recognition Concept C. Consistency Concept D. Cost Concept"}, "correctAnswer": "B", "explanation": "Revenue Recognition Concept\nUnder the Revenue Recognition Concept, revenue is\nrecognized only when it is earned, not merely when cash\nis received. Since goods are yet to be delivered, the\ncompany has an obligation, not income. Therefore, the\nadvance is recorded as a liability. Recognizing it as\nrevenue would overstate profit.\nChapter 2 | Theory Base of Accounting", "page": 9}, {"id": 33, "qnum": 33, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following:\nList I\nList II\n1. Land recorded at Rs\n10,00,000 despite increase\nin market value", "options": {"A": "Prudence Concept 2. Anticipated losses are recognized but gains are ignored 1-B, 2-A, 3-C, 4-D", "B": "Cost Concept 3. Expenses are matched with related revenues of the same period 1-A, 2-B, 3-C, 4-D", "C": "Matching Concept 4. Every transaction has equal debit and credit effect 1-B, 2-C, 3-A, 4-D D. 1-D, 2-A, 3-C, 4-B", "D": "Dual Aspect Concept"}, "correctAnswer": "A", "explanation": "1-B, 2-A, 3-C, 4-D\nRecording land at original purchase price despite increase\nin market value reflects Cost Concept, which emphasizes\nhistorical cost.\nRecognizing losses but not gains reflects Prudence\nConcept.\nMatching expenses with revenue reflects Matching\nConcept.\nDual effect of transactions reflects Dual Aspect Concept.\nThus, correct matching is: 1-B, 2-A, 3-C, 4-D", "page": 10}, {"id": 34, "qnum": 34, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "During the year, a company appointed a highly reputed\nCEO whose presence significantly improved investor\nconfidence and market value of the company. However,\nno accounting entry was passed for this event in the\nbooks. The primary reason for not recording this event is\nthat it violates the principle of:", "options": {"A": "Materiality Concept", "B": "Money Measurement Concept C. Full Disclosure Concept D. Consistency Concept"}, "correctAnswer": "B", "explanation": "Money Measurement Concept\nThe Money Measurement Concept requires that only\nthose transactions which can be expressed objectively in\nmonetary terms should be recorded in accounting records.\nAlthough appointment of a reputed CEO may enhance\ngoodwill and market perception, such benefits cannot be\nmeasured reliably in rupees. Hence, it cannot be recorded\nin the books. Materiality deals with importance, not\nmeasurability. Therefore, non recognition is due to\nabsence of monetary measurement.", "page": 10}, {"id": 35, "qnum": 35, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following transactions will not be recorded in\nthe books of accounts as per accounting principles?", "options": {"A": "Purchase of machinery for Rs 2,00,000", "B": "Payment of salary to employees", "C": "Appointment of a highly skilled manager", "D": "Receipt of rent from tenant"}, "correctAnswer": "C", "explanation": "Appointment of a highly skilled\nmanager\nAccording to the Money Measurement Concept, only\nthose transactions that can be quantified in monetary\nterms are recorded in the books of accounts. Financial\naccounting measures events objectively using money as a\ncommon unit. The appointment of a skilled manager may\nimprove efficiency and profitability, but its benefit cannot\nbe measured reliably in rupees. Hence such qualitative\nevents are not recorded. All other options involve definite\ncash or monetary values and therefore must be recorded.", "page": 10}];
+    const STORE_KEY = 'visionias_state_accountancy_chapter_2_theory_base_of_accounting_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_108_accountancy_chapter_2_theory_base_of_accou", "title": "Accountancy Chapter 2 Theory Base of Accounting", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Accountancy_Chapter_2_Theory_Base_of_Accounting.pdf", "href": "../pdfs/f42/Accountancy_Chapter_2_Theory_Base_of_Accounting.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

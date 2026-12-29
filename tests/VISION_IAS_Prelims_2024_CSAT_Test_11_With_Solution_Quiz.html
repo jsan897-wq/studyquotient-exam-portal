@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VISION IAS Prelims 2024 CSAT Test 11 With Solution</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">CSAT</div>
+        <div>
+          <h1>VISION IAS Prelims 2024 CSAT Test 11 With Solution</h1>
+          <p>80 Questions • Questions only (no solution section in source PDF)</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "VISION IAS Prelims 2024 CSAT Test 11 With Solution", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Questions 1–20", "type": "Reading Comprehension", "passage": "Directions for the following 4 (four) items:\nRead the following three passages and answer the items\nthat follow each passage. Your answers to these items\nshould be based on the passages only.\n\nPassage – 1\nDue to the unconventional manufacturing of IoT devices\nand the vast amount of data they handle, there's a\nconstant threat of cyber-attacks. Several high-profile\nincidents where a common IoT device was used to\ninfiltrate and attack the larger network have drawn\nattention to the need for IoT security. The ever-looming\npossibility of vulnerabilities, data breaches and other\nrisks associated with IoT device usage underscores the\nurgent need for strong IoT security. IoT security is vital\nfor enterprises, as it includes a wide range of techniques,\nstrategies, protocols, and actions that aim to mitigate the\nincreasing IoT vulnerabilities of modern businesses. For\nthose deploying IoT systems, hardware security and\nauthentication are critical measures.", "question": "Based on the above passage, the following\nassumptions have been made:\n1. Unsecured\nIoT\ndevices\ncould\nhave\neconomic implications.\n2. One of the ways to secure IoT devices is to\nenhance their data-handling capacities.\nWhich of the above assumptions is/are valid?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "", "explanation": "", "page": 2}, {"id": 2, "qnum": 2, "section": "Questions 1–20", "type": "Reading Comprehension", "passage": "Directions for the following 4 (four) items:\nRead the following three passages and answer the items\nthat follow each passage. Your answers to these items\nshould be based on the passages only.\n\nPassage – 1\nDue to the unconventional manufacturing of IoT devices\nand the vast amount of data they handle, there's a\nconstant threat of cyber-attacks. Several high-profile\nincidents where a common IoT device was used to\ninfiltrate and attack the larger network have drawn\nattention to the need for IoT security. The ever-looming\npossibility of vulnerabilities, data breaches and other\nrisks associated with IoT device usage underscores the\nurgent need for strong IoT security. IoT security is vital\nfor enterprises, as it includes a wide range of techniques,\nstrategies, protocols, and actions that aim to mitigate the\nincreasing IoT vulnerabilities of modern businesses. For\nthose deploying IoT systems, hardware security and\nauthentication are critical measures.", "question": "Which one of the following statements best\nreflects the most critical inference that can be\nmade from the passage given above?", "options": {"A": "In light of cyber-attacks, IoT manufacturing and security cannot be taken lightly.", "B": "India is not yet fully ready to adopt IoTs, given the imminent security challenges.", "C": "While the IoT is the future, it is unsafe.", "D": "Implementation of IoT is not easy."}, "correctAnswer": "", "explanation": "", "page": 2}, {"id": 3, "qnum": 3, "section": "Questions 1–20", "type": "Reading Comprehension", "passage": "Passage – 2\nColonialism has never been only about the relentless\nexploitation of resources for economic gain. Enmeshed\nin the project to rob and dominate through violence and\nforce was the project to transform the knowledge and\ngovernability of the territories called \"colonies\" and\nallegedly \"civilize\" their populations. When Big Tech\nand their social divisions deploy datafication to do social\ngood, here, too, economic, and moral ideals feed each\nother but differently. For, helping vulnerable people\n(something unobjectionable) becomes itself a site of\nexploitation. Such harms are an intrinsic part of how\nthese companies operate, a natural consequence of\nrationality at heart. A colonial rationality now applied\nwithin both Global North and Global South that\nunderlies their business model. As such, no ethical\nguidelines can ensure that social good will truly be\nrealized through such projects of datafication.", "question": "Which of the following is most definitively\nimplied by the above passage?", "options": {"A": "India should be careful to protect its digital sovereignty against the growing big tech companies.", "B": "In the context of the history of colonization, only the form has changed, not the nature.", "C": "Big Tech uses big data for data colonization of the global south.", "D": "Big Tech companies collect data of the people to help them."}, "correctAnswer": "", "explanation": "", "page": 2}, {"id": 4, "qnum": 4, "section": "Questions 1–20", "type": "Reading Comprehension", "passage": "Passage – 3\nThe last 30 years of liberalisation have changed the face\nof the Indian economy. From unending shortages and\nsubpar quality in telephones, scooters, cars, ration and\npretty much everything, India has come a long way\nbecause of liberalisation. The time is now ripe for the\neducation sector to be liberalized as well. The success of\ndemocracy in India depends upon the education of its\ncitizens. Modern education is to an extent a process of\nlearning from real life and the pulsating, dynamic society\naround us. So, the learning should be at the choice and\npace of the learner. So, educational opportunities are to\nbe provided to individuals to fully develop their\npersonalities. Truly speaking despite all attempts in the\ndirection of equality of opportunity, the result is not\nsatisfactory. Hence to accelerate in the progress of\nproviding it, incentive measures are to be properly\nimplemented and the administrative structure must be\nproperly\nstreamlined\nwith\na\nstrong\nwill\nand\ndetermination.", "question": "Based on the above passage, the following\nassumptions have been made:\n1. The theoretical education that happens\ninside the four walls of classrooms cannot be\ncalled modern education.\n2. The present education system in India has\nfailed to a certain extent to provide\negalitarian education.\nWhich of the above assumptions is/are invalid?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "", "explanation": "", "page": 3}, {"id": 5, "qnum": 5, "section": "Questions 1–20", "type": "Aptitude & Reasoning", "passage": null, "question": "Two inlet pipes can fill a tank in 200 and 240\nminutes respectively and a leak empties it at a\nrate of 3 litres per minute.  Two pipes working\ntogether can fill the leaky tank in 150 minutes.\nWhat is the capacity of the tank?", "options": {"A": "1000 litre", "B": "600 litre", "C": "450 litre", "D": "1200 litre"}, "correctAnswer": "", "explanation": "", "page": 3}, {"id": 6, "qnum": 6, "section": "Questions 1–20", "type": "Aptitude & Reasoning", "passage": null, "question": "For children’s day, Anuj decided to distribute\nsome electronic items (24 laptops, 72 tablets and\n60 smartphones) among ‘n’ schools to promote\ndigital education. He wants to distribute them in\nsuch a way that each school gets the same\nnumber of electronic items. Also, the number of\nlaptops, the number of tablets and the number of\nsmartphones that each school gets is also the\nsame. What is the smallest possible figure for the\ntotal number of electronic items that each school\nwould get?", "options": {"A": "14", "B": "12", "C": "8", "D": "None of these"}, "correctAnswer": "", "explanation": "", "page": 3}, {"id": 7, "qnum": 7, "section": "Questions 1–20", "type": "Aptitude & Reasoning", "passage": null, "question": "A group of students appeared for the exam. Each\nof them attempted 45 questions and each of them\nobtained different marks. If none of the students\nscored negative marks, how many students may\nhave appeared for the exam?", "options": {"A": "29", "B": "30", "C": "28", "D": "27"}, "correctAnswer": "", "explanation": "", "page": 3}, {"id": 8, "qnum": 8, "section": "Questions 1–20", "type": "Aptitude & Reasoning", "passage": null, "question": "Upon observing the water shortage in the\nvillage, the Gram Pradhan, Babu Bhaiya,\nconstructed a water tank capable of holding\nenough water for the entire village for 50 days.\nIt was filled till the brim. However, a sudden\ndiscovery was made that there was a leak at the\nbottom of the tank, resulting in the drainage of\n20,000 liters of water daily. Due to this leak, the\nwater supply lasted only 40 days for the entire\nvillage. If Ramvilas, a local iron-smith of the\nvillage, would have partially plugged the leak\nthe very first day, allowing only 5,000 liters of\nwater to be drained per day, on which day had\nthe tank got emptied?", "options": {"A": "42th day", "B": "44th day", "C": "48th day", "D": "Can’t be determined"}, "correctAnswer": "", "explanation": "", "page": 4}, {"id": 9, "qnum": 9, "section": "Questions 1–20", "type": "Aptitude & Reasoning", "passage": null, "question": "Consider the following information and the\nQuestion and the Statements that follow.\nAnimesh bought some pencil and pens. A pen\ncosts Rs. 7 and a pencil costs Rs. 5.\nQuestion: Did he buy equal number of pens and\npencils?\nStatement-1: Animesh paid a total of Rs. 65 for\nthe pens and the pencils he bought.\nStatement-2: Had he bought 4 pens more and 3\npencils more, he would have paid a total of Rs.\n108.\nWhich one of the following is correct in respect\nof the above Question and Statements?", "options": {"A": "The Question can be answered by using one of the Statements alone, but cannot be answered using the other Statement alone.", "B": "The Question can be answered by using either Statement alone.", "C": "The Question can be answered by using both the Statements together, but cannot be answered using either Statement alone.", "D": "The Question cannot be answered even by using both the Statements together."}, "correctAnswer": "", "explanation": "", "page": 4}, {"id": 10, "qnum": 10, "section": "Questions 1–20", "type": "Aptitude & Reasoning", "passage": null, "question": "There are n ways of going from Aligarh to Balia,\n(n + 3) ways of going from Balia to Patna and\n(n + 8) ways of going from Patna to Ranchi. If\nthe number of ways of going from Aligarh to\nRanchi (via Balia and Patna) is 336, then find the\nnumber of ways of going from Aligarh to Patna\n(via Balia).", "options": {"A": "28", "B": "38", "C": "48", "D": "58"}, "correctAnswer": "", "explanation": "", "page": 4}, {"id": 11, "qnum": 11, "section": "Questions 1–20", "type": "Aptitude & Reasoning", "passage": null, "question": "Average income of Atul for the first 9 months is\nRs. 10000 per month, and that for the last 3\nmonths is Rs. 20000 per month. Which one of\nthe following is necessarily true regarding\nAtul’s average income per month for the entire\nyear?", "options": {"A": "It is between Rs. 15000 and Rs. 20000", "B": "It is exactly Rs. 16000", "C": "It is more than Rs. 15000 but less than Rs. 17000", "D": "None of these"}, "correctAnswer": "", "explanation": "", "page": 4}, {"id": 12, "qnum": 12, "section": "Questions 1–20", "type": "Aptitude & Reasoning", "passage": null, "question": "Two boys, who study in a school, start walking\nto their homes from their school at 1 pm. The\nfirst boy, whose home is 5 km away from the\nschool walks at a speed of 5 km/hr and the\nsecond boy whose home is 8 km away from the\nschool walks at a speed of 6 km/hr. If their\nhomes are in directly opposite directions, what\nwill be the distance between the two boys at 2:10\npm?", "options": {"A": "12 km", "B": "12.8 km", "C": "11 km.", "D": "10 km."}, "correctAnswer": "", "explanation": "", "page": 4}, {"id": 13, "qnum": 13, "section": "Questions 1–20", "type": "Aptitude & Reasoning", "passage": null, "question": "At the end of 2021, two supermarket chains - A\nand B had the same number of customers. In\n2022, the supermarket chain 'A' gained 20% of\nthe existing customers from its competitor 'B’.\nHowever, 'A' also lost 10% of its existing\ncustomers to 'B'. Over the period from 2021 to\n2022, the combined customer base of these two\nsupermarkets increased by 40%. In 2022, the\ncustomer base of 'A' constituted 50% of the total\ncustomers for the two competitors. What\npercentage of the new customers in 2022 chose\nto patronize 'B'?", "options": {"A": "42.5%", "B": "52.5%", "C": "62.5%", "D": "72.5%"}, "correctAnswer": "", "explanation": "", "page": 5}, {"id": 14, "qnum": 14, "section": "Questions 1–20", "type": "Reading Comprehension", "passage": "Direction for the following 3 (three) items:\nRead the information given below and answer the items\nthat follow.\nFive boxes A, B, C, D and F are placed one above the\nother, but not necessarily in the same order. Each box\ncontains different food items viz. Noodles, Namkeen,\nJalebi, Khakhra and Burger, but not necessarily in the\nsame order.\nBox F is placed two boxes above the box that contains\nKhakhra (i.e. there is one box between them), but is not\nplaced at the topmost position. Box F neither contains\nNoodles, nor is placed adjacent to the box that contains\nNoodles. Box B is placed below the box that contains\nNoodles, but not just below it. The number of boxes\nplaced above box B is the same as the number of boxes\nplaced below box C. Box C does not contain Noodles.\nThe box that contains Burger is placed above the box that\ncontains Namkeen, but not just above it.", "question": "Which box contains Noodles?", "options": {"A": "Box A", "B": "Box D", "C": "Box C", "D": "Cannot be determined."}, "correctAnswer": "", "explanation": "", "page": 5}, {"id": 15, "qnum": 15, "section": "Questions 1–20", "type": "Reading Comprehension", "passage": "Direction for the following 3 (three) items:\nRead the information given below and answer the items\nthat follow.\nFive boxes A, B, C, D and F are placed one above the\nother, but not necessarily in the same order. Each box\ncontains different food items viz. Noodles, Namkeen,\nJalebi, Khakhra and Burger, but not necessarily in the\nsame order.\nBox F is placed two boxes above the box that contains\nKhakhra (i.e. there is one box between them), but is not\nplaced at the topmost position. Box F neither contains\nNoodles, nor is placed adjacent to the box that contains\nNoodles. Box B is placed below the box that contains\nNoodles, but not just below it. The number of boxes\nplaced above box B is the same as the number of boxes\nplaced below box C. Box C does not contain Noodles.\nThe box that contains Burger is placed above the box that\ncontains Namkeen, but not just above it.", "question": "How many boxes are there above the box that\ncontains Jalebi?", "options": {"A": "Two", "B": "Three", "C": "None", "D": "Cannot be determined."}, "correctAnswer": "", "explanation": "", "page": 5}, {"id": 16, "qnum": 16, "section": "Questions 1–20", "type": "Reading Comprehension", "passage": "Direction for the following 3 (three) items:\nRead the information given below and answer the items\nthat follow.\nFive boxes A, B, C, D and F are placed one above the\nother, but not necessarily in the same order. Each box\ncontains different food items viz. Noodles, Namkeen,\nJalebi, Khakhra and Burger, but not necessarily in the\nsame order.\nBox F is placed two boxes above the box that contains\nKhakhra (i.e. there is one box between them), but is not\nplaced at the topmost position. Box F neither contains\nNoodles, nor is placed adjacent to the box that contains\nNoodles. Box B is placed below the box that contains\nNoodles, but not just below it. The number of boxes\nplaced above box B is the same as the number of boxes\nplaced below box C. Box C does not contain Noodles.\nThe box that contains Burger is placed above the box that\ncontains Namkeen, but not just above it.", "question": "Pick the odd one out?", "options": {"A": "Namkeen, A", "B": "Jalebi, D", "C": "Khakhra, C", "D": "Burger, C"}, "correctAnswer": "", "explanation": "", "page": 5}, {"id": 17, "qnum": 17, "section": "Questions 1–20", "type": "Aptitude & Reasoning", "passage": null, "question": "Six friends Pankaj, Kiran, Ramesh, Suresh, Tina\nand Uday go to a party. Ramesh, Kiran and Tina\nare wearing black, while others are wearing\nwhite. Suresh and Uday are wearing new\nclothes, while others wear old clothes. Ramesh,\nPankaj and Suresh go with gifts, while others\nhave not taken any gift. Who are the two people,\nwho have not taken any gift and are wearing\nblack?", "options": {"A": "Kiran and Tina", "B": "Ramesh and Tina", "C": "Kiran and Uday", "D": "None of these"}, "correctAnswer": "", "explanation": "", "page": 5}, {"id": 18, "qnum": 18, "section": "Questions 1–20", "type": "Aptitude & Reasoning", "passage": null, "question": "When Ram asked Shyam about the time, Shyam\nmistook the hour hand for the minute hand and\nthe minute hand for the hour hand. He\nincorrectly stated that it was 6:17 O'clock. What\nwas the actual time?", "options": {"A": "3:30 O'clock", "B": "6:30 O'clock", "C": "3:45 O'clock", "D": "6:45 O'clock"}, "correctAnswer": "", "explanation": "", "page": 6}, {"id": 19, "qnum": 19, "section": "Questions 1–20", "type": "Aptitude & Reasoning", "passage": null, "question": "If Friday is three days after tomorrow, then\nwhich day was 3 days before yesterday?", "options": {"A": "Saturday", "B": "Thursday", "C": "Friday", "D": "Sunday"}, "correctAnswer": "", "explanation": "", "page": 6}, {"id": 20, "qnum": 20, "section": "Questions 1–20", "type": "Aptitude & Reasoning", "passage": null, "question": "Study the following Venn diagram carefully and\nanswer the question that follows.\nWhich of the following set of options cannot be\nrepresented by the Venn diagram shown above?", "options": {"A": "Human being, Teacher, Graduate.", "B": "Reptile, Snake, Lizard", "C": "Female, Mother, Sister", "D": "None of these"}, "correctAnswer": "", "explanation": "", "page": 6}, {"id": 21, "qnum": 21, "section": "Questions 21–40", "type": "Aptitude & Reasoning", "passage": null, "question": "Six different letters are printed on the six\ndifferent faces of a dice. It’s known that:\n1. T, U and R are adjacent.\n2. R, Q and U are adjacent.\n3. R, T and S are adjacent.\n4. Q, T and S are adjacent.\nWhich face is opposite to the face with alphabet\nR?", "options": {"A": "P", "B": "Q", "C": "S", "D": "T"}, "correctAnswer": "", "explanation": "", "page": 6}, {"id": 22, "qnum": 22, "section": "Questions 21–40", "type": "Reading Comprehension", "passage": "Directions for the following 4 (four) items:\nRead the following three passages and answer the items\nthat follow each passage. Your answers to these items\nshould be based on the passages only.\n\nPassage – 1\nThe G20 expert group cites the climate crisis to argue\nthat while stakeholders worldwide know what needs to\nbe done to mitigate it, they “lack mechanisms to make\nthis happen on a global scale, especially in emerging\nmarkets\nand\ndeveloping\neconomies\n(EMDEs).”\nAccording to the expert group, a reformed MDB\necosystem can equip stakeholders to better deal with\nglobal challenges in effective ways. It has recommended\nthat MDBs operate more in sync with the developmental\npriorities of individual nations. Additionally, the expert\ngroup called for bringing private sector engagement to\nthe centre of MDB operations by breaking away from the\nculture of limited operational interaction between their\nprivate and sovereign financing arms. In the group’s\nview,\ngreater\ncoordination\nbetween\nmultiple\nstakeholders is crucial to the success of MDBs. To\nmitigate coordination failures, the expert group has\ncalled for greater involvement of national governments\nto develop “a home-grown unified vision of goals,\npolicies,\ninvestments\nand\nfinancing.”\nThese\nrecommended reforms are to “help address multiple\ncoordination failures among domestic and international\nstakeholders, public and private.” The expert group also\nnotes that the existing perception and practices of MDBs\nhave adversely impacted their engagement with the\nprivate sector. MDBs are often seen as bureaucratic and\nrisk averse, which deters the private sector from being\nmore involved in assisting with financing.", "question": "Which of the following statements can be\ninferred from the above passage?\n1. Developed nations should impart their\nclimate change mitigation techniques to\nemerging nations.\n2. MDBs are not usually considered as risk\ntakers.\nSelect the correct answer using the codes given\nbelow.", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "", "explanation": "", "page": 7}, {"id": 23, "qnum": 23, "section": "Questions 21–40", "type": "Reading Comprehension", "passage": "Directions for the following 4 (four) items:\nRead the following three passages and answer the items\nthat follow each passage. Your answers to these items\nshould be based on the passages only.\n\nPassage – 1\nThe G20 expert group cites the climate crisis to argue\nthat while stakeholders worldwide know what needs to\nbe done to mitigate it, they “lack mechanisms to make\nthis happen on a global scale, especially in emerging\nmarkets\nand\ndeveloping\neconomies\n(EMDEs).”\nAccording to the expert group, a reformed MDB\necosystem can equip stakeholders to better deal with\nglobal challenges in effective ways. It has recommended\nthat MDBs operate more in sync with the developmental\npriorities of individual nations. Additionally, the expert\ngroup called for bringing private sector engagement to\nthe centre of MDB operations by breaking away from the\nculture of limited operational interaction between their\nprivate and sovereign financing arms. In the group’s\nview,\ngreater\ncoordination\nbetween\nmultiple\nstakeholders is crucial to the success of MDBs. To\nmitigate coordination failures, the expert group has\ncalled for greater involvement of national governments\nto develop “a home-grown unified vision of goals,\npolicies,\ninvestments\nand\nfinancing.”\nThese\nrecommended reforms are to “help address multiple\ncoordination failures among domestic and international\nstakeholders, public and private.” The expert group also\nnotes that the existing perception and practices of MDBs\nhave adversely impacted their engagement with the\nprivate sector. MDBs are often seen as bureaucratic and\nrisk averse, which deters the private sector from being\nmore involved in assisting with financing.", "question": "With reference to the above passage, consider\nthe following statements.\n1. Increased involvement of the private sector.\n2. Increased\ncoordination\namong\nstakeholders.\n3. Increased\nfinancial\nsupport\nto\nthe\ndeveloping countries.\nWhich of the above-mentioned statements are\namong the reforms proposed for MDBs?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "All 1, 2 and 3"}, "correctAnswer": "", "explanation": "", "page": 7}, {"id": 24, "qnum": 24, "section": "Questions 21–40", "type": "Reading Comprehension", "passage": "Passage – 2\nPointing out that tax evasion is enabling billionaires to\nenjoy effective tax rates equivalent to 0% to 0.5% of\ntheir wealth, the European Union Tax Observatory in its\n‘Global Tax Evasion Report 2024’ has called for a global\nminimum tax on billionaires equal to 2% of their wealth.\nThis would both address evasion and “generate nearly\n$250 billion from less than 3,000 individuals,” the report\nstated. The report justified the proposal by noting that\nwhile the number of taxpayers affected by it would be\nminiscule, the tax rate for them (2%) “would still be very\nmodest” given that the wealth of billionaires has grown\nat 7% a year annually on average since 1995 (net of\ninflation). Assessing the impact of international efforts\nmade so far to curb tax evasion, the report highlighted\nthe success of one measure — the automatic exchange of\nbank information — in reducing offshore tax evasion by\na factor of three over the past 10 years. The report\nobserved that before this measure came into effect,\n“households owned the equivalent of 10% of world GDP\nin financial wealth in tax havens globally, the bulk of\nwhich was undeclared to tax authorities and belonged to\nhigh-net-worth individuals.", "question": "Which of the following statements best reflects\nthe most logical and rational implication\nconveyed by the above passage?", "options": {"A": "A minimal tax on billionaires might raise a substantial amount of money and aid in the fight against tax evasion.", "B": "Billionaires have enjoyed lower wealth taxes due to inadequate policy implementation and corrupt bureaucracy.", "C": "Tax heavens need to be scrutinized by authorities to check for tax evasion.", "D": "Undeclared money of billionaires is the reason why tax heavens thrive."}, "correctAnswer": "", "explanation": "", "page": 7}, {"id": 25, "qnum": 25, "section": "Questions 21–40", "type": "Reading Comprehension", "passage": "Passage – 3\nMicroalgae, which form the base of the food chain in the\nocean and capture carbon dioxide from the atmosphere,\nappear to rely on a unique strategy to cope with global\nwarming, according to a new study. The findings are\npublished in the journal Nature Microbiology. As\nclimate change reduces the availability of nutrients in the\nsea, marine microalgae or eukaryotic phytoplankton fire\nup a protein called rhodopsin. It is related to the protein\nin the human eye responsible for vision in dim light. This\nlight-responsive protein is helping the microalgae\nflourish with the help of sunlight in place of traditional\nchlorophyll. Microbial rhodopsins, per the study, are\nproposed to be major light capturers in the ocean.\nEstimates suggested they may absorb as much light as\nchlorophyll-based photosynthesis in the sea, which also\ncaptures light to generate energy and food. However,\ntheir biological role in these organisms was unclear\nbefore the study. “Global warming is increasing drought\non land and the same thing happens in the ocean: The\nwarmer the surface water gets, the lower are the nutrients\nin these surface water layers,” Thomas Mock, professor\nof marine microbiology in University of East Anglia’s\nSchool of Environmental Sciences and the study’s\nauthor, said in a statement.", "question": "Which one of the following statements best\nreflects the crux of the passage?", "options": {"A": "Owing to adaptation, a phenomenon that occurs on land can also occur in water.", "B": "It is possible to mitigate global warming using biochemicals found in nature.", "C": "Adaptability is the key in managing a changing environment.", "D": "Adaptability to a changing environment reduces productivity."}, "correctAnswer": "", "explanation": "", "page": 8}, {"id": 26, "qnum": 26, "section": "Questions 21–40", "type": "Aptitude & Reasoning", "passage": null, "question": "Five years ago, the average age of a family,\nwhich consisted of three members, was 27 years.\nThe family now consists of four members as a\nbaby was born recently. The current average age\nof the family is 25 years. How many years ago\nwas the baby born?", "options": {"A": "1 year ago", "B": "2 years ago", "C": "3 years ago", "D": "4 years ago"}, "correctAnswer": "", "explanation": "", "page": 8}, {"id": 27, "qnum": 27, "section": "Questions 21–40", "type": "Aptitude & Reasoning", "passage": null, "question": "A person has three cubes of different sizes. The\nsides of the cubes are of length 6 inch, 8 inch and\n1 inch respectively. The person melts the cubes\nand forms a new cube from it. What shall be the\nsurface area of the new cube?", "options": {"A": "486 inch2", "B": "496 inch2", "C": "586 inch2", "D": "658 inch2"}, "correctAnswer": "", "explanation": "", "page": 8}, {"id": 28, "qnum": 28, "section": "Questions 21–40", "type": "Aptitude & Reasoning", "passage": null, "question": "Eklavya is the son of Komal. Bhanu is the\nbrother of Dev. Geeta is Dev’s daughter. Komal\nis married to Dev, who is a man. Maya is\nmaternal aunt of Eklavya. What is the relation\nbetween Bhanu and Eklavya?", "options": {"A": "Uncle and nephew", "B": "Brothers", "C": "Father and son", "D": "Father-in-law and son-in-law"}, "correctAnswer": "", "explanation": "", "page": 8}, {"id": 29, "qnum": 29, "section": "Questions 21–40", "type": "Reading Comprehension", "passage": "Direction for the following 2 (two) items:\nRead the information given below and answer the items\nthat follow.\nSix persons, namely P, Q, R, S, T, and U, are seated\naround a triangular table. Three individuals occupy each\ncorner of the table, and the rest are positioned at the\nmiddle of each side. All of them face inward and have a\npreference for different colors: Blue, Black, White,\nViolet, Red, and Green, although not necessarily in that\norder.\nT is seated 2nd to the left of the person who likes White.\nThe individual who likes White sits opposite to U and is\nseated at the middle of a side. R has a preference for Red\nand is not an immediate neighbor of T or the person who\nlikes White. Q is positioned 2nd to the left of P, who\noccupies one of the corners of the table. The individual\nwho likes Violet sits immediately to the left of the person\nwho likes Black, but is not seated opposite to P. Q does\nnot have a liking for Blue.", "question": "Who likes White colour?", "options": {"A": "Q", "B": "S", "C": "P", "D": "R"}, "correctAnswer": "", "explanation": "", "page": 9}, {"id": 30, "qnum": 30, "section": "Questions 21–40", "type": "Reading Comprehension", "passage": "Direction for the following 2 (two) items:\nRead the information given below and answer the items\nthat follow.\nSix persons, namely P, Q, R, S, T, and U, are seated\naround a triangular table. Three individuals occupy each\ncorner of the table, and the rest are positioned at the\nmiddle of each side. All of them face inward and have a\npreference for different colors: Blue, Black, White,\nViolet, Red, and Green, although not necessarily in that\norder.\nT is seated 2nd to the left of the person who likes White.\nThe individual who likes White sits opposite to U and is\nseated at the middle of a side. R has a preference for Red\nand is not an immediate neighbor of T or the person who\nlikes White. Q is positioned 2nd to the left of P, who\noccupies one of the corners of the table. The individual\nwho likes Violet sits immediately to the left of the person\nwho likes Black, but is not seated opposite to P. Q does\nnot have a liking for Blue.", "question": "Which one of the following sits at the corner?", "options": {"A": "U", "B": "R", "C": "T", "D": "S"}, "correctAnswer": "", "explanation": "", "page": 9}, {"id": 31, "qnum": 31, "section": "Questions 21–40", "type": "Aptitude & Reasoning", "passage": null, "question": "Find the missing number in the following\nmatrix.\n2\n8\n80\n4\n24\n624\n6\n48\n?", "options": {"A": "1200", "B": "2400", "C": "3600", "D": "4800"}, "correctAnswer": "", "explanation": "", "page": 9}, {"id": 32, "qnum": 32, "section": "Questions 21–40", "type": "Aptitude & Reasoning", "passage": null, "question": "105 red boxes of pens, 140 blue boxes of pencils\nand 175 green boxes of erasers are to be\ntransported across a river. There is only one boat\nthat has to transport the boxes. The weird\nboatman insists that he will transport only boxes\nof a single color in one trip. Also, that he will\ncarry the same number of boxes in each trip.\nWhat is the maximum number of boxes that the\nboat can accommodate to ensure that the number\nof trips are minimized?", "options": {"A": "42", "B": "28", "C": "35", "D": "15"}, "correctAnswer": "", "explanation": "", "page": 9}, {"id": 33, "qnum": 33, "section": "Questions 21–40", "type": "Reading Comprehension", "passage": "Directions for the following 3 (three) items:\nRead the following two passages and answer the items\nthat follow each passage. Your answers to these items\nshould be based on the passages only.\n\nPassage – 1\nDigital technologies are changing the shape of work\nbefore our eyes. Yes, they are enabling firms to automate\nand this will reduce employment in some old, typically\nlow and medium-skill sectors. But they also help firms\nto increase productivity, to innovate, and subsequently to\ncreate new products and sectors. Emerging markets like\nIndia stand to gain—but they need to have the right skills\nat the ready.", "question": "Which of the following is the most crucial and\nlogical inference that can be made from the\nabove passage?", "options": {"A": "Effective digital skill oriented policy can help India reap the benefits of emerging digital space.", "B": "Digital technologies have disrupted only the low and medium-skill sectors of the economy.", "C": "With the emergence of digital technology widespread job losses are imminent.", "D": "Emerging markets like India have gained from digital technologies."}, "correctAnswer": "", "explanation": "", "page": 9}, {"id": 34, "qnum": 34, "section": "Questions 21–40", "type": "Reading Comprehension", "passage": "Passage – 2\nVisa shopping refers to obtaining visas for countries that\nindividuals may or may not visit during the granted visa\nperiod. This is because such visas can provide a gateway\nfor people to enter their preferred countries, particularly\nin Europe, even if they have obtained a visa for another\nEuropean nation. Additionally, people who have no\nimmediate plans to visit a specific country are also\npurchasing visas for such nations. This is to increase the\nchances of obtaining visas for countries of their choice\nin the future, given how the application process often\ntakes a long time or has chances of rejection. Also, visas\nusually remain valid for a few years after being issued.", "question": "Which of the following statements can be\ninferred from the above passage?\n1. Visa shopping is not applicable to countries\noutside the European Union.\n2. Visa shopping is helping job seekers to get a\nwork visa in their country of choice.\nSelect the correct answer using the codes given\nbelow.", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "", "explanation": "", "page": 10}, {"id": 35, "qnum": 35, "section": "Questions 21–40", "type": "Reading Comprehension", "passage": "Passage – 2\nVisa shopping refers to obtaining visas for countries that\nindividuals may or may not visit during the granted visa\nperiod. This is because such visas can provide a gateway\nfor people to enter their preferred countries, particularly\nin Europe, even if they have obtained a visa for another\nEuropean nation. Additionally, people who have no\nimmediate plans to visit a specific country are also\npurchasing visas for such nations. This is to increase the\nchances of obtaining visas for countries of their choice\nin the future, given how the application process often\ntakes a long time or has chances of rejection. Also, visas\nusually remain valid for a few years after being issued.", "question": "Which one of the following statements best\nreflects the crux of the passage?", "options": {"A": "Visa shopping gives people the freedom to go to the countries of their choice.", "B": "People purchase visas for countries they do not plan to visit to increase the chances of obtaining visas for desired destinations.", "C": "Visa shopping is becoming an easy way to enter the European Union", "D": "Visa shopping is popular as it makes it easier to get a residence permit in the target country."}, "correctAnswer": "", "explanation": "", "page": 10}, {"id": 36, "qnum": 36, "section": "Questions 21–40", "type": "Aptitude & Reasoning", "passage": null, "question": "Consider the following information and the\nQuestion and Statements that follow:\nA bag contains a total of 1000 balls of different\ncolors - red, yellow and orange.\nQuestion: Which coloured-ball is present in the\nhighest quantity in the bag?\nStatement -1: The number of red balls is two\n-third of the total number of yellow and\norange balls.\nStatement 2:  The number of yellow balls is\n3/7th of the total number of red and orange\nballs.\nWhich one of the following is correct in respect\nof the above Questions and Statements?", "options": {"A": "The Question can be answered by using one of the Statements alone, but cannot be answered using the other Statement alone.", "B": "The Question can be answered by using either Statement alone.", "C": "The Question can be answered by using both the Statements together, but cannot be answered using either Statement alone.", "D": "The Question cannot be answered even by using both the Statements together."}, "correctAnswer": "", "explanation": "", "page": 10}, {"id": 37, "qnum": 37, "section": "Questions 21–40", "type": "Aptitude & Reasoning", "passage": null, "question": "Working together, Rudra and Ananya can\ncomplete a piece of work in 24 days. Ananya and\nChetan can complete the same work in 40 days,\nwhile Rudra and Chetan can complete it in 30\ndays. Find the number of days in which each of\nthem can complete the same work while\nworking alone?", "options": {"A": "120, 40, 80", "B": "120, 60, 80", "C": "40, 60, 80", "D": "None of these"}, "correctAnswer": "", "explanation": "", "page": 10}, {"id": 38, "qnum": 38, "section": "Questions 21–40", "type": "Aptitude & Reasoning", "passage": null, "question": "Rahul takes 42 minutes to travel from T to C and\nPrachi takes 56 minutes to travel from C to T.\nRahul and Prachi start from T and C respectively\nat 7:30 a.m. and go towards C and T,\nrespectively. If they take the same route, when\nwill they meet?", "options": {"A": "7:48 a.m.", "B": "7:51 a.m.", "C": "7:54 a.m.", "D": "7:58 a.m."}, "correctAnswer": "", "explanation": "", "page": 11}, {"id": 39, "qnum": 39, "section": "Questions 21–40", "type": "Aptitude & Reasoning", "passage": null, "question": "Consider the following Statements and the\nQuestion:\nStatement 1: If the rate of interest had been 3\npercentage points more, an additional compound\ninterest of Rs. 1302 would have accrued in two\nyears.\nStatement 2: Rs. 98 is the difference between\nsimple interest and compound interest at the\nsame rate for two years.\nIf principal amount is Rs. 20000, what is the\ncompound interest rate?", "options": {"A": "10%", "B": "7%", "C": "Between 8% and 9%.", "D": "Data insufficient to answer the question."}, "correctAnswer": "", "explanation": "", "page": 11}, {"id": 40, "qnum": 40, "section": "Questions 21–40", "type": "Aptitude & Reasoning", "passage": null, "question": "The students of a primary school are asked to\nform five digit numbers using the digits 2, 5, 0,\n6, and 8 (repetition of digits is not allowed).\nWhich of the following cannot be the difference\nbetween any two numbers formed by the\nstudents?", "options": {"A": "900", "B": "3600", "C": "66952", "D": "65952"}, "correctAnswer": "", "explanation": "", "page": 11}, {"id": 41, "qnum": 41, "section": "Questions 41–60", "type": "Aptitude & Reasoning", "passage": null, "question": "There are four positive numbers. The average of\nfirst and last number is equal to the average of\nsecond and third number. If the average of all the\nnumbers is 20, then which of the following is\ntrue?", "options": {"A": "The sum of first and last number is more than 40", "B": "The sum of second and third number is less than 40", "C": "The average of first and last number is 20", "D": "None of these"}, "correctAnswer": "", "explanation": "", "page": 11}, {"id": 42, "qnum": 42, "section": "Questions 41–60", "type": "Aptitude & Reasoning", "passage": null, "question": "A race track is 18 km uphill and 18 km downhill.\nAnuj and Vishal participate in a race on this\ntrack. Anuj runs uphill at 9 kmph and downhill\nat 15 kmph. Vishal runs uphill as well as\ndownhill at 12 kmph. Who will win the race and\nby how much distance, if both start the race\nsimultaneously from the bottom of the hill?", "options": {"A": "Anuj by 4 km", "B": "Vishal by 3 km", "C": "Data insufficient", "D": "It will be a tie."}, "correctAnswer": "", "explanation": "", "page": 11}, {"id": 43, "qnum": 43, "section": "Questions 41–60", "type": "Aptitude & Reasoning", "passage": null, "question": "In a row of books in a library, Ramcharitmanas’s\nposition is ninth from the left and position of\nRamayan is 9th from the right. Raj accidently\ninterchanges the positions of these two books,\ndue to which Ramayan becomes 18th from the\nright.\nWhat\nis\nthe\nnew\nposition\nof\nRamcharitmanas from the left?", "options": {"A": "16th", "B": "17th", "C": "18th", "D": "15th"}, "correctAnswer": "", "explanation": "", "page": 11}, {"id": 44, "qnum": 44, "section": "Questions 41–60", "type": "Reading Comprehension", "passage": "Directions for the following 4 (four) items:\nRead the following three passages and answer the items\nthat follow each passage. Your answers to these items\nshould be based on the passages only.\n\nPassage – 1\nPerception (pratyak–a) is the first and the foundational\nmethod of knowing. It is the direct and immediate mode\nof knowing. It gives us knowledge of what is directly\npresent to the sense. It is the basis of the remaining three\nmethods of knowing in as much as all three derive their\nstarting points from perceptual cognition. It may also be\nregarded as the final test of the truth of all knowledge in\nso far as perceptual verification is the most handy and\nreliable mode of confirmation. The word pratyak–a is\nused for both the method of knowing and the resultant\nknowledge. It consists of two types, or rather two stages,\nnamely indeterminate (nirvikalpaka) and determinate\n(savikalpaka).\nIndeterminate\nperception\nis\npure\nunverbalized experience. It is a conscious but not a self-\nconscious state in the sense that there can be no direct\nawareness of it. Its existence is known inferentially. In\ndeterminate perception an object is known related to its\nqualifications. This is possible only if the object and its\nqualities are first known separately prior to being related.\nThis indeterminate stage is presupposed as the ground of\ndeterminate cognition.", "question": "Which of the following statements best reflects\nthe most logical and rational message\nconveyed by the author of the passage?", "options": {"A": "Indeterminate perception is inferred and a self-aware state.", "B": "The primary means of knowledge and a gauge of veracity is perception.", "C": "An object's attributes are known in determinate perception.", "D": "Perception is the final test of knowledge."}, "correctAnswer": "", "explanation": "", "page": 12}, {"id": 45, "qnum": 45, "section": "Questions 41–60", "type": "Reading Comprehension", "passage": "Passage – 2\nIndustrial processes were broken down into simple\noperations that could be precisely timed, organized and\nmonitored. Mass production demands mass markets.\nOne of the most significant innovations was the\nconstruction of a moving assembly line. Modern\nindustrial production needed expensive equipment and\ncontinuous monitoring of employees through monitoring\nor surveillance systems. Over the last decades, there has\nbeen a shift to what is often called ‘flexible production’\nand ‘decentralization of work’. It is argued that in this\nperiod of globalization, it is the growing competition\nbetween firms and countries that makes it essential for\nfirms to organize production suiting the changing market\nconditions.", "question": "Which one of the following statements best\nreflects what is implied by the passage?", "options": {"A": "Innovation in industrial processes is driven by globalization.", "B": "Monitoring systems are prerequisites for modern industrial production.", "C": "Decentralization of work is a necessary evil to adjust to the changing market conditions.", "D": "An increase in competition among firms also increases their productivity."}, "correctAnswer": "", "explanation": "", "page": 12}, {"id": 46, "qnum": 46, "section": "Questions 41–60", "type": "Reading Comprehension", "passage": "Passage – 3\nIn many emerging and developing economies, emissions\nare heading upwards while clean energy investments are\nfaltering, creating a dangerous fault line in the global\nefforts to reach climate and sustainable energy goals.\nCountries are not starting on this journey from the same\nplace, many do not have access to the funds they need to\nrapidly transition to a healthier and more prosperous\nenergy future and the damaging effects of the COVID-\n19 crisis are lasting longer in many parts of the\ndeveloping world. There is no shortage of money\nworldwide, but it is not finding its way to the countries,\nsectors, and projects where it is most needed.\nGovernments need to give international public finance\ninstitutions a strong strategic mandate to finance clean\nenergy transitions in the developing world.", "question": "Based on the above passage, the following\nassumptions have been made:\n1. Probably not all developing countries face\nthe issue of funding for a successful energy\nfuture.\n2. COVID-19 have had a lasting negative\nimpact on green energy programs of both\ndeveloped as well as developing countries.\nWhich of the above assumptions is/are valid?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "", "explanation": "", "page": 13}, {"id": 47, "qnum": 47, "section": "Questions 41–60", "type": "Reading Comprehension", "passage": "Passage – 3\nIn many emerging and developing economies, emissions\nare heading upwards while clean energy investments are\nfaltering, creating a dangerous fault line in the global\nefforts to reach climate and sustainable energy goals.\nCountries are not starting on this journey from the same\nplace, many do not have access to the funds they need to\nrapidly transition to a healthier and more prosperous\nenergy future and the damaging effects of the COVID-\n19 crisis are lasting longer in many parts of the\ndeveloping world. There is no shortage of money\nworldwide, but it is not finding its way to the countries,\nsectors, and projects where it is most needed.\nGovernments need to give international public finance\ninstitutions a strong strategic mandate to finance clean\nenergy transitions in the developing world.", "question": "Which of the following statements best reflects\nthe crux of the passage?", "options": {"A": "A funding distribution mechanism is essential to achieve clean energy goals for the developing world.", "B": "For clean energy, there is a need for consensus among nations on funding projects and sectors in developing countries.", "C": "Due to rising emissions, achieving sustainable development goals would be difficult.", "D": "Developed countries and international public finance institutions should fund the developing countries for clean energy projects."}, "correctAnswer": "", "explanation": "", "page": 13}, {"id": 48, "qnum": 48, "section": "Questions 41–60", "type": "Aptitude & Reasoning", "passage": null, "question": "Avinash lent Rs. 20000 to Shikha at compound\ninterest which amounted to Rs. 45000 in 3 years.\nIf the ratio of interest rates for first, second and\nthird year was 4:5:10, then what was the interest\nrate for the third year (the interest was\ncompounded annually)?", "options": {"A": "50%", "B": "60%", "C": "45%", "D": "Can’t be determined"}, "correctAnswer": "", "explanation": "", "page": 13}, {"id": 49, "qnum": 49, "section": "Questions 41–60", "type": "Aptitude & Reasoning", "passage": null, "question": "In a regular convex polygon with ‘m’ sides, the\nnumber of diagonals inside the polygon is 54.\nThe value of m is:", "options": {"A": "14", "B": "12", "C": "16", "D": "Can’t be determined"}, "correctAnswer": "", "explanation": "", "page": 13}, {"id": 50, "qnum": 50, "section": "Questions 41–60", "type": "Aptitude & Reasoning", "passage": null, "question": "In Anil's store, there are 20 flashlights, two-\nfifths of which are defective. For a marriage\nparty decoration, his servant Ram randomly\nchose three flashlights to place them in the hall.\nWhat is the probability that the hall will be\nlighted?", "options": {"A": "126/285", "B": "217/285", "C": "216/285", "D": "271/285"}, "correctAnswer": "", "explanation": "", "page": 13}, {"id": 51, "qnum": 51, "section": "Questions 41–60", "type": "Aptitude & Reasoning", "passage": null, "question": "If f(x) = (6x + 6-x)/2, then find the value of 2f(x\n+ y) × f(x - y).", "options": {"A": "f(2x) + f(2y)", "B": "f(2x) × f(2y)", "C": "f(2x)/ f(2y)", "D": "f(2x) - f(2y)"}, "correctAnswer": "", "explanation": "", "page": 13}, {"id": 52, "qnum": 52, "section": "Questions 41–60", "type": "Aptitude & Reasoning", "passage": null, "question": "If the cost price is 90% of the selling price, what\nmust be the profit percent?", "options": {"A": "9.09%", "B": "4.75%", "C": "5 %", "D": "11.11%"}, "correctAnswer": "", "explanation": "", "page": 13}, {"id": 53, "qnum": 53, "section": "Questions 41–60", "type": "Aptitude & Reasoning", "passage": null, "question": "Sanjay, Kumar, Manoj, Amit and Raj are five\nfriends. Sanjay is shorter than Kumar, but taller\nthan Raj. Manoj is the tallest. Amit is slightly\nshorter than Kumar, but slightly taller than\nSanjay. Who is the person who is taller than\nexactly two people?", "options": {"A": "Raj", "B": "Sanjay", "C": "Kumar", "D": "Amit"}, "correctAnswer": "", "explanation": "", "page": 13}, {"id": 54, "qnum": 54, "section": "Questions 41–60", "type": "Aptitude & Reasoning", "passage": null, "question": "Study the following statements and answer the\nquestion that follows.\nStatement I: The time taken by a boat to cover\na certain distance downstream is half the time\ntaken by it to cover the same distance upstream.\nStatement II: The upstream speed of the boat is\n10 m/s.\nWhich of the following is correct?", "options": {"A": "Speed of the boat in still water is three times the speed of the water current.", "B": "Downstream speed of the boat is 7 m/s.", "C": "Speed of the boat in still water is 8 m/s.", "D": "None of these"}, "correctAnswer": "", "explanation": "", "page": 14}, {"id": 55, "qnum": 55, "section": "Questions 41–60", "type": "Aptitude & Reasoning", "passage": null, "question": "How many squares are there in the following\nfigure?", "options": {"A": "17", "B": "More than 20 but less than 24", "C": "More than 24", "D": "None of these"}, "correctAnswer": "", "explanation": "", "page": 14}, {"id": 56, "qnum": 56, "section": "Questions 41–60", "type": "Aptitude & Reasoning", "passage": null, "question": "In the question given below, there are three\nstatements followed by four conclusions\nnumbered I, II, III and IV. You have to take the\ngiven statements to be true even if they seem to\nbe at variance with commonly known facts and\njudge the conclusions on that basis.\nStatements:\n(i) Some mangoes are oranges.\n(ii) Some oranges are bananas.\n(iii) All lemons are bananas.\nConclusions:\nI. Some mangoes are lemons\nII. Some mangoes are bananas\nIII. No lemon is mango\nIV. All bananas are lemons.\nWhich of the conclusions given above is/are\ncorrect?", "options": {"A": "Only IV follows", "B": "Only II and III follow", "C": "Only either II or III follows", "D": "Only either I or III follows"}, "correctAnswer": "", "explanation": "", "page": 14}, {"id": 57, "qnum": 57, "section": "Questions 41–60", "type": "Aptitude & Reasoning", "passage": null, "question": "The year-wise variation in respect of price of a\ncertain commodity is depicted in the graph\nshown below:\nWhich of the following statements regarding the\nprice of the commodity must be true?", "options": {"A": "The price of the commodity in the year 2011 was higher than Rs. 50.", "B": "The price of the commodity in the year 2011 was higher than the average price of the commodity during the years 2000 to 2010.", "C": "The price of the commodity in the year 2000 was higher than the average price of the commodity during the years 1990 to 2000.", "D": "The price of the commodity in the year 2000 was less than the average price of the commodity during the years 1980 to 2000."}, "correctAnswer": "", "explanation": "", "page": 14}, {"id": 58, "qnum": 58, "section": "Questions 41–60", "type": "Aptitude & Reasoning", "passage": null, "question": "Examine the following two figures in which the\nnumbers follow a specific pattern.\nWhat is the missing number in the second\nfigure?", "options": {"A": "28", "B": "19", "C": "15", "D": "23"}, "correctAnswer": "", "explanation": "", "page": 14}, {"id": 59, "qnum": 59, "section": "Questions 41–60", "type": "Aptitude & Reasoning", "passage": null, "question": "A certain three-digit number has the following\ncharacteristics:\n1. The hundreds digit leaves a remainder 2\nwhen divided by 4.\n2. The tens digit is even.\n3. The number is divisible by 3 as well as 5.\nHow many such three-digit numbers are there?", "options": {"A": "2", "B": "3", "C": "4", "D": "6"}, "correctAnswer": "", "explanation": "", "page": 15}, {"id": 60, "qnum": 60, "section": "Questions 41–60", "type": "Aptitude & Reasoning", "passage": null, "question": "A train covers a distance in 100 minutes, if it\nruns at a speed of 63 km per hour on an average.\nFind the speed at which the train must run to\nreduce the time of journey by 20 minutes.", "options": {"A": "55 km/hr", "B": "70 km/hr", "C": "54 km/hr", "D": "78.75 km/hr"}, "correctAnswer": "", "explanation": "", "page": 15}, {"id": 61, "qnum": 61, "section": "Questions 61–80", "type": "Aptitude & Reasoning", "passage": null, "question": "The average of six numbers is a. The average of\nthe numbers occurring at even places and odd\nplaces are b and c respectively. Which of the\nfollowing statements is true?", "options": {"A": "a = b + c", "B": "2a = b + c", "C": "a = 2b + 2c", "D": "None of the above"}, "correctAnswer": "", "explanation": "", "page": 15}, {"id": 62, "qnum": 62, "section": "Questions 61–80", "type": "Aptitude & Reasoning", "passage": null, "question": "Find the next term in the following series.\nABFE, BDOD, CFIC, ………", "options": {"A": "DHRB", "B": "DHPB", "C": "DHOB", "D": "None of these"}, "correctAnswer": "", "explanation": "", "page": 15}, {"id": 63, "qnum": 63, "section": "Questions 61–80", "type": "Aptitude & Reasoning", "passage": null, "question": "Find the missing term.\nRHA : XCF : : ISZ : ?", "options": {"A": "O N E", "B": "O O E", "C": "C X U", "D": "O P E"}, "correctAnswer": "", "explanation": "", "page": 15}, {"id": 64, "qnum": 64, "section": "Questions 61–80", "type": "Aptitude & Reasoning", "passage": null, "question": "In a certain code language:\nI. ‘sut   la  nom’ means ‘Allow me food’.\nII. ‘la  ko  tid’ means ‘ Food is good’.\nIII. ‘rub  on  sut’ means ‘Give me sword’.\nIV. ‘ko  tin  row’ means ‘ Good news come’.\nWhich of the following code represents ‘is’ in\nthis language?", "options": {"A": "ko", "B": "la", "C": "tin", "D": "tid"}, "correctAnswer": "", "explanation": "", "page": 15}, {"id": 65, "qnum": 65, "section": "Questions 61–80", "type": "Aptitude & Reasoning", "passage": null, "question": "Arrange the following words in a logical and\nmeaningful order.\n1. Ripening\n2. Vegetative\n3. Flowering\n4. Budding\n5. Sprout\n6. Seeding", "options": {"A": "6, 5, 1, 3, 4, 2", "B": "6, 5, 3, 2, 4, 1", "C": "5, 6, 2, 4, 3, 1", "D": "5, 2, 6, 4, 1, 3"}, "correctAnswer": "", "explanation": "", "page": 15}, {"id": 66, "qnum": 66, "section": "Questions 61–80", "type": "Reading Comprehension", "passage": "Directions for the following 6 (six) items:\nRead the following four passages and answer the items\nthat follow each passage. Your answers to these items\nshould be based on the passages only.\n\nPassage – 1\n“What’s the philosophy of life”? This is a question that\nhas been pondered upon by great personalities of the\nworld, of all ages. Simply speaking, it explains a\nperson’s belief as to how one should live life or utilise it.\nTo figure it out, you need to understand what you want\nout of life. Although it seems simple, it can be tricky for\nmany people to crack it accurately. The first thing you\nneed to do, dear folks, is to introspect yourselves.\nPrivacy is essential in this regard, and every individual\nshould have access to it. One thing that would help with\nyour introspection is meditation. The second important\npoint to bear in mind is that your philosophy of life\nshould be practical. Life philosophy should be such that\nit works in the real world instead of being some fancy\ninapplicable mental gymnastics.", "question": "Which of the following statements best reflects\nthe logical inference from the passage given\nabove?", "options": {"A": "Without understanding the philosophy of life, one is always occupied with unnecessary thoughts and faces difficulty in success.", "B": "Understanding the philosophy of life is not easy and is only possible for great personalities who meditate and are practical.", "C": "The art of understanding personal goals and living in the world needs introspection and realism.", "D": "Poor introspection and lack of privacy cause unawareness regarding the way to live life or utilize it."}, "correctAnswer": "", "explanation": "", "page": 16}, {"id": 67, "qnum": 67, "section": "Questions 61–80", "type": "Reading Comprehension", "passage": "Passage – 2\nHolidays are making a comeback after several years of\ndisruption caused by the COVID-19 pandemic. Nearly 4\nbillion passengers boarded international flights in 2022,\nup from fewer than 2 billion in 2020. Recent research\nsuggests that people are likely to continue travelling\nmore in 2023 and beyond. But this resurgence in travel\nis concerning. The tourism sector alone is responsible for\nan estimated 8%–10% of global greenhouse gas\nemissions. And conditions at traditional holiday\ndestinations in high summer are becoming increasingly\nunpleasant if not downright hazardous. As the effects of\nclimate change become increasingly severe, there’s\ngenuine concern that traditional destinations will\nbecome too hot in summer to remain appealing to\nvisitors.", "question": "Based on the above passage, which of the\nfollowing\ncan\nbe\nthe\nmost\nlogical\nimplication(s)?\n1. People may have to look for new holiday\ndestinations on account of climate change.\n2. Without\naddressing\nclimate\nchange,\nenjoying holidays will be difficult.\nSelect the correct answer using the codes given\nbelow.", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "", "explanation": "", "page": 16}, {"id": 68, "qnum": 68, "section": "Questions 61–80", "type": "Reading Comprehension", "passage": "Passage – 2\nHolidays are making a comeback after several years of\ndisruption caused by the COVID-19 pandemic. Nearly 4\nbillion passengers boarded international flights in 2022,\nup from fewer than 2 billion in 2020. Recent research\nsuggests that people are likely to continue travelling\nmore in 2023 and beyond. But this resurgence in travel\nis concerning. The tourism sector alone is responsible for\nan estimated 8%–10% of global greenhouse gas\nemissions. And conditions at traditional holiday\ndestinations in high summer are becoming increasingly\nunpleasant if not downright hazardous. As the effects of\nclimate change become increasingly severe, there’s\ngenuine concern that traditional destinations will\nbecome too hot in summer to remain appealing to\nvisitors.", "question": "What is the main idea that we can infer from the\npassage?", "options": {"A": "People should plan their holidays according to the climate of the destination.", "B": "More than climate change, events like COVID-19 impact the tourism sector the most.", "C": "Tourism creates a vicious cycle of negative consequences when it comes to climate change.", "D": "In the context of climate change, people must promote responsible tourism."}, "correctAnswer": "", "explanation": "", "page": 16}, {"id": 69, "qnum": 69, "section": "Questions 61–80", "type": "Reading Comprehension", "passage": "Passage – 3\nHistorical injustices are generally seen as targeting entire\ngroups, either disfavoured minorities or foreign\npopulations. While the barriers to reparations are\nsignificant, historical events are the subject of a growing\nnumber of legal and/or political claims by groups\nseeking redress. The proliferation of such demands may\nrepresent a global tribute to the strength of human rights\ndoctrine and its moral claim on the international\ncommunity. The notion of reparations is close to the\ncurrent idea of restorative justice as a potentially\ntransformative social action. Legislatures may be better\nsuited to determine reparations: they are not bound by\nprecedent and legal doctrine but can fashion equitable\nremedies.", "question": "Which of the following is/are the most rational\nand logical inference/s that can be made from\nthe passage?\n1. Reparations help heal historical injustices\nand will prevent future injustices.\n2. The nature of present violations of human\nrights is different from the historical ones.\nSelect the correct answer using the codes given\nbelow.", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "", "explanation": "", "page": 17}, {"id": 70, "qnum": 70, "section": "Questions 61–80", "type": "Reading Comprehension", "passage": "Passage – 3\nHistorical injustices are generally seen as targeting entire\ngroups, either disfavoured minorities or foreign\npopulations. While the barriers to reparations are\nsignificant, historical events are the subject of a growing\nnumber of legal and/or political claims by groups\nseeking redress. The proliferation of such demands may\nrepresent a global tribute to the strength of human rights\ndoctrine and its moral claim on the international\ncommunity. The notion of reparations is close to the\ncurrent idea of restorative justice as a potentially\ntransformative social action. Legislatures may be better\nsuited to determine reparations: they are not bound by\nprecedent and legal doctrine but can fashion equitable\nremedies.", "question": "Which of the following statements best reflects\nthe crux of the passage?", "options": {"A": "One cannot deny the reality of historical injustices across nations.", "B": "Without settling historical injustices, it is not possible to provide justice today.", "C": "Restorative justice is not the responsibility of one but all.", "D": "There is an increasing demand to redress historical injustices and provide reparations."}, "correctAnswer": "", "explanation": "", "page": 17}, {"id": 71, "qnum": 71, "section": "Questions 61–80", "type": "Reading Comprehension", "passage": "Passage – 4\nLack of concerted effort to control the growing rates of\nmalnutrition globally can cause nearly 194 million\nchildren born through 2030 to be stunted, an analysis by\nSave the Children, an international non-profit. This\nmeans, at the current rate, nearly one newborn will be\nstunted every second over the next seven years, a United\nNations note on the data found.  Save The Children urged\nworld leaders gathering next week at the Sustainable\nDevelopment Goals (SDG) Summit to “urgently\naccelerate progress towards meeting the goals”. Sub-\nSaharan Africa will be most affected, with an estimated\n86 million cases of stunting for children born between\n2023 and 2030, the analysis showed. It will be closely\nfollowed by South Asia with 67 million cases, it added.\n“The Eastern Asia and Pacific region is set to witness\nnearly 22 million stunted children, while the Middle East\nand North Africa brace for 9.6 million cases, and Latin\nand Central America anticipate 6.7 million children\nfacing stunted growth,” the UN statement noted, adding:\nPakistan and the Democratic Republic of Congo (DRC)\nstand among the top four countries expected to face the\nhighest levels of stunting in the next seven years with\nover 25% of their populations currently experiencing\ncrisis levels of hunger. The findings also underlined the\nlink between extreme poverty and stunting.", "question": "Which of the following statements can be\ninferred from the above passage?\n1. Stunting among children is a problem that is\nworldwide, faced by poor and rich countries\nalike.\n2. In the future, the list denoting the highest\nlevels of stunting will be completely\ndominated only by African countries, with\ncountry of no other region in the top 10.\nSelect the correct answer using the codes given\nbelow.", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "", "explanation": "", "page": 18}, {"id": 72, "qnum": 72, "section": "Questions 61–80", "type": "Aptitude & Reasoning", "passage": null, "question": "A car owner wants to keep his monthly petrol\nbill constant. The following graph shows his\nmonthly petrol consumption and the price per\nlitre:\nIf the price of petrol goes up to Rs. 80 per litre,\nhis consumption (in litres) will be:", "options": {"A": "30", "B": "28", "C": "26", "D": "24"}, "correctAnswer": "", "explanation": "", "page": 18}, {"id": 73, "qnum": 73, "section": "Questions 61–80", "type": "Aptitude & Reasoning", "passage": null, "question": "Ajay goes to his friend Shyam’s house. While\nreturning, he becomes tired, causing him to\ncover a distance of 10 km in the first hour.\nAfterward, in each subsequent hour, his speed\nreduces to half of the speed in the previous hour.\nHow much time does it take for him to be 25 km\naway from his friend’s house?", "options": {"A": "10 hours", "B": "12 hours", "C": "14 hours", "D": "None of these"}, "correctAnswer": "", "explanation": "", "page": 18}, {"id": 74, "qnum": 74, "section": "Questions 61–80", "type": "Aptitude & Reasoning", "passage": null, "question": "Relationship between the ages of seven friends -\nP, Q, R, S, T, U and V is given below:\nQ > P ≥ U > S = V ≤ T < R\nBased on the above, following conclusions are\nmade.\nI. S < R\nII. P > T\nWhich of the conclusions given above is/are\ncorrect?", "options": {"A": "Only conclusion I follows", "B": "Either conclusion I or II follows", "C": "Both conclusions follow", "D": "Neither conclusion I nor conclusion II follows"}, "correctAnswer": "", "explanation": "", "page": 18}, {"id": 75, "qnum": 75, "section": "Questions 61–80", "type": "Aptitude & Reasoning", "passage": null, "question": "Raju and Mitali planted a papaya tree in their\nbackyard 2 years ago. Raju went for collage\nthereafter. When he came home after 2 years, he\nsaw that papaya tree’s height was 540 cm. Mitali\ntold him that this papaya tree increases in height\nat a rate of 20% per year. What was its height\nwhen they planted it?", "options": {"A": "450 cm", "B": "375 cm", "C": "325 cm", "D": "410 cm"}, "correctAnswer": "", "explanation": "", "page": 18}, {"id": 76, "qnum": 76, "section": "Questions 61–80", "type": "Aptitude & Reasoning", "passage": null, "question": "Ramesh and Suresh started walking from the\nsame point in opposite directions. After\ntravelling 2 km each, Ramesh takes a left turn\nand Suresh takes a right turn and continue\nwalking. Based on the information, which one of\nthe following statements is correct?", "options": {"A": "After both have travelled 3 km, the distance between them is 6 km", "B": "They meet after each has travelled 4 km.", "C": "They meet once and then keep going away from each other.", "D": "They go on without meeting each other."}, "correctAnswer": "", "explanation": "", "page": 19}, {"id": 77, "qnum": 77, "section": "Questions 61–80", "type": "Reading Comprehension", "passage": "Directions for the following 4 (four) items:\nRead the following three passages and answer the items\nthat follow each passage. Your answers to these items\nshould be based on the passages only.\n\nPassage – 1\nIn recent years, there has been growing concern about\nthe threat to privacy posed by new technologies, such as\nbig data and artificial intelligence. Corporations can use\nthese technologies to collect and analyse vast amounts of\npersonal information, which can then be used to target\nindividuals with advertising or to make decisions about\ntheir employment, housing, or access to credit. Privacy\nis a necessary condition for individuals to be able to fully\nparticipate in society. When individuals have their\nprivacy respected, they are free to make their own\nchoices about their lives and to pursue their interests\nwithout fear of government or corporations.", "question": "Which one of the following is the most logical\nand rational inference that can be made from\nthe above passage?", "options": {"A": "Digital technologies deployed by private corporations are in violation of the right to privacy of the individual.", "B": "Individual privacy must be protected against the misuse of digital technologies.", "C": "Governments must respect individual privacy.", "D": "It is difficult to promote the growth of digital technologies and digital economy while respecting individual privacy."}, "correctAnswer": "", "explanation": "", "page": 19}, {"id": 78, "qnum": 78, "section": "Questions 61–80", "type": "Reading Comprehension", "passage": "Passage – 2\nClimate change and technology are intrinsically linked\nin the ongoing battle to address and mitigate the impacts\nof global warming. The industrial and technological\nadvancements of the past century have been a significant\ndriver of greenhouse gas emissions. Energy-intensive\nprocesses, transportation, and deforestation, often\nenabled by technology, have contributed to rising carbon\ndioxide levels. Conversely, technology offers vital tools\nto\ncombat\nclimate\nchange.\nRenewable\nenergy\ntechnologies, such as solar and wind power, have\nbecome more efficient and cost-effective, reducing our\nreliance on fossil fuels. Innovations in energy storage,\nelectric vehicles, and sustainable agriculture offer\npathways to a lower-carbon future. Furthermore,\ntechnology aids in climate monitoring and data\ncollection, providing valuable insights into climate\npatterns and trends. Climate modelling and simulation\ntechnologies help scientists predict the impacts of\nclimate change and formulate strategies for adaptation\nand mitigation.", "question": "Which of the following is the most rational and\nlogical inference that can be drawn from the\npassage?", "options": {"A": "Reliance on technologies for climate change mitigation is due to their efficiency and cost- effectiveness.", "B": "Technology in the context of climate change is a necessary evil.", "C": "Without climate monitoring and data collection, it is difficult to understand the pattern & history of climate change.", "D": "In the context of climate change, renewable energy, electric vehicles, and climate modelling are the technologies of the future."}, "correctAnswer": "", "explanation": "", "page": 20}, {"id": 79, "qnum": 79, "section": "Questions 61–80", "type": "Reading Comprehension", "passage": "Passage – 3\nMigration is a dynamic force that shapes the economic\nlandscape of nations. It has a profound impact on various\nsectors. Understanding these effects is essential for\npolicymakers and industry leaders. Its dual role in\nagriculture can alleviate labour shortages during planting\nand harvesting seasons, and it can lead to the depletion\nof rural labour forces. Migrant workers often fill low-\nskilled, labour-intensive jobs, propelling production, and\nexport industries. However, it can also contribute to\nwage disparities and worker exploitation. Skilled\nimmigrants can contribute to innovation and economic\ngrowth, while the unskilled may face challenges in\naccess to social services and integration. Migration is a\ncomplex issue with multifaceted impacts. To harness its\nbenefits and mitigate its challenges, comprehensive\npolicies and strategies are needed, addressing the unique\ndemands of agriculture, manufacturing, and services\nwhile fostering inclusivity and economic growth.", "question": "Which of the following is/are the most rational\nand logical inference/inferences that can be\nmade from the passage?\n1. Rural-to-urban migration for innovation and\neconomic growth is visible across nations.\n2. Migration has the potential to solve the\nfundamental\nissues\nof\nnot\nonly\nmanufacturing and services but also\nagriculture.\nSelect the correct answer using the codes given\nbelow.", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "", "explanation": "", "page": 20}, {"id": 80, "qnum": 80, "section": "Questions 61–80", "type": "Reading Comprehension", "passage": "Passage – 3\nMigration is a dynamic force that shapes the economic\nlandscape of nations. It has a profound impact on various\nsectors. Understanding these effects is essential for\npolicymakers and industry leaders. Its dual role in\nagriculture can alleviate labour shortages during planting\nand harvesting seasons, and it can lead to the depletion\nof rural labour forces. Migrant workers often fill low-\nskilled, labour-intensive jobs, propelling production, and\nexport industries. However, it can also contribute to\nwage disparities and worker exploitation. Skilled\nimmigrants can contribute to innovation and economic\ngrowth, while the unskilled may face challenges in\naccess to social services and integration. Migration is a\ncomplex issue with multifaceted impacts. To harness its\nbenefits and mitigate its challenges, comprehensive\npolicies and strategies are needed, addressing the unique\ndemands of agriculture, manufacturing, and services\nwhile fostering inclusivity and economic growth.", "question": "Which one of the following is best implied by\nthe passage?", "options": {"A": "Strong policies and strategies are needed to counter rural-to-urban migration of skilled labour.", "B": "Migration from rural to urban areas leads to job creation in the manufacturing and services sector.", "C": "Migration in any economy is a zero-sum game in the context of different sectors.", "D": "Prudent policies are imperative to address the ‘double-edged sword’ of migration. Copyright © by Vision IAS in any form or by any means, electronic, mechanical, photocopying, recording or otherwise, without prior permission of Vision IAS."}, "correctAnswer": "", "explanation": "", "page": 20}];
+    const STORE_KEY = 'visionias_state_vision_ias_prelims_2024_csat_test_11_with_solution_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "vis_vision_ias_prelims_2024_csat_test_11_with_soluti", "title": "VISION IAS Prelims 2024 CSAT Test 11 With Solution", "category": "UPSC Civil Services", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "VISION IAS Prelims 2024 CSAT Test 11 With Solution .pdf", "href": "../pdfs/f58/VISION%20IAS%20Prelims%202024%20CSAT%20Test%2011%20With%20Solution%20.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

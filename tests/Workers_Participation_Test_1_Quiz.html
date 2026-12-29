@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workers Participation Test 1</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Workers Participation Test 1</h1>
+          <p>30 EPFO Questions • 30 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Workers Participation Test 1", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nbasic concept of Workers' Participation in\nManagement:\n1. WPM is based on the psychological and sociological\nprinciple that workers are not mere factors of production\nbut are self-respecting human beings who seek self-\nexpression and fulfillment at the workplace.\n2. The core objective of WPM is to foster industrial\ndemocracy by replacing the absolute, unilateral\nauthority of management with collaborative bilateral\ndecision-making.\n3. In its truest form, WPM requires the complete\ntransfer of financial ownership and equity shares of the\nindustrial unit to the trade unions.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: WPM moves away from the\nclassical mechanical view of labor. It treats workers as\nsocial individuals with psychological expectations of\nrespect, dignity, and autonomy at the workplace.\nStatement 2 is correct: The political philosophy behind\nWPM is industrial democracy. It seeks to dilute the\nautocratic \"managerial prerogative\" and replace it with\njoint governance.\nStatement 3 is incorrect: WPM does not require the\ncomplete surrender of ownership or equity to trade\nunions. It is a system of sharing decision-making power,\nnot necessarily a transfer of corporate capital assets or\nfull socialist collectivization.", "page": 1}, {"id": 2, "qnum": 2, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the socio-psychological needs\nthat justify the implementation of Workers'\nParticipation in Management, consider the\nfollowing statements:\n1. WPM acts as a counter-strategy against the modern\nindustrial phenomenon of \"worker alienation\" caused by\nrepetitive, highly mechanized assembly-line tasks.\n2. It satisfies a worker's higher-order growth needs,\nsuch as esteem and self-actualization, as outlined in\nAbraham Maslow's hierarchy of needs.\n3. Introducing WPM increases resistance to\norganizational change because workers use\nparticipative forums to veto any introduction of new\ntechnology or automation.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Modern, large-scale\nindustrialization often separates a worker from the final\nproduct, leading to \"alienation.\" WPM bridges this gap\nby involving them in the broader context of production\ndecisions, restoring a sense of meaning to their work.\nStatement 2 is correct: According to Maslow, once\nbasic physiological and safety needs are met,\nindividuals seek esteem and self-actualization. WPM\nprovides a formal platform for workers to demonstrate\nintellectual capabilities, satisfying these higher-order\npsychological needs.\nStatement 3 is incorrect: WPM actually reduces\nresistance to organizational change. When workers are\nconsulted before a new technology or structural\nmodification is introduced, they understand its\nnecessity, which dispels fear and secures their\nvoluntary cooperation.", "page": 1}, {"id": 3, "qnum": 3, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\neconomic and operational needs for implementing\nWPM in an industrial enterprise:\n1. WPM establishes an institutional safety valve that\nreduces the incidence of industrial conflict, wildcat\nstrikes, and lockouts by handling grievances at the\nnascent stage.\n2. By giving workers a voice in operational decisions,\nWPM leads to increased efficiency, reduced wastage of\nraw materials, and better maintenance of machinery.\n3. Empirical evidence suggests that WPM succeeds\nonly when it is utilized by management as an\ninstrument to unilaterally accelerate production targets\nwithout increasing wages.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: WPM works as an institutional\n\"safety valve.\" It opens lines of communication, allowing\nmisunderstandings and friction between workers and\nsupervisors to be discussed and resolved peacefully\nbefore mutating into open strikes or lockouts.\nStatement 2 is correct: When workers are actively\ninvolved in discussing operational issues, they offer\npractical, on-the-ground insights. This leads to better\nquality control, lower defect rates, less material\nwastage, and enhanced overall productivity.\nStatement 3 is incorrect: WPM is bound to fail if\nmanagement views it merely as a manipulative tool to\nextract higher production speeds without offering\nreciprocal welfare, fair wage adjustments, or genuine\nempowerment. It requires mutual trust to succeed.\nChapter 11: Workers' Participation in Management — Test 1 • 30 Questions | Marks: 75.0\nFont Size 10 Edition • Full Solutions\nManagement — Test 1", "page": 1}, {"id": 4, "qnum": 4, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "The International Labour Organization (ILO)\nclassifies the types/degrees of workers'\nparticipation. In this context, consider the following\nstatements:\n1. Informative Participation represents the weakest form\nof WPM, where management is merely obligated to\nshare information regarding production or financial\nstatus, with workers holding zero right to criticize or\nvote.\n2. Consultative Participation requires management to\nseek the opinion of workers on specified matters, but\nthe ultimate authority to accept or reject those views\nremains entirely with management.\n3. Co-determination (Joint Decision-Making) is a strong\nform of participation where decisions on designated\nissues can only be made through mutual agreement\nbetween management and workers' representatives.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None Chapter 11: Workers' Participation in Management — Test 1 • 30 Questions | Marks: 75.0 Font Size 10 Edition • Question Paper — Test 1"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: Under the ILO taxonomy,\nInformative Participation is the most basic layer.\nManagement shares general facts (e.g., balance\nsheets, expansion plans). Workers can listen and\nunderstand, but they do not possess any structural right\nto vote on or alter these decisions.\nStatement 2 is correct: In Consultative Participation,\nmanagement actively invites workers' feedback and\nideas on specific areas like safety or working\nconditions. However, this feedback is advisory;\nmanagement reserves the final right to accept, amend,\nor discard the workers' recommendations.\nStatement 3 is correct: Co-determination represents\nan advanced, legally anchored level of power- sharing.\nOn designated subjects (such as working hours, shift\ntimings, or welfare amenities), management cannot act\nunilaterally; decisions require a concurrent, matching\nvote or agreement from the workers' side.", "page": 1}, {"id": 5, "qnum": 5, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the advanced levels of\nparticipation categorized under the broader ILO\nframework, consider the following statements:\n1. Administrative Participation grants workers'\ncommittees the autonomy to select from a range of\nalternatives already decided by management, giving\nthem supervisory control over welfare activities.\n2. Self-Management (Auto-Management) represents\nthe absolute zenith of participation, where workers\nassume total control over the entire enterprise's\nmanagement and decision-making apparatus,\ncompletely displacing traditional capital-appointed\nmanagers.\n3. Self-Management as an institutional model\nhistorically failed to find any state-level implementation\nand remained a purely theoretical concept in industrial\nsociology.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Administrative Participation\noffers a higher degree of localized autonomy.\nManagement lays down the broad policy objectives and\nbudget limits, but leaves the internal administration and\nexecution details (such as managing a factory canteen,\nsafety committees, or recreational funds) entirely to the\nworkers' committees.\nStatement 2 is correct: Self-Management is the\nabsolute peak of the participatory spectrum. Here, the\ntraditional distinction between the employer class and\nthe employee class disappears. The workers\nthemselves elect the managing bodies that direct all\ntechnical, financial, and commercial policies of the\nenterprise.\nStatement 3 is incorrect: Self-management is not a\npurely theoretical illusion. It was implemented on a\nmassive, state-wide scale in post-WWII Yugoslavia\nthrough their historic system of Workers' Councils,\nproving its real-world legal and institutional feasibility.", "page": 2}, {"id": 6, "qnum": 6, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "When analyzing worker participation through the\nlens of welfare economics and human capability\nframeworks, consider the following statements:\n1. Participation is treated not merely as an instrumental\ntool to boost factory output, but as an intrinsic human\nright that expands a worker's \"substantive freedoms •\nand capability to lead a dignified life.\n2. The framework notes that a lack of voice or agency\nin workplace governance is a distinct form of capability\ndeprivation, akin to economic poverty.\n3. The capability model argues that providing high\nmonetary wages completely neutralizes the negative\npsychological effects of absolute workplace autocracy.\nWhich of the statements given above is/are\nincorrect?", "options": {"A": "1 only", "B": "3 only", "C": "1 and 2 only", "D": "2 and 3 only"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: The capability perspective\n(associated with Amartya Sen) reframes participation. It\nargues that being able to participate in decisions that\naffect your life is a core component of human wellbeing\nand freedom, moving beyond the narrow view of labor\nas an economic tool to boost factory output.\nStatement 2 is correct: Under this framework, poverty\nis not defined solely as a lack of income; it is defined as\ncapability deprivation. A workplace that strips an\nindividual of voice and agency reduces their capability,\nmaking workplace autocracy a direct form of human\ndeprivation.\nStatement 3 is incorrect: The capability model\nexplicitly shows that economic compensation (wages)\ncannot replace basic human agency and workplace\ndignity. High wages in an environment of complete\nautocracy still result in a deprivation of substantive\nfreedom.", "page": 2}, {"id": 7, "qnum": 7, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following structural assertions\nregarding the various classifications of WPM:\n1. While the ILO typology classifies participation\nprimarily along the lines of functional power sharing\n(Information to Self-Management), the Sen-inspired\nparadigm evaluates it based on human agency,\nwellbeing, and democratic empowerment.\n2. Both the ILO and human capability models agree that\nfor participation to be genuine, it must shift from a\npurely passive role (being informed) to an active role\n(co-deciding or influencing choices).\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: This accurately captures the\ndifference between the two models. The ILO taxonomy\nis a structural-functional tool that measures how much\nmanagerial power is shared. The Sen-inspired\nframework is an evaluative welfare tool that measures\nthe expansion of human agency and dignity.\nStatement 2 is correct: Both models recognize a\ncommon progression: true participation requires moving\naway from being a passive recipient of information\ntoward becoming an active agent who can shape or co-\ndetermine outcomes.", "page": 2}, {"id": 8, "qnum": 8, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the operational boundaries between\ndifferent types of participation, consider the\nfollowing statements:\n1. In Associative Participation, the moral and legal\npressure on management to accept unanimous\nrecommendations from joint councils is significantly\nhigher than in simple Informative Participation.\n2. Consultative forums often become ineffective when\nmanagement treats them as a mere administrative\nformality or a rubber-stamping mechanism for\npredetermined policies.\n3. The primary distinction between Consultation and\nCo-determination is that Consultation grants workers a\nstatutory right to veto corporate investment decisions.\nWhich of the statements given above is/are\nincorrect?", "options": {"A": "1 only", "B": "3 only", "C": "1 and 2 only", "D": "2 and 3 only Chapter 11: Workers' Participation in Management — Test 1 • 30 Questions | Marks: 75.0 Font Size 10 Edition • Question Paper — Test 1"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: In Associative Participation,\nthe joint council holds the right to be consulted on core\noperational matters, and management is under a strong\nmoral and institutional obligation to implement its\nunanimous conclusions, making it stronger than simple\ninformative sharing.\nStatement 2 is correct: Consultative participation often\nfails when management uses it as a superficial ritual. If\nworkers' suggestions are routinely ignored without\nexplanation, the process loses credibility and breeds\ncynicism among staff.\nStatement 3 is incorrect: Consultation does not grant\na right of veto. That structural veto power belongs to\nCo-determination or Self-Management, where mutual\nconsent is a mandatory prerequisite for decision-\nmaking.\nChapter 11: Workers' Participation in Management — Test 1 • 30 Questions | Marks: 75.0\nFont Size 10 Edition • Full Solutions\nManagement — Test 1", "page": 2}, {"id": 9, "qnum": 9, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Based on the introductory principles and\nstructural needs of WPM, consider the following\nstatements regarding its successful execution:\n1. A strong, democratic, and responsible trade union\nmovement is an essential prerequisite for the success\nof WPM in any industrial unit.\n2. For WPM to yield results, there must be a\nprogressive enlightenment of management, requiring a\ncultural shift from paternalistic authority to collaborative\npartnership.\n3. WPM functions best when it is utilized by trade\nunions as an alternate forum to bypass traditional\ncollective bargaining for wage hikes and bonus strikes.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: For WPM to work effectively,\nworkers must be represented by a strong, stable, and\ndemocratically run trade union. Fragmented unions or\nintense inter-union rivalries undermine joint councils, as\ndifferent factions try to outbid each other rather than\nseeking a sustainable consensus.\nStatement 2 is correct: A successful WPM system\nrequires a cultural shift away from traditional,\npaternalistic management styles toward a partnership\nmodel that respects the intellectual contributions of the\nworkforce.\nStatement 3 is incorrect: WPM is not a substitute for\ncollective bargaining. Issues like basic wage structures,\nbonus percentages, and core terms of employment are\nhandled through collective bargaining and union\ncontracts. WPM focuses on day-to-day production,\nsafety, welfare, and operational improvements to avoid\ncluttering consultative forums with adversarial wage\ndisputes.", "page": 3}, {"id": 10, "qnum": 10, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nstructural realities of intense participatory models:\n1. The classic international example of co-determination\nis the West German Mitbestimmung system, where\nworkers elect representatives directly to the company's\nsupervisory board.\n2. The historic Yugoslavian model of Workers' Councils\nserves as a real-world manifestation of the Self-\nManagement (Auto-Management) type of participation.\n3. Both Co-determination and Self-Management\noperate on the assumption that capital and labor\npossess identical, conflict-free structural goals under all\nmarket conditions.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: West Germany's\nMitbestimmung is the classic model for co-\ndetermination, establishing a system where labor\nrepresentatives occupy statutory seats on the\ncompany's supervisory board alongside shareholders.\nStatement 2 is correct: The post-1950 Yugoslavian\nindustrial experiment is the most prominent historical\nexample of Self-Management, where enterprises were\ntreated as social property managed directly by elected\nworkers' councils.\nStatement 3 is incorrect: Neither model assumes a\nworld completely free of conflict. Instead, they are built\non the understanding that capital and labor have\ndivergent interests, and provide structured, democratic\ninstitutions to negotiate and resolve these conflicts\nbefore they disrupt production.", "page": 3}, {"id": 11, "qnum": 11, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nstructural forms of Workers' Participation in\nManagement:\n1. Joint Management Councils (JMCs) are statutory\nbodies mandatorily set up under the Factories Act,\n1948, across all manufacturing units employing more\nthan 100 workers.\n2. JMCs were designed as tripartite bodies containing\nequal representatives of employers, employees, and\nindependent labor market experts nominated by the\nState.\n3. The essential purpose of JMCs is to step away from\ncollective bargaining disputes and deliberate on general\nmatters like welfare, safety, and operational efficiencies.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "3 only", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is incorrect: Joint Management Councils\n(JMCs) are non-statutory bodies. They were introduced\nin India as a voluntary experiment in 1958, following the\nrecommendations of the Indian Labour Conference\n(ILC), rather than being enacted through the Factories\nAct, 1948.\nStatement 2 is incorrect: JMCs are bipartite in\ncomposition, meaning they consist of equal\nrepresentatives of management and workers from\nwithin the enterprise. They do not include independent\nexternal experts or state nominees.\nStatement 3 is correct: To protect the integrity of the\ncouncil, its functional mandate excludes collective\nbargaining issues (like basic wages and bonuses),\nfocusing instead on structural matters like improving\nsafety, managing welfare amenities, and enhancing\nproductivity.", "page": 3}, {"id": 12, "qnum": 12, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the Works Committees\nestablished under the Industrial Disputes Act, 1947,\nconsider the following statements:\n1. The appropriate Government may, by general or\nspecial order, require the employer to constitute a\nWorks Committee in any industrial establishment\nemploying 100 or more workmen.\n2. The number of representatives of workmen on the\nWorks Committee must not be less than the number of\nrepresentatives of the employer.\n3. Works Committees possess full statutory authority to\nalter standing orders, settle wage structures, and\nnegotiate collective bargaining agreements.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3 Chapter 11: Workers' Participation in Management — Test 1 • 30 Questions | Marks: 75.0 Font Size 10 Edition • Question Paper — Test 1"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Under Section 3 of the\nIndustrial Disputes Act, 1947, the appropriate\ngovernment can issue an order requiring any industrial\nestablishment with 100 or more workers to set up a\nWorks Committee.\nStatement 2 is correct: The statutory composition\nexplicitly requires that the number of worker\nrepresentatives must not be less than the number of\nmanagement representatives, maintaining bipartite\nbalance.\nStatement 3 is incorrect: Works Committees are\nelementary participative bodies. They do not possess\nthe statutory authority to alter standing orders or handle\ncore collective bargaining matters. Their function is\nbounded: to promote measures for securing and\npreserving amity and good relations.\nChapter 11: Workers' Participation in Management — Test 1 • 30 Questions | Marks: 75.0\nFont Size 10 Edition • Full Solutions\nManagement — Test 1", "page": 3}, {"id": 13, "qnum": 13, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the induction of a Worker Director\nonto corporate boards of management, consider\nthe following statements:\n1. This form represents an intense, high-level structural\npenetration of WPM, where a representative of the\nworkers sits directly on the Board of Directors.\n2. In India, the scheme of appointing Worker Directors\nwas actively implemented across nationalized public\nsector banks under the Banking Companies\n(Acquisition and Transfer of Undertakings) Act.\n3. Worker Directors hold a secondary, non-voting status\non the board and cannot participate in financial or\ninvestment decisions.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: The Worker Director form\nrepresents a high-level approach to participation. It\nintegrates a labor representative directly into the top\ncorporate decision-making tier (the Board of Directors).\nStatement 2 is correct: This scheme was\nimplemented in public sector banks under the\nnationalization acts, where a representative from the\nrecognized union was appointed to the board.\nStatement 3 is incorrect: A Worker Director is not a\npassive spectator. Once appointed to the board, they\nenjoy equal status, matching voting rights, and full\nparticipation in all financial, administrative, and strategic\ncorporate decisions.", "page": 4}, {"id": 14, "qnum": 14, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nInformative Level of Workers' Participation in\nManagement:\n1. At this level, management is under a strict legal or\nvoluntary obligation to share macro-economic and\norganizational data such as balance sheets, expansion\nblueprints, and production targets.\n2. Workers possess a concurrent co-equal statutory\nright to scrutinize management's financial data and veto\nexecutive salaries.\n3. Informative participation is fundamentally passive, as\nworkers cannot directly interfere with or alter\nmanagerial execution.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: The Informative Level is the\nentry point of participation. Management is required to\nshare general operational data, such as production\ntargets or financial balances.\nStatement 2 is incorrect: Informative participation\ndoes not give workers co-management rights, the\npower to audit financial books, or a veto over executive\npay.\nStatement 3 is correct: Because workers only have\nthe right to receive and understand information without\nthe power to influence decisions, this level is\nconsidered structurally passive.", "page": 4}, {"id": 15, "qnum": 15, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the Consultative Level of\nparticipation in an industrial environment, consider\nthe following statements:\n1. At this level, management behaves as a completely\nautocratic entity, refusing to seek any feedback or\nopinions from workers regarding the workplace layout.\n2. Consultative participation relies on the procedural\nunderstanding that while workers are actively invited to\noffer solutions, the final executive decision remains\nentirely with management.\n3. This level of participation becomes highly ineffective\nif management handles it as a superficial,\nadministrative rubber-stamping ritual.\nWhich of the statements given above is/are\nincorrect?", "options": {"A": "1 only", "B": "3 only", "C": "1 and 2 only", "D": "2 and 3 only"}, "correctAnswer": "A", "explanation": "Statement 1 is incorrect: The statement\nmisrepresents the consultative level. At this stage,\nmanagement does not act unilaterally; it explicitly\ninvites workers' ideas and opinions regarding workplace\nconditions before making decisions.\nStatement 2 is correct: This captures the defining\nboundary of the Consultative Level: workers act as\nadvisors, but management retains final executive\nauthority to accept, modify, or reject their suggestions.\nStatement 3 is correct: If management routinely\nignores or dismisses workers' feedback without\nexplanation, consultation becomes a superficial ritual,\nwhich can lead to frustration and lower morale.", "page": 4}, {"id": 16, "qnum": 16, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "In the context of the Associative Level of\nparticipation, consider the following statements:\n1. Associative participation marks an advancement over\nthe consultative level because management is under a\nheightened moral obligation to accept the unanimous\nrecommendations of the joint councils.\n2. At this level, workers' councils possess the absolute\nlegal authority to unilaterally penalize supervisory\nmanagement for operational failures.\n3. The relationship moves away from an advisor-\nbystander dynamic toward a more integrated,\ncollaborative partnership.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3 Chapter 11: Workers' Participation in Management — Test 1 • 30 Questions | Marks: 75.0 Font Size 10 Edition • Question Paper — Test 1"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: The Associative Level goes a\nstep beyond consultation. While final execution remains\nwith management, there is a strong moral obligation to\naccept and implement the unanimous\nrecommendations of joint councils.\nStatement 2 is incorrect: Workers' councils do not\npossess unilateral disciplinary powers over\nmanagement at the associative level; decision-making\nremains collaborative.\nStatement 3 is correct: It changes the workplace\ndynamic, moving away from an advisor-bystander\nrelationship toward a more integrated partnership.", "page": 4}, {"id": 17, "qnum": 17, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the Administrative Level of\nparticipation within industrial enterprises, consider\nthe following statements:\n1. This level features a localization of functional\nauthority, where workers are given a choice among\nalternative ways of executing a decision already\nfinalized by management.\n2. The internal management of welfare measures,\nsafety committees, canteen operations, and\nrecreational funds is handed over directly to workers'\ncommittees at this stage.\n3. Administrative participation completely strips\ncorporate shareholders of their financial ownership and\ntransfers it to trade unions.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: At the Administrative Level, the\nbroad policy choices are already decided by\nmanagement, and workers' committees are given the\noperational autonomy to select the methods of\nexecution.\nStatement 2 is correct: This level is common in areas\nlike managing canteens, supervising safety equipment\ndistribution, and running welfare funds, where workers\nexercise administrative control over these services.\nStatement 3 is incorrect: Administrative participation\ninvolves sharing operational and supervisory\nresponsibilities. It does not alter financial ownership or\ntransfer corporate assets to trade unions.", "page": 5}, {"id": 18, "qnum": 18, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nCo-Determination Level of WPM:\n1. Co-determination is an intense form of participation\nwhere corporate management and workers'\nrepresentatives make decisions jointly on designated\nissues.\n2. Under this model, if an agreement cannot be reached\nbetween management and labor on a designated topic,\nthe status quo is maintained or the dispute is referred to\nspecialized arbitration boards.\n3. The classic international example of this level is the\nWest German Mitbestimmung framework.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is correct: Co-Determination is an\nadvanced level of participation where management and\nworkers share equal weight and must reach a joint\ndecision on designated issues.\nStatement 2 is correct: Because joint consent is\nrequired, a deadlock means the corporate executive\ncannot act unilaterally; the issue must either maintain\nthe status quo or be referred to an arbitration board.\nStatement 3 is correct: The German Mitbestimmung\nsystem is the classic international model of co-\ndetermination, providing labor with seats on the\ncompany's supervisory board.\nChapter 11: Workers' Participation in Management — Test 1 • 30 Questions | Marks: 75.0\nFont Size 10 Edition • Full Solutions\nManagement — Test 1", "page": 5}, {"id": 19, "qnum": 19, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the Self-Management / Auto-\nManagement Level of participation, consider the\nfollowing statements:\n1. Self-management represents the ultimate zenith of\nthe participatory spectrum, where workers assume total\ncontrol over all administrative, technical, and\ncommercial operations.\n2. Under this model, traditional capital-appointed\nprofessional managers retain absolute unilateral veto\npower over the workers' councils.\n3. The most historically prominent, real-world state\nimplementation of this model occurred in post-WWII\nYugoslavia.\nWhich of the statements given above is/are\nincorrect?", "options": {"A": "2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Self-Management is the\nhighest level on the participatory spectrum, where the\ntraditional distinction between employers and\nemployees is replaced by worker-run management.\nStatement 2 is incorrect: In a true self-management\nmodel, external capital-appointed managers do not\nhave veto power over the workers' councils; the\ncouncils hold ultimate authority over operations.\nStatement 3 is correct: The post-1950 Yugoslavian\nindustrial system of Workers' Councils remains the\nmost prominent historical example of this model.", "page": 5}, {"id": 20, "qnum": 20, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the Shop Councils introduced under\nthe Government of India's 1975 20-Point\nProgramme, consider the following statements:\n1. Shop Councils are set up to operate at the\nmacroscopic corporate board level, dealing directly with\ninternational trade and financial investments.\n2. The composition of a Shop Council strictly mandates\nequal representation from both employers and workers.\n3. The functional scope of Shop Councils is targeted at\nshop-floor economics, including increasing production,\nreducing material wastage, and ensuring safety\ndiscipline.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3 Chapter 11: Workers' Participation in Management — Test 1 • 30 Questions | Marks: 75.0 Font Size 10 Edition • Question Paper — Test 1"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: Shop Councils operate at\nthe shop-floor or departmental level, dealing with daily\nproduction matters rather than macro-level corporate\nboard investments.\nStatement 2 is correct: The composition mandates\nequal representation, with management nominees and\nworkers from that specific department.\nStatement 3 is correct: Their focus is on operational\nefficiency, including reducing material wastage,\nincreasing output, and maintaining shop-floor safety\nand discipline.", "page": 5}, {"id": 21, "qnum": 21, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nconstitutional and legislative support for the\nvarious forms and levels of WPM in India:\n1. Article 43A was inserted into the Directive Principles\nof State Policy (DPSP) via the 42nd Constitutional\nAmendment Act, 1976, mandating the State to secure\nworker participation in the management of\nundertakings.\n2. The introduction of Article 43A marked a shift in\nIndian industrial policy, transitioning WPM from a purely\nvoluntary welfare initiative to a distinct constitutional\nobjective.\n3. Because Article 43A is a DPSP, it can be directly\nenforced by workers through writ petitions in the\nSupreme Court to mandate immediate board-level\nrepresentation.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Article 43A was added to the\nConstitution via the 42nd Amendment Act, 1976,\ninstructing the State to ensure worker participation in\nmanagement.\nStatement 2 is correct: This amendment elevated\nWPM from a voluntary labor welfare initiative to a\nconstitutional objective for industrial policy.\nStatement 3 is incorrect: Since Article 43A is a\nDirective Principle under Part IV, it is non-justiciable. It\ncannot be directly enforced through writs to mandate\nimmediate representation; its role is to guide state\nlegislative policy.", "page": 6}, {"id": 22, "qnum": 22, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nconfiguration and functions of Plant Councils:\n1. Plant Councils operate at the intermediate factory or\nindustrial unit layer, sitting structurally above Shop\nCouncils.\n2. Unlike Shop Councils, Plant Councils consist entirely\nof external trade union leaders who are not employed\nwithin the physical establishment.\n3. The functions of a Plant Council include reviewing\nthe performance of various individual Shop Councils\nand handling unresolved shop-floor disputes.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Plant Councils operate at the\nintermediate layer, positioned above individual Shop\nCouncils within a factory or industrial unit.\nStatement 2 is incorrect: Plant Councils consist of\nworkers employed within the plant to maintain a\nconnection to daily operations, rather than being\ncomposed entirely of external trade union leaders.\nStatement 3 is correct: Their role includes reviewing\nthe progress of various Shop Councils and handling\nshop-floor matters that could not be resolved at lower\nlevels.", "page": 6}, {"id": 23, "qnum": 23, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "When analyzing the historical reasons behind\nthe ineffective performance of various participative\nforms (like Works Committees and JMCs) in India,\nconsider the following statements:\n1. A major reason for their failure was the severe inter-\nunion and intra-union rivalries, which turned\nparticipative forums into fields for political power\nstruggles.\n2. Employers and corporate managements\nenthusiastically surrendered their managerial\nprerogatives, causing a total absence of managerial\nresistance.\n3. Trade unions frequently misunderstood the purpose\nof these forums, attempting to use them to bypass\ncollective bargaining for wage hikes and strike actions.\nWhich of the statements given above is/are\nincorrect?", "options": {"A": "2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Inter-union and intra-union\nrivalries in India have often weakened participative\nbodies, as different factions used these forums for\npolitical advantage rather than consensus-building.\nStatement 2 is incorrect: Many employers and\nmanagers resisted surrendering their managerial\nprerogatives, viewing participative councils as an\nunnecessary intrusion into their authority.\nStatement 3 is correct: Trade unions sometimes\nmisused these forums, trying to turn them into\nnegotiation tables for basic wage hikes and bonuses,\nwhich overloaded the consultative process.", "page": 6}, {"id": 24, "qnum": 24, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding\nspecific, localized forms of worker participation\nmandated under Indian labor legislation:\n1. Safety Committees and Canteen Managing\nCommittees are classic examples of specialized,\nfunctional participative forms operating at the\nadministrative level.\n2. These specialized committees are strictly bipartite,\nrequiring matching or proportional representation from\nthe workforce.\n3. These committees possess zero statutory anchoring\nand operate purely on the basis of informal employer\nbenevolence.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3 Chapter 11: Workers' Participation in Management — Test 1 • 30 Questions | Marks: 75.0 Font Size 10 Edition • Question Paper — Test 1"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Safety and Canteen\nCommittees are examples of functional, localized\nparticipative forms operating at the administrative level.\nStatement 2 is correct: They are bipartite structures,\nrequiring representation from both management and\nthe workforce to handle welfare and safety details.\nStatement 3 is incorrect: These committees have\nstatutory backing; they are mandated under the\nprovisions of the Factories Act, 1948, based on specific\nworker thresholds.\nChapter 11: Workers' Participation in Management — Test 1 • 30 Questions | Marks: 75.0\nFont Size 10 Edition • Full Solutions\nManagement — Test 1", "page": 6}, {"id": 25, "qnum": 25, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "In the context of the overarching theoretical\nframework of Workers' Participation in\nManagement, consider the following structural\nassertions:\n1. While the Forms of participation describe the specific\ninstitutional or organizational machinery (e.g., Works\nCommittees, JMCs, Board seats), the Levels describe\nthe actual degree of functional power and influence\nshared (e.g., Informative, Consultative, Co-\ndetermination).\n2. It is possible for an enterprise to possess an\nadvanced organizational form (like a joint committee)\nbut restrict its operations to a weak level of participation\n(such as purely informative or data-sharing tasks).\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: This clarifies the difference\nbetween the two concepts: Forms refer to the\ninstitutional structures used, while Levels describe the\nactual degree of authority and power shared.\nStatement 2 is correct: An establishment may set up a\nformal joint committee (an advanced form) but limit its\nmeetings to basic information sharing, resulting in a\nlower level of actual participation.", "page": 7}, {"id": 26, "qnum": 26, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nWorks Committees in India:\n1. The constitution of a Works Committee can be\nordered by the appropriate Government only in\nindustrial establishments employing 100 or more\nworkmen.\n2. The statutory framework mandates that the number\nof worker representatives on the Works Committee\nmust be strictly greater than the number of employer\nrepresentatives to ensure a pro-labor bias.\n3. According to the tripartite consensus at the Indian\nLabour Conference, works committees are explicitly\nbarred from handling core collective bargaining issues\nlike wages, bonuses, and allowance revisions.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Under Section 3 of the\nIndustrial Disputes Act, 1947, the appropriate\ngovernment can direct any industrial establishment\nemploying 100 or more workmen to form a Works\nCommittee.\nStatement 2 is incorrect: The statutory requirement\ndictates strict equality/parity between both sides. The\nnumber of worker representatives shall not be less than\nthe number of employer representatives, ensuring a\n50:50 bipartite balance, not a numerical superiority for\nlabor.\nStatement 3 is correct: At the 17th session of the\nIndian Labour Conference (ILC), a clear boundary was\ndrawn. To keep Works Committees from clashing with\ntrade union domains, they were strictly barred from\nnegotiating core collective bargaining issues (e.g.,\nwages, profit-sharing bonuses, fixations of allowances),\nrestricting their scope to day-to-day welfare, amenities,\nand amity.", "page": 7}, {"id": 27, "qnum": 27, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the origin, structure, and\ndecline of Joint Management Councils (JMCs) in\nIndia, consider the following statements:\n1. JMCs were established as a non-statutory, purely\nvoluntary initiative following the recommendations of\nthe Fair Wages Committee (1948).\n2. The composition of JMCs is strictly bipartite,\nconsisting of equal numbers of representatives from\nmanagement and employees, without any external\nindependent or state-nominated members.\n3. In the historical timeline of Indian industrial relations,\nJMCs failed to gain traction because their functions\nsignificantly overlapped with the pre-existing Works\nCommittees, causing operational confusion.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: While JMCs were non-\nstatutory and voluntary, they were not recommended by\nthe Fair Wages Committee (1948). The idea grew out of\nthe Second Five-Year Plan and was formally adopted in\n1958 following recommendations made at the Indian\nLabour Conference (ILC).\nStatement 2 is correct: JMCs are strictly bipartite\nplatforms consisting of equal representatives of\nmanagement and workers from within the firm. They do\nnot include third-party government regulators or\nindependent arbiters.\nStatement 3 is correct: A fatal structural flaw of the\nJMC experiment in India was its functional overlap with\nWorks Committees. Because the lines separating the\nduties of JMCs (welfare, safety, operations) from those\nof Works Committees were highly blurred, it led to\nadministrative redundancy and a loss of enthusiasm\nfrom both management and unions.", "page": 7}, {"id": 28, "qnum": 28, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Government of India's 1975 Scheme\nfor Workers' Participation in Management\n(introduced as part of the 20-Point Programme),\nconsider the following statements:\n1. Shop Councils were designed to operate specifically\nat the shop floor or departmental level of manufacturing\nand mining units employing 500 or more workers.\n2. The primary operational objective of Shop Councils is\nto deliberate on macro-economic corporate issues,\nincluding international investments, dividend\ndistribution, and mergers.\n3. Joint Councils sit structurally above the Shop\nCouncils at the enterprise level, and their functions\ninclude looking into unresolved issues forwarded by the\nShop Councils.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3 Chapter 11: Workers' Participation in Management — Test 1 • 30 Questions | Marks: 75.0 Font Size 10 Edition • Question Paper — Test 1"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: The 1975 Scheme focused on\nshop floor dynamics. It mandated the creation of Shop\nCouncils in manufacturing, mining, and handloom units\nthat crossed an employment threshold of 500 or more\nworkers.\nStatement 2 is incorrect: Shop Councils do not look\ninto macro corporate governance like global investment\nstrategies or dividend distributions. Their functional\nscope is deeply localized on shop floor economics:\nelimination of raw material wastage, optimization of\nproduction targets, safety measures, and technological\ndiscipline.\nStatement 3 is correct: Structurally, the Joint Council\nacts as the apex body at the plant level. It oversees,\ncoordinates, and reviews the performance of individual\nShop Councils, stepping in to resolve any operational\ndeadlocks escalated from below.\nChapter 11: Workers' Participation in Management — Test 1 • 30 Questions | Marks: 75.0\nFont Size 10 Edition • Full Solutions\nManagement — Test 1", "page": 7}, {"id": 29, "qnum": 29, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the implementation of advanced\nparticipative forms like the Worker Director scheme\nand the Joint Consultative Machinery (JCM) in\nIndia, consider the following statements:\n1. Under the Worker Director scheme implemented in\nnationalized banks, the labor representative on the\nBoard of Directors is given a decorative, non-voting\nstatus, legally barring them from participating in\nfinancial decisions.\n2. The Joint Consultative Machinery (JCM) is a\nspecialized tripartite body established to handle\nindustrial relation disputes specifically for unorganized\nagricultural laborers in India.\n3. The JCM operates on a multi-tiered hierarchy\n(National Council, Departmental Councils, and\nRegional/Office Councils) to foster absolute peace and\njoint consultation in public administrative services.\nWhich of the statements given above are incorrect?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is incorrect: The statement\nmisrepresents the statutory reality of the scheme. A\nWorker Director appointed to a corporate or banking\nboard does not hold a second-class, decorative status.\nThey enjoy identical status, matching voting power, and\ncomplete legal equity with shareholder-appointed\ndirectors on all financial and strategic issues.\nStatement 2 is incorrect: The Joint Consultative\nMachinery (JCM) has nothing to do with unorganized\nagricultural labor. It is a specialized, internal industrial\nrelations model established in 1966 on the lines of the\nBritish Whitley Councils, designed exclusively for\nCentral Government Employees (like railways, post,\ndefense civilian staff) to handle grievances and\nmaintain public service peace.\nStatement 3 is correct: The JCM operates on a highly\norganized three-tier structure: the National Council\n(apex tier), Departmental Councils (ministry tier), and\nRegional/Office Councils (local tier), ensuring a smooth\nchannel for handling administrative labor friction.", "page": 8}, {"id": 30, "qnum": 30, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nstructural and cultural challenges that historically\nhindered the successful implementation of\nWorkers' Participation in Management (WPM) in\nIndia:\n1. The presence of acute inter-union and intra-union\nrivalries, driven by political affiliations, frequently turned\nparticipative forums into battlegrounds for trade union\npower dominance.\n2. A deeply entrenched paternalistic mindset and rigid\nbureaucratic outlook among Indian employers created a\nstrong psychological resistance to sharing core\nmanagerial prerogatives with workers.\n3. The absolute absence of any literacy gap or training\ndeficits among Indian workers left them over-prepared\nfor complex corporate balance sheet analysis, causing\nmanagement to feel intimidated.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3 Chapter 11: Workers' Participation in Management — Test 1 • 30 Questions | Marks: 75.0 Font Size 10 Edition • Question Paper"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: In India, trade unions are often\nfragmented along lines of political party affiliation. This\nintense inter-union rivalry made it incredibly difficult to\nselect a single, undisputed worker representative for\njoint councils without sparking immense internal political\npushback.\nStatement 2 is correct: A major cultural roadblock was\nthe paternalistic attitude of traditional Indian\nmanagements. Employers often viewed participative\nmechanisms as a direct, unnecessary threat to their\nestablished \"managerial prerogative\" and executive\nauthority.\nStatement 3 is incorrect: The reality was exactly the\nopposite. A significant impediment was the high rate of\nilliteracy and low awareness among shop-floor workers\nregarding corporate finances. Lacking proper training in\nreading balance sheets or technical data, workers'\nrepresentatives often felt disadvantaged during high-\nlevel management discussions, leading to a structural\ndependency on external trade union leaders.\nChapter 11: Workers' Participation in Management — Test 1 • 30 Questions | Marks: 75.0\nFont Size 10 Edition • Full Solutions", "page": 8}];
+    const STORE_KEY = 'visionias_state_workers_participation_test_1_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_003_workers_participation_test_1_quiz", "title": "Workers Participation Test 1", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Workers_Participation_Test_1.pdf", "href": "../pdfs/f07/Workers_Participation_Test_1.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

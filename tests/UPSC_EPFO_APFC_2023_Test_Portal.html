@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UPSC EPFO APFC 2023 Solved PYQ - Interactive Test Portal</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --passage-bg: #131d31;
+      --passage-border: #2563eb;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --success-border: #059669;
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.15);
+      --danger-border: #dc2626;
+      --warning: #f59e0b;
+      --accent: #8b5cf6;
+      --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-passage: Georgia, Cambria, 'Times New Roman', serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    body.light-theme {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --passage-bg: #f1f5f9;
+      --passage-border: #3b82f6;
+      --success-bg: #ecfdf5;
+      --danger-bg: #fef2f2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .top-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    body.light-theme .top-navbar { background: rgba(255, 255, 255, 0.95); }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .speed-pill-group {
+      display: flex;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 9999px;
+      padding: 2px;
+      font-size: 0.8rem;
+    }
+    .speed-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .speed-btn.active { background: var(--primary); color: #ffffff; }
+
+    .timer-pill {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .timer-display { font-family: var(--font-mono); font-weight: 700; }
+    .timer-mini-btn {
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #60a5fa;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    body.light-theme .timer-mini-btn { color: #2563eb; }
+
+    .theme-toggle-btn, .reset-btn, .drawer-toggle-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .theme-toggle-btn:hover, .reset-btn:hover, .drawer-toggle-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .chapter-bar {
+      padding: 12px 24px;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .ch-tab {
+      white-space: nowrap;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    body.light-theme .ch-tab { background: #f1f5f9; }
+    .ch-tab:hover { color: var(--text); border-color: var(--primary); }
+    .ch-tab.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+    .main-container {
+      max-width: 1300px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 28px;
+    }
+    @media (max-width: 1024px) {
+      .main-container { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .sidebar.open {
+        display: block;
+        position: fixed;
+        right: 0;
+        top: 60px;
+        bottom: 0;
+        width: 320px;
+        background: var(--card-bg);
+        z-index: 99;
+        box-shadow: -4px 0 20px rgba(0,0,0,0.5);
+        overflow-y: auto;
+      }
+    }
+
+    .stats-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .stat-value { font-size: 1.5rem; font-weight: 800; color: var(--text); }
+    .stat-card.correct .stat-value { color: var(--success); }
+    .stat-card.wrong .stat-value { color: var(--danger); }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 8px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+    /* Passage / Table Card */
+    .passage-card {
+      background: var(--passage-bg);
+      border: 2px solid var(--passage-border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+    .passage-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 10px;
+    }
+    .passage-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #60a5fa;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    body.light-theme .passage-title { color: #2563eb; }
+    .passage-body {
+      font-family: var(--font-passage);
+      font-size: 1.02rem;
+      line-height: 1.85;
+      color: var(--text);
+      white-space: pre-line;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 10px;
+      scrollbar-width: thin;
+    }
+    .passage-body.mono-table {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    .passage-body.expanded { max-height: none; }
+    .passage-toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      display: inline-block;
+    }
+
+    .question-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .question-card:hover { border-color: #475569; }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .q-meta-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .q-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+    body.light-theme .q-badge { color: #2563eb; }
+    .ch-badge { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+    .diff-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+    }
+    .diff-Easy { background: rgba(16,185,129,0.15); color: #34d399; border-color: rgba(16,185,129,0.3); }
+    .diff-Moderate { background: rgba(245,158,11,0.15); color: #fbbf24; border-color: rgba(245,158,11,0.3); }
+    .diff-Difficult { background: rgba(239,68,68,0.15); color: #f87171; border-color: rgba(239,68,68,0.3); }
+    body.light-theme .diff-Easy { color: #047857; }
+    body.light-theme .diff-Moderate { color: #b45309; }
+    body.light-theme .diff-Difficult { color: #b91c1c; }
+
+    .q-stem {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+    .q-stem.q-stem-mono {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 500;
+      background: var(--passage-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    .q-stem u {
+      text-decoration: underline;
+      text-decoration-color: #60a5fa;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+    .q-stem em {
+      font-style: italic;
+      color: #93c5fd;
+    }
+    body.light-theme .q-stem em { color: #1d4ed8; }
+
+    .narrate-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #60a5fa;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    body.light-theme .narrate-btn { color: #2563eb; }
+    .narrate-btn:hover { background: var(--primary); color: #ffffff; }
+    .narrate-btn.speaking {
+      background: #ef4444;
+      color: #ffffff;
+      border-color: #dc2626;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1.5px solid var(--card-border);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    body.light-theme .option-btn { background: #f8fafc; }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.08);
+      transform: translateX(4px);
+    }
+    .opt-letter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+    body.light-theme .opt-letter { background: #e2e8f0; }
+
+    .option-btn.correct-choice {
+      background: var(--success-bg) !important;
+      border-color: var(--success) !important;
+      color: var(--text) !important;
+    }
+    .option-btn.correct-choice .opt-letter {
+      background: var(--success) !important;
+      color: #ffffff !important;
+    }
+    .option-btn.correct-choice::after {
+      content: '✓ Correct';
+      margin-left: auto;
+      font-weight: 700;
+      color: var(--success);
+      font-size: 0.85rem;
+      padding-left: 8px;
+      white-space: nowrap;
+    }
+
+    .option-btn.wrong-choice {
+      background: var(--danger-bg) !important;
+      border-color: var(--danger) !important;
+      color: var(--text) !important;
+    }
+    .option-btn.wrong-choice .opt-letter {
+      background: var(--danger) !important;
+      color: #ffffff !important;
+    }
+    .option-btn.wrong-choice::after {
+      content: '✗ Incorrect';
+      margin-left: auto;
+      font-weight: 700;
+      color: var(--danger);
+      font-size: 0.85rem;
+      padding-left: 8px;
+      white-space: nowrap;
+    }
+
+    .explanation-card {
+      display: none;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1.5px solid var(--success-border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-top: 14px;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--success);
+    }
+    .exp-body {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 90px;
+      height: calc(100vh - 120px);
+      overflow-y: auto;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+    }
+    .palette-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+    .palette-btn {
+      aspect-ratio: 1;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    body.light-theme .palette-btn { background: #f1f5f9; }
+    .palette-btn:hover { border-color: var(--primary); color: var(--text); }
+    .palette-btn.correct {
+      background: var(--success) !important;
+      color: #ffffff !important;
+      border-color: var(--success-border) !important;
+    }
+    .palette-btn.wrong {
+      background: var(--danger) !important;
+      color: #ffffff !important;
+      border-color: var(--danger-border) !important;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+      z-index: 90;
+    }
+    .back-to-top:hover { transform: translateY(-4px); }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+
+  <header class="top-navbar">
+    <div class="brand-title">
+      <span>📘</span> UPSC EPFO APFC 2023 - Interactive Solved PYQ Portal
+    </div>
+    <div class="nav-controls">
+      <div class="speed-pill-group" title="Audio Narration Speed">
+        <button class="speed-btn" onclick="setSpeed(0.25)">0.25x</button>
+        <button class="speed-btn" onclick="setSpeed(0.5)">0.5x</button>
+        <button class="speed-btn" onclick="setSpeed(0.75)">0.75x</button>
+        <button class="speed-btn active" onclick="setSpeed(1.0)">1.0x</button>
+        <button class="speed-btn" onclick="setSpeed(1.25)">1.25x</button>
+        <button class="speed-btn" onclick="setSpeed(1.5)">1.5x</button>
+      </div>
+
+      <div class="timer-pill" title="Exam Timer">
+        <span>⏱️</span>
+        <span class="timer-display" id="timerDisplay">00:00</span>
+        <button class="timer-mini-btn" id="timerToggleBtn" onclick="toggleTimer()">Pause</button>
+        <button class="timer-mini-btn" onclick="resetTimer()" title="Reset Timer">↺</button>
+      </div>
+
+      <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+        <span id="theme-icon">☀️</span> Theme
+      </button>
+
+      <button class="reset-btn" onclick="confirmResetProgress()" title="Reset All Answers">
+        🔄 Reset
+      </button>
+
+      <button class="drawer-toggle-btn" onclick="toggleSidebar()" title="Toggle Question Navigator">
+        🧭 Navigator
+      </button>
+    </div>
+  </header>
+
+  <nav class="chapter-bar" id="chapterBar"></nav>
+
+  <main class="main-container">
+    <section class="content-area">
+      <div class="stats-banner">
+        <div class="stat-card">
+          <div class="stat-label">Total Questions</div>
+          <div class="stat-value" id="statTotal">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Attempted</div>
+          <div class="stat-value" id="statAttempted">0</div>
+        </div>
+        <div class="stat-card correct">
+          <div class="stat-label">Correct (✓)</div>
+          <div class="stat-value" id="statCorrect">0</div>
+        </div>
+        <div class="stat-card wrong">
+          <div class="stat-label">Incorrect (✗)</div>
+          <div class="stat-value" id="statWrong">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Accuracy</div>
+          <div class="stat-value" id="statAccuracy">0%</div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+        <button class="filter-btn" onclick="setFilter('unattempted', this)">Unattempted</button>
+        <button class="filter-btn" onclick="setFilter('correct', this)">Correct (✓)</button>
+        <button class="filter-btn" onclick="setFilter('wrong', this)">Incorrect (✗)</button>
+      </div>
+
+      <div id="questionsFeed"></div>
+    </section>
+
+    <aside class="sidebar" id="sidebarNav">
+      <div class="palette-title">
+        <span>Question Navigator</span>
+        <span id="paletteCount" style="font-size:0.8rem; color:var(--text-muted);"></span>
+      </div>
+      <div class="palette-grid" id="paletteGrid"></div>
+    </aside>
+  </main>
+
+  <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to top">↑</button>
+
+  <script>
+    const RAW_QUESTIONS = [{"id": 1, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Choose the option closest in meaning to the underlined word.\n\nThe essay was badly researched and contained several [[u]]platitudes[[/u]] and generalizations.", "options": {"a": "Incorrect statements", "b": "Imprecise comments", "c": "Often used and unoriginal ideas", "d": "Vague, subjective statements"}, "answer": "c", "explanation": "The word “platitudes” refers to statements or ideas that are overused and unoriginal. Among the options, (c) “Often used and unoriginal ideas” best captures the meaning of “plati - tudes.”\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 2, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Choose the option closest in meaning to the underlined word.\n\nThe judgment of beauty is based on the human capacity for [[u]]disinterested[[/u]] pleasure in the natural world.", "options": {"a": "Indifference", "b": "Free of all self-interest", "c": "Not caring for something", "d": "Extremely focused"}, "answer": "b", "explanation": "In this context, “disinterested” means impartial or unbiased. Among the options, (b) “Free of all self-interest” is the closest in meaning to “disinterested” as used in the sentence.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 3, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Choose the option closest in meaning to the underlined word.\n\nThe hundred year old college building was now in a [[u]]derelict[[/u]] state.", "options": {"a": "Preserved for historical value", "b": "Unsafe for occupation", "c": "Neglected and broken down", "d": "Retaining its original beauty"}, "answer": "c", "explanation": "The word “derelict” in this context means in a state of disrepair or neglect. Among the options, (c) “Neglected and broken down” best describes the condition of the college building.\nHence option C is the correct answer.", "mono_stem": false}, {"id": 4, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Choose the option closest in meaning to the underlined word.\n\nMy [[u]]serendipitous[[/u]] encounter with the man on the bus was to have a profound impact on my life.", "options": {"a": "Fortunate", "b": "Of historical significance", "c": "Sudden and abrupt", "d": "A chance event"}, "answer": "a", "explanation": "Detailed Explanation:\n“Serendipitous” means occurring in a happy or beneficial way. Among the options, (d) “fortunate” is the most appropriate synonym for “serendipitous.”\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 5, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Choose the option closest in meaning to the underlined word.\n\nNotwithstanding our victory today we must be careful to avoid a feeling of [[u]]complacency[[/u]].", "options": {"a": "Smug and self-sati sfied", "b": "A defensive attitude.", "c": "Pride", "d": "Feeling of superiority"}, "answer": "a", "explanation": "“Notwithstanding” means despite. Among the options, (a) “Smug and self-sati sfied” doesn’t ac- curately reflect the meaning of “notwithstanding.” The correct option should convey a sense of vigilance or caution despite success.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 6, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Choose the word that best describes the italicized phrase.\n\nHer poetry not only succeeds in brilliantly capturing the beauty of nature but also carries the power to suggest that which is [[i]]too great and beautiful to be expressed in words[[/i]].", "options": {"a": "the unknown", "b": "the proscribed", "c": "the intangible", "d": "the ineffable"}, "answer": "d", "explanation": "The phrase “too great and beautiful to be expressed in words” refers to something that is beyond the capacity of language to describe. Among the options, (d) “the ineffable” best represents this idea.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 7, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Choose the word that best describes the italicized phrase.\n\nThe Government’s policies were aimed at relieving the distress of the homeless, the unemployed and [[i]]the poverty-stricken[[/i]] sections of society.", "options": {"a": "needy", "b": "indigent", "c": "disadvantaged", "d": "challenged"}, "answer": "b", "explanation": "Detailed Explanation:\nThe phrase “the homeless, the unemployed and the poverty-stricken sections of society” refers to people who are experiencing hardship. Among the options, (b) “indigent” is the most appropriate description.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 8, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Choose the word that best describes the italicized phrase.\n\nThe organizers refused to allow him to speak at the function since he was known to make [[i]]speeches that tended to provoke and ignite passions[[/i]].", "options": {"a": "irreverent speeches", "b": "incendiary speeches", "c": "unsubstantiated speeches", "d": "irrelevant speeches"}, "answer": "b", "explanation": "The phrase “provoke and ignite passions” suggests stirring strong emotions or reactions. Among the options, (b) “incendiary speeches” best captures this meaning.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 9, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Choose the word that best describes the italicized phrase.\n\nShe was criticized for her views that were often [[i]]restricted to small local issues[[/i]] and ignored matters of national importance.", "options": {"a": "unilateral", "b": "illiberal", "c": "parochial", "d": "limited"}, "answer": "c", "explanation": "The phrase “often restricted to small local issues and ignored matt ers of national importance” indicates a narrow focus on local matt ers. Among the options, (c) “parochial” means having a limited outlook and best fits the context.\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 10, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Choose the word that best describes the italicized phrase.\n\nWhen profits began [[i]]dropping steeply all of a sudden[[/i]] he realized that he ought to wind up his business soon.", "options": {"a": "precipitously", "b": "instantaneously", "c": "cataclysmically", "d": "dramatically"}, "answer": "d", "explanation": "The phrase “profits began dropping steeply all of a sudden” implies a sudden and significant decrease in profits. Among the options, (d) “dramatically” best describes this sudden change.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 11, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Rearrange the jumbled parts (P, Q, R, S) to form the most appropriate sentence.\n\nP: before the judge\nQ: given that he was clearly innocent\nR: was incomprehensible\nS: his decision to plead guilty", "options": {"a": "SQRP", "b": "QPSR", "c": "QSPR", "d": "SRQP"}, "answer": "c", "explanation": "The correct sequence to form a coherent sentence is: “Given that he was clearly innocent, his decision to plead guilty before the judge was incomprehensible.” This sequence maintains logical flow by first introducing the circumstance of innocence, followed by the action of pleading guilty and then the authority (judge) involved.\nHence QSPR is correct.\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 12, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Rearrange the jumbled parts (P, Q, R, S) to form the most appropriate sentence.\n\nP: when your stated principles\nQ: it is difficult\nR: are at odds with your ground realities\nS: to practise what you preach", "options": {"a": "PRSQ", "b": "SPRQ", "c": "QPRS", "d": "QSPR"}, "answer": "d", "explanation": "The correct sequence to form a coherent sentence is: “When your stated principles are at odds with your ground realities, it is difficult to practise what you preach.” This sequence starts with a condition (stated principles conflicting with realities), followed by the difficulty in implementing those principles. Hence QSPR is correct.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 13, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Rearrange the jumbled parts (P, Q, R, S) to form the most appropriate sentence.\n\nP: people in dire need\nQ: it is a truth universally acknowledged that\nR: for assistance\nS: reach out to their friends and family", "options": {"a": "QPSR", "b": "PSRQ", "c": "QRPS", "d": "RQPS"}, "answer": "a", "explanation": "The correct sequence to form a coherent sentence is: “It is a truth universally acknowledged that people in dire need reach out to their friends and family for assistance.” This sequence begins with a universally recognized truth, followed by the action associated with dire need.\nHence QPSR is correct.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 14, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Rearrange the jumbled parts (P, Q, R, S) to form the most appropriate sentence.\n\nP: his vengeful\nQ: by the expression on his face\nR: and diabolical nature\nS: were clearly revealed", "options": {"a": "QSPR", "b": "QPRS", "c": "PSQR", "d": "PRSQ"}, "answer": "d", "explanation": "The correct sequence to form a coherent sentence is: “His vengeful and diabolical nature were clearly revealed by the expression on his face.” This sequence introduces the subject (his vengeful and diabolical nature) and then provides the context for its revelation. Hence PRSQ is correct.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 15, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Directions: Rearrange the jumbled parts (P, Q, R, S) to form the most appropriate sentence.\n\nP: bitter fights\nQ: between the two rival teams\nR: on more than one occasion\nS: I have witnessed", "options": {"a": "SRQP", "b": "RSPQ.", "c": "QPRS", "d": "SQRP"}, "answer": "b", "explanation": "The correct sequence to form a coherent sentence is: “ On more than one occasion I have witnessed bitt er fights between the two rival teams.” This sequence starts with the narrator’s statement of personal experience and then describes the observed events. Hence RSPQ is correct.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 16, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "What does “agro-ecological region of the Eastern Ghats” mean in the passage?", "options": {"a": "Area marked by excessive agricultural yield", "b": "Area suitable for developing tourism", "c": "Area with pollution-free characteristics", "d": "Area meant for sustainable farming that works in tandem with nature"}, "answer": "d", "explanation": "The phrase “agro-ecological region of the Eastern Ghats” refers to an area characterized by sustainable farming practices that work in harmony with the natural environment, as indicated by the mention of “distinct geographic and agroecological region.” Hence, option (d) is the correct choice.\nHence, option D is the correct answer.", "mono_stem": false, "passage_header": "Directions (Q16–Q20): Read the following passage carefully and answer the five questions that follow based solely on the content of the passage.", "passage": "The millet project of the MS Swaminathan Research Foundation had three objectives-to preserve crop diversity in local millet varieties, to increase production and the consumption of millets, and to enhance farm incomes. The Kolli Hills block of Namakkal district, the project area, is a distinct geographic and agroecological region of the Eastern Ghats, populated by income-poor Scheduled Tribe households. There had been a rapid decline in minor millet cultivation, and a shift in land use towards more profitable crops such as cassava (tapioca), pineapple, coffee, and pepper. As the Indian Council of Agricultural Research (ICAR) has pointed out, the area under nutri-cereals has declined steeply in India since the mid-1980s-from 41 million hectares in the 1980s to 24 million hectares in 2017-18. The reasons for a shift in land use include low yields. Further, processing of millets is a time-consuming and laborious task, undertaken by women. Additionally, very litt le was marketed and a tiny share of grain was processed\n\ninto value-added products. The project intervened in three areas. First, yield enhancement was att empted, using a combination of participatory varietal trials for improved seeds, new agronomic practices, and new technology Community seed banks were designed and constructed to conserve, restore, revive, strengthen and improve local seed systems. Second, customized post-harvest machinery (pulverizers and dehullers) were introduced. The introduction of small-scale localized mechanical milling, operated by self-help groups, was a game-changer. The third major initiative was training. The Kolli Hills Agrobiodiversity Conservers’ Federation (KHABCOFED) was formed to oversee all activities relating to training and value-addition Ready-to-cook products were branded under the Kolli Hills Natural Foods label and market links established. Net returns from value-added products were five to ten times higher than those from grains. Yields have risen as a result of improved seeds, agronomic practices and intercropping. There have been significant improvements in incomes from millet farming. The shift from hand-pounding to milling has reduced the drudgery for women and encouraged millet consumption. The number of private mills with customized dehullers and pulverizers has risen (and the technology has been marketed to Krishi Vigyan Kendras across Tamil Nadu).", "passage_mono": false}, {"id": 17, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "There has been a rapid decline in minor millet cultivation because", "options": {"a": "the millet crop requires special manures to grow", "b": "the land of Namakkal district is not suitable for growing millet", "c": "there has been shift towards growing more profitable crops", "d": "the land is declared as not climate-resil- ient for the production of millet"}, "answer": "c", "explanation": "The passage mentions a rapid decline in minor millet cultivation due to a shift towards more profitable crops such as cassava, pineapple, coffee, and pepper. Therefore, option (c) is the correct choice.\nHence, option C is the correct answer.", "mono_stem": false, "passage_header": "Directions (Q16–Q20): Read the following passage carefully and answer the five questions that follow based solely on the content of the passage.", "passage": "The millet project of the MS Swaminathan Research Foundation had three objectives-to preserve crop diversity in local millet varieties, to increase production and the consumption of millets, and to enhance farm incomes. The Kolli Hills block of Namakkal district, the project area, is a distinct geographic and agroecological region of the Eastern Ghats, populated by income-poor Scheduled Tribe households. There had been a rapid decline in minor millet cultivation, and a shift in land use towards more profitable crops such as cassava (tapioca), pineapple, coffee, and pepper. As the Indian Council of Agricultural Research (ICAR) has pointed out, the area under nutri-cereals has declined steeply in India since the mid-1980s-from 41 million hectares in the 1980s to 24 million hectares in 2017-18. The reasons for a shift in land use include low yields. Further, processing of millets is a time-consuming and laborious task, undertaken by women. Additionally, very litt le was marketed and a tiny share of grain was processed\n\ninto value-added products. The project intervened in three areas. First, yield enhancement was att empted, using a combination of participatory varietal trials for improved seeds, new agronomic practices, and new technology Community seed banks were designed and constructed to conserve, restore, revive, strengthen and improve local seed systems. Second, customized post-harvest machinery (pulverizers and dehullers) were introduced. The introduction of small-scale localized mechanical milling, operated by self-help groups, was a game-changer. The third major initiative was training. The Kolli Hills Agrobiodiversity Conservers’ Federation (KHABCOFED) was formed to oversee all activities relating to training and value-addition Ready-to-cook products were branded under the Kolli Hills Natural Foods label and market links established. Net returns from value-added products were five to ten times higher than those from grains. Yields have risen as a result of improved seeds, agronomic practices and intercropping. There have been significant improvements in incomes from millet farming. The shift from hand-pounding to milling has reduced the drudgery for women and encouraged millet consumption. The number of private mills with customized dehullers and pulverizers has risen (and the technology has been marketed to Krishi Vigyan Kendras across Tamil Nadu).", "passage_mono": false}, {"id": 18, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "What does “a tiny share of grain was processed into value-added products” mean in the passage?", "options": {"a": "Enough was not done for the marketing of millet as a diverse food product.", "b": "A small quantity of millet is used with other grains.", "c": "The demand for millet is not very encouraging.", "d": "Millet does not have potential health benefits."}, "answer": "a", "explanation": "The phrase “a tiny share of grain was processed into value-added products” suggests that only a small portion of the grain was processed to create products with added value. Therefore, option (a) is the correct choice.\nHence, option A is the correct answer.", "mono_stem": false, "passage_header": "Directions (Q16–Q20): Read the following passage carefully and answer the five questions that follow based solely on the content of the passage.", "passage": "The millet project of the MS Swaminathan Research Foundation had three objectives-to preserve crop diversity in local millet varieties, to increase production and the consumption of millets, and to enhance farm incomes. The Kolli Hills block of Namakkal district, the project area, is a distinct geographic and agroecological region of the Eastern Ghats, populated by income-poor Scheduled Tribe households. There had been a rapid decline in minor millet cultivation, and a shift in land use towards more profitable crops such as cassava (tapioca), pineapple, coffee, and pepper. As the Indian Council of Agricultural Research (ICAR) has pointed out, the area under nutri-cereals has declined steeply in India since the mid-1980s-from 41 million hectares in the 1980s to 24 million hectares in 2017-18. The reasons for a shift in land use include low yields. Further, processing of millets is a time-consuming and laborious task, undertaken by women. Additionally, very litt le was marketed and a tiny share of grain was processed\n\ninto value-added products. The project intervened in three areas. First, yield enhancement was att empted, using a combination of participatory varietal trials for improved seeds, new agronomic practices, and new technology Community seed banks were designed and constructed to conserve, restore, revive, strengthen and improve local seed systems. Second, customized post-harvest machinery (pulverizers and dehullers) were introduced. The introduction of small-scale localized mechanical milling, operated by self-help groups, was a game-changer. The third major initiative was training. The Kolli Hills Agrobiodiversity Conservers’ Federation (KHABCOFED) was formed to oversee all activities relating to training and value-addition Ready-to-cook products were branded under the Kolli Hills Natural Foods label and market links established. Net returns from value-added products were five to ten times higher than those from grains. Yields have risen as a result of improved seeds, agronomic practices and intercropping. There have been significant improvements in incomes from millet farming. The shift from hand-pounding to milling has reduced the drudgery for women and encouraged millet consumption. The number of private mills with customized dehullers and pulverizers has risen (and the technology has been marketed to Krishi Vigyan Kendras across Tamil Nadu).", "passage_mono": false}, {"id": 19, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "“The introduction of small-scale localized mechanical milling, operated by self- help groups, was a game-changer.” What does it mean in the passage?", "options": {"a": "Machinery for processing millets is not advanced enough.", "b": "Self-help groups are active in improving machinery for various crops.", "c": "The use of improvised local machines for removing husk from millets has been a turning point for millet farming.", "d": "The process of milling the millets is at a small scale."}, "answer": "c", "explanation": "The statement “The introduction of small scale localized mechanical milling, operated by selfhelp groups, was a game-changer” implies that the use of improvised local machines significantly impacted millet farming practices. Therefore, option (c) is the correct choice.\nHence, option C is the correct answer.", "mono_stem": false, "passage_header": "Directions (Q16–Q20): Read the following passage carefully and answer the five questions that follow based solely on the content of the passage.", "passage": "The millet project of the MS Swaminathan Research Foundation had three objectives-to preserve crop diversity in local millet varieties, to increase production and the consumption of millets, and to enhance farm incomes. The Kolli Hills block of Namakkal district, the project area, is a distinct geographic and agroecological region of the Eastern Ghats, populated by income-poor Scheduled Tribe households. There had been a rapid decline in minor millet cultivation, and a shift in land use towards more profitable crops such as cassava (tapioca), pineapple, coffee, and pepper. As the Indian Council of Agricultural Research (ICAR) has pointed out, the area under nutri-cereals has declined steeply in India since the mid-1980s-from 41 million hectares in the 1980s to 24 million hectares in 2017-18. The reasons for a shift in land use include low yields. Further, processing of millets is a time-consuming and laborious task, undertaken by women. Additionally, very litt le was marketed and a tiny share of grain was processed\n\ninto value-added products. The project intervened in three areas. First, yield enhancement was att empted, using a combination of participatory varietal trials for improved seeds, new agronomic practices, and new technology Community seed banks were designed and constructed to conserve, restore, revive, strengthen and improve local seed systems. Second, customized post-harvest machinery (pulverizers and dehullers) were introduced. The introduction of small-scale localized mechanical milling, operated by self-help groups, was a game-changer. The third major initiative was training. The Kolli Hills Agrobiodiversity Conservers’ Federation (KHABCOFED) was formed to oversee all activities relating to training and value-addition Ready-to-cook products were branded under the Kolli Hills Natural Foods label and market links established. Net returns from value-added products were five to ten times higher than those from grains. Yields have risen as a result of improved seeds, agronomic practices and intercropping. There have been significant improvements in incomes from millet farming. The shift from hand-pounding to milling has reduced the drudgery for women and encouraged millet consumption. The number of private mills with customized dehullers and pulverizers has risen (and the technology has been marketed to Krishi Vigyan Kendras across Tamil Nadu).", "passage_mono": false}, {"id": 20, "chapter": 1, "chapter_title": "General English", "difficulty": "Moderate", "question": "Millet yield has increased because", "options": {"a": "sustainable farming practices are being followed", "b": "farmers are exporting millet", "c": "more labour is employed for farming", "d": "easy bank loans are available now"}, "answer": "a", "explanation": "The passage att ributes the increase in millet yield to improved seeds, agronomic practices, and intercropping, indicating the adoption of sustainable farming practices. Therefore, option (a) is the correct choice.\nHence, Option A is the correct answer.", "mono_stem": false, "passage_header": "Directions (Q16–Q20): Read the following passage carefully and answer the five questions that follow based solely on the content of the passage.", "passage": "The millet project of the MS Swaminathan Research Foundation had three objectives-to preserve crop diversity in local millet varieties, to increase production and the consumption of millets, and to enhance farm incomes. The Kolli Hills block of Namakkal district, the project area, is a distinct geographic and agroecological region of the Eastern Ghats, populated by income-poor Scheduled Tribe households. There had been a rapid decline in minor millet cultivation, and a shift in land use towards more profitable crops such as cassava (tapioca), pineapple, coffee, and pepper. As the Indian Council of Agricultural Research (ICAR) has pointed out, the area under nutri-cereals has declined steeply in India since the mid-1980s-from 41 million hectares in the 1980s to 24 million hectares in 2017-18. The reasons for a shift in land use include low yields. Further, processing of millets is a time-consuming and laborious task, undertaken by women. Additionally, very litt le was marketed and a tiny share of grain was processed\n\ninto value-added products. The project intervened in three areas. First, yield enhancement was att empted, using a combination of participatory varietal trials for improved seeds, new agronomic practices, and new technology Community seed banks were designed and constructed to conserve, restore, revive, strengthen and improve local seed systems. Second, customized post-harvest machinery (pulverizers and dehullers) were introduced. The introduction of small-scale localized mechanical milling, operated by self-help groups, was a game-changer. The third major initiative was training. The Kolli Hills Agrobiodiversity Conservers’ Federation (KHABCOFED) was formed to oversee all activities relating to training and value-addition Ready-to-cook products were branded under the Kolli Hills Natural Foods label and market links established. Net returns from value-added products were five to ten times higher than those from grains. Yields have risen as a result of improved seeds, agronomic practices and intercropping. There have been significant improvements in incomes from millet farming. The shift from hand-pounding to milling has reduced the drudgery for women and encouraged millet consumption. The number of private mills with customized dehullers and pulverizers has risen (and the technology has been marketed to Krishi Vigyan Kendras across Tamil Nadu).", "passage_mono": false}, {"id": 21, "chapter": 9, "chapter_title": "Current Affairs & Schemes", "difficulty": "Moderate", "question": "Which one of the following recommended that the public health expenditure of the Union and State Governments together should be increased in progressive manner to reach 2.5 percent of GDP by the year 2025?", "options": {"a": "The National Commission on Macroeconomics and Health, 2005", "b": "The Parliamentary Standing Committ ee on Health, 2022", "c": "The Fifteenth Finance Commission", "d": "The Kasturirangan Committ ee"}, "answer": "c", "explanation": "The Fifteenth Finance Commission, in its report, had recommended that public health expenditure of Union and States together should be increased in a progressive manner to reach 2.5 percent of GDP by 2025. The 15thFC’s recommendations were based on the following considerations:\n• The right to health is a fundamental right guaranteed by the Constitution of India.\n• Public health is essential for the overall development of the country.\n• The current level of public health expenditure in India is inadequate to meet the health needs of the people. The other options are incorrect:\n• The National Commission on Macroeconomics and Health, 2005, recommended that the public health expenditure of the Union and State Governments together should be increased to 3 percent of GDP.\n• The Parliamentary Standing Committ ee on Health, 2022, has not recommended that the public health expenditure of the Union and State Governments together should be increased to 2.5 percent of GDP by the year\n2025.\n• The Kasturirangan Committ ee, 2011, did not make any recommendations on public health expenditure. It was a Committ ee formed for the protection of Western Ghats. It recommended a ban on mining, quarrying and new polluting industries in the region.\nHence option C is the correct answer.", "mono_stem": false}, {"id": 22, "chapter": 5, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "Kautilya in his Arthashastra describes the availability of varieties of pearls from the", "options": {"a": "Madura region hills", "b": "Shravanabelagola hills", "c": "Tamraparni river in the Pandyan Kingdom", "d": "Kaveri river in the Palakkad region"}, "answer": "c", "explanation": "Tamraparni River\n• The Thamirabarani or Tamraparni or Porunai is a perennial river that originates from the Agastyarkoodam peak of Pothigai hills of the Western Ghats of Tamil Nadu.\n• Kautilya in dealing with gems and other products mentions the area in which they are found – Tamraparni, Pandya Kavata and the Churni river in Kerala country.\n• Referring to pearls, Kautilya in his Arthashastra speaks of many varieties such as “Pandya-Kavadaka” (of Kapatapuram) and “Thamro Par nika, that which is produced in the Tamraparni”, notes the Pandya country is famed for its gems and pearls.\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 23, "chapter": 5, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "Which one of the following pairs of dynasty and king of the Vijayanagara Empire is not correctly matched?", "options": {"a": "Sangama Dynasty-Harihara II", "b": "Saluva Dynasty-Timma", "c": "Aravidu Dynasty-Tirumala", "d": "Tuluva Dynasty-Gunda"}, "answer": "d", "explanation": "• Harihara II (1342–1404 CE) was an emperor of the Vijayanagara empire from the Sangama Dynasty. He became ruler when Bukka Raya I died in 1377 and ruled till his death in 1404. He was succeeded by Virupaksha Raya. Hence, option A is correctly matched and is not the answer.\n• Thimma Bhupala (died 1491) was the elder son of Saluva Narasimha Deva Raya, the King of Vijayanagara empire. Prince Thimma succeeded his father in 1491 but was soon murdered by an army commander during a period of political unrest in Vijayanagara. He was succeeded by his younger brother Narasimha Raya II. Hence, option B is correctly matched and not the answer.\n• Tirumala Deva Raya (reign 1565–1572 CE) was the first crowned King of the Vijayanagara Empire from the Aravidu Dynasty. He was the younger brother of Rama Raya and sonin-law of Krishna Deva Raya. Hence, option C is correctly matched and not the answer.\n• Rulers belonging to Tuluva dynasty include o Tuluva Narasa Nayaka o Vira Narasimha Raya o Krishna Deva Raya o Achyuta Deva Raya o Venkata I o Sadasiva Raya\n• There is no king by the name of Gunda.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 24, "chapter": 5, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "Vengi’, the capital city of the Eastern Chalukyas, is identified with which one of the following places?", "options": {"a": "Pedavegi", "b": "Erumaiyur", "c": "Salihundam", "d": "Bhattiprolu"}, "answer": "a", "explanation": "• Pedavegi is a village in Eluru district in the state of Andhra Pradesh. It was formerly known as Vengipuram.\n• Eastern Chalukyas, or Chalukyas of Vengi was a South Indian dynasty whose capital was Vengi and their dynasty lasted for around 500 years, from the 7th century until c. 1130 C.\n• Their capital was originally at present day Vengi (Pedavegi) of the West Godavari district but was later changed to Rajamahendravaram (Rajamundry).\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 25, "chapter": 5, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "Who among the following was the first elected king of the Pala Dynasty in Kamarupa?", "options": {"a": "Govindapala", "b": "Dharmapala", "c": "Brahmapala", "d": "Jayapala"}, "answer": "c", "explanation": "• Brahma Pala (reigned 990-1010) was the founder of the Pala Dynasty (990–1138) of the Kamarupa kingdom. He married Kula Devi, by whom he had a successor to his throne named Ratna Pala.\n• Brahma Pala became the ruler of Kamarupa when Tyaga Singha of Mleccha dynasty died heirless to succeed him; the people elected Brahma Pala to be their king.\nHence, Option C is the correct answer.", "mono_stem": false}, {"id": 26, "chapter": 5, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "Freedom fighter Agadhu Samantra (Orissa) served the British-Indian Army. Later on he left the British service to join the Indian National Army (INA) in 1942. Where was he deputed by INA as a Naik in the First Bahadur Group?", "options": {"a": "Andaman-Nicobar", "b": "Burma Front", "c": "Arunachal Pradesh", "d": "Assam"}, "answer": "b", "explanation": "• Agadhu Samantra (from Koraput, Orissa) was a Lance Naik in the Supply Corps of the British Indian Army. He joined INA as a Naik in the First Bahadur group and was deployed along the Burma front.\n• He was wounded in the batt le and later died in hospital.\nHence, Option B is the correct answer.", "mono_stem": false}, {"id": 27, "chapter": 2, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "Match List-I with List-II and select the correct answer using the code given below the Lists:\n\nList-I (Central Trade Union Federation)       | List-II (Political Party)\nA. Centre of Indian Trade Unions              | 1. Indian National Congress\nB. Indian National Trade Union Congress       | 2. Bharatiya Janata Party\nC. Bharatiya Mazdoor Sangh                    | 3. Communist Party of India\nD. All India Trade Union Congress             | 4. Communist Party of India (Marxist)\n\nCode (A  B  C  D):", "options": {"a": "4 1 2 3", "b": "4 2 1 3", "c": "3 2 1 4", "d": "3 1 2 4"}, "answer": "a", "explanation": "Centre of Indian Trade Union (CITU) was established under the philosophy of Karl Marx and is affiliated to the Communist Party of India (Marxist). It is one of the most important central trade union organizations, which put in significant efforts for the involvement of women in unions. INTUC was established in 1947 in cooperation with the Indian National Congress, which favoured a less militant union movement than the All-India Trade Union Congress. INTUC is largely anti -communist; it is affiliated with the International Confederation of Free Trade Unions. Bharatiya Sangh Mazdoor is associated with the Bharatiya Janata Party (BJP). The All India Trade Union Congress is the oldest trade union federation in India. It is associated with the Communist Party of India.\nHence option A is the correct answer.", "mono_stem": true}, {"id": 28, "chapter": 2, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "The provision for constituting an ‘Expert Committee’ finds place under which one among the following legislations?", "options": {"a": "The Child and Adolescent Labour (Prohibition and Regulation) Act, 1986", "b": "The Contract Labour (Regulation and Abolition) Act, 1970 Building and Other", "c": "The Building and Other Construction Workers (Regulation of Employment and Conditions of Service) Act, 1996", "d": "The Inter-State Migrant Workmen (Regulation of Employment and Conditions of Service) Act, 1979"}, "answer": "c", "explanation": "Section 5 of the Building and Other Construction Workers (Regulation of Employment and Conditions of Service) Act, 1996 - Expert committ ees – (1) The appropriate Government may constitute one or more expert committ ees consisting of persons specially qualified in building or other construction work for advising that Government for making rules under this Act. (2) The members of the expert committ ee shall be paid such fees and allowances for att ending the meetings of the committ ee as may be prescribed, provided that no fee or allowances shall be payable to a member who is an officer of Gov- ernment or of anybody corporate established by or under any law for the time being in force.\nHence Option C is the correct answer.", "mono_stem": false}, {"id": 29, "chapter": 2, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "Which one of the following is provided under the third schedule of the Factories Act, 1948?", "options": {"a": "List of Occupational Hazards", "b": "List of Occupational Diseases", "c": "List of Notifiable Diseases", "d": "List of Industries Involving Hazardous Processes"}, "answer": "c", "explanation": "THE THIRD SCHEDULE OF FACTORIES ACT 1948 LIST OF NOTIFIABLE DISEASES\n1. Lead poisoning, including poisoning by any preparation or compound of lead or their sequelae.\n2. Lead-tetra-ethyl poisoning.\n3. Phosphorus poisoning or its sequelae.\n4. Mercury poisoning or its sequelae.\n5. Manganese poisoning or its sequelae.\n6. Arsenic poisoning or its sequelae.\n7. Poisoning by nitrous fumes.\n8. Carbon disulphide poisoning.\n9. Benzene poisoning, including poisoning by any of its homologues, their nitro or amide derivatives or its sequelae.\n10. Chrome ulceration or its sequelae.\n11. Anthrax.\n12. Silicosis.\n13. Poisoning by halogens or halogen derivatives of the hydrocarbons of the aliphatic series.\n14. Pathological manifestations due to— (a) radium or other radioactive substances; (b) X-ray.\n15. Primary epitheliomatous cancer of the skin.\n16. Toxic anemia.\n17. Toxic jaundice due to poisonous substances.\n18. Oil acne or dermatitis due to mineral oils and compounds containing mineral oil base.\nHence option C is the correct answer.", "mono_stem": false}, {"id": 30, "chapter": 2, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "Under the provisions of the Mines Act, 1952, the special officer can enter a mine for the purpose of surveying, levelling and measuring, after giving prior notice to the manager at least how many days in advance?", "options": {"a": "Three days", "b": "Five days", "c": "Seven days", "d": "Fourteen days"}, "answer": "a", "explanation": "Section 8 of the Mines Act, 1952 - Powers of special officer to enter, measure, etc. – Any person in the service of the Government duly authorised in this behalf by a special order in writing of the chief inspector or of an inspector may, for the purpose of surveying, leveling or measuring any mine or any output therefrom, after giving not less than three days’ notice to the manager of such mine, enter the mine and may survey, level or measure the mine or any part thereof or any output therefrom at any time by day or night, provided that, where in the opinion of the chief inspector or of an inspector an emergency exists, he may, by order in writing, authorise any such person to enter the mine for any of the aforesaid purposes without giving any such notice.\nHence option A is the correct answer.", "mono_stem": false}, {"id": 31, "chapter": 2, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "Under the provisions of the Payment of Wages Act, 1936, every employer of an establishment has to maintain the registers and records regarding the wages paid and deductions made, if any, from the wages, and preserve the same from the date of last entry for a period of", "options": {"a": "five years", "b": "seven years", "c": "two years", "d": "three years"}, "answer": "d", "explanation": "Maintenance of Registers and Records Every employer shall maintain registers and records related to persons employed, work performed, wages etc. Every register and record shall be preserved for 3 years after the date of the last entry made.\nHence option D is the correct answer.", "mono_stem": false}, {"id": 32, "chapter": 4, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "There are seven hemispherical containers of radius R metres each and each of them is fully filled with water. The water in these is transferred to a hemispherical container of radius equal to 1.5 times of R such that a maximum number of smaller containers get emptied out. How many smaller containers remain fully filled when the larger container gets fully filled?", "options": {"a": "5", "b": "4", "c": "3", "d": "2"}, "answer": "a", "explanation": "The volume of a hemispherical container with radius R is: (2/3)*pi*R3 The volume of a hemispherical container with radius 1.5R is: (2/3)*pi*(1.5R)3 = 3*pi*R3\nTherefore, it takes 3 hemispherical containers of radius R to fill a hemispherical container of radius 1.5R. We have 7 hemispherical containers of radius R, so we can fill the larger container and still have 3 of the smaller containers fully filled. Here is the step-by-step solution:\n1. Calculate the volume of a hemispherical container with radius R: (2/3)*pi*R3\n2. Calculate the volume of a hemispherical container with radius 1.5R: (2/3)*pi*(1.5R)3 = 3*pi*R3\n3. Divide the volume of the larger container by the volume of the smaller container: 3*pi*R3 / (2/3)*pi*R3 = 2\n• This means that it takes 2 smaller containers to fill the larger container.\n4. Subtract 2 from 7 to find the number of smaller containers that remain full: 7 - 2 = 5\nTherefore, 5 of the smaller containers remain fully filled. “Here * indicates multi plicati on”\nHence option A is the correct answer.", "mono_stem": false}, {"id": 33, "chapter": 4, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "What is the length of the radius of the circle that passes through the points (0, 0), (0, 3) and (2, 0)?", "options": {"a": "2√3", "b": "2√5", "c": "(√11)/2", "d": "(√13)/2"}, "answer": "d", "explanation": "Let the given points A(0,0),B(0,3) and C(2,0) Diameters of circle is distance between B(0,3) and C(2,0) d=√((2−0)²+(0−3)²) =√(4 + 9) d= √13 ∴ Radius = d/2 = √13/2\nHence option D is the correct answer.", "mono_stem": false}, {"id": 34, "chapter": 4, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "Suppose that x and y are distinct variables that take values from (1, 2, 3, 4, 5, 6). What is the probability that the value of the expression xy+x+y is even?", "options": {"a": "1/2", "b": "1/3", "c": "1/4", "d": "1/5"}, "answer": "d", "explanation": "To determine the probability that the value of the expression xy + x + y is even, we need to count the number of outcomes where the expression evaluates to an even number and divide it by the total number of possible outcomes. Let’s analyze the expression xy + x + y. For the expression to be even, we need an even number of odd terms. Since both x and y take values from the set {1, 2, 3, 4, 5, 6}, there are three odd numbers (1, 3, 5) and three even numbers (2, 4, 6) in the set. Now, let’s consider the possible combinations of values for x and y that would result in an even expression:\n1. If both x and y are even numbers (2, 4, or 6), then xy + x + y is even.\n2. If both x and y are odd numbers (1, 3, or 5), then xy + x + y is odd.\n3. If one of x or y is even and the other is odd, then xy + x + y is odd.\nTherefore, the only way for the expression to be even is if both x and y are even numbers. Since there are three even numbers (2, 4, 6), the probability of selecting an even number for x is 3/6 = 1/2. After selecting an even number for x, the probability of selecting an even number for y from the remaining even numbers is 2/5. Thus, the probability of both x and y being even is (1/2) * (2/5) = 1/5.\nHence option D is the correct answer.", "mono_stem": false}, {"id": 35, "chapter": 4, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "Suppose that a, b> 0. If the equation x²+ax+b=0 has real roots, namely α and β, then which one of the following is correct?", "options": {"a": "α, β>0", "b": "If α > 0, then β<0", "c": "α, β < 0", "d": "-1< α / β <1"}, "answer": "c", "explanation": "To determine the relationship between the roots α and β of the equation x² + ax + b = 0, we can use the discriminant (D) of the quadratic equation. The discriminant is given by D = a² - 4b. If the discriminant is positive (D > 0), the quadratic equation has two distinct real roots. Given that the equation x² + ax + b = 0 has real roots, we can infer that the discriminant D must be greater than zero. D = a² - 4b > 0 Simplifying the inequality, we have:\na² > 4b Now, let’s analyze the given answer choices:\nA. α, β > 0: This option states that both roots α and β are greater than zero. However, this is not necessarily true based on the given information. It is possible for one or both of the roots to be negative. B. If α > 0, then β < 0: This option states that if α is greater than zero, then β must be negative. This is also not necessarily true. The relationship between α and β depends on the specific values of a and b and cannot be determined solely from the given information. C. α, β < 0: This option states that both roots α and β are negative. Since the equation has real roots and the discriminant is positive, this option is the correct answer choice. It guarantees that both roots are negative. D. -1 < α / β < 1: This option provides a relationship between α and β in terms of their ratio. However, this inequality cannot be determined based on the given information about the equation x² + ax + b = 0.\nHence option C is the correct answer.", "mono_stem": false}, {"id": 36, "chapter": 4, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "The ages of Mr. Kumar and his son are in the ratio 5:3. Fifteen years back this ratio was 2:1. What was the age (in years) of Mr. Kumar when his son was born?", "options": {"a": "30", "b": "35", "c": "40", "d": "45"}, "answer": "a", "explanation": "The ages of ʹ2ʹ persons are in the ratio 5:3. Mr. Kumar age = 5x Son age = 3x ʹ15ʹ years back their ratio 2:1 (5x-15)/ (3x-15) = 2/1 1(5x−15) =2(3x−15) 5x−15 = 6x−30 x=15 Mr. Kumar age = 15×5=75 yrs Son age = 15×3=45 yrs The age (in years) of Mr. Kumar when his son was born = 75 – 45 = 30 years\nHence option A is the correct answer.", "mono_stem": false}, {"id": 37, "chapter": 3, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "In a business firm, assets of the business are valued on the basis of their intrinsic value rather than realizable value. This accounting is based on", "options": {"a": "money measurement concept", "b": "matching concept", "c": "going concern assumption", "d": "consistency principle"}, "answer": "a", "explanation": "Answer: Correct answer should be the cost concept, but it is not given in the options. But as per given options, option A money measurement concept could be the answer. The cost concept requires that all assets are recorded in the book of accounts at their purchase price not at their market price. As per money measurement concept, only those transactions and happenings in an organization which can be expressed in terms of money shall be recorded in the book of accounts. This principle assumes that the inflation which occurs over the passage of time is not considered.\nHence Option A is the correct answer.", "mono_stem": false}, {"id": 38, "chapter": 3, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "Following is the trial balance of a firm as on 31-12-2022:\n\n  Trade Receivables            : Rs. 25,00,000\n  Provision for doubtful debts : Rs. 1,40,000\n  Bad debts                    : Rs. 40,000\n\nThe additional bad debts during the year are Rs. 2,00,000. The firm has a policy of maintaining a provision for doubtful debts equal to 10% of the trade receivables' balances. The total amount to be charged to Profit and Loss A/c (for the year ending 31-12-2022) for bad debts written off and provision created will be:", "options": {"a": "Rs. 2,50,000", "b": "Rs. 1,30,000", "c": "Rs. 90,000", "d": "Rs. 3,30,000"}, "answer": "d", "explanation": "Old bad debts 40,000 Additional bad debts 2,00,000 (+) New provision for doubtful debts (10% of trade receivable balance) 2,30,000 (10% of (25,00,000- 2,00,000) (-) old provision 1,40,000 Amount charged to P/L Rs. 3,30,000\nHence option D is the correct answer.", "mono_stem": true}, {"id": 39, "chapter": 3, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "Which of the following is not a major consideration in the selection and application of accounting policies?", "options": {"a": "Prudence", "b": "Consistency", "c": "Substance over form", "d": "Materiality"}, "answer": "b", "explanation": "Prudence, materiality and substance over form are the major considerations in the selection and application of accounting policies.\nHence option B is the correct answer.", "mono_stem": false}, {"id": 40, "chapter": 3, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "Consider the following information:\n\nDate   | Particulars       | Units | Rate per unit (Rs.)\nJan 1  | Inventory in hand |   200 | 7\nJan 8  | Purchases         |  1100 | 8\nJan 25 | Purchases         |   300 | 9\nJan 6  | Issued for sale   |   100 | -\nJan 9  | Issued for sale   |   200 | -\n\nWhich one of the following is the value of inventory on January 31st under the perpetual inventory system using Last-In-First-Out (LIFO) method?", "options": {"a": "Rs. 6,600", "b": "Rs. 8,600", "c": "Rs. 10,600", "d": "Rs. 12,000"}, "answer": "c", "explanation": "Value of inventory after January 6th sales of 100 units Date Particulars Units Inventory left after Jan 6 sales Value of Inventory Rate per unit (Rs.) January 1 Inventory in hand 200 (200- 100) = 100 7 Rs. 700 January 8 Purchases 1100 1100 8 Rs. 8800 January 25 Purchases 300 300 9 Rs. 2700 Total 1600 1500 Rs. 12,200 Value of Inventory after January 9th sales of 200 units Rate per unit (Rs.) Value of Inventory Date Particulars Existing Units Inventory left after Jan 9 sales January 1 Inventory in hand 100 100 7 Rs. 700 January 8 Purchases 1100 (1100- 200) = 900 8 Rs. 7200 January 25 Purchases 300 300 9 Rs. 2700 Total 1500 1300 Rs. 10600 The value of inventory on January 31st under the perpetual inventory system using First-In-First- Out (FIFO) method is Rs. 10,600.\nHence option C is the correct answer.", "mono_stem": true}, {"id": 41, "chapter": 2, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "Article 43 of the Constitution of India enjoins the State to endeavour through legislation or economic organization for payment of which of the following wages?", "options": {"a": "Living wage", "b": "Minimum wage", "c": "Fair wage", "d": "Need-based minimum wage"}, "answer": "a", "explanation": "Article 41 – The state shall secure the right to work, to education and to public assistance in cases of unemployment, old age, sickness, and disablement.\nArticle 42 - State shall make provision for securing just and humane conditions of work and for maternity relief. First part of Article 43 – State shall make provision to secure a living wage, a decent standard of life and social and cultural opportunities for all workers. Second part of Article 47 – State shall strive to prohibit the consumption of intoxicating drinks and drugs which are injurious to health. First part of Article 48 – State shall take steps to prohibit the slaughter of cows, calves and other milch and draught catt le and to improve their breeds.\nHence, option A is the right answer.", "mono_stem": false}, {"id": 42, "chapter": 4, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "Container X contains a mixture of oil and water in the ratio 1:3, whereas container Y contains a mixture of oil and water in the ratio 2: 3. If 2 litres of liquid from container X and 5 litres of liquid from container Y are mixed together in container Z that initially contains 1 litre of pure oil, then what is the percentage of oil in container Z?", "options": {"a": "41.25", "b": "42.75", "c": "43.75", "d": "44.25"}, "answer": "c", "explanation": "Final Mixture = 8 litres Part of the oil in the first mixture is (1/4) Part of the oil in the first mixture is (2/5) We have to calculate the percentage of oil in the final mixture.\nTherefore, 8 = 1 (pre-exist pure oil) + (1/4) x 2 litres + (2/5) x 5ltrs 8 = 1 + (1/4) x 2 + (2/5) x 5 Simplifying above, We get, = 7/16 That is, the ratio of oil and water in the final mixture is 7:9. The percentage of oil in the final mixture is = (7/16) x 100 = 43.75%\nHence option C is the correct answer.", "mono_stem": false}, {"id": 43, "chapter": 4, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "A solid circular metallic disc of radius 12 inches and thickness 4 inches is melted and shaped into a solid disc of radius 16 inches. What is the thickness of the new disc in inches?", "options": {"a": "2", "b": "2.25", "c": "2.50", "d": "2.75"}, "answer": "b", "explanation": "Volume of cylinder = volume of disk therefore, πr2h = πr2h h = (12 × 12 × 4)/(16 × 16) = 2.25 inches\nHence option B is the correct answer.", "mono_stem": false}, {"id": 44, "chapter": 4, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "How many of these companies’ earnings increased by at least 20% in the year 2020 in comparison to the year 2016?", "options": {"a": "1", "b": "2", "c": "3", "d": "4"}, "answer": "c", "explanation": "Percentage increase in earnings in 2020 compared to 2016:\n• Company X: ((130 − 100) / 100) × 100 = 30.00%\n• Company Y: ((96 − 95) / 95) × 100 = 1.05%\n• Company Z: ((89 − 74) / 74) × 100 = 20.27%\n• Company W: ((95 − 50) / 50) × 100 = 90.00%\n\nThree companies (X, Z, and W) had earnings increase by at least 20%.\nHence, option C is the correct answer.", "mono_stem": false, "passage_header": "Directions (Q44–Q46): The next three questions are based on the following table showing the earnings and profits (in Rs. thousand crore) of four companies during 2016–2020:", "passage": "Year | Metric  |   X   |   Y  |   Z  |   W\n-----+---------+-------+------+------+------\n2016 | Earning | 100.0 | 95.0 | 74.0 | 50.0\n     | Profit  |  20.5 |  8.5 |  7.5 |  4.0\n2017 | Earning | 120.0 | 94.0 | 77.0 | 58.0\n     | Profit  |  22.4 |  9.5 |  8.8 |  5.5\n2018 | Earning | 115.0 | 92.0 | 82.0 | 75.0\n     | Profit  |  23.1 |  7.5 | 10.5 | 10.1\n2019 | Earning | 125.0 | 90.0 | 85.0 | 80.0\n     | Profit  |  20.7 |  5.5 | 12.0 | 12.5\n2020 | Earning | 130.0 | 96.0 | 89.0 | 95.0\n     | Profit  |  25.8 |  9.5 | 14.0 | 20.5", "passage_mono": true}, {"id": 45, "chapter": 4, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "In 2020, the relative profit jump of which company was maximum over the previous year?", "options": {"a": "X", "b": "Y", "c": "Z", "d": "W"}, "answer": "b", "explanation": "Relative profit jump in 2020 over 2019:\n• Company X: ((25.8 − 20.7) / 20.7) × 100 = 24.64%\n• Company Y: ((9.5 − 5.5) / 5.5) × 100 = 72.73%\n• Company Z: ((14.0 − 12.0) / 12.0) × 100 = 16.67%\n• Company W: ((20.5 − 12.5) / 12.5) × 100 = 64.00%\n\nCompany Y recorded the maximum relative profit jump.\nHence, option B is the correct answer.", "mono_stem": false, "passage_header": "Directions (Q44–Q46): The next three questions are based on the following table showing the earnings and profits (in Rs. thousand crore) of four companies during 2016–2020:", "passage": "Year | Metric  |   X   |   Y  |   Z  |   W\n-----+---------+-------+------+------+------\n2016 | Earning | 100.0 | 95.0 | 74.0 | 50.0\n     | Profit  |  20.5 |  8.5 |  7.5 |  4.0\n2017 | Earning | 120.0 | 94.0 | 77.0 | 58.0\n     | Profit  |  22.4 |  9.5 |  8.8 |  5.5\n2018 | Earning | 115.0 | 92.0 | 82.0 | 75.0\n     | Profit  |  23.1 |  7.5 | 10.5 | 10.1\n2019 | Earning | 125.0 | 90.0 | 85.0 | 80.0\n     | Profit  |  20.7 |  5.5 | 12.0 | 12.5\n2020 | Earning | 130.0 | 96.0 | 89.0 | 95.0\n     | Profit  |  25.8 |  9.5 | 14.0 | 20.5", "passage_mono": true}, {"id": 46, "chapter": 4, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "In 2017, the absolute profit jump of which company was minimum over the previous year?", "options": {"a": "X", "b": "Y", "c": "Z", "d": "W"}, "answer": "b", "explanation": "Absolute profit jump of company x in 2017 w.r.t 2016 = 22.4-20.5 = 1.9 thousand crore Absolute profit jump of company y in 2017 w.r.t 2016 = 9.5 - 8.5 = 1 thousand crore Absolute profit jump of company z in 2017 w.r.t 2016 = 8.8 - 7.5 = 1.3 thousand crore Absolute Profit Jump of Company w in 2017 w.r.t 2016 = 5.5 - 4 = 1.5 thousand crore So, absolute profit of company y in 2017 is minimum with respect to 2016.\nHence, option B is the correct answer.", "mono_stem": false, "passage_header": "Directions (Q44–Q46): The next three questions are based on the following table showing the earnings and profits (in Rs. thousand crore) of four companies during 2016–2020:", "passage": "Year | Metric  |   X   |   Y  |   Z  |   W\n-----+---------+-------+------+------+------\n2016 | Earning | 100.0 | 95.0 | 74.0 | 50.0\n     | Profit  |  20.5 |  8.5 |  7.5 |  4.0\n2017 | Earning | 120.0 | 94.0 | 77.0 | 58.0\n     | Profit  |  22.4 |  9.5 |  8.8 |  5.5\n2018 | Earning | 115.0 | 92.0 | 82.0 | 75.0\n     | Profit  |  23.1 |  7.5 | 10.5 | 10.1\n2019 | Earning | 125.0 | 90.0 | 85.0 | 80.0\n     | Profit  |  20.7 |  5.5 | 12.0 | 12.5\n2020 | Earning | 130.0 | 96.0 | 89.0 | 95.0\n     | Profit  |  25.8 |  9.5 | 14.0 | 20.5", "passage_mono": true}, {"id": 47, "chapter": 3, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "The value of long-term investment in shares is subject to wide fluctuations. A provision created against fluctuation in value of investments is based on the convention of", "options": {"a": "conservatism", "b": "full disclosure", "c": "materiality", "d": "consistency"}, "answer": "a", "explanation": "The concept of conservatism (also called prudence) provides guidance for recording transactions in the book of accounts and is based on the policy of playing safe. Losses shall be recognized immediately but not recognizing the gains until realized is called conservatism approach.\nHence option A is the correct answer.", "mono_stem": false}, {"id": 48, "chapter": 3, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "Which one of the following aspects is not covered in the audit?", "options": {"a": "Examination of the system of accounting and internal control", "b": "Preparation of books of accounts", "c": "Reporting to the appropriate person/ body", "d": "Verification of the authenticity and validity of transactions"}, "answer": "b", "explanation": "An audit is an independent examination of fi - nancial information of any entity, whether profit oriented or not, and irrespective of its size or legal form, when such an examination is conducted with a view to expressing an opinion thereon.\nTherefore, preparation of books of accounts is not in the scope of audit.\nHence option B is the correct answer.", "mono_stem": false}, {"id": 49, "chapter": 3, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "Which of the following sets the scope, timing and direction of the audit, and guides the development of the more detailed audit plan?", "options": {"a": "Audit program", "b": "Overall audit strategy", "c": "Completion memorandum", "d": "Audit plan"}, "answer": "b", "explanation": "Audit strategy sets the scope, timing and direction of the audit, and guides the development of the more detailed audit plan.\nHence option B is the correct answer.", "mono_stem": false}, {"id": 50, "chapter": 3, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "Goodwill Account is a/an", "options": {"a": "Personal Account", "b": "Real Account", "c": "Nominal Account", "d": "Expense Account"}, "answer": "b", "explanation": "Real accounts are the accounts that refer to the possessions of a business. The possessions may be tangible or intangible. The possessions are assets of a business. Normally, the books of business contain tangible assets that have physical existence. However, there are intangible assets as well that can appear in the books of accounts. For instance, copyrights, trademarks, goodwill, patents are intangible in nature but a business certainly possesses them. The balances of these real accounts are not closed at the financial year end but are carried forward as opening balances of the new financial year. Goodwill is an intangible asset, and hence it is classified as a real account.\nHence option B is the correct answer.", "mono_stem": false}, {"id": 51, "chapter": 3, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "The principle of subrogation in insurance allows", "options": {"a": "investment of policy amount", "b": "refund for insured and insured insurance company", "c": "auto-renewal of policy", "d": "indemnification of the insured"}, "answer": "d", "explanation": "The principle of subrogation in insurance allows the insurance company, after paying a claim to the insured for a covered loss, to step into the shoes of the insured and pursue any rights or remedies the insured may have against a third party who caused or contributed to the loss. This is done to recover the amount of the claim paid to the insured, thereby preventing the insured from receiving double recovery for the same loss. Subrogation helps ensure that the party responsible for the loss bears the financial responsibility rather than the insurer or the insured.\nHence option D is the correct answer.", "mono_stem": false}, {"id": 52, "chapter": 6, "chapter_title": "Indian Polity & Economy", "difficulty": "Moderate", "question": "Which of the following expenditures are charged to the Consolidated Fund of India?\n1. The debt charges for which the Government of India is liable.\n2. The emoluments and allowances of the President and other expenditure relating to his/her office.\n3. The salaries, allowances and pensions payable to or in respect of Judges of the Supreme Court.\n4. The salaries and allowances of the Chairman and the Deputy Chairman of the Rajya Sabha, and the Speaker and the Deputy Speaker of the Lok Sabha.\nSelect the correct answer using the code given below.", "options": {"a": "1 and 2 only", "b": "1, 2, 3 and 4", "c": "2, 3 and 4 only", "d": "3 and 4 only"}, "answer": "b", "explanation": "The charged expenditure is non-votable by the Parliament, that is, it can only be discussed by the Parliament, while the other type has to be voted by the Parliament. The list of the charged expenditure is as follows:\n1. Emoluments and allowances of the President and other expenditures relating to his office.\n2. Salaries and allowances of the Chairman and the Deputy Chairman of the Rajya Sabha and the Speaker and the Deputy Speaker of the Lok Sabha.\n3. Salaries, allowances and pensions of the judges of the Supreme Court.\n4. Pensions of the judges of high courts.\n5. Salary, allowances and pension of the Comptroller and Auditor General of India.\n6. Salaries, allowances and pension of the chairman and members of the Union Public Service Commission.\n7. Administrative expenses of the Supreme Court, the office of the Comptroller and Auditor General of India and the Union Public Service Commission including the salaries, allowances and pensions of the persons serving in these offices.\n8. The debt charges for which the Government of India is liable, including interest, sinking fund charges and redemption charges and other expenditure relating to the raising of loans and the service and redemption of debt.\n9. Any sum required to sati sfy any judgement, decree or award of any court or arbitral tribunal.\n10. Any other expenditure declared by the Parliament to be so charged.\nHence, option B is the right answer.", "mono_stem": false}, {"id": 53, "chapter": 6, "chapter_title": "Indian Polity & Economy", "difficulty": "Moderate", "question": "Consider the following statements:\n1. Population change in an area is an important indicator of economic development of that region.\n2. Population change in an area is not an indicator of social upliftment of that region.\nWhich of the above statements is/are correct?", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "a", "explanation": "Population Change\n• The population growth or population change refers to the change in number of inhabitants of a territory during a specific period of time.\n• This change may be positive as well as negative. It can be expressed either in terms of absolute numbers or in terms of percentage.\n• Population change in an area is an important indicator of economic development, social upliftment, and historical and cultural background of the region. Hence, statement 1 is correct and statement 2 is incorrect.\nHence, option A is the right answer.", "mono_stem": false}, {"id": 54, "chapter": 6, "chapter_title": "Indian Polity & Economy", "difficulty": "Moderate", "question": "Which one among the following statements regarding ‘human development’ is not correct?", "options": {"a": "The basic concept of income approach to human development is that the level of income reflects the level of freedom an individual enjoys.", "b": "The basic needs approach to human development was initially proposed by the International Labour Organization (ILO).", "c": "The Human Poverty Index measures the shortfall in human development.", "d": "Under the welfare approach to human development, the government protects and promotes private entrepreneurs to maximize expenditure on welfare."}, "answer": "d", "explanation": "Income Approach\n• This is one of the oldest approaches to human development. Human development is seen as being linked to income.\n• The idea is that the level of income reflects the level of freedom an individual enjoys.\nHence, option A is the correct statement and not the right answer. Basic Needs Approach\n• This approach was initially proposed by the International Labour Organisation (ILO).\nHence, option B is correct statement and not the right answer\n• Six basic needs i.e.: health, education, food, water supply, sanitation, and housing were identified. The question of human choices is ignored and the emphasis is on the provision of basic needs of defined sections. Human Poverty Index\n• The human poverty index is related to the human development index. This index measures the shortfall in human development.\nHence, option C is the correct statement and not the right answer.\n• It is a non-income measure. The probability of not surviving till the age of 40, the adult illiteracy rate, the number of people who do not have access to clean water, and the number of small children who are underweight are all considered to show the shortfall in human development in any region. Welfare Approach\n• This approach looks at human beings as beneficiaries or targets of all development activities.\n• The approach argues for higher government expenditure on education, health, social secondary and amenities.\n• People are not participants in development but only passive recipients. Thus, the government does not promote private entrepreneurship. The government is responsible for increasing levels of human development by maximising expenditure on welfare.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 55, "chapter": 6, "chapter_title": "Indian Polity & Economy", "difficulty": "Moderate", "question": "Which of the following statements about globalization is/are correct?\n1. It has fuelled the spread of trans-border currencies, digital cash and global credit cards.\n2. Securities markets have gained a global dimension with the development of electronic round- the-world trading.\nSelect the correct answer using the code given below.", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "c", "explanation": "Globalisation\n●Economic globalisation refers to the global flow of capital, money and economic services. It has fuelled the spread of trans- border currencies, digital cash and global credit cards. Hence, statement 1 is correct.\n●Securities markets have gained a global dimension with the development of electronic round the world trading. Hence, statement 2 is correct.\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 56, "chapter": 9, "chapter_title": "Current Affairs & Schemes", "difficulty": "Moderate", "question": "As per FAOSTAT (Food and Agriculture Organization Corporate Statistical Database), which of the following is/are correct about India’s milk production?\n1. India ranked second in the world in milk production in the year 2021-22.\n2. India contributed 24% of global milk production in the year 2021-22.\nSelect the correct answer using the code given below.", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "b", "explanation": "According to production data of Food and Agriculture Organization Corporate Statistical Database (FAOSTAT), India is the highest milk producer i.e., rank first position in the world contributing twenty four percent of global milk production in the year 2021-22 (Statement 1 is incorrect, statement 2 is correct).\nHence Option B is the correct answer.", "mono_stem": false}, {"id": 57, "chapter": 9, "chapter_title": "Current Affairs & Schemes", "difficulty": "Moderate", "question": "Which one of the following statements about the Group of Twenty (G20) is not correct?", "options": {"a": "It was founded in 1999.", "b": "The G20 summit is held annually under the leadership of a rotating Presidency.", "c": "The G20 members represent around 85% of the global GDP.", "d": "The G20 comprises twenty countries."}, "answer": "d", "explanation": "The G20 or Group of 20 comprises 19 countries and the European Union as the members (option D is not correct).\nHence option D is the correct answer.", "mono_stem": false}, {"id": 58, "chapter": 9, "chapter_title": "Current Affairs & Schemes", "difficulty": "Moderate", "question": "The Nobel Prize in Chemistry for the year 2022 was awarded for", "options": {"a": "CRISPR/Cas9 genetic scissors", "b": "click chemistry and bioorthogonal chemistry", "c": "lithium-ion batt eries", "d": "palaeogenomics"}, "answer": "b", "explanation": "The Nobel Prize in Chemistry 2022 was awarded to Carolyn R. Bertozzi, Morten Meldal and K. Barry Sharpless “for the development of click chemistry and bioorthogonal chemistry”.\nHence option B is the correct answer.", "mono_stem": false}, {"id": 59, "chapter": 9, "chapter_title": "Current Affairs & Schemes", "difficulty": "Moderate", "question": "Which of the following statements about a ‘unicorn’ is/are correct?\n1. In the venture capital industry, the term ‘unicorn’ refers to any startup that reaches a valuation of $10 billion.\n2. Only a privately held startup can be a unicorn.\nSelect the correct answer using the code given below.", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "b", "explanation": "In the venture capital industry, the term ‘unicorn’ refers to any startup that reaches the valuation of $1 billion (statement 1 is incorrect). Only a privately held startup can be a unicorn (statement 2 is correct).\nHence option B is the correct answer.", "mono_stem": false}, {"id": 60, "chapter": 9, "chapter_title": "Current Affairs & Schemes", "difficulty": "Moderate", "question": "Which of the following statements about Santosh Trophy Tournament, 2023 is/are correct?\n1. The final match was played in Riyadh.\n2. The final match was played between Karnataka and Meghalaya.\nSelect the correct answer using the code given below.", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "c", "explanation": "Santosh Trophy 2023 final match was played between Karnataka and Meghalaya at Riyadh (Saudi Arabia), where Karnataka won this title after 54 years (both statements 1 and 2 are correct).\nHence option C is the correct answer.", "mono_stem": false}, {"id": 61, "chapter": 9, "chapter_title": "Current Affairs & Schemes", "difficulty": "Moderate", "question": "Which of the following is not a capital expenditure?", "options": {"a": "Rs. 5,000 spent to remove a worn out part. This part needs to be replaced with a new engine.", "b": "Expenses on foreign tour for purchasing a new machine.", "c": "Freight and insurance of the machinery purchased.", "d": "Amount spent on repairing a secondhand machine before put to use."}, "answer": "a", "explanation": "Capital expenditure refers to funds spent by a company or organization to acquire, upgrade, or improve long term assets, such as property, buildings, machinery, equipment, or technology These expenditures are intended to enhance the productive capacity, efficiency, or profitability of the business over an extended period. For example, purchase of land or buildings, investment in new machinery or equipment, expansion or renovation of facilities.\nHence option A is the correct answer.", "mono_stem": false}, {"id": 62, "chapter": 7, "chapter_title": "Computer Awareness", "difficulty": "Moderate", "question": "Which one of the following is not a correct IP address?", "options": {"a": "201.54.122.107", "b": "102.45.221.710", "c": "102.45.201.22", "d": "250.234.123.124"}, "answer": "b", "explanation": "IP addresses are used to identify devices on a network. They consist of four sets of numbers separated by periods, with each set ranging from 0 to 255. The numbers in each set represent the network, subnetwork, host, and sub host, respectively. Following is the detailed explanation - (a) 201.54.122.107: This is a valid IP address as all the numbers fall within the range of 0 to 255.\nTherefore, option A can’t be the right answer. (b) 102.45.221.710: This IP address is not valid because the last set of numbers, 710, is outside the range of 0 to 255. The maximum value that can be used in an IP address is 255. Therefore,\noption B is the right answer. (c) 102.45.201.22: This is a valid IP address as all the numbers fall within the range of 0 to 255.\nTherefore, option C can’t be the right answer. (d) 250.234.123.124: This is a valid IP address as all the numbers fall within the range of 0 to 255.\nTherefore, option D can’t be the right answer.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 63, "chapter": 7, "chapter_title": "Computer Awareness", "difficulty": "Moderate", "question": "In mesh topology, if we have six computers, how many links must be there?", "options": {"a": "6", "b": "12", "c": "13", "d": "15"}, "answer": "d", "explanation": "In a mesh topology, each device is connected to every other device in the network with a dedicated link. So, if we have six computers in a mesh topology, we need to calculate the number of links required. The formula to calculate the number of links in a fully connected mesh topology is:\nNumber of links = (n*(n-1)) / 2\n• where n is the number of devices/computers in the network.\n• Let’s substitute n = 6 into the formula:\n• Number of links = (6 * (6-1)) / 2 = (6*5) / 2 = 30/ 2 = 15\nTherefore, in a mesh topology with six computers, the number of links required is 15.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 64, "chapter": 7, "chapter_title": "Computer Awareness", "difficulty": "Moderate", "question": "The binary equivalent of the octal number 473 is", "options": {"a": "100111011", "b": "100111111", "c": "110111011", "d": "110001011"}, "answer": "a", "explanation": "To convert an octal number to its binary equivalent, we need to convert each digit of the octal number to its corresponding 3-bit binary representation. The octal number 473 can be broken down into three digits: 4, 7, and 3. Converting each digit to its 3-bit binary representation:\n• 4: 100\n• 7: 111\n• 3: 011 Combining these binary representations together, we get:100111011\nTherefore, the binary equivalent of the octal number 473 is 100111011.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 65, "chapter": 7, "chapter_title": "Computer Awareness", "difficulty": "Moderate", "question": "Which one among the following commands is used to check the error status of the hard disk drive?", "options": {"a": "CHKDK", "b": "CHECKDISK", "c": "CHKDSK", "d": "DSKCHK"}, "answer": "c", "explanation": "The correct command used to check the error status of a hard disk drive is (c) CHKDSK. CHKDSK (Check Disk) is a command used in Windows operating systems to check the integrity of the file system and the physical storage media, including hard disk drives. It scans the disk for errors and can fix issues such as bad sectors, file system corruption, and other disk related prob- lems. By running CHKDSK regularly or when issues arise, you can detect and repair disk errors, ensuring the stability and reliability of your hard disk drive. It is an essential tool for maintaining the health of your storage media and preventing data loss due to disk related problems. The other options mentioned, such as CHKDK, CHECKDISK, and DSKCHK, are not valid commands.\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 66, "chapter": 7, "chapter_title": "Computer Awareness", "difficulty": "Moderate", "question": "Which one of the following registers contains the address of the next location in the memory to be accessed?", "options": {"a": "IR", "b": "MAR", "c": "MBR", "d": "DR"}, "answer": "b", "explanation": "The Memory Address Register (MAR) is a register in a computer system that holds the address of the next memory location to be accessed or fetched. It is used by the processor or memory controller to specify the location in memory where data is to be read from or writt en to. The MAR plays a crucial role in the fetch-decode-execute cycle of a computer’s central processing unit (CPU). When an instruction is fetched from memory, the program counter (PC) holds the address of the instruction to be fetched, and that address is then transferred to the MAR. The MAR acts as an intermediary between the CPU and the memory, enabling the CPU to specify the memory location for the subsequent read or write operation. In contrast, the other options mentioned are not related to holding memory addresses:\n• IR (Instruction Register) holds the currently fetched instruction.\n• MBR (Memory Buffer Register) holds the data being transferred between the memory and the CPU.\n• DR (Data Register) is a general-purpose register used for holding data during processing.\nHence option B is the correct answer.", "mono_stem": false}, {"id": 67, "chapter": 8, "chapter_title": "General Science & Environment", "difficulty": "Moderate", "question": "The effluents of which among the following industries are considered to be the main cause for lowering the pH value of river water?", "options": {"a": "Alcohol distillery industries", "b": "Plastic cup manufacturing industries", "c": "Soap and detergent industries", "d": "Lead batt ery manufacturing industries"}, "answer": "d", "explanation": "There are many different kinds of industrial effluents that can be found in river water, each with its own effect on the pH value of the water. Some of the most common industrial effluents that can affect the pH of river water include:\n• Acidic effluents: These effluents can be pro- duced by industries such as mining, metal refining, lead batt ery manufacturing and paper manufacturing. They can contain acids such as sulfuric acid, nitric acid, and hydrochloric acid. These acids can lower the pH of river water, making it more acidic. Hence option D is correct.\n• Basic effluents: These effluents can be produced by industries such as the manufacture of soap, detergents, plastic cups and fertilizers. They can contain bases such as sodium hydroxide and calcium hydroxide. These bases can raise the pH of river water, making it more alkaline. Hence options B and C are incorrect. o Alcohol distilleries: The temperature of distillery effluent is about 25°C. The pH value of the distillery effluent is alkaline and when discharged into natural water bodies, causes severe environmental pollution. Hence option A is incorrect.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 68, "chapter": 8, "chapter_title": "General Science & Environment", "difficulty": "Moderate", "question": "Which one of the following is not a soap?", "options": {"a": "Sodium stearate", "b": "Sodium palmate", "c": "Sodium benzoate", "d": "Sodium oleate"}, "answer": "c", "explanation": "Soaps are sodium or potassium salts of fatt y acids. The most common fatt y acids used in soap making are stearic acid, palmitic acid, and oleic acid. These fatt y acids are found in animal fats and vegetable oils. When a fatt y acid is mixed with a strong base, such as sodium hydroxide or potassium hydroxide, a chemical reaction called saponification occurs. This reaction produces a soap and glycerol. The soap is the sodium or potassium salt of the fatt y acid. Some common sodium compounds that are soaps include:\n• Sodium stearate: This is a soap made from stearic acid. It is a white, waxy solid that is used in many different types of soaps, including bar soaps, liquid soaps, and laundry detergents.\n• Sodium palmitate: This is a soap made from palmitic acid. It is a white, waxy solid that is similar to sodium stearate. It is used in many of the same types of soaps as sodium stearate.\n• Sodium oleate: This is a soap made from oleic acid. It is a yellow, waxy solid that is less common than sodium stearate and sodium palmitate. It is used in some types of soaps, but it is more commonly used in other products, such as cosmetics and lubricants.\n• Sodium benzoate: Sodium benzoate is not a soap. Soaps are sodium or potassium salts of fatt y acids, while sodium benzoate is a salt of benzoic acid. Benzoic acid is a naturally occurring compound that is found in many fruits and vegetables. It is also used as a preservative in food and beverages.\nHence Option C is the correct answer.", "mono_stem": false}, {"id": 69, "chapter": 8, "chapter_title": "General Science & Environment", "difficulty": "Moderate", "question": "The human eyeball is composed of three layers. The correct sequence of the layers from exterior to interior is", "options": {"a": "Sclera → Choroid → Retina", "b": "Cornea → Choroid→ Retina", "c": "Cornea → Sclera → Choroid", "d": "Sclera→ Cornea → Choroid"}, "answer": "a", "explanation": "The correct sequence of the layers of the human eyeball from exterior to interior is:\n• Sclera: The outermost layer of the eyeball. It is a tough, white, fibrous layer that protects the eyeball and gives it its shape.\n• Choroid: The middle layer of the eyeball. It is a vascular layer that contains blood vessels that supply the retina with blood.\n• Retina: The innermost layer of the eyeball. It is a thin layer of tissue that contains light sensitive cells that convert light into electrical signals that are sent to the brain. Thus, the correct sequence is: Sclera → Choroid → Retina. Hence option A is the correct answer. The sclera and choroid are both made up of connective tissue. The sclera is made up of dense connective tissue, while the choroid is made up of loose connective tissue. The Retina is made up of epithelial tissue and neural tissue.\n• The sclera is the thickest layer of the eyeball, and it is responsible for protecting the eyeball from injury. The choroid is responsible for supplying the retina with blood. The retina is responsible for converting light into electrical signals that are sent to the brain.\n• The layers of the eyeball work together to allow us to see. The sclera protects the eyeball, the choroid supplies the retina with blood, and the retina converts light into electrical signals that are sent to the brain.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 70, "chapter": 8, "chapter_title": "General Science & Environment", "difficulty": "Moderate", "question": "Consider the following reaction:\n2H2(g) + O2(g) → 2H2O(l) Which one of the following statements about the reaction given above is correct?", "options": {"a": "The oxidation state of hydrogen increases while that of oxygen decreases.", "b": "The oxidation state of hydrogen decreases while that of oxygen increases.", "c": "There is no change in the oxidation state of hydrogen as well as that of oxygen.", "d": "During the reaction, hydrogen is reduced while oxygen is oxidized."}, "answer": "a", "explanation": "Oxidation state, also known as oxidation number, is a number that is assigned to an atom in a chemical combination. It represents the hypothetical charge that would be held by that atom if all of its bonds to other atoms were completely ionic in nature.\n• In other words, oxidation state is a way of accounting for the number of electrons that an atom has lost or gained in a chemical reaction.\n• Oxidation states are typically assigned using Roman numerals, and they can be positive, negative, or zero. For example, the oxidation state of oxygen in most compounds is -2, while the oxidation state of hydrogen is +1. In the reaction: 2H2(g) + O2(g) → 2H2O(l)\n• The oxidation state of hydrogen in hydrogen gas (H₂) is 0, while the oxidation state of oxygen in oxygen gas (O₂) is 0. In water (H₂O), the oxidation state of hydrogen is +1 and the oxidation state of oxygen is -2.\n• So, in the reaction 2H₂(g) + O₂(g) → 2H₂O(l), the oxidation state of hydrogen changes from 0 to +1, and the oxidation state of oxygen changes from 0 to -2.\n• This means that hydrogen is oxidized, and oxygen is reduced. This can be represented as follows:\nAtom Reactants Products Change in oxidation state Hydrogen 0 +1 +1 Oxygen 0\n-2\n-2\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 71, "chapter": 8, "chapter_title": "General Science & Environment", "difficulty": "Moderate", "question": "The pillar-like structures which hang vertically downward from the aerial branches found in banyan tree are known as", "options": {"a": "tap roots", "b": "climbing roots", "c": "fibrous roots", "d": "prop roots"}, "answer": "d", "explanation": "The pillar-like structures which hang vertically downward from the aerial branches found in banyan trees are known as prop roots. Hence\noption D is correct.\n• Prop roots are adventitious roots, which means that they arise from the aerial part of the stem. They grow towards the ground and provide support to the tree. Prop roots are also known as aerial roots or columnar roots.\n• Banyan trees are large, spreading trees that can grow to be very old and large. The prop roots of banyan trees help to support the tree’s weight and prevent it from toppling over. They also help to anchor the tree to the ground, which makes it more resistant to strong winds. Apart from these there are other kinds of roots. These types of roots and their characteristics are described below:\n• Tap root: A tap root is a single, large root that grows straight down from the stem of a plant. It is the main root of the plant and it is responsible for anchoring the plant in the soil and absorbing water and nutrients.\n• Fibrous root: A fibrous root system is made up of many thin, wiry roots that grow from the base of the stem. These roots are not as long as tap roots, but they are more numerous. Fibrous root systems are common in grasses and other plants that grow in sandy or loose soil.\n• Climbing roots: Climbing roots are adventi - tious roots that grow from the nodes or internodes of a plant. They help the plant to climb by att aching themselves to a support. Climbing roots are common in plants such as vines and creepers.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 72, "chapter": 6, "chapter_title": "Indian Polity & Economy", "difficulty": "Moderate", "question": "Which of the following was/were recommended by the Thungon Committee in respect to local governments in India?\n1. Constitutional status\n2. Three year term\nSelect the correct answer using the code given below.", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "a", "explanation": "Thungon Committ ee It was constituted in 1988 by the central government. Recommendations:\na) The panchayati raj bodies should be constitutionally recognized. b) A three-tier system of panchayati raj with panchayats at the village, block and district levels. c) Zila Parishad should be the pivot of the panchayatiraj system. d) The panchayati Raj bodies should have a fixed tenure of five years. e) The maximum period of super session of a body should be six months. f) A planning and coordination committ ee should be set up at the state level under the chairmanship of the minister for planning. g) Reservation of seats in all the three tiers should be on the basis of population. h) There should also be reservation for women. I) A state finance commission should be set up in each state. j) The district collector should be the chief executive officer of the zila parishad.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 73, "chapter": 9, "chapter_title": "Current Affairs & Schemes", "difficulty": "Moderate", "question": "‘eSanjeevani’, a scheme of the Government of India, serves which one among the following objectives?", "options": {"a": "Creates a database of people affected by COVID-19", "b": "Promotes the use of telemedicine", "c": "Establishes an electronic National Clinical Registry", "d": "Efficient promotion of health advisories"}, "answer": "b", "explanation": "e-Sanjeevani is the tele-medicine OPD consultation platform run by Government of India.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 74, "chapter": 6, "chapter_title": "Indian Polity & Economy", "difficulty": "Moderate", "question": "Which of the following statements about recommendations of the 15th Finance Commission is/are correct?\n1. Basic (untied) grants can be used by rural local bodies for location- specific felt needs under the 29 subjects enshrined in the Eleventh Schedule of the Consti - tution of India except for salaries and other establishment costs.\n2. Tied grants can be used for basic services of sanitation and maintenance of ODF status, management and treatment of household waste and human excreta.\n3. It recommended ‘Health Grants’ to create diagnostic infrastructure in primary health care facilities.\nSelect the correct answer using the code given below.", "options": {"a": "1 only", "b": "2 and 3 only", "c": "1 and 3 only", "d": "1, 2 and 3"}, "answer": "d", "explanation": "The recommendations of 15th Finance Commission related to grants include:\n1. The 15th Finance Commission has recommended an allocation of Rs. 2,36,805 crore to rural local bodies (RLBs) for the period 2021-22 to 2025-26, out of which, 40% of the recommended grant is basic grant (untied) and the remaining 60% is ed grant for\n- Drinking water, rainwater harvesting, water recycling, and\n- Sanitation & maintenance of the ODF status.\n2. The basic grants can be used by rural local bodies for location- specific needs under the 29 subjects enshrined in the eleventh schedule of the Constitution of India except for salaries and other establishment costs.\n3. The 15th Finance Commission tied grants will ensure more funds to Gram Panchayats to make their water supply and sanitation related plans implemented and Gram Panchayats can function as local ‘public utilities’ with a focus on ‘service delivery’.\n4. The health grants will be provided for:\n- conversion of rural sub-centres and primary healthcare centres (PHCs) to health and wellness centres (HWCs)\n- support for diagnostic infrastructure for primary healthcare activities, and\n- support for urban HWCs, sub-centres, PHCs, and public health units at the block level.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 75, "chapter": 6, "chapter_title": "Indian Polity & Economy", "difficulty": "Moderate", "question": "Which of the following statements about the functions of the State Finance Commission is/are correct?\n1. It reviews the financial position of the local governments in the State.\n2. It reviews the distribution of revenue between rural and urban local governments.\nSelect the correct answer using the code given below.", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "c", "explanation": "The major functions of State Finance Commission are:\n1. To recommend devolution of funds from the state Government to local bodies, and also suggest measures for augmenting their own resources.\n2. The distribution between the state and the local bodies, of the net proceeds of taxes, duties, tolls and fees leviable by the state, which may be divided between them, and the allocation between local bodies at all levels of their respective shares of such proceeds.\n3. The determination of taxes, duties, tolls and fees which may be assigned to or appropriated by PRIs and ULBs.\n4. The Grants-in-Aid to local bodies from the consolidated fund of the state.\n5. The measures needed to improve the financial position of the local bodies.\n6. Make a review of the state finances and also make projections of revenue and expenditure for the next five years on a normative basis.\n7. Estimation of revenue gap of local bodies, separately for PRIs and ULBs, by projecting their revenue and expenditure for the next five years, on a normative basis.\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 76, "chapter": 9, "chapter_title": "Current Affairs & Schemes", "difficulty": "Moderate", "question": "The CAMPA fund is regulated by which one of the following Ministries?", "options": {"a": "The Ministry of Home Affairs", "b": "The Ministry of Agriculture and Farmers Welfare", "c": "The Ministry of Environment, Forest and Climate Change", "d": "The Ministry of Defence"}, "answer": "c", "explanation": "The Compensatory Afforestation Fund Management and Planning Authority (CAMPA) is being regulated by the Ministry of Environment, Forest and Climate Change.\nHence, Option C is the correct answer.", "mono_stem": false}, {"id": 77, "chapter": 2, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "An employee working in an establishment draws a monthly wage of Rs. 9,000 as fixed under the Minimum Wages Act, 1948 and is eligible to get bonus under the Payment of Bonus Act, 1965 for the accounting year 2021-22. The bonus payable is at the rate of 10%. If the employee has worked continuously for the whole of the said accounting year, then what is the amount of bonus that shall be paid to the employee?", "options": {"a": "Rs 7,000", "b": "Rs 8,400", "c": "Rs 10,000", "d": "Rs 10,800"}, "answer": "b", "explanation": "Section 12 of the Payment of Bonus Act, 1965\n- Calculation of bonus with respect to certain employees - Where the salary or wage of an employee exceeds seven thousand rupees or the minimum wage for the scheduled employment, as fixed by the appropriate Government, whichever is higher per mensem, the bonus payable to such employee under Section 10 or, as the case may be, under Section 11, shall be calculated as if his salary or wage were seven thousand rupees or the minimum wage for the scheduled employment, as fixed by the appropriate Government, whichever is higher per mensem. According to this provision, maximum Rs. 7000 per month shall be considered for the purpose of calculation of the bonus. Therefore, the bonus shall be Rs. 8400 i.e.,10% of Rs. 84000 (12*7000).\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 78, "chapter": 2, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "Which one of the following statements relating to conclusion of conciliation proceedings under the Industrial Disputes Act, 1947 is not correct?", "options": {"a": "It is concluded on the date when a memorandum of sett lement is signed by the parties.", "b": "It is concluded on the date when it ends in failure resulting in no memorandum of sett lement signed between the parties.", "c": "It is concluded on the date when the report of the Conciliation Officer is re- ceived by the Appropriate Government when no sett lement is arrived.", "d": "It is concluded on the date when the reference is made by the Appropriate Government to the Labour Court/Industrial Tribunal under Section 10 of the Act during pendency of the conciliation proceedings"}, "answer": "b", "explanation": "Commencement and Conclusion of Proceedings\n• A conciliation proceeding shall be deemed to have commenced on the date on which a notice of strike or lock-out is received by the conciliation officer or on the date of the order referring the dispute to a Board, as the case may be.\n• A conciliation proceeding shall be deemed to have concluded – (a) where a sett lement is arrived at, when a memorandum of the sett lement is signed by the parties; (b) where no sett lement is arrived at, when the report of the conciliation officer is received by the appropriate Government or when the report of the Board is published; (c) when a reference is made to a court, labour court, tribunal, or national tribunal during the pendency of conciliation proceedings.\n• Proceedings before an arbitrator or before a labour court, tribunal, or national tribunal shall be deemed to have commenced on the date of the reference of the dispute for arbitration or adjudication, as the case may be, and such proceedings shall be deemed to have concluded on the date on which the award becomes enforceable.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 79, "chapter": 2, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "The provision for disability compensations for the person, who is declared unfit after medical examination and for whom no alternate employment is possible, finds place under which one of the following legislations?", "options": {"a": "The Building and Other Construction Workers (Regulation of Employment and Conditions of Service) Act, 1996", "b": "The Factories Act, 1948", "c": "The Mines Act, 1952", "d": "The Plantations Labour Act, 1951"}, "answer": "c", "explanation": "Section 9A of the Mines Act, 1952 - Facilities to be provided for occupational health survey – (1) If, after the medical treatment, the person is declared medically unfit to discharge the duty which he was discharging in a mine immediately before presenting himself for the said examination and such unfitness is directly ascribable to his employment in the mine before such presentation, the owner, agent and manager shall provide such person with alternative employment in the mine for which he is medically fit:\nProvided that where no such alternative employment is immediately available, such person shall be paid by the owner, agent and manager disability allowance determined in accordance with the rates prescribed in this behalf:\nProvided further that where such person decides to leave his employment in the mine, he shall be paid by the owner, agent and manager a lump sum amount by way of disability compensati on determined in accordance with the rates prescribed in this behalf. The rates shall be determined having regard to the monthly wages of the employees, the nature of disabilities and other related factors.\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 80, "chapter": 6, "chapter_title": "Indian Polity & Economy", "difficulty": "Moderate", "question": "Which one of the following Articles of the Constitution of India prohibits employment of children in factories or mines or any other hazardous employment?", "options": {"a": "Article 19", "b": "Article 21", "c": "Article 23", "d": "Article 24"}, "answer": "d", "explanation": "Industrial Relations and Constitution of India Important Provisions:\nArticle 14 - Right to Equality\nArticle 15 – Prohibition of discrimination\nArticle 19 – Right to Freedom of speech and association\nArticle 21 – Right to life and personal liberty\nArticle 23 – Prohibition of traffic in human beings and forced labour\nArticle 24 – Prohibition of employment of children in factories\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 81, "chapter": 3, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "The insurance claim received on account of machinery damaged completely by fire is", "options": {"a": "capital receipt", "b": "revenue receipt", "c": "capital expenditure", "d": "revenue expenditure"}, "answer": "a", "explanation": "Insurance claims received on account of machinery damaged completely by fire is called capital receipt. As this is a receipt that deals with fixed assets, it falls under capital receipt.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 82, "chapter": 3, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "According to the Accounting Standard-1, which of the following are the fundamental accounting assumptions?", "options": {"a": "Going Concern, Consistency, Accrual", "b": "Going Concern, Money Measurement, Conservatism", "c": "Going Concern, Consistency, Conservatism", "d": "Going Concern, Accounting Period, Accrual"}, "answer": "a", "explanation": "There are three fundamental accounting assumptions in accounting: Going Concern, Consistency and Accrual.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 83, "chapter": 3, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "Which of the following errors is not detected by trial balance?", "options": {"a": "A credit purchase of Rs. 1,000 from Mr. Singh is credited wrongly to the account of Mr. Akash", "b": "A credit purchase of Rs. 20,000 from Mr. Sandhu is recorded in the day book as Rs. 2,000", "c": "Conversion of a temporary shed into a permanent building is recorded as repairs maintenance expense and", "d": "Error in posting from the book of subsidiary record to the ledger"}, "answer": "a", "explanation": "Errors which disbalance the trial balance can only be detected by the trial balance. Errors which do not impact the totaling of debit and credit in trial cannot be detected by the trial balance.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 84, "chapter": 3, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "Which one of the following statements is correct?", "options": {"a": "Capital reserves are normally created out of free or distributable profits.", "b": "Dividend equalization reserve is an example of general reserve.", "c": "General reserves can be used only for some specific purposes.", "d": "‘Provision’ is a charge against profit."}, "answer": "d", "explanation": "Provision is charged to the profit and loss account. Provision is charged against profit whereas reserve is appropriation of profit.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 85, "chapter": 3, "chapter_title": "Accountancy, Auditing & Insurance", "difficulty": "Moderate", "question": "Which one of the following is not an error of commission?", "options": {"a": "Overcasting of sales book", "b": "Credit sales to Ramesh Rs. 5,000 credited to his account", "c": "Wrong balancing of machinery account", "d": "Cash sales not recorded in cash book"}, "answer": "d", "explanation": "“Error of commission” refers to a mistake or error made by an accountant or bookkeeper when recording financial transactions. It occurs when an entry is recorded correctly but is posted to the wrong account or with an incorrect amount. Cash sales not recorded in the cash book is a case of partial omission. So, it’s an error of partial omission.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 86, "chapter": 7, "chapter_title": "Computer Awareness", "difficulty": "Moderate", "question": "Which of the following operators connects a structure variable and its element?", "options": {"a": "Dot operator", "b": "Plus operator", "c": "Minus operator", "d": "Multi ply operator"}, "answer": "a", "explanation": "The dot operator (.) is used to connect a structure variable and its element in many programming languages, including C, C++, and Java. A structure is a composite data type that allows you to combine different types of variables into a single entity. Each variable within the structure is referred to as an element or a member. To access the elements of a structure variable, you use the dot operator followed by the element’s name.\n• Plus operator (+) is used for addition. Therefore, B is not the correct answer.\n• Minus operator (-) is used for subtraction.\nTherefore, C is not the correct answer.\n• Multi ply operator (*) is used for multi plication. Therefore, D is not the correct answer.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 87, "chapter": 7, "chapter_title": "Computer Awareness", "difficulty": "Moderate", "question": "Which of the following is not a top-down language?", "options": {"a": "C", "b": "FORTRAN", "c": "JAVA", "d": "Pascal"}, "answer": "b", "explanation": "In top-down programming, the program’s design starts with the main module and is gradually decomposed into smaller modules or functions that solve specific tasks. This approach promotes modularization, code reusability, and easier maintenance. FORTRAN (Formula Translation) is not a topdown language. It is an early high-level programming language developed for scientific and engineering applications. Unlike the other options mentioned, FORTRAN does not have builtin support for structured programming or modular design.\n• C is a structured, procedural programming language that supports top-down design. It allows the decomposition of a problem into smaller modules or functions, facilitating a top-down approach to programming. Therefore, option A can’t be the right answer.\n• Java is an object-oriented programming language that supports top-down design. It encourages the use of classes and objects to organize code and promote modular design.\nTherefore, option C can’t be the right answer.\n• Pascal is a procedural programming language that supports top-down design. It encourages structured programming techniques and modular design through the use of procedures and functions. Therefore, option D can’t be the right answer.\nHence option B is the correct answer.", "mono_stem": false}, {"id": 88, "chapter": 7, "chapter_title": "Computer Awareness", "difficulty": "Moderate", "question": "Which one of the following attributes is required for internal linking in HTML?", "options": {"a": "Name", "b": "Align", "c": "Body", "d": "Link"}, "answer": "a", "explanation": "To create internal links within an HTML document, you use the anchor tag <a> and the name att ribute. The name att ribute specifies the target location within the same document that you want the link to navigate to.\n• Align: The align att ribute is used to specify the alignment of an element in HTML, such as aligning text or images. It is not directly related to internal linking. Therefore, option B can’t be the right answer.\n• Body: The body tag represents the main content area of an HTML document. It is not specifically used for internal linking. Therefore, option C can’t be the right answer.\n• Link: The link tag is used in the HTML head section to define external stylesheets or external resources. It is not related to internal linking within the document. Therefore, option D can’t be the right answer.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 89, "chapter": 7, "chapter_title": "Computer Awareness", "difficulty": "Moderate", "question": "Which one of the following types of operating systems is designed to respond to an event within a predetermined time?", "options": {"a": "Embedded", "b": "Real time", "c": "Multi user", "d": "Synchronized"}, "answer": "b", "explanation": "A real time operating system (RTOS) is designed to respond to events within a predetermined time frame. It is used in applications where timing and response are critical, such as in industrial control systems, robotics, aerospace, and medical devices. Real time operating systems prioritize tasks based on their time sensitivity, ensuring that critical tasks are executed within their specified deadlines. They have deterministic behavior, meaning that they provide guaranteed response times and predictable execution, even under varying workloads.\n• Embedded: An embedded operating system is designed to run on embedded devices, such as microcontrollers or specialized hardware. While many embedded systems may require real-time capabilities, not all embedded systems are real-time operating systems.\nHence option A is incorrect.\n• Multi user: A multi user operating system allows multi ple users to access and use the system simultaneously. It focuses on managing resources and providing a secure and efficient environment for concurrent user interactions but may not necessarily be designed for real-time responsiveness. Hence\noption C is incorrect.\n• Synchronize: “Synchronize” is not a type of operating system. It refers to the process of coordinating and aligning actions or events between different components or processes within a system. Hence option D is incorrect.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 90, "chapter": 7, "chapter_title": "Computer Awareness", "difficulty": "Moderate", "question": "What is the decimal equivalent of the hexadecimal number 5A6D?", "options": {"a": "23149", "b": "23148", "c": "23147", "d": "13149"}, "answer": "a", "explanation": "To find the decimal equivalent of the hexadecimal number 5A6D, we need to convert it from hexadecimal to decimal.Each digit in a hexadecimal number represents a power of 16, starting from the rightmost digit. The decimal equivalent is obtained by multi plying each digit by the corresponding power of 16 and summing them up. Let’s break down the hexadecimal number 5A6D:\n5A6D = (5 * 16^3) + (10 * 16^2) + (6 * 16^1) + (13 * 16^0) Calculating the powers of 16:\n16^3 = 4096 16^2 = 256 16^1 = 16 16^0 = 1 Substituting the values and calculating:\n(5 * 4096) + (10 * 256) + (6 * 16) + (13 * 1) = 20480 + 2560 + 96 + 13 = 23149\nTherefore, the decimal equivalent of the hexadecimal number 5A6D is 23149.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 91, "chapter": 8, "chapter_title": "General Science & Environment", "difficulty": "Moderate", "question": "Two lenses of powers +2.0 D and -2.5 D are combined to make an optical instrument. The combination will", "options": {"a": "act as a convex lens", "b": "act as a concave lens", "c": "act as a simple mirror", "d": "not form any image"}, "answer": "b", "explanation": "The power of a lens is a measure of how much it bends light. A positive power lens bends light towards the optical axis, while a negative power lens bends light away from the optical axis.\n• In this case, the power of the first lens is +2.0 D, which means that it bends light towards the optical axis. The power of the second lens is -2.5 D, which means that it bends light away from the optical axis.\n• When the two lenses are combined, the +2.0 D lens will partially cancel out the -2.5 D lens. The net power of the combination will be -0.5 D, which is a negative power.\n• A negative power lens is a diverging lens or concave lens. Diverging lenses spread light out, so they will make objects appear smaller and farther away.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 92, "chapter": 8, "chapter_title": "General Science & Environment", "difficulty": "Moderate", "question": "For an inelastic collision between two objects, which one among the following statements is correct?", "options": {"a": "The kinetic energy remains conserved, but not the momentum.", "b": "The momentum remains conserved, but not the kinetic energy.", "c": "Both the kinetic energy and the momentum remain conserved.", "d": "Neither the kinetic energy nor the momentum remains conserved."}, "answer": "b", "explanation": "In an inelastic collision, the objects stick together after the collision. This means that the total momentum of the system is conserved, but the total kinetic energy is not conserved.\n• Kinetic energy is lost - The kinetic energy is lost in the collision as heat and sound. This is because the objects deform when they collide, and this deformation converts kinetic energy into other forms of energy.\n• Momentum is conserved - The momentum of a system is conserved because the forces acting on the system are internal forces. Internal forces are forces that act between objects within the system. These forces do not change the total momentum of the system. In an elastic collision between two objects, both the momentum and the kinetic energy are conserved. Here’s what happens in an elastic collision:\n• Conservation of Momentum: In an elastic collision, the total momentum of the system (the sum of the momenta of the two objects) is conserved. Momentum is a vector quantity and is defined as the product of an object’s mass and velocity. Before the collision, the total momentum is a certain value, and after the collision, the total momentum remains the same.\n• Conservation of Kinetic Energy: In addition to momentum conservation, in an elastic collision, the total kinetic energy of the system is also conserved. Kinetic energy is the energy associated with an object’s motion and is equal to half the mass multi plied by the square of the velocity. Before the collision, the total kinetic energy has a certain value, and after the collision, the total kinetic energy remains the same.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 93, "chapter": 8, "chapter_title": "General Science & Environment", "difficulty": "Moderate", "question": "A train starting from rest with a uniform acceleration attains a speed of 108 km/h in 5 minutes. The distance covered by the train in attaining the speed is", "options": {"a": "9000 m", "b": "4500 m", "c": "355 m", "d": "108 m"}, "answer": "b", "explanation": "Equations of motion The three equations of motion are a set of equations that describe the motion of objects under the influence of constant acceleration. They were first formulated by Isaac Newton in his book Philosophiæ Naturalis Principia Mathematica, which was published in 1687. The three equations of motion are:\n• v = u + at: This equation states that the final velocity of an object is equal to its initial velocity plus the product of its acceleration and the time it has been accelerating.\n• s = ut + 1/2at2: This equation states that the distance travelled by an object is equal to its initial velocity multi plied by the time it has been traveling plus 1/2 of its acceleration multi plied by the square of the time it has been traveling.\n• v2 = u2 + 2as: This equation states that the square of the final velocity of an object is equal to the square of its initial velocity plus 2 times its acceleration multi plied by the distance it has travelled. To solve this problem, we need to convert the given speed from km/h to m/s since the acceleration is usually expressed in m/s². Given:\nInitial velocity (u) = 0 m/s (train starts from rest) Final velocity (v) = 108 km/h = 108,000 m/3600 s = 30 m/s Time (t) = 5 minutes = 5 × 60 = 300 seconds We can use the equation of motion:\nv = u + at Since the initial velocity (u) is 0 m/s, the equation simplifies to:\nv = at Rearranging the equation to solve for accelera- tion (a):\na = v / t Substituting the given values:\na = 30 m/s / 300 s = 0.1 m/s² Now, to find the distance covered by the train in att aining the speed, we can use the equation of motion:\ns = ut + (1/2)at² Since the initial velocity (u) is 0 m/s, the equation simplifies to:\ns = (1/2)at² Substituting the values:\ns = (1/2)(0.1 m/s²)(300 s)² s = (1/2)(0.1 m/s²)(90,000 s²) s = 0.05 × 90,000 m s = 4,500 m\nTherefore, the distance covered by the train in att aining the speed is 4,500 meters.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 94, "chapter": 8, "chapter_title": "General Science & Environment", "difficulty": "Moderate", "question": "An object is placed in front of a concave mirror at infinity. Which one of the following is correct for its image?", "options": {"a": "A real and inverted image would be formed at the focal point.", "b": "A virtual and inverted image would be formed at the focal point.", "c": "A real and erect image would be formed at infinity.", "d": "A virtual and erect image would be formed at the focal point."}, "answer": "a", "explanation": "When an object is placed at infinity in front of a concave mirror, the rays of light from the object are parallel to each other. When these rays strike the mirror, they are reflected back and converge at the focal point of the mirror. This means that a real and inverted image is formed at the focal point of the mirror.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 95, "chapter": 8, "chapter_title": "General Science & Environment", "difficulty": "Moderate", "question": "The main cause of ocean acidification is", "options": {"a": "carbon dioxide", "b": "carbon monoxide", "c": "hydrogen sulfide", "d": "chlorofluorocarbon"}, "answer": "a", "explanation": "Ocean acidification is primarily caused by the increasing levels of carbon dioxide (CO2) in the atmosphere. When carbon dioxide is released into the atmosphere from human activities, such as the burning of fossil fuels and deforestation, a significant portion of it is absorbed by the oceans. When CO2 dissolves in seawater, it reacts with water molecules to form carbonic acid (H2CO3). This reaction increases the concentration of hydrogen ions (H+), leading to a decrease in pH and an increase in acidity. Hence option A is correct. It is important to note that carbon monoxide (CO), hydrogen sulfide (H2S), and chlorofluoro- carbons (CFCs) are not the main causes of ocean acidification, although they can have other environmental impacts. The effects of these gases can be understood as follows:\n• Carbon Monoxide (CO): Carbon monoxide is not typically present in significant amounts in sea water. However, if high concentrations of CO are released directly into sea water due to industrial accidents or pollution, it can have harmful effects on marine organisms. Carbon monoxide is highly toxic to marine life, and exposure to elevated levels can disrupt their respiratory systems, leading to suffocation and death.\n• Hydrogen Sulfide (H2S): Hydrogen sulfide is a highly toxic gas with a strong, unpleasant odor. While it is not commonly found in sea water in substantial amounts, certain natural processes or human activities near coastal areas can lead to the release of hydrogen sulfide into water bodies. Hydrogen sulfide in sea water can have toxic effects on marine organisms, causing stress, tissue damage, and even mortality. It can also negatively impact oxygen levels in the water, leading to hypoxia and further harming aquatic life.\n• Chlorofluorocarbons (CFCs):\nChlorofluorocarbons, commonly known as CFCs, are synthetic compounds that were widely used in various industrial applications, such as refrigeration, air conditioning, and aerosol propellants. CFCs have been found to have a detrimental impact on the Earth’s ozone layer in the upper atmosphere. However, in seawater, the direct impacts of CFCs are limited. While CFCs are not completely insoluble, their concentration in seawater is typically low, and their effects on marine organisms are minimal compared to other pollutants. The primary environmental concern related to CFCs is their impact on the ozone layer rather than direct effects on sea water.\nHence, Option A is the correct answer.", "mono_stem": false}, {"id": 96, "chapter": 6, "chapter_title": "Indian Polity & Economy", "difficulty": "Moderate", "question": "Which of the following statements regarding the ordinance making power of the Governor is/are not correct?\n1. It is a discretionary power and does not entail the advice of the Ministers.\n2. The ordinance-making power of the Governor is confined to subjects in all the three Lists of Schedule VII.\n3. With regard to repugnancy with a Union Law relating to the concurrent subjects, the Governor’s ordinance will prevail notwithstanding repugnancy, if the ordinance had been made in pursuance of instructions’ of the President of India.\nSelect the correct answer using the code given below.", "options": {"a": "1 and 2 only", "b": "1, 2 and 3", "c": "2 and 3 only", "d": "3 only"}, "answer": "a", "explanation": "Governor can promulgate an ordinance only when the legislative assembly (in case of a unicameral legislature) is not in session or (in case of a bi-cameral legislature) when both the Houses of the state legislature are not in session or when either of the two Houses of the state legislature is not in session.\n• The last provision implies that an ordinance can be promulgated by the governor when only one House (in case of a bicameral legislature) is in session because a law can be passed by both the Houses and not by one House alone.\n• His ordinance making power is not a discretionary power. This means that he can promulgate or withdraw an ordinance only on the advice of the council of ministers headed by the chief minister.\n• His ordinance making power is coextensive with the legislative power of the state legislature. This means that he can issue ordinances only on those subjects on which the state legislature can make laws.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 97, "chapter": 6, "chapter_title": "Indian Polity & Economy", "difficulty": "Moderate", "question": "Which of the following statements about curative petition is/are correct?\n1. It can be entertained by the Supreme Court of India only.\n2. It can be entertained by the Supreme Court of India and the High Courts of India.\n3. Certification by a Senior Advocate is necessary to file a curative petition.\nSelect the correct answer using the code given below.", "options": {"a": "1 only", "b": "3 only", "c": "2 and 3", "d": "1 and 3"}, "answer": "d", "explanation": ". Explanation:\nA curative petition may be filed after a review plea against the final conviction is dismissed in the Supreme Court. It is meant to ensure there is no miscarriage of justice, and to prevent abuse of process.\n• It can be entertained if the petitioner establishes that there was a violation of the principles of natural justice, and that he was not heard by the court before passing an order.\n• It must be rare rather than regular.\n• A curative petition must be accompanied by certification by a senior advocate, pointing out substantial grounds for entertaining it.\n• A curative petition must be first circulated to a Bench of the three senior-most judges, and the judges who passed the concerned judgment, if available. Only when a majority of the judges conclude that the matt er needs hearing should it be listed before the same Bench.\n• The Bench at any stage of consideration of the curative petition can ask a senior counsel to assist it as amicus curiae (friend of the court).\n• A curative petition is usually decided by judges in the chamber unless a specific request for an open-court hearing is allowed.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 98, "chapter": 6, "chapter_title": "Indian Polity & Economy", "difficulty": "Moderate", "question": "Consider the following statements:\n1. The Department of Economic Affairs is a nodal agency of the Government of India to formulate and monitor the country’s economic policies and programmes that have a bearing on the domestic and international aspects of economic management.\n2. The principal responsibility of the Department of Economic Affairs is the preparation and presentation of the Union Budget (including the Railway Budget) before the Parliament, and the Budgets for Union Territories and States under the President’s Rule. Which of the statements given above is/ are correct?", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "c", "explanation": "The Department of Economic Affairs is the nodal agency of the Union Government to formulate and monitor country’s economic policies and programmes having a bearing on domestic and international aspects of economic management.\n• A principal responsibility of this department is the preparation and presentation of the Union Budget to the parliament and budget for the state governments under President’s Rule and union territory administrations. Other main functions include:\n• Formulation and monitoring of macroeconomic policies, including issues relating to fiscal policy and public finance, inflation, public debt management and the functioning of the capital market including stock exchanges. In this context, it looks at ways and means to raise internal resources through taxation, market borrowings and mobilisation of small savings;\n• Monitoring and raising of external resources through multi lateral and bilateral official development assistance, sovereign borrowings abroad, foreign investments and monitoring foreign exchange resources including balance of payments;\n• Production of bank notes and coins of various denominations, postal stationery, postal stamps; and cadre management, career planning and training of the Indian Economic Service (IES).\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 99, "chapter": 6, "chapter_title": "Indian Polity & Economy", "difficulty": "Moderate", "question": "Which of the following statements regarding the District Planning Committee and Metropolitan Planning Committee is/ are correct?\n1. In case of the District Planning Committee, at least 4/5th of the members shall be elected by the elected members of the district level Panchayat and of the Municipalities in the district from amongst themselves. Their proportion would be in accordance with the ratio of urban to rural population of the district.\n2. In case of the Metropolitan Planning Committ ee, at least 2/3rd of the members of the committ ee shall be elected by the elected members of the Municipalities and the Chairpersons of the Panchayats in the metropolitan area from amongst themselves. The proportion of the seats to be shared by them would be based on the ratio of the population of the Municipalities and of the Panchayats in the area.\nSelect the correct answer using the code given below.", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "c", "explanation": "Metropolitan Planning Committ ee:\nEvery metropolitan area shall have a metropolitan planning committ ee to prepare a draft development plan. The State legislature may make provisions with respect to the following:\n1. The composition of such committ ees;\n2. The manner of election of members of such committ ees;\n3. The representation in such committ ees of the Central Government, State Government, and other organisations;\n4. The functions of such committ ees in relation to planning and coordination for the metropolitan area; and\n5. The manner of the election of the chairpersons of such committ ees.\n• The Act lays down that 2/3rd of the members of a metropolitan planning committ ee should be elected by the elected members of the municipalities and chairpersons of the panchayats in the metropolitan area from amongst themselves.\n• The representation of these members in the committ ee should be in proportion to the ratio between the population of the municipalities and the panchayats in that metropolitan area.\n• The chairpersons of such committ ees shall forward the development plan to the State Government. District Planning Committ ee:\nThey are the district level committ ee constituted by the states to consolidate the plans prepared by panchayats and municipalities in the district. They are directed to prepare a draft development plan for the district as a whole. Composition:\nThe State legislature may make provisions with respect to the following:\n1. The composition of such committ ees;\n2. The manner of election of members of such committ ees;\n3. The functions of such committ ees in relation to district planning; and\n4. The manner of the election of the chairpersons of such committ ees.\n• The Act lays down that 4/5th of the members of a district planning committ ee should be elected by the elected members of the district panchayat and municipalities in the district from amongst themselves.\n• The representation of these members in the committ ee should be in proportion to the ratio between the rural and urban populations in the district.\n• The chairperson of such a committ ee shall forward the development plan to the State Government.\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 100, "chapter": 9, "chapter_title": "Current Affairs & Schemes", "difficulty": "Moderate", "question": "Which of the following are the major objectives of setting up of Biotechnology Industry Research Assistance Council (BIRAC)?\n1. To foster innovation and entrepreneurship.\n2. To promote affordable innovations in key social sectors.\n3. To empower startups and small and medium enterprises.\n4. To encourage young investigators for entrepreneurial and managerial development in SMEs in bio- technology.\nSelect the correct answer using the code given below.", "options": {"a": "1, 2 and 3 only", "b": "1 and 4 only", "c": "2, 3 and 4 only", "d": "1, 2, 3 and 4"}, "answer": "a", "explanation": "Biotechnology Industry Research Assistance Council (BIRAC) is a not-for-profit Section 8, Schedule B, Public Sector Enterprise, set up by Department of Biotechnology (DBT), Government of India as an interface agency to strengthen and empower the emerging biotech enterprise to undertake strategic research and innovation, addressing nationally relevant product development needs. Key Strategies:\n1. Foster innovation and entrepreneurship\n2. Promote affordable innovation in key social sectors\n3. Empowerment of start-ups & small and medium enterprises\n4. Contribute through partners for capability enhancement and diffusion of innovation\n5. Enable commercialization of discovery\n6. Ensure global competitiveness of Indian enterprises As the 4th statement is not correct,\nHence option A is the correct answer.", "mono_stem": false}, {"id": 101, "chapter": 5, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "Which one among the following observations pertaining to the works of Nineteenth-Twentieth Century archaeologists is not correct?", "options": {"a": "Alexander Cunningham, the first Director-General of the Archaeological Survey of India, was of the view that the history of India began with the origins of the Indus Valley Civilization.", "b": "John Marshall generally adopted the method of excavation along regular horizontal units and ignored the stratigraphy of the site.", "c": "R. E. M. Wheeler first recognized the necessity to follow the stratigraphy of the mound rather than dig along horizontal lines.", "d": "Amalananda Ghosh was the first to identify similarities between pre-Harappan and mature-Harappan cultures."}, "answer": "a", "explanation": "Alexander Cunningham, the first Director General of the Archaeological Survey of India, was of the view that the history of India began with the establishment of the cities in the Ganga Valley. However, when the Harappan site began to be unearthed and material remains began to be discovered, Cunningham simply did not have any idea about how old those were. When a Harappan seal was once given to him, he unsuccessfully tried to place it around 500 BCE.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 102, "chapter": 5, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "Which one of the following was an important contributing factor in the rise of Magadha as the most powerful Mahajanapada between the sixth and the fourth centuries BCE?", "options": {"a": "Easy access to rich gold mines", "b": "Superior cavalry", "c": "An agriculturally productive region", "d": "Republican system of governance"}, "answer": "c", "explanation": "• According to historians, Magadha became the most powerful Mahajanapada because of the Ganga and the Sone, fertile land, a large army, raw materials, society, etc.\n• Magadha had large deposits of iron ore (and not gold). The use of iron weapons and implements was instrumental in the growth of Magadha. Hence, option A is not the correct answer.\n• Iron axe was effective in clearing the dense forests of the Gangetic plain. They were able to till hard soil using iron ploughshare. Consequently, agricultural production increased. This stimulated trade and the subsequent growth of cities.\n• Superior cavalry developed later and republican governance was practiced in other Mahajanapadas too.\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 103, "chapter": 5, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "Which one among the following statements about the Kailasanatha temple at Ellora is not correct?", "options": {"a": "The temple was carved out of rocks in the eighth century CE.", "b": "The temple is dedicated to Lord Shiva.", "c": "The superstructure of the temple corresponds to the Nagara style.", "d": "The temple has both Shaiva and Vaishnava sculptures."}, "answer": "c", "explanation": "• The Kailasa or Kailasanatha temple is the largest of the rock-cut Hindu temples at the Ellora Caves near Sambhaji Nagar in Aurangabad district of Maharashtra.\n• Its construction is generally att ributed to the Rashtrakuta king Krishna I (r. 756-773 CE).\nHence, option A is a true statement and not the answer.\n• The temple is dedicated to Lord Shiva.\nHence, option B is a true statement and not the answer.\n• The superstructure of the temple corresponds to the Vesara style inspired from Virupaksha Temple in Patt adakal and the Kailasa temple in Kanchi. Hence, option C is a false statement and the answer to the question.\n• The majority of the deities on the left side of the entrance are Shaivite (affiliated with Shiva), while the deities on the right side are Vaishnavaites (affiliated with Vishnu).\nHence, option D is a true statement and not the answer.\nHence, option C is the Correct answer.", "mono_stem": false}, {"id": 104, "chapter": 5, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "Which one of the following statements about ancient Indian pottery is correct?", "options": {"a": "Northern Black Polished Ware (NBPW) refers to a type of pott ery found from archaeological sites in India dating back to 600 BCE.", "b": "Painted Grey Ware (PGW) refers to a type of pott ery found over a large part of South India coinciding with the Sangam period.", "c": "Ochre Coloured Pott ery (OCP) sites are located in South India only.", "d": "Black-and-Red Ware (BRW) is never found at Neolithic sites."}, "answer": "a", "explanation": "• Northern Black Polished Ware (NBPW) refers to a type of pott ery found in urban iron age Indian culture of the Indian subconti - nent, lasting c. 700–200 BCE (proto NBPW between 1200 and 700 BCE). It developed beginning around 700 BCE, in the late Vedic period, and peaked from c. 500–300 BCE, coinciding with the emergence of 16 great states or Mahajanapada in northern India, and the subsequent rise of the Mauryan empire. Hence, option A is the correct answer.\n• Painted Grey Ware (PGW) pott ery is found in iron age Indo-Aryan culture of the western Gangetic plain and the Ghaggar-Hakra valley, conventionally dated c.1200 to 600–500 BCE,[1][2] or from 1300 to 500–300 BCE. It is not found in South India. Hence, option B is incorrect.\n• The Ochre Coloured Pott ery culture (OCP) is a bronze age culture of the Indo-Gangetic Plain “generally dated 2000–1500 BCE,” extending from eastern Punjab to northeastern Rajasthan and western Utt ar Pradesh.\nHence, option C is incorrect.\n• Black and red ware (BRW) is a South Asian earthenware, associated with the neolithic phase, Harappa, Bronze Age India, Iron Age India, the megalithic and the early historical period. Hence, Option D is incorrect\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 105, "chapter": 5, "chapter_title": "History & Culture", "difficulty": "Moderate", "question": "Which one of the following pairs is not correctly matched? (Ancient Text/Term) (Meaning)", "options": {"a": "Samarangana Sutradhara : A scientific work on ancient Indian architecture", "b": "Harmika : A style of temple architecture that originated under the Chola Kings", "c": "Vimana : A striking feature of the Dravidian style of temples", "d": "Kutagarashala : A hut with a pointed roof where travelling mendicants halted"}, "answer": "b", "explanation": "Samarangana Sutradhara\n●Sometimes referred to as Samarangana Sutradhara, is an 11th century poetic treatise on classical Indian architecture (Vastu Shastra) writt en in Sanskrit language att ributed to Paramara King Bhoja of Dhar. Hence pair A is correctly matched and not the answer. Harmika\n●Refers to a fence-like or cube-shaped structure on Buddhist stupas , which later could also take on a closed box shape. Hence, pair B is incorrectly matched and the correct answer to the question. Vimana\n●Vimana is the structure over the garbhagriha or inner sanctum in the Hindu temples of south India and Odisha in East India. Hence pair C is correctly matched and not the answer. Kutagarashala\n●Literally, a hut with a pointed roof or in groves where travelling mendicants halted. Hence pair D is correctly matched and not the answer.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 106, "chapter": 2, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "What is the time limit prescribed under the Employees’ the provisions of Compensation Act, 1923 from the date of reference within which the Commissioner is required to dispose of the matter relating to compensation and intimate the decision to the employee?", "options": {"a": "Six months", "b": "One year", "c": "Two months", "d": "Three months"}, "answer": "d", "explanation": "Time limit of disposal of cases relating to compensation:\nThe Commissioner shall dispose of the matt er relating to compensation within 3 months from the date of reference and intimate the decision to the employee.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 107, "chapter": 2, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "What is the minimum number of employees employed by an establishment functioning without the aid of power and is registered under the Cooperative Societies Act, 1912 that shall require it to come within the purview of the Employees’ Provident Funds and Miscellaneous Provisions Act, 1952?", "options": {"a": "Fifty", "b": "One hundred", "c": "One hundred twenty", "d": "One hundred fifty"}, "answer": "a", "explanation": "Section 16 of the Employees’ Provident Fund and Miscellaneous Provisions Act, 1952 - Act not to apply to certain establishments — (1) This Act shall not apply to any establishment registered under the Cooperative Societies Act, 1912, or under any other law for the time being in force in any state relating to cooperative societies, employing less than fifty persons and working without the aid of power. Therefore, a minimum of 50 employees are required.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 108, "chapter": 2, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "Any question relating to disablement shall be determined by which one of the following authorities under the Employees’ State Insurance Act, 1948?", "options": {"a": "The Insurance Medical Practitioner", "b": "The Social Security Officer", "c": "The Medical Board", "d": "The Medical Appeal Tribunal"}, "answer": "c", "explanation": "Determination of Question of Disablement Any question -\n• Whether the relevant accident has resulted in permanent disablement; or\n• Whether the extent of loss of earning capacity can be accessed provisionally or finally; or\n• Whether the assessment of the proportion of the loss of earning capacity is provisional or final; or\n• In the case of provisional assessment, as to the period for which such assessment shall hold good, → Shall be determined by a medical board, and any such question shall be referred to as ‘dis- ablement questions’.\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 109, "chapter": 2, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "What is the amount of compensation that is to be paid to an employee who is totally and permanently disabled as a result from injury under the provisions of the Employees’ Compensation Act, 1923? (Hints: Monthly wages drawn were Rs. 22,500 and relevant factor is\n159.80)", "options": {"a": "Rs. 14,38,200", "b": "Rs. 23,97,000", "c": "Rs. 21,57,300", "d": "Rs. 7,67,040"}, "answer": "c", "explanation": "Amount of Compensation:\nA - Where death results from injury\n• 50% of monthly wages of deceased multi - plied by relevant factor or Rs. 120000\n• Whichever is more B - Where permanent total disablement results from injury\n• 60% of monthly wages of injured multi plied by relevant factor or Rs. 140000\n• Whichever is more C - Where permanent partial disablement results from injury\n• Percentage of the loss of earning capacity caused by that injury D - Where temporary disablement results from injury\n• Half monthly payment equivalent to 25% of monthly wages As per the information given, 60% of monthly wages (22500) shall be 13500. The same shall be multi plied by the relevant factor 159.80.\nTherefore, the total compensation shall be Rs. 21,57,300.\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 110, "chapter": 2, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "What is the minimum number of employees required to be working in an establishment, so that the employer, with the authorization of the majority of the employees of the establishment, may apply to the Central Government to authorize the employer to create a separate provident fund account for the employees under the Employees’ Provident Funds and Miscellaneous Provisions Act, 1952?", "options": {"a": "One hundred", "b": "Three hundred", "c": "Five hundred", "d": "One thousand"}, "answer": "a", "explanation": "Section 16A of the Employees’ Provident Fund and Miscellaneous Provisions Act, 1952 - Authorising certain employers to maintain provident fund accounts — The Central Government may, on an application made to it in this behalf by the employer and the majority of employees in relation to an establishment employing one hundred or more persons, authorise the employer, by an order in writing, to maintain a provident fund account in relation to the establishment, subject to such terms and conditions as may be specified in the scheme.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 111, "chapter": 2, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "Following are the Central Federations of Trade Unions of Workers formed in India:\n1. Indian National Trade Union Congress (INTUC)\n2. All India Trade Union Congress (AITUC)\n3. Self-Employed Women’s Association (SEWA)\n4. United Trade Union Congress (UTUC)\n5. Centre of Indian Trade Unions (CITU)\n6. Bharatiya Mazdoor Sangh (BMS) Which one of the following is the correct sequence of their formation from the earliest to the latest?", "options": {"a": "2, 1, 4, 6, 5, 3", "b": "2, 1, 3, 4, 6, 5", "c": "1, 2, 5, 4, 3, 6", "d": "1, 3, 2, 4, 5, 6"}, "answer": "a", "explanation": "• All India Trade Union Congress (AITUC) was founded in 1920.\n• INTUC was born on May 3, 1947 as historic necessity, just before Indian attained independence\n• UTUC was founded at an All India Labour Conference in Calcutt a, 1 May 1949.\n• The Bharatiya Mazdoor Sangh is a trade union in India. It was founded by Datt opant Thengadi on 23 July 1955.\n• Centre of Indian Trade Unions, CITU is a National level Trade Union in India and was founded in 1970.\n• SEWA was born as a trade union of poor self-employed women in 1972, in the city of Ahmedabad, Gujarat.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 112, "chapter": 2, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "Which one of the following core conventions adopted by the International Labour Organization (ILO) has not been ratified by India?", "options": {"a": "The Forced Labour Convention (No. 29)", "b": "The Equal Remuneration Convention (No. 100)", "c": "The Freedom of Association and Protection of the Right to Organize Convention (No. 87)", "d": "The Discrimination (Employment and Occupation) Convention (No. 111)"}, "answer": "c", "explanation": "International Labour Standards- ILO Conventions The principal means of action in the ILO is the setting up of International Labour Standards in the form of conventions and recommendations. Conventions are international treaties and instruments, which create legally binding obligations on the countries that ratify them. Recommendations are non-binding and set out guidelines orienting national policies and actions. The approach of India with regard to International Labour Standards has always been positive. The ILO instruments have provided guidelines and a useful framework for the evolution of legislative and administrative measures for the protection and advancement of the interest of labour. To that extent the influence of ILO conventions as a standard of reference for labour legislation and practices in India, rather than as a legally binding norm, has been significant. Ratification of a convention imposes legally binding obligations on the country concerned and, therefore, India has been careful in ratifying conventions. It has always been the practice in India that we ratify a convention when we are fully sati sfied that our laws and practices are in conformity with the relevant ILO convention. It is now considered that a bett er course of action is to proceed with progressive implementation of the standards, leaving the formal rati - fication for consideration at a later stage when it becomes practicable. We have so far ratified 41 conventions of the ILO, which is much bett er than the position existing in many other countries. Even where for special reasons, India may not be in a position to ratify a convention, India has generally voted in favour of the convention keeping its position as far as its future ratification is concerned. Core Conventions of the ILO The eight core conventions of the ILO (also called fundamental/human rights conventions) are:\n• Forced Labour Convention (No. 29)\n• Abolition of Forced Labour Convention (No.105)\n• Equal Remuneration Convention (No.100)\n• Discrimination (Employment Occupation) Convention (No.111)\n• Minimum Age Convention (No.138)\n• Worst forms of Child Labour Convention (No.182) (The above six have been ratified by India)\n• Freedom of Association and Protection of Right to Organised Convention (No.87)\n• Right to Organise and Collective Bargaining Convention (No.98)\n• C155 - Occupational Safety and Health Convention, 1981 (No. 155)\n• C187 - Promotional Framework for Occupational Safety and Health Convention, 2006 (No. 187) (The above four conventions have not been rati - fied by India)\nHence, Option C is the correct answer.", "mono_stem": false}, {"id": 113, "chapter": 2, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "Suppose there are five trade unions, namely A, B, C, D and E functioning in an establishment currently employing 1100 workmen. The membership strength of each union is as follows:\nUnion A: 100 Union B: 370 Union C: 110 Union D: 275 Union E: 80 Based on the strength of membership,\nwhich of the above unions can be registered under the Trade Unions Act, 1926?", "options": {"a": "All the unions", "b": "Unions A, B, C and D only", "c": "Unions B, C and D only", "d": "Unions B and D only"}, "answer": "a", "explanation": "Section 4 of the Trade Unions Act, 1926 - Mode of registration— Any seven or more members of a Trade Union may, by subscribing their names to the rules of the Trade Union and by otherwise complying with the provisions of this Act with respect to registration, apply for registration of the trade union under this Act.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 114, "chapter": 2, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "Registration of trade unions of workers under the Trade Unions Act, 1926 is", "options": {"a": "optional", "b": "compulsory", "c": "optional for workers working in non-public utility services", "d": "compulsory for workers working in public utility services"}, "answer": "a", "explanation": "Section 4 of the Trade Unions Act, 1926 - Mode of registration— Any seven or more members of a Trade Union may, by subscribing their names to the rules of the Trade Union and by otherwise complying with the provisions of this Act with respect to registration, apply for registration of the Trade Union under this Act. Registration is optional; this can be interpreted from Section 4 of the Act as the word “may” has been used instead of “shall”.\nHence, option A is the correct answer.", "mono_stem": false}, {"id": 115, "chapter": 2, "chapter_title": "IR, Labour Laws & Social Security", "difficulty": "Moderate", "question": "The right of workers to resort to strike is the", "options": {"a": "Fundamental Right", "b": "Statutory Right", "c": "Common Law Right", "d": "Equitable Right"}, "answer": "b", "explanation": "Industrial Disputes Act, 1947 comprises the provisions related to ‘Strike’ which depicts that right of workers to resort to strike is a statutory right. Prohibition of Strikes and Lockouts in public utility services- The key points mentioned are:\nNo person/employer engaged in a public utility service shall go on strike/lock-out:\n1. Without giving a notice of strike/lock-out at least six weeks before striking/locking out.\n2. Within fourteen days of giving such notice.\n3. Before the expiry of the date specified in the strike/lock-out notice.\n4. During the pendency of conciliation proceedings before a conciliation officer and seven days after the conclusion of such proceedings.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 116, "chapter": 4, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "PQ and RS are chords on a circle centred at O. Suppose A is the point of intersection of PQ and RS. Which of the following statements is/are correct?\n1. If A and O coincide, then the four parts of the circle produced by the chords shall always have equal areas.\n2. If A and O do not coincide, then two of the four parts of the circle produced by the chords shall always have equal areas.\nSelect the correct answer using the code given below.", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "d", "explanation": "Detailed Explanation:\nStatement 1: If A and O coincide, then the four parts of the circle produced by the chords shall always have equal areas. This statement is not correct because the chords PQ and RS can be any length, even if A and O coincide. For example, if PQ and RS are perpendicular chords, then the two pairs of congruent sectors will be the major and minor segments of the circle, but the other two parts of the circle will not have equal areas.\nStatement 2: If A and O do not coincide, then two of the four parts of the circle produced by the chords shall always have equal areas. This statement is also not correct because the chords PQ and RS can be any length, even if A and O do not coincide. For example, if PQ and RS are non-perpendicular chords, then the four parts of the circle produced by the chords will not have equal areas.\nTherefore, neither statement 1 nor statement 2 is correct.\nHence option D is the correct answer.", "mono_stem": false}, {"id": 117, "chapter": 4, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "P, Q, R, S and T are five friends. The mean of weights of P, Q, R and S is 50 kg, whereas the mean of weights of Q, R, S and T is also 50 kg. Which of the following statements is/are correct?\n1. The weight of T is 50 kg.\n2. The weights of P and T are equal.\nSelect the correct answer using the code given below.", "options": {"a": "1 only", "b": "2 only", "c": "Both 1 and 2", "d": "Neither 1 nor 2"}, "answer": "b", "explanation": "P+Q+R+S = 50*4 = 200 ……….(1) Q+R+S+T = 50*4 = 200 ………. (2)\nStatement 1 is not correct: The mean of the weights of P, Q, R, and S is 50 kg. This means that the sum of their weights is 50 * 4 = 200 kg. However, this does not mean that the weight of T is also 50 kg. The weight of T could be any number that, when added to the weights of P, Q, R, and S, gives a sum of 200 kg. For example, if the weight of T is 100 kg, then the weights of P, Q, R, and S would be 50 kg each. This would still give a mean of 50 kg for both sets of weights.\nTherefore, statement 1 is not correct. The weight of T could be any number, as long as it, when added to the weights of P, Q, R, and S, gives a sum of 200 kg.\nStatement 2 is correct because if the mean of the weights of P, Q, R, and S is 50 kg, then the sum of their weights is 50 * 4 = 200 kg. Similarly, if the mean of the weights of Q, R, S, and T is 50 kg, then the sum of their weights is 50 * 4 = 200 kg. Therefore, the sum of the weights of P and T is 200 kg, which means that their weights must be equal.\nHence, option B is the correct answer.", "mono_stem": false}, {"id": 118, "chapter": 4, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "P, Q, R, S, T, U, V and W are sitting in a row facing North. P and S are neighbours; W is a neighbour of both Q and U; T is a neighbour of R and V. If there are four people between P and V, how many people are there between P and R?", "options": {"a": "1", "b": "3", "c": "5", "d": "6"}, "answer": "d", "explanation": "Case 1: P  S  Q/U  W  Q/U  V  T  R\nCase 2: P  _  _  R  T  V  (eliminated because W, Q, and U cannot sit together)\n\nFinal arrangement (facing North):\n  P — S — (Q/U) — W — (Q/U) — V — T — R\n\nThus, 6 people are sitting between P and R.\nHence, option D is the correct answer.", "mono_stem": false}, {"id": 119, "chapter": 4, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "The angles of elevation of the top of a tower from the top and bottom of a 10 metres tall building are 30° and 45° respectively. Approximately what is the height of the tower in metres from the top of the building (given that √3 = 1-73)?", "options": {"a": "10.65", "b": "13.41", "c": "13.65", "d": "15.41"}, "answer": "c", "explanation": "1. Let the height of the tower be x metres.\n2. From the 30-60-90 triangle ACB, we have AB=BC⋅√3 =10⋅√3 =10⋅1.73=17.3.\n3. From the 45-45-90 triangle ACD, we have CD=AD⋅√2 =x⋅√2 .\n4. Then, the angle of elevation of D from A is 900−300=600\n5. So, we have tan60∘=AD /17.3=x⋅2 /17.3.\n6. Solving for x, we get x= (17.3-√3)/√2 ≈(17.3-\n1.73)/1.41 ≈13.65.\nTherefore, the height of the tower from the top of the building is approximately 13.65 metres.\nHence, option C is the correct answer.", "mono_stem": false}, {"id": 120, "chapter": 4, "chapter_title": "Quantitative Aptitude & Reasoning", "difficulty": "Moderate", "question": "A multiple-choice question paper has 50 questions. Each question has four options, namely A, B, C and D. Each correct answer carries 4 marks and each wrong answer carries -1 mark. A candidate decides to tick in the pattern A, B, C, D, A, B, C, D, A, B, C, D,... and so on starting from Question No. 1, till the end. If option (C) is the correct answer in each question, then what is the total score of the candidate?", "options": {"a": "6", "b": "8", "c": "10", "d": "12"}, "answer": "c", "explanation": "The candidate correctly answers every third question, and there are 50 questions total, so the candidate correctly answers 50 / 4 = 12 questions. For every wrong answer, the candidate loses 1 mark, and the candidate answers 50 - 12 = 38 questions incorrectly. The total score for the candidate is 12 * 4 - 38 * 1 = 48 - 38 = 10.\nHence option C is the correct answer.", "mono_stem": false}];
+    const CHAPTERS_META = [{"id": "all", "title": "All Sections (120)"}, {"id": 1, "title": "General English (20)"}, {"id": 2, "title": "IR, Labour & Social Security (19)"}, {"id": 3, "title": "Accountancy & Insurance (14)"}, {"id": 4, "title": "Quantitative & Reasoning (15)"}, {"id": 5, "title": "History & Culture (10)"}, {"id": 6, "title": "Indian Polity & Economy (12)"}, {"id": 7, "title": "Computer Awareness (10)"}, {"id": 8, "title": "General Science & Env (10)"}, {"id": 9, "title": "Current Affairs & Schemes (10)"}];
+    const STORAGE_KEY = 'upsc_epfo_apfc_2023_answers';
+    const THEME_KEY = 'upsc_epfo_apfc_2023_theme';
+
+    let currentSpeed = 1.0;
+    let currentChapter = 'all';
+    let currentFilter = 'all';
+    let userProgress = {};
+    let currentlySpeakingBtn = null;
+    let timerSeconds = 0;
+    let timerRunning = true;
+    let timerInterval = null;
+
+    function init() {
+      loadSavedTheme();
+      loadSavedProgress();
+      initChapterBar();
+      renderFeed();
+      renderPalette();
+      updateStats();
+      startTimer();
+    }
+
+    function loadSavedTheme() {
+      try {
+        if (localStorage.getItem(THEME_KEY) === 'light') {
+          document.body.classList.add('light-theme');
+          document.getElementById('theme-icon').textContent = '🌙';
+        }
+      } catch (e) {}
+    }
+
+    function loadSavedProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) userProgress = JSON.parse(saved);
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userProgress)); } catch (e) {}
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (timerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = m + ':' + s;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      timerRunning = !timerRunning;
+      document.getElementById('timerToggleBtn').textContent = timerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function initChapterBar() {
+      const bar = document.getElementById('chapterBar');
+      bar.innerHTML = '';
+      CHAPTERS_META.forEach(ch => {
+        const btn = document.createElement('button');
+        btn.className = 'ch-tab' + (ch.id === currentChapter ? ' active' : '');
+        btn.textContent = ch.title;
+        btn.onclick = () => selectChapter(ch.id, btn);
+        bar.appendChild(btn);
+      });
+    }
+
+    function selectChapter(chId, btn) {
+      currentChapter = chId;
+      document.querySelectorAll('.ch-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderFeed();
+      renderPalette();
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderFeed();
+    }
+
+    function setSpeed(speed) {
+      currentSpeed = speed;
+      document.querySelectorAll('.speed-btn').forEach(b => {
+        b.classList.toggle('active', parseFloat(b.textContent) === speed);
+      });
+      if (window.speechSynthesis && speechSynthesis.speaking) stopSpeaking();
+    }
+
+    function stopSpeaking() {
+      if (window.speechSynthesis && speechSynthesis.speaking) speechSynthesis.cancel();
+      if (currentlySpeakingBtn) {
+        currentlySpeakingBtn.classList.remove('speaking');
+        currentlySpeakingBtn.innerHTML = currentlySpeakingBtn.dataset.originalHtml;
+        currentlySpeakingBtn = null;
+      }
+    }
+
+    function speakText(text, btn) {
+      if (!window.speechSynthesis) return;
+      if (speechSynthesis.speaking) {
+        const wasCurrent = (currentlySpeakingBtn === btn);
+        stopSpeaking();
+        if (wasCurrent) return;
+      }
+      if (!text) return;
+
+      const cleanForSpeech = text.replace(/\[\[\/?[ui]\]\]/g, '');
+      btn.dataset.originalHtml = btn.innerHTML;
+      btn.innerHTML = '⏹️ Stop';
+      btn.classList.add('speaking');
+      currentlySpeakingBtn = btn;
+
+      const utterance = new SpeechSynthesisUtterance(cleanForSpeech);
+      utterance.rate = currentSpeed;
+      utterance.pitch = 1.0;
+      utterance.lang = 'en-IN';
+
+      utterance.onend = () => {
+        if (currentlySpeakingBtn === btn) {
+          btn.innerHTML = btn.dataset.originalHtml;
+          btn.classList.remove('speaking');
+          currentlySpeakingBtn = null;
+        }
+      };
+      utterance.onerror = () => {
+        if (currentlySpeakingBtn === btn) {
+          btn.innerHTML = btn.dataset.originalHtml;
+          btn.classList.remove('speaking');
+          currentlySpeakingBtn = null;
+        }
+      };
+      speechSynthesis.speak(utterance);
+    }
+
+    function renderFeed() {
+      const feed = document.getElementById('questionsFeed');
+      feed.innerHTML = '';
+
+      let filtered = RAW_QUESTIONS;
+      if (currentChapter !== 'all') {
+        filtered = filtered.filter(q => q.chapter === parseInt(currentChapter, 10));
+      }
+
+      const passageGroups = [];
+      let currentGroup = null;
+      filtered.forEach(q => {
+        const pKey = q.passage || null;
+        if (!currentGroup || currentGroup.passage !== pKey) {
+          currentGroup = {
+            passage: pKey,
+            header: q.passage_header || null,
+            mono: !!q.passage_mono,
+            questions: []
+          };
+          passageGroups.push(currentGroup);
+        }
+        currentGroup.questions.push(q);
+      });
+
+      let visibleCount = 0;
+      passageGroups.forEach((group, gIdx) => {
+        const visibleQs = group.questions.filter(q => {
+          const prog = userProgress[q.id];
+          if (currentFilter === 'unattempted') return !prog;
+          if (currentFilter === 'correct') return prog && prog.isCorrect;
+          if (currentFilter === 'wrong') return prog && !prog.isCorrect;
+          return true;
+        });
+
+        if (visibleQs.length === 0) return;
+        visibleCount += visibleQs.length;
+
+        if (group.passage && group.passage.trim().length > 0) {
+          const pCard = document.createElement('div');
+          pCard.className = 'passage-card';
+          const pid = 'passage_text_' + gIdx;
+          pCard.innerHTML = `
+            <div class="passage-header-bar">
+              <div class="passage-title">📖 ${escapeHtml(group.header || 'Reading Passage')}</div>
+              <button class="narrate-btn" onclick="speakText(document.getElementById('${pid}').innerText, this)">
+                🔊 Listen
+              </button>
+            </div>
+            <div class="passage-body ${group.mono ? 'mono-table expanded' : ''}" id="${pid}">${escapeHtml(group.passage)}</div>
+            ${group.mono ? '' : `<button class="passage-toggle-btn" onclick="togglePassageExpand('${pid}', this)">▼ Show Full Passage</button>`}
+          `;
+          feed.appendChild(pCard);
+        }
+
+        visibleQs.forEach(q => feed.appendChild(createQuestionCard(q)));
+      });
+
+      if (visibleCount === 0) {
+        feed.innerHTML = `
+          <div style="text-align:center; padding: 40px; background:var(--card-bg); border-radius:12px; border:1px solid var(--card-border);">
+            <h3>No questions found for this filter.</h3>
+            <p style="color:var(--text-muted); margin-top:8px;">Try selecting 'All' or another section.</p>
+          </div>
+        `;
+      }
+    }
+
+    function togglePassageExpand(id, btn) {
+      const elem = document.getElementById(id);
+      if (elem.classList.contains('expanded')) {
+        elem.classList.remove('expanded');
+        btn.textContent = '▼ Show Full Passage';
+      } else {
+        elem.classList.add('expanded');
+        btn.textContent = '▲ Collapse Passage';
+      }
+    }
+
+    function createQuestionCard(q) {
+      const card = document.createElement('div');
+      card.className = 'question-card';
+      card.id = 'q_card_' + q.id;
+
+      const userAns = userProgress[q.id];
+      const isAttempted = !!userAns;
+
+      let optionsHtml = '';
+      ['a', 'b', 'c', 'd'].forEach(letter => {
+        if (!q.options[letter]) return;
+        const optText = q.options[letter];
+        let extraClass = '';
+        if (isAttempted) {
+          if (letter === q.answer.toLowerCase()) extraClass = ' correct-choice';
+          else if (letter === userAns.selected) extraClass = ' wrong-choice';
+        }
+        const disabledAttr = isAttempted ? 'disabled' : '';
+        optionsHtml += `
+          <button class="option-btn${extraClass}" ${disabledAttr} onclick="selectOption(${q.id}, '${letter}', this)">
+            <span class="opt-letter">${letter}</span>
+            <span>${escapeHtml(optText)}</span>
+          </button>
+        `;
+      });
+
+      const expDisplay = isAttempted ? 'block' : 'none';
+      const stemClass = q.mono_stem ? 'q-stem q-stem-mono' : 'q-stem';
+
+      card.innerHTML = `
+        <div class="q-meta">
+          <div class="q-meta-left">
+            <span class="q-badge">Question ${q.id}</span>
+            <span class="ch-badge">${escapeHtml(q.chapter_title)}</span>
+            <span class="diff-badge diff-${escapeHtml(q.difficulty)}">${escapeHtml(q.difficulty)}</span>
+          </div>
+          <button class="narrate-btn" onclick="speakQuestion(${q.id}, this)">
+            🔊 Listen Question
+          </button>
+        </div>
+        <div class="${stemClass}" id="q_stem_${q.id}">${formatRichText(q.question)}</div>
+        <div class="options-grid" id="opt_grid_${q.id}">
+          ${optionsHtml}
+        </div>
+        <div class="explanation-card" id="exp_${q.id}" style="display: ${expDisplay};">
+          <div class="exp-header">
+            <span>💡 Official Explanation</span>
+            <button class="narrate-btn" onclick="speakText(document.getElementById('exp_text_${q.id}').innerText, this)">
+              🔊 Listen
+            </button>
+          </div>
+          <div class="exp-body" id="exp_text_${q.id}"><strong>Correct Answer: (${q.answer.toUpperCase()})</strong>
+${escapeHtml(q.explanation)}</div>
+        </div>
+      `;
+      return card;
+    }
+
+    function selectOption(qId, selectedLetter, btn) {
+      const q = RAW_QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+
+      const isCorrect = (selectedLetter === q.answer.toLowerCase());
+      userProgress[qId] = {
+        selected: selectedLetter,
+        isCorrect: isCorrect,
+        timestamp: Date.now()
+      };
+      saveProgress();
+
+      const grid = document.getElementById('opt_grid_' + qId);
+      if (grid) {
+        grid.querySelectorAll('.option-btn').forEach(b => {
+          b.disabled = true;
+          const letter = b.querySelector('.opt-letter').textContent.toLowerCase();
+          if (letter === q.answer.toLowerCase()) b.classList.add('correct-choice');
+          else if (letter === selectedLetter && !isCorrect) b.classList.add('wrong-choice');
+        });
+      }
+
+      const expCard = document.getElementById('exp_' + qId);
+      if (expCard) expCard.style.display = 'block';
+
+      updateStats();
+      updatePaletteButton(qId);
+    }
+
+    function speakQuestion(qId, btn) {
+      const q = RAW_QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+      let textToRead = "Question " + q.id + ". " + q.question + ". ";
+      ['a', 'b', 'c', 'd'].forEach(l => {
+        if (q.options[l]) textToRead += "Option " + l + ": " + q.options[l] + ". ";
+      });
+      speakText(textToRead, btn);
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById('paletteGrid');
+      grid.innerHTML = '';
+
+      let filtered = RAW_QUESTIONS;
+      if (currentChapter !== 'all') {
+        filtered = filtered.filter(q => q.chapter === parseInt(currentChapter, 10));
+      }
+
+      document.getElementById('paletteCount').textContent = `Showing ${filtered.length} Qs`;
+
+      filtered.forEach(q => {
+        const btn = document.createElement('button');
+        btn.className = 'palette-btn';
+        btn.id = 'palette_btn_' + q.id;
+        btn.textContent = q.id;
+
+        const prog = userProgress[q.id];
+        if (prog) btn.classList.add(prog.isCorrect ? 'correct' : 'wrong');
+
+        btn.onclick = () => {
+          const card = document.getElementById('q_card_' + q.id);
+          if (card) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.style.borderColor = '#3b82f6';
+            setTimeout(() => { card.style.borderColor = ''; }, 1500);
+          }
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function updatePaletteButton(qId) {
+      const btn = document.getElementById('palette_btn_' + qId);
+      if (!btn) return;
+      const prog = userProgress[qId];
+      btn.classList.remove('correct', 'wrong');
+      if (prog) btn.classList.add(prog.isCorrect ? 'correct' : 'wrong');
+    }
+
+    function updateStats() {
+      const total = RAW_QUESTIONS.length;
+      let attempted = 0, correct = 0, wrong = 0;
+      Object.values(userProgress).forEach(p => {
+        attempted++;
+        if (p.isCorrect) correct++;
+        else wrong++;
+      });
+      const acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statAttempted').textContent = attempted;
+      document.getElementById('statCorrect').textContent = correct;
+      document.getElementById('statWrong').textContent = wrong;
+      document.getElementById('statAccuracy').textContent = acc + '%';
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('light-theme');
+      const isLight = document.body.classList.contains('light-theme');
+      document.getElementById('theme-icon').textContent = isLight ? '🌙' : '☀️';
+      try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch (e) {}
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebarNav').classList.toggle('open');
+    }
+
+    function confirmResetProgress() {
+      if (confirm('Are you sure you want to reset all answers and progress? This cannot be undone.')) {
+        userProgress = {};
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        renderFeed();
+        renderPalette();
+        updateStats();
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatRichText(str) {
+      return escapeHtml(str)
+        .replace(/\[\[u\]\]/g, '<u>')
+        .replace(/\[\[\/u\]\]/g, '</u>')
+        .replace(/\[\[i\]\]/g, '<em>')
+        .replace(/\[\[\/i\]\]/g, '</em>');
+    }
+
+    window.onload = init;
+  
+    window.__PORTAL_DATA__ = { kind: "RAW_QUESTIONS", data: RAW_QUESTIONS };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfo_apfc_2023", "title": "UPSC EPFO APFC 2023 Solved PYQ Test Portal", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "UPSC_EPFO_APFC_2023_Solved_PYQs_lyst1776330622271.pdf", "href": "../pdfs/f04/UPSC_EPFO_APFC_2023_Solved_PYQs_lyst1776330622271.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>
+</html>

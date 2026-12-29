@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Security Code 2020 Test 2</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Social Security Code 2020 Test 2</h1>
+          <p>30 EPFO Questions • 30 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Social Security Code 2020 Test 2", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "3m 51s 7 1m 39s Consider the following statements\nregarding the Employees' Provident Fund under the\nCode on Social Security, 2020: 1 The provisions of the\nEmployees' Provident Fund apply to all establishments\nemploying 20 or more employees. 2The Central\nGovernment may frame an Employees' Pension Scheme\nfor superannuation pension, retiring pension, or\npermanent total disablement pension. 3The earlier\nrequirement of coverage being limited to scheduled\nemployments under the EPF has been retained.", "options": {"A": "Which of the statements given above are correct?", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1 and 3 only"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: The provisions ofEPF apply to all\nestablishments employing 20\n6\nor more employees.\n• Statement 2 is correct: The Central Government can notify\nthe Employees' Pension\nScheme for superannuation: retiring: or permanent total\ndisablement pension.\n11\n• Statement 3 is incorrect: The earlier requirement of\ncoverage being limited to\nscheduled employments under EPF has been removed: not\nretained.\n16\nlence, Option A is the correct answer.\n21\n26\nCORRECT,\nNOT ANSH", "page": 1}, {"id": 2, "qnum": 2, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 37s 7 With reference to contributions under the\nCode on Social Security, 2020, consider the following\nstatements: 1 The employer must contribute 10% of the\nemployee's wages towards the Provident Fund scheme.\n2The employee's Provident Fund contribution must be\nequal to the employer's contribution. 31f an employee\nopts to contribute more than 10% of wages, the\nemployer is legally bound to increase their contribution\nproportionately.", "options": {"A": "Which of the statements given above are correct?", "B": "1 and 3 only", "C": "1 and 2 only", "D": "2 and 3 only"}, "correctAnswer": "B", "explanation": "• Statement 1 is correct: The employer's regular\ncontribution rate is fixed at 10% of the\n6\nemployee's wages.\n• Statement 2 is correct: The employee's regular\ncontribution must match the 10% share\nof the employer.\n11\n• Statement 3 is incorrect: If an employee chooses to pay\nmore than 10%, the employer\nis not required to contribute beyond its prescribed share.\n16\nlence, Option B is the correct answer.\n21\n26\nCORRECT,\nNOT ANSH", "page": 1}, {"id": 3, "qnum": 3, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 52s 3 Concerning the applicability of the\nEmployees'\nState\nInsurance\nCorporation\n(ESIC)\nprovisions under The Code on Social Security, 2020,\nconsider the following statements: 1 The ESI provisions\ngenerally apply to every establishment employing ten\nor more persons. 2Seasonal factories are explicitly\nincluded under the mandatory standard threshold of\nten or more persons. 3Eor establishments carrying on\nhazardous\nor\nlife-threatening\nactivities,\nthe\nESI\nprovisions apply even if only a single employee is\nemployed.", "options": {"A": "Which of the statements given above are correct?", "B": "1 and 2 only", "C": "1 and 3 only", "D": "2 and 3 only"}, "correctAnswer": "B", "explanation": "• Statement 1 is correct: Accordmg to the First Schedule,\nthe standard applicability\nthreshold for the Employees' State Insurance Corporation is\nevery establishment in\nwhich ten or more persons are employed.\n• Statement 2 is incorrect: The First Schedule explicitly\nexcludes seasonal factories\nfrom the standard mandatory threshold application rule.\n• Statement 3 is correct: A specific proviso m the First\nSchedule states that Chapter IV\n• (ESI) is applicable to establishments carrying on hazardous\nor life-threatening\noccupations notified by the Central Govemment: in vchich\neven a single employee is\nemployed.\nlence, Option B is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH\nSocial Security Code, 2020 — Test 2 • Solutions & Explanations\nFont Size 10 Edition", "page": 1}, {"id": 4, "qnum": 4, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 5 1m IOS With reference to ESI benefits and\ncontributions, consider the following statements: 1 The\nemployer is responsible for paying only the employer's\ncontribution, while the employee pays their own\ndirectly. 21n the case of female employees, the\ndefinition of family under ESI covers dependent\nparents, including the father-in-law and mother-in-law.\n3Dependent benefits consist of periodical payments to\ndependents of an employee who died as a result of an\nemployment injury.", "options": {"A": "Select the correct answer using the code given below:", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1 and 3 only Social Security Code, 2020 — Test 2 • 30 Questions | Marks: 75 Font Size 10 Edition • Question Paper"}, "correctAnswer": "B", "explanation": "• Statement 1 is incorrect: Under Section 31: the employer\nmust pay both the\nemployer's and the employee's contributions in respect of\nevery employee.\n• Statement 2 is correct: Section 2(33) specifies that for a\nfemale employee: the family\ndefinition explicitly includes dependent parents and in-laws\n(father-in-law and\nmother-in-law): subject to Income limits prescribed by the\nCentral Government.\n• Statement 3 is correct: Under Section 32: Dependent's\nbenefit is defined as periodical\npayments made to dependents if an employee dies due to\nan employment injury.\nlence, Option B is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 1}, {"id": 5, "qnum": 5, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 56s 7 Consider the following statements regarding\nGratuity eligibility and timelines: 1 Gratuity must be\npaid to an employee on termination after completing\nat least five years of continuous service. 2Eor a fixed-\nterm employee, gratuity must be paid on termination\nof their contract period after completing one year of\nservice. 3The employer must pay the amount of\ngratuity within 45 days from the date it becomes\npayable.", "options": {"A": "Select the correct answer using the code given below:", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1 and 3 only"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Section 53 mandates a threshold of\nat least five years of\ncontinuous service for regular employees upon termmation\ndue to superannuation:\nretirement: resignation, death: or disablement.\n• Statement 2 is correct: Section 53 provides a major\nrelaxation for fixed-term\nemployees: making them eligible for gratuity if they\ncomplete one year of service.\n• Statement 3 is incorrect: Under Section 56: the employer\nmust pay the gratuity amount\nwithin 30 days from the date it becomes payable: not 45\ndays.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 2}, {"id": 6, "qnum": 6, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 28s 8 Regarding the rate and nomination of\nGratuity, consider the following statements: IGratuity is\ncalculated and paid at the rate of 15 days' wages for\neach completed year of service. 2The payment of\ngratuity is subject to a maximum limit notified by the\nCentral Government. 3All employees are required to\nmake a nomination for gratuity only after completing\nthree years of continuous service. Select the correct\nanswer using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Gratuity must be paid at the\nstandard rate of 15 days' wages for\neach completed year of service.\n• Statement 2 is correct: The total amount payable is strictly\nsubject to the maximum\nlimit notified by the Central Government.\n• Statement 3 is incorrect: Section 55 states that all\nemployees vcho have completed one\nyear of service (not three years) are required to make a\nnomination.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 2}, {"id": 7, "qnum": 7, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 9 38s Consider the following statements regarding\nMaternity Benefit eligibility and leave duration: IA\nwoman employee is eligible for maternity benefit if she\nhas worked for at least 80 days in the preceding 12\nmonths. 2Employers must grant a total of 26 weeks of\nmaternity benefit to all eligible women employees. 3An\nemployer has the right to dismiss a woman employee if\nher absence on account of maternity leave exceeds 12\nconsecutive weeks.", "options": {"A": "Select the correct answer using the code given below:", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1 and 3 only"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: The mmtmum service qualification\nfor a woman to claim\nmaternity benefit is at least SO days in the preceding 12\nmonths.\n• Statement 2 is correct: Under Chapter VI, employers are\nrequired to grant a statutory\nperiod of 26 weeks of maternity benefit to eligible\nemployees.\n• Statement 3 is incorrect: The Code explicitly states that an\nemployer shall not dismiss\nor discharge a woman employee who absents herself from\nwork in accordance with the\nlaw on account of matemity leave.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH\nSocial Security Code, 2020 — Test 2 • Solutions & Explanations\nFont Size 10 Edition", "page": 2}, {"id": 8, "qnum": 8, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 29s 8 With reference to specific medical\nallowances and breaks under Maternity Benefit\nprovisions, consider the following statements: 1\nEmployers are required to pay a medical bonus of\nRs.3,500 to every woman employee entitled to\nmaternity benefit if free pre-natal, confinement, and\npost-natal care is not provided by the employer. 2A\nwoman employee is entitled to six weeks of maternity\nbenefit in case of miscarriage or medical termination of\npregnancy. 3Employers must provide two nursing\nbreaks until the child attains the age of 12 months.", "options": {"A": "Select the correct answer using the code given below:", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1 and 3 only Social Security Code, 2020 — Test 2 • 30 Questions | Marks: 75 Font Size 10 Edition • Question Paper"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: The Code mandates a financial\nmedical bonus of Rs.3,500 to\nevery\neligible\nwoman\nemployee\nif\nfree\npre-natal,\nconfinement, and post-natal care is\nNOT provided by the employer.\n• Statement 2 is correct: For miscarriage or medical\ntermination of pregnancy: a\nwoman is entitled to six weeks of matemity benefit.\n• Statement 3 is incorrect: While the number of nursing\nbreaks is correct (two): they\nmust be provided until the child attains 15 months of age:\nnot 12 months.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 2}, {"id": 9, "qnum": 9, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 24s 8 Consider the following statements regarding\nCreche facilities under Chapter VI of the Code: IEvery\nestablishment employing 50 or more employees is\nmandated to provide a creche facility. 2The creche\nfacility must be built independently by the employer,\nand pooling resources with other establishments is\nstrictly prohibited. 3Establishments may avail common\ncreche facilities run by government, private entities, or\nNGOs.", "options": {"A": "Select the correct answer using the code given below:", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1 and 3 only"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: The statutory threshold requtrmg\nan establishment to provide a\ncréche facility is 50 or more employees.\n• Statement 2 is incorrect: The Code explicitly permits\nflexibility, stating that employers\ncan pool resources or utilize shared common facilities.\n• Statement 3 is correct: The text confirms that common\ncreche facilities can be shared\nthrough platforms run by the Central Government, State\nGovernment, municipality,\nprivate entities, or NGOs.\nlence, Option C is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 3}, {"id": 10, "qnum": 10, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "3s\n9\n49s\nWith\nreference\nto\nEmployee's\nCompensation provisions under the Code, consider the\nfollowing statements: 1 Every employer must pay\ncompensation if an employee suffers injury or death\ndue to an accident arising out of and in the course of\nemployment. 2An accident occurring while traveling\nbetween the residence and the workplace is treated as\nhaving arisen out of and in the course of employment.\n31n case of an employee's death, the employer must\ndeposit the compensation directly into the bank\naccount of the adult dependents without involving any\nexternal authority.", "options": {"A": "Select the correct answer using the code given below:", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1 and 3 only"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Section 74 establishes the\nemployer's absolute liability to pay\ncompensation for injury or death resulting from workplace\naccidents.\n• Statement 2 is correct: The Code provides a crucial\nexpansion: travel between the\nresidence and workplace (and vice-versa) is legally treated\nas occurrmg m the course\nof employment.\n• Statement 3 is incorrect: Section Sl mandates that in case\nof death or mmor\ndependents: the employer must deposit the compensation\nwith the competent\nauthority: rather than handing it over directly.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 3}, {"id": 11, "qnum": 11, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 8 41s Consider the following statements\nregarding social security for Unorganized, Gig, and\nPlatform Workers: 1 The Code on Social Security\nintroduces the distinct legal concepts of gig and\nplatform workers for the first time in Indian labour law.\n2The respective State Governments serve as the\nappropriate government for all matters related to Gig\nand Platform Workers. 3Aggregators are required to\ncontribute a specific percentage of their annual\nturnover to fund social security for these workers.", "options": {"A": "Select the correct answer using the code given below:", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1 and 3 only"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: The Code explicitly marks a\nregulatory milestone by\nintroducing the concept of gig and platform workers for the\nfirst time.\n• Statement 2 is incorrect: The text explicitly notes that the\nCentral Government (not\nthe State Government) is the appropriate government for\nmatters related to Gig and\nPlatform Workers.\n• Statement 3 is correct: Under Section 114, aggregators are\nmandated to contribute\ntowards the social security fund based on their annual\nturnover.\nlence, Option C is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH\nSocial Security Code, 2020 — Test 2 • Solutions & Explanations\nFont Size 10 Edition", "page": 3}, {"id": 12, "qnum": 12, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 26s 7 With reference to Aggregator contributions\nunder Section 1 1 4, consider the following statements:\n1 Aggregators must contribute between 1 % and 2% of\ntheir annual turnover. 2The contribution is subject to a\nstrict cap of 5% of the total amount paid or payable to\ngig and platform workers. 3Aggregators are entirely\nexempt from contribution if their total annual profits\nfall below a threshold set by the State Government.\nSelect the correct answer using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "and 3 Social Security Code, 2020 — Test 2 • 30 Questions | Marks: 75 Font Size 10 Edition • Question Paper"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Section 114 sets the contribution\nrate between 1% and 2% of\nthe aggregator's annual turnover.\n• Statement 2 is correct: The contribution is simultaneously\nbounded by an upper\nlimitfcap of 5% of the total amount paid or payable to gig\nand platform workers.\n• Statement 3 is incorrect: No such profit-based exemption\nby the State Government is\nmentioned in the provided text; the Central Government\nholds authority, and\ncontributions are tied to turnover.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 3}, {"id": 13, "qnum": 13, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 7 Consider the following statements regarding\nBuilding and Other Construction Workers (BOCW)\nexclusions and cess: 1 Building and other construction\nwork under the Code explicitly excludes any work\nrelated to a factory or mine. 2Construction carried out\nfor personal residential use is exempt if the total cost\ndoes not exceed Rs 50 lakh and satisfies workforce\nlimits. 3Employers must pay a mandatory cess ranging\nfrom 5% to 10% of the total construction cost.", "options": {"A": "Select the correct answer using the code given below:", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1 and 3 only"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Section 2(6) defines that BOCW\nexcludes any construction\nwork related directly to a factory or mine.\n• Statement 2 is correct: Personal residential construction IS\nexcluded provided the total\ncost does not exceed Rs 50 lakh (or higher notified\namounts) and remams within the\nspecified workforce limits.\n• Statement 3 is incorrect: Section 100 specifies that the\nwelfare cess ranges from 1% to\n2% of the total construction cost, not 5% to 10%.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 4}, {"id": 14, "qnum": 14, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 4 43s Regarding the payment timelines and\nregistration\nfor\nBOCW,\nconsider\nthe\nfollowing\nstatements: 1 The employer must pay the due cess\nwithin 60 days after completing each building or other\nconstruction work. 2The final cess calculation is\nperformed via a self-assessment of construction costs\nafter adjusting any advance cess paid. 3Employers must\nensure that construction workers are registered with\nthe Building Workers' Welfare Board.", "options": {"A": "Select the correct answer using the code given below:", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1 and 3 only"}, "correctAnswer": "D", "explanation": "• Statement 1 is correct: Section 103 mandates that the due\nwelfare cess must be paid\nwithin 60 days (or any other period notified) after\ncompletion of the construction work.\n• Statement 2 is correct: The payment process relies on the\nemployer's self-assessment\nof construction cost, with adjustments for any advance cess\nalready deposited.\n• Statement 3 is correct: Section 106 places a strict\ncompliance duty on employers to\nensure that construction workers are registered with the\nBuilding Workers' Welfare\nBoard.\nlence, Option D is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 4}, {"id": 15, "qnum": 15, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 59s 7 With reference to Employment Exchanges\nand Career Centres under Section 139, consider the\nfollowing statements: 1 The appropriate Government\nmay issue a notification requiring employers to report\nvacancies to a specified career centre before filling\nthem. 2Reporting vacancies automatically obliges the\nemployer to recruit personnel through the career\ncentre. 3The format and manner (electronic or\notherwise) for filing returns with career centres will be\nprescribed by the appropriate Government.", "options": {"A": "Select the correct answer using the code given below:", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1 and 3 only"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: Under Section 139, the\ngovernment can Issue notifications\nmandating that employers report vacancies to career\ncentres before filling them.\n• Statement 2 is incorrect: The Code explicitly clarifies that\nreportmg a vacancy does\nnot oblige or force the employer to recruit through the\ncareer centre.\n• Statement 3 is correct: The appropriate government\npreserves the authority to\nprescribe the specific forms and electronic/physical\nmethods for reporting vacancies\nand retums.\nlence, Option C is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH\nSocial Security Code, 2020 — Test 2 • Solutions & Explanations\nFont Size 10 Edition", "page": 4}, {"id": 16, "qnum": 16, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 33s 7 Consider the following statements\nregarding the basic consolidation under the Social\nSecurity Code: 1 The Code on Social Security, 2020\nsubsumes a total of 9 central labour laws. 2The\nPayment of Gratuity Act, 1972 and the Maternity\nBenefit Act, 1961 are among the laws amalgamated into\nthis single Code. Select the correct answer using the\ncode given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2 Social Security Code, 2020 — Test 2 • 30 Questions | Marks: 75 Font Size 10 Edition • Question Paper"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: The Code replaces and subsumes\nexactly 9 central labour\nlaws to streamline compliance.\n• Statement 2 is correct: Both The Payment of Gratuity Act,\n1972 and The Maternity\nBenefit Act, 1961 are part of the 9 specific legislations\nintegrated into the new text.\nlence, Option C is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 4}, {"id": 17, "qnum": 17, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 25s 7 With reference to the Employees Deposit\nLinked Insurance Scheme, consider the following\nstatements: 1 This scheme is framed by the Central\nGovernment for the purpose of providing life insurance\nbenefits to the employees. 2The provisions of this\nscheme apply only to establishments that employ 50 or\nmore employees. Select the correct answer using the\ncode given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Section 15 outlines that the\nEmployees Deposit Linked\nInsurance Scheme is specifically intended to provide life\ninsurance benefits to\nemployees\n• Statement 2 is incorrect: Accordmg to the First Schedule,\nall EPF-related schemes\n(Chapter III) follow a common applicability threshold of 20\nor more employees.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 5}, {"id": 18, "qnum": 18, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 29s 8 Consider the following statements\nregarding ESI Sickness and Medical benefits under The\nCode on Social Security, 2020: 1 Sickness benefit\nconsists of periodical cash payments to an insured\nperson in case of sickness. 2Medical benefit is provided\nexclusively to the insured person, and their family\nmembers are not covered under any circumstances.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Section 32 defines Sickness benefit\nas periodical payments\nmade directly to the insured person during periods of\ncertified sickness.\n• Statement 2 is incorrect: The definition of Medical Benefit\nexplicitly states it is for the\nmedical treatment of the insured person and the insured\nperson's family.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 5}, {"id": 19, "qnum": 19, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 30s 7 Regarding the termination of a contract for\nfixed-term employees, under The Code on Social\nSecurity, 2020 consider the following statements: IA\nfixed-term employee is completely excluded from\nreceiving gratuity benefits under the Code. 21f a fixed-\nterm employee completes one year of continuous\nservice, the employer must pay gratuity at the rate of 1\n5 days' wages for each completed year. Select the\ncorrect answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "B", "explanation": "• Statement 1 is incorrect: The Code introduces a\nprogressive reform that includes fixed-\nterm employees under gratuity benefits: removing the five-\nyear barrier for them.\n• Statement 2 is correct: Section 53 requires paymg gratuity\nto fixed-term employees\nafter one year of service, calculated at the standard rate of\n15 days' wages per year.\nlence, Option B is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH\nSocial Security Code, 2020 — Test 2 • Solutions & Explanations\nFont Size 10 Edition", "page": 5}, {"id": 20, "qnum": 20, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 26s 5 With reference to specific leave types\nunder Maternity Benefit, under The Code on Social\nSecurity, 2020 consider the following statements: IA\nwoman employee is entitled to two weeks of maternity\nbenefit in case of a tubectomy operation. 21n the event\nof a miscarriage, a woman employee is entitled to\ntwelve weeks of paid maternity benefit. Select the\ncorrect answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2 Social Security Code, 2020 — Test 2 • 30 Questions | Marks: 75 Font Size 10 Edition • Question Paper"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Chapter VI explicitly grants two\nweeks of maternity benefit for\nwomen undergomg a tubectomy operation.\n• Statement 2 is incorrect: For a miscarriage or medical\ntermination of pregnancy, the\nstatutory entitlement is six weeks, not twelve weeks.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 5}, {"id": 21, "qnum": 21, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 6 45s Under The Code on Social Security,\nconsider the following statements regarding the\ntimeline for settling final employee dues: IAII due\nwages must be paid within two working days when an\nemployee leaves an establishment via resignation or\ntermination. 2Gratuity must be paid by the employer\nwithin 30 days from the date it becomes payable.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: Accordmg to the Chapter 7\ncompliance snapshot (and Section\n17 of Wages), final wage settlement must occur within two\nworking days of exit.\n• Statement 2 is correct: The employer is legally bound to\ndisburse gratuity within 30\ndays from the date it becomes payable.\nlence, Option C is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 6}, {"id": 22, "qnum": 22, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 8 34s Under The Code on Social Security, 2020\nRegarding applicability thresholds under the First\nSchedule, consider the following statements: 1 The\nGratuity\nprovisions\napply\nto\nevery\nshop\nor\nestablishment in which ten or more employees are\nemployed or were employed on any day of the\npreceding\n12\nmonths.\n2The\nMaternity\nBenefit\nprovisions apply exclusively to factories and mines,\nexempting commercial shops and establishments.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: The First Schedule notes that\nChapter V (Gratuity) applies to\nevery shop or establishment with 10 or more employees in\nthe preceding 12 months.\n• Statement 2 is incorrect: Chapter VI (Maternity Benefit)\nalso extends to every shop or\nestablishment in which 10 or more employees are/were\nemployed.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 6}, {"id": 23, "qnum": 23, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 8 38s Under The Code on Social Security, 2020\nWith\nreference\nto\nEmployee's\nCompensation\napplicability, consider the following statements: 1\nSubject to the provisions of the Second Schedule,\nEmployee's Compensation applies to employers and\nemployees to whom ESI provisions (Chapter IV) do not\napply. 21f an establishment is covered under ESI, the\nemployees can simultaneously claim full benefits under\nthe Employee's Compensation Act as double recovery.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: The First Schedule clearly defines\nthat Chapter VII (Employee's\nCompensation) applies to those to whom Chapter IV (ESI)\ndoes not apply.\n• Statement 2 is incorrect: Since it applies specifically to\nemployees not covered by ESI:\nsimultaneous double recovery is legally barred under this\nframework.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH\nSocial Security Code, 2020 — Test 2 • Solutions & Explanations\nFont Size 10 Edition", "page": 6}, {"id": 24, "qnum": 24, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 15s 9 Under The Code on Social Security, 2020\nConsider the following statements regarding the\ndefinition of wages for calculating social security\nbenefits: 1 Basic pay, dearness allowance, and retaining\nallowance are included in the core definition of wages.\n2Any house rent allowance (HRA) and overtime\nallowance are automatically included in the core\ndefinition of wages without any conditional limits.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2 Social Security Code, 2020 — Test 2 • 30 Questions | Marks: 75 Font Size 10 Edition • Question Paper"}, "correctAnswer": "A", "explanation": "• Statement 1 is correct: Under Annexure 1: the core\ndefinition of vcages explicitly\nincludes basic pay, dearness allowance, and retaining\nallowance.\n• Statement 2 is incorrect: The definition explicitly states\nthat house rent allowance\n• (HRA) and overtime allowance are excluded from the core\ndefinition of wages.\nlence, Option A is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 6}, {"id": 25, "qnum": 25, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 31s 7 Under The Code on Social Security, 2020\nRegarding the value of remuneration paid in kind,\nconsider the following statements: IUnder the Code, an\nemployee can be paid their entire 100% salary strictly in\nthe form of kind/commodities. 21f an employee is paid\npartly in remuneration and partly in kind, the value of\nsuch remuneration in kind will not exceed 1 5% of the\ntotal wages payable. Select the correct answer using\nthe code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "B", "explanation": "• Statement 1 is incorrect: Wages are primarily expressed in\nterms of money, and the\ncomponent of payment in kind is tightly restricted.\n• Statement 2 is correct: Annexure 1 specifies that the\ncomponent of remuneration paid\nin kind must not exceed 15% of the total wages payable to\nthe employee.\nlence, Option B is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 7}, {"id": 26, "qnum": 26, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 32s 3 With reference to The Code on Social\nSecurity, 2020 Consider the following statements\nregarding the schemes framed under the EmployeeS\nProvident Fund: 1 The Employees' Provident Fund\nScheme is intended to establish a provident fund for\nemployees. 2The Employees' Pension Scheme provides\nsuperannuation\npension,\nretiring\npension,\nor\npermanent total disablement pension. 3The Employees\nDeposit Linked Insurance Scheme provides medical\ninsurance benefits to the employees.", "options": {"A": "How many of the above statements are correct?", "B": "Only one", "C": "Only two", "D": "All three"}, "correctAnswer": "B", "explanation": "• Statement 1 is correct: The Employees' Provident Fund\nScheme is explicitly meant to\ncreate a core provident fund for employees or classes of\nemployees.\n• Statement 2 is correct: The Employees' Pension Scheme is\ndesigned for\nsuperannuation: rearing: or permanent total disablement\npensions.\n• Statement 3 is incorrect: The Employees Deposit Linked\nInsurance Scheme is meant\nfor providing life insurance benefits, not medical insurance\nbenefits.\nlence, Option B is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 7}, {"id": 27, "qnum": 27, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 7 40s With reference to The Code on Social\nSecurity, 2020 Consider the following statements\nregarding the ESI benefits specified under Section 32: 1\nSickness benefit involves periodical payments to an\ninsured person during sickness. 2Disablement benefit\ninvolves periodical payments to an insured person\nsuffering from disablement due to an employment\ninjury. 3Euneral expenses involve payments to a family\nmember or person who incurs expenditure on the\nfuneral of a deceased insured person.", "options": {"A": "How many of the above statements are correct?", "B": "Only one", "C": "Only two", "D": "All three"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: Sickness benefit consists of cash\npayments durmg certified\n6\nmedical periods.\n• Statement 2 is correct: Disablement benefit consists of\nperiodical payments for\nInjuries sustained during the course of employment.\n11\n• Statement 3 is correct: Funeral expenses cover the actual\nfinancial expenditure\nincurred during the funeral of a deceased insured\nIndividual.\n16\nlence, Option C is the correct answer.\n21\n26\nCORRECT,\nNOT ANSH\nSocial Security Code, 2020 — Test 2 • Solutions & Explanations\nFont Size 10 Edition", "page": 7}, {"id": 28, "qnum": 28, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 23s 9 With reference to The Code on Social\nSecurity, 2020 Consider the following statements\nregarding\nGratuity\ntermination\nconditions\nunder\nSection 53: 1 Gratuity becomes payable if termination is\ndue to superannuation. 2Gratuity becomes payable if\ntermination is due to retirement or resignation.\n3Gratuity becomes payable if termination is due to\ndeath or disablement caused by an accident or disease.\nHow many of the above statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None Social Security Code, 2020 — Test 2 • 30 Questions | Marks: 75 Font Size 10 Edition • Question Paper"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: Superannuation is an explicitly\nlisted condition triggermg\ngratuity payment after 5 years.\n• Statement 2 is correct: Retirement or resignation are also\nvalid statutory triggers\nunder Section 53.\n• Statement 3 is correct: Death or disablement due to\naccidents diseases automatically\nwaives the 5-year requirement and makes gratuity payable.\nlence, Option C is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH", "page": 7}, {"id": 29, "qnum": 29, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "3s 37s 9 Under The Code on Social Security, 2020\nConsider the following items and check if they are\nexcluded from the definition of wages under Annexure\n1: 1 Any bonus payable under any law which does not\nform part of the remuneration under the terms of\nemployment. 2The value of any house-accommodation\nor supply of light and water 3Any contribution paid by\nthe employer to any pension or provident fund. How\nmany of the above items are correctly classified as\nexclusions from wages?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "C", "explanation": "Item 1 is correctly classified: Statutory bonus that doesn't\nform part of regular\n6\nemployment terms is excluded.\nItem 2 is correctly classified: House accommodation, water,\nor light amenities are\nexplicitly excluded from wage calculations.\n11\nItem 3 is correctly classified: Employer contributions to PF\nor pension along with\naccrued interest are entirely excluded.\n16\nlence, Option C is the correct answer.\n21\n26\nCORRECT,\nNOT ANSH", "page": 8}, {"id": 30, "qnum": 30, "section": "Questions 16–30", "type": "EPFO Practice MCQ", "passage": null, "question": "12s 30s 8 Under The Code on Social Security, 2020\nConsider the following establishments and their\napplicability criteria under the First Schedule: 1\nEmployees'\nProvident\nFund\napplies\nto\nevery\nestablishment in which 20 or more employees are\nemployed. 2Employees' State Insurance Corporation\napplies to every establishment in which 10 or more\npersons are employed (other than seasonal factories).\n3Gratuity provisions apply to every factory, mine,\noilfield, plantation, port, and railway company.", "options": {"A": "How many of the above statements are correct?", "B": "Only one", "C": "Only two", "D": "All three Social Security Code, 2020 — Test 2 • 30 Questions | Marks: 75 Font Size 10 Edition • Question Paper"}, "correctAnswer": "C", "explanation": "• Statement 1 is correct: Chapter III (EPF) applies strictly to\nestablishments with 20 or\nmore employees.\n• Statement 2 is correct: Chapter IV (ESI) applies to\nestablishments with 10 or more\npersons: barrmg seasonal factories.\n• Statement 3 is correct: Chapter V (Gratuity) applies\nautomatically to all factories,\nmines, oilfields, plantations, ports, and railway companies\nregardless of headcount.\nlence, Option C is the correct answer.\n6\n11\n16\n21\n26\nCORRECT,\nNOT ANSH\nSocial Security Code, 2020 — Test 2 • Solutions & Explanations\nFont Size 10 Edition", "page": 8}];
+    const STORE_KEY = 'visionias_state_social_security_code_2020_test_2_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_070_social_security_code_2020_test_2_quiz", "title": "Social Security Code 2020 Test 2", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Social_Security_Code_2020_Test_2.pdf", "href": "../pdfs/f37/Social_Security_Code_2020_Test_2.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

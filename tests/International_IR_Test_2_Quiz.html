@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>International IR Test 2</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>International IR Test 2</h1>
+          <p>29 EPFO Questions • 29 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "International IR Test 2", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the core dimensions of\nInternational Industrial Relations (IIR), consider the\nfollowing statements:\nInternational Industrial Relations focuses strictly on the\nbilateral interactions between transnational corporations\n(MNCs) and local trade unions, excluding national\ngovernments from its core framework.\nThe field deals with how cross-border socio-economic\nintegration impacts employment standards and the\nrules governing work across different jurisdictions.\nThe structural differences in labor markets and national\nlegal frameworks form a primary layer of complexity in\nstudying IIR compared to domestic Industrial Relations.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: IIR is not limited strictly to\nbilateral MNC-union interactions. Like domestic IR, it\noperates on a tripartite or even multipartite plane,\ninvolving international bodies (like the ILO), global\nunion federations, national governments, and regional\nentities (like the EU).\nStatement 2 is correct: A foundational premise of IIR\nis exploring how cross-border economic integration\n(globalization) alters, converges, or challenges local\nemployment standards and rule- setting mechanisms.\nStatement 3 is correct: The inherent complexity of IIR\nstems directly from the diversity of national legal\nregimes, varying levels of economic development, and\nunique historical structures of labor markets across\ndifferent states.", "page": 1}, {"id": 2, "qnum": 2, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Why is there a distinct need for organizations\nand policymakers to understand International\nIndustrial Relations?\nConsider the following points: To effectively manage the\ndual pressure of global standardization of HR policies\nversus the local responsiveness demanded by national\nlabor laws.\nTo mitigate risks arising from transnational solidarity\nand cross-border industrial actions organized by Global\nUnion Federations (GUFs).\nTo leverage localized differences in collective\nbargaining systems as static, permanent cost-\nadvantages without adapting corporate governance\nstructures.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Transnational enterprises face\nan ongoing conflict between creating uniform, cost-\nefficient corporate-wide policies (standardization) and\nrespecting the sovereign labor legislations of host\nnations (localization).\nStatement 2 is correct: Understanding IIR helps firms\nanticipate and manage global labor pressures. Modern\ntrade unions utilize global networks to pressure\nmultinational employers through cross- border solidarity\ncampaigns.\nStatement 3 is incorrect: Localized differences in\ncollective bargaining are dynamic, not static. Firms\ncannot treat labor cost advantages as permanent\nconstants; failure to adapt corporate governance to\nevolving local or international labor standards leads to\nlegal vulnerabilities and reputational risks.", "page": 1}, {"id": 3, "qnum": 3, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding bipartism and tripartism within the\ninternational industrial relations framework,\nconsider the following statements:\nTripartism at the international level is fundamentally\nexemplified by the structure of the International Labour\nOrganization (ILO), where state and non-state actors\nhold equal constitutional standing.\nInternational Bipartism primarily manifests through the\nsigning of Transnational Company Agreements (TCAs)\nor International Framework Agreements (IFAs) between\nMNCs and Global Union Federations.\nTripartite structures are universally successful across all\nregions because sovereign governments always\nenforce international labor conventions uniformly within\ntheir domestic borders.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: The ILO is uniquely built on a\ntripartite model where governments, employers'\norganizations, and workers' organizations participate as\nindependent, equal voting pillars.\nStatement 2 is correct: International bipartism skips\nthe direct intervention of a state authority. It is highly\nevident in IFAs, which are negotiated directly between\nglobal labor federations and corporate managements to\nensure minimum labor benchmarks across global\nsupply chains.\nStatement 3 is incorrect: Tripartite structures are not\nuniversally or uniformly successful. Implementation\ndepends heavily on domestic political will, the structural\nstrength of local trade unions, and the enforcement\ncapacities of individual sovereign states.\nChapter 12: International Industrial Relations — Test 2 • 29 Questions | Marks: 72.5\nFont Size 10 Edition • Full Solutions\nTest 2", "page": 1}, {"id": 4, "qnum": 4, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nbehavior and adaptation of Trade Unions in the era\nof internationalized production:\nTrade unions traditionally derive their legal and\nstructural bargaining power strictly within the territorial\nsovereignty of their respective national states.\nThe rise of multinational corporations has structurally\nweakened traditional localized unions by allowing\ncapital to easily relocate across borders (capital flight).\nTo counter globalized capital, national trade unions\nhave completely merged into a single, centralized\nglobal union entity that possesses sovereign legislative\npowers over corporate entities.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3 Chapter 12: International Industrial Relations — Test 2 • 29 Questions | Marks: 72.5 Font Size 10 Edition • Question Paper Test 2"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Labor laws are inherently\ndomestic. Trade unions derive their formal recognition,\nright to strike, and collective bargaining rights from\nnational or state-level legal provisions.\nStatement 2 is correct: Hyper-mobility of capital\ncreates an asymmetry of power. MNCs can threaten to\nshift production facilities to low-cost or less-regulated\ncountries, reducing the bargaining leverage of localized\nunions.\nStatement 3 is incorrect: Global unions (like Global\nUnion Federations) exist as cooperative networks and\nalliances of national unions. They do not form a single\ncentralized entity with sovereign legislative powers, as\nglobal governance remains decentralized.", "page": 1}, {"id": 5, "qnum": 5, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding\ncollective bargaining systems globally:\nCentralized collective bargaining systems involve\nnegotiations at the national or industry-wide level,\nresulting in standardized wages that minimize inter-firm\nwage competition.\nDecentralized collective bargaining systems shift the\nlocus of negotiation to the enterprise or plant level,\nmaximizing flexibility for individual employers but\nincreasing wage dispersion.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: In centralized systems\n(common in many European models), industry-wide or\nnational agreements apply to all employers in a sector,\ncreating a uniform floor for wages and working\nconditions.\nStatement 2 is correct: In decentralized systems\n(such as in the US or I-JK), bargaining occurs at the\ncompany or plant level. This matches wage levels\ndirectly with a specific factory's productivity or local\nmarket conditions, causing wider variances in pay\nacross the economy.", "page": 2}, {"id": 6, "qnum": 6, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the State-Centred model of\nIndustrial Relations, consider the following\nstatements:\nIn a State-Centred system, the government steps back\nand allows market forces and uninhibited collective\nbargaining to dictate wage and employment conditions\ncompletely.\nThe state exercises extensive direct intervention,\nregulation, or outright control over trade unions and\ndispute resolution mechanisms to align industrial\noutputs with national economic agendas.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: The description given\ncorresponds to a highly decentralized, liberal market or\nlaissez-faire model, not a state-centered model.\nStatement 2 is correct: In state-centred paradigms\n(often historically observed in developing or command\neconomies), the state actively curtails autonomous\nlabor movements, heavily codifies dispute resolution,\nand regulates union activities to ensure social and\neconomic stability.", "page": 2}, {"id": 7, "qnum": 7, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements regarding the\nNordic Corporatism model of industrial relations\nis/are incorrect?\nIt is characterized by exceptionally low levels of trade\nunion density and an absence of peak-level employer\nfederations.\nIt relies heavily on highly centralized, multi-employer\ncollective bargaining combined with robust social\nwelfare protections (\"flexicurity\").\nThe state dictates all wage agreements directly through\nstatutory decrees, completely bypassing voluntary\nnegotiations between social partners.\nSelect the correct answer using the code given\nbelow:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is incorrect: Nordic corporatism (found in\nSweden, Denmark, Norway, Finland) is famous for\nhaving some of the highest trade union densities and\nexceptionally strong, well-organized peak associations\nfor both employers and workers.\nStatement 2 is correct: The system is built on\ncomprehensive collective bargaining covering a vast\nmajority of the workforce, balanced alongside strong\nstate-backed social safety nets.\nStatement 3 is incorrect: A defining feature of Nordic\ncorporatism is the high autonomy of the social partners\n(unions and employers). They negotiate wages\nvoluntarily without direct state- mandated legal decrees\nsetting wage rates.", "page": 2}, {"id": 8, "qnum": 8, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Identify the incorrect statements regarding the\nLiberal Pluralism model of industrial relations:\nIt assumes that industrial conflict is inherent but\nmanageable through structured institutional rules,\nwhere power is fragmented among multiple competing\ninterest groups.\nThe state acts as the dominant, permanent ally of trade\nunions, legally mandating industry-wide collective\nagreements across all corporate sectors regardless of\nfirm consent.\nSelect the correct answer using the code given\nbelow:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2 Chapter 12: International Industrial Relations — Test 2 • 29 Questions | Marks: 72.5 Font Size 10 Edition • Question Paper Test 2"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Liberal pluralism views society\nas an arena of diverse, competing interest groups\n(employers, unions, associations). It treats conflict as\nnatural but resolvable via fair procedural mechanisms\n(like localized collective bargaining).\nStatement 2 is incorrect: In a liberal pluralist\nframework (typically Anglo-American systems), the\nstate generally strives to act as an impartial referee\nrather than a permanent ally to either side. It sets the\nrules of engagement but leaves the outcomes of\nbargaining to the market power of the parties involved.", "page": 2}, {"id": 9, "qnum": 9, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following structural models of\nIndustrial Relations found in the European Union\nand global systems:\n1. Nordic Corporatism: Nordic Corporatism:\nCentralized cooperation between peak labor and\nemployer federations with passive state oversight.\n2. Social Partnership: Social Partnership:\nInstitutionalized, consensus-driven tripartite\nconsultation regarding socio-economic policies (e.g.,\nthe traditional Germanic/Continental model).\n3. Liberal Pluralism: Liberal Pluralism: Highly\nfragmented, enterprise-level adversarial bargaining with\nminimal statutory extension of agreements.\nHow many of the pairs given above are correctly\nmatched?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "C", "explanation": "Nordic Corporatism: Nordic Corporatism is accurately\nmatched: it relies on highly organized peak\norganizations setting nationwide framework conditions.\nSocial Partnership is correct: Social Partnership is\naccurately matched: it features legally protected co-\ndetermination (like works councils) and systemic social\nconsensus building between labor, management, and\ngovernment.\nLiberal Pluralism: Liberal Pluralism is accurately\nmatched: it favors decentralized, competitive, and\nmarket-driven industrial relations structures, common in\nthe UK and USA.\nChapter 12: International Industrial Relations — Test 2 • 29 Questions | Marks: 72.5\nFont Size 10 Edition • Full Solutions\nTest 2", "page": 3}, {"id": 10, "qnum": 10, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements about Social\nPartnership mechanisms within the European\nUnion:\nIt institutionalizes dialogue between management and\nlabor (collectively known as the \"social partners\") at\nboth the macro-economic planning level and sectoral\nlevels.\nEuropean works councils serve as a practical\noperational instrument under this model to ensure\nemployee information and consultation rights across\ntransnational borders.\nThe model completely eliminates the right to strike,\nreplacing all industrial conflict with mandatory state-run\narbitration tribunals.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: The Social Partnership\nframework views labor and management not as pure\nadversaries, but as collaborative institutional partners\ntasked with managing economic performance and\nsocial cohesion.\nStatement 2 is correct: European Works Councils\n(EWCs) embody this ethos by legally requiring\nmultinational enterprises within the EU to inform and\nconsult worker representatives on cross- border\ncorporate decisions.\nStatement 3 is incorrect: Social partnership does not\nabolish the fundamental right to strike. It encourages\ndialogue and consensus-seeking to minimize strikes,\nbut industrial action remains a legally protected last\nresort.", "page": 3}, {"id": 11, "qnum": 11, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the impact of globalization on\nInternational Industrial Relations, consider the\nfollowing statements:\nThe emergence of global supply chains has localized\nthe risks of labor disputes, ensuring that a disruption in\none geographic hub does not impact production\nelsewhere.\nInternational Industrial Relations systems must\nincreasingly account for soft law instruments, such as\nthe OECD Guidelines for Multinational Enterprises and\ncorporate Codes of Conduct.\nRegulatory arbitrage occurs when multinational\ncompanies shift operations to countries with weaker\nlabor standards to lower production costs.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: Global supply chains create\ninterdependencies. A strike or labor dispute in a critical\ncomponents plant in one country can instantly halt\nassembly lines globally (just-in-time production\nvulnerabilities).\nStatement 2 is correct: Because hard international\nlaws regulating labor are rare and difficult to (OECD\nguidelines, UN Global enforce globally, IIR heavily\nincorporates \"soft law\" instruments Compact, voluntary\ncorporate codes) to maintain labor benchmarks.\nStatement 3 is correct: Regulatory arbitrage is a core\nchallenge in IIR; it describes companies exploiting\ndifferences in national legal frameworks to relocate to\nareas with fewer worker protections or lower\ncompliance costs.", "page": 3}, {"id": 12, "qnum": 12, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nevolution of international industrial relations\nframeworks:\nInternational Framework Agreements (IFAs) signed by\nglobal union bodies are legally binding contracts\nenforceable in any domestic civil court with identical\nstatutory penalties worldwide.\nThe core objective of studying international collective\nbargaining systems is to establish a singular,\nmandatory global wage rate that applies uniformly to\nboth developed and developing countries.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2 Chapter 12: International Industrial Relations — Test 2 • 29 Questions | Marks: 72.5 Font Size 10 Edition • Question Paper Test 2"}, "correctAnswer": "D", "explanation": "Statement 1 is incorrect: IFAs are voluntary, bilateral\ncommitments based on goodwill and social dialogue\nbetween MNC corporate headquarters and global labor\nfederations. They lack automatic cross-border statutory\nenforceability unless integrated into local domestic\ncontracts.\nStatement 2 is incorrect: Establishing a single global\nwage is practically impossible due to varying\npurchasing power parities, differing national labor\nproductivities, and local living standards. The focus is\non setting minimum floor standards (safety, basic rights,\nfreedom of association) rather than uniform global wage\nrates.", "page": 3}, {"id": 13, "qnum": 13, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding\nNordic Corporatism mentioned in the EU Industrial\nRelations models:\nIt relies heavily on a centralized system of collective\nbargaining between top-tier trade unions and employer\nfederations.\nThe state plays an overwhelmingly aggressive,\nunilateral role by legally enforcing wage caps without\nthe consent of social partners.\nIt balances high economic flexibility for employers with\nstrong social safety nets for workers, a concept often\nlinked to \"flexicurity\".\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: Nordic Corporatism (found in\ncountries like Denmark, Finland, and Sweden) is\ncharacterized by highly centralized collective bargaining\nbetween peak national associations of workers and\nemployers.\nStatement 2 is incorrect: The state does not act\nunilaterally or aggressively. Instead, it acts as a\nfacilitator or mediator, respecting the autonomy of the\nsocial partners.\nStatement 3 is correct: The model is world-famous for\npioneering \"flexicurity\"-giving employers the flexibility to\nhire and fire while ensuring the state provides robust\nunemployment benefits and active labor market training\nprograms.\nChapter 12: International Industrial Relations — Test 2 • 29 Questions | Marks: 72.5\nFont Size 10 Edition • Full Solutions\nTest 2", "page": 4}, {"id": 14, "qnum": 14, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nInternational Labour Organisation (ILO):\nThe ILO was established in 1919 under the Treaty of\nVersailles as an affiliated agency of the League of\nNations.\nIt is the only tripartite agency of the IJnited Nations,\nbringing together governments, employers, and\nworkers.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: The ILO was created in 1919\nby Part XIII of the Treaty of Versailles and was originally\nan autonomous element of the League of Nations.\nStatement 2 is correct: Its unique selling point is its\ntripartite structure, which ensures that representatives\nof workers and employers have an equal voice with\ngovernments in shaping labor standards.", "page": 4}, {"id": 15, "qnum": 15, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the International Labour Conference\n(ILC), consider the following statements:\nIt is often referred to as the international parliament of\nlabor.\nEach member state is represented by four delegates:\ntwo government delegates, one employer delegate, and\none worker delegate.\nThe employer and worker delegates must be chosen in\nagreement with the most representative industrial\norganizations of the country.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is correct: The ILC meets annually in\nGeneva and functions as a global parliament for\ncrafting international labor policies.\nStatement 2 is correct: The composition is strictly 2\n(Govt) + 1 (Employer) + 1 (Worker) per country.\nStatement 3 is correct: Article 3 of the ILO\nConstitution mandates that governments nominate non-\ngovernment delegates in agreement with the most\nrepresentative organizations of employers and workers.", "page": 4}, {"id": 16, "qnum": 16, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding\nWorkers' Participation in Management (WPM):\nJoint Management Councils (JMCs) in India are fully\nstatutory and have binding decision-making powers\nover financial restructuring.\nWorks Councils in countries like Germany serve as a\nstructural mechanism for co-determination\n(Mitbestimmung) at the enterprise level.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2 Chapter 12: International Industrial Relations — Test 2 • 29 Questions | Marks: 72.5 Font Size 10 Edition • Question Paper Test 2"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: JMCs in India have\ntraditionally been non-statutory and\nconsultative/voluntary in nature, focusing on welfare,\nsafety, and operational improvements rather than\nbinding financial veto powers.\nStatement 2 is correct: Germany's Works Councils\n(Betriebsrat) are classic examples of institutionalized\nco-determination, legally allowing workers a say in\nsocial and personnel matters.", "page": 4}, {"id": 17, "qnum": 17, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the ILO Governing Body,\nconsider the following statements:\nIt is the executive body of the International Labour\nOrganisation.\nIt meets three times a year (in March, June, and\nNovember).\nOut of the 28 government seats, 10 are permanently\nheld by member states of chief industrial importance,\nincluding India.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is correct: The Governing Body takes\nexecutive decisions, prepares the budget, and elects\nthe Director-General.\nStatement 2 is correct: It holds its regular sessions\nthree times a year in Geneva.\nStatement 3 is correct: Ten permanent government\nseats are allocated to states of \"chief industrial\nimportance\" (which includes nations like India, the USA,\nChina, Germany, Japan, etc.).", "page": 5}, {"id": 18, "qnum": 18, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nInternational Labour Office:\nIt serves as the permanent secretariat of the\nInternational Labour Organisation.\nThe Director-General of the Office is appointed directly\nby the United Nations General Assembly.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: The International Labour\nOffice in Geneva acts as the operational headquarters,\nresearch center, and permanent secretariat.\nStatement 2 is incorrect: The Director-General is\nelected and appointed by the ILO Governing Body, not\nthe UN General Assembly.", "page": 5}, {"id": 19, "qnum": 19, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding\nILO Conventions and Recommendations:\nConventions are legally binding international treaties\nonce they are ratified by a member state.\nRecommendations are non-binding guidelines that\nprovide more detailed orientation on how national\npolicies could be implemented.\nA member state is automatically deemed to have\nratified a Convention the moment it is adopted by a two-\nthirds majority at the International Labour Conference.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Ratifying a Convention creates\na formal legal obligation for the country to apply its\nprovisions.\nStatement 2 is correct: Recommendations are never\nratified; they simply serve as policy templates.\nStatement 3 is incorrect: Adoption by the ILC does\nnot mean automatic ratification. Member states must\nbring the Convention before their competent national\nauthorities (e.g., Parliament) for formal domestic\nratification.\nChapter 12: International Industrial Relations — Test 2 • 29 Questions | Marks: 72.5\nFont Size 10 Edition • Full Solutions\nTest 2", "page": 5}, {"id": 20, "qnum": 20, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding\nSocial Partnership as a model of Industrial\nRelations:\nIt emphasizes confrontational, zero-sum adversarial\ncollective bargaining where strikes are the primary tool\nof first resort.\nIt relies on a cooperative framework where employers,\nunions, and sometimes government find consensus to\nmanage economic challenges.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2 Chapter 12: International Industrial Relations — Test 2 • 29 Questions | Marks: 72.5 Font Size 10 Edition • Question Paper Test 2"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: Social partnership (common\nin countries like Austria and Ireland) explicitly moves\naway from adversarial, strike-heavy industrial warfare.\nStatement 2 is correct: It is rooted in institutionalized\nconsensus-building, social pacts, and mutual\ncompromises for macro-economic stability.", "page": 5}, {"id": 21, "qnum": 21, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Labour Welfare and Social\nSecurity, consider the following statements:\nThe ILOs Declaration of Philadelphia (1944) asserted\nthat \"labour is not a commodity\".\nSocial security focuses solely on providing occupational\nsafety inside the physical boundaries of a factory.\nThe ultimate goal of international labor standards on\nsocial security is to provide a minimum social protection\nfloor across a worker's lifecycle.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: The historic Declaration of\nPhiladelphia, which updated the ILO's aims, famously\nbegins with the axiom that labor is not a commodity.\nStatement 2 is incorrect: Social security goes far\nbeyond the factory walls; it covers contingencies across\nlife like sickness, maternity, old age, unemployment,\nand invalidity.\nStatement 3 is correct: Modern international\nstandards heavily emphasize creating global \"Social\nProtection Floors\" to guarantee basic health care and\nincome security.", "page": 6}, {"id": 22, "qnum": 22, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nLiberal Pluralism model of industrial relations:\nIt views conflict between management and labor as\ninherent but manageable through structured collective\nbargaining.\nThe state acts as the sole controller and owner of all\nproduction units, completely eliminating independent\ntrade unions.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Pluralism assumes that the\nworkplace is a coalition of competing interests\n(management and workers), and conflict is normal but\ncan be mediated through trade unions and collective\nbargaining agreements.\nStatement 2 is incorrect: State-controlled economies\nrepresent a totalitarian or highly state- centered unitary\nmodel, whereas Liberal Pluralism flourishes in free-\nmarket democracies where independent unions and\nprivate employers co-exist.", "page": 6}, {"id": 23, "qnum": 23, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nWithdrawal process from the ILO:\nAny member state can withdraw from the ILO by giving\na formal notice of its intention to do so to the Director-\nGeneral.\nA notice of withdrawal takes effect exactly six months\nafter the date of its reception by the Director-General.\nNo withdrawal affects any financial or legal obligations\narising from or assumed by virtue of membership up to\nthe date the withdrawal takes effect.\nWhich of the statements given above is/are\nincorrect?", "options": {"A": "1 only", "B": "2 only", "C": "3 only", "D": "1 and 3 only"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Article 1(5) of the ILO\nConstitution specifies that a member can withdraw by\ngiving notice to the Director-General.\nStatement 2 is incorrect: The notice of withdrawal\ntakes effect two years (not six months) after the date of\nits reception by the Director-General, provided the\nmember has fulfilled all financial obligations.\nStatement 3 is correct: All financial obligations (like\nbudgetary contributions) and obligations under ratified\nConventions remain valid until the effective date of\ndeparture.", "page": 6}, {"id": 24, "qnum": 24, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nFundamental Conventions of the ILO:\nThese conventions cover core categories: freedom of\nassociation, elimination of forced labor, abolition of child\nlabor, elimination of discrimination, and a safe/healthy\nworking environment.\nOnce a convention is categorized as a •Fundamental\nConvention\", member states are automatically\nexempted from reporting their domestic progress to the\nILO if they choose not to ratify it.\nWhich of the statements given above is/are\nincorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2 Chapter 12: International Industrial Relations — Test 2 • 29 Questions | Marks: 72.5 Font Size 10 Edition • Question Paper Test 2"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: These form the core pillars of\nthe 1998 Declaration on Fundamental Principles and\nRights at Work (expanded in 2022 to include\noccupational safety and health).\nStatement 2 is incorrect: Even if a country has not\nratified a Fundamental Convention, it is still obligated by\nvirtue of its membership in the ILO to respect, promote,\nand realize the principles contained within them, and it\nmust report on its progress annually under the follow-up\nmechanism.", "page": 6}, {"id": 25, "qnum": 25, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding India's relationship and ratification\nhistory with the ILO's Core/Fundamental\nConventions, consider the following statements:\nIndia is a founding member of the ILO and has ratified\nall core fundamental conventions without exception.\nIndia has ratified both Core Child Labor Conventions:\nConvention No. 138 (Minimum Age) and Convention\nNo. 182 (Worst Forms of Child Labour).\nIndia has ratified Core Conventions No. 87 (Freedom of\nAssociation) and No. 98 (Right to Organise and\nCollective Bargaining).\nWhich of the statements given above are incorrect?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is incorrect: While India is a founding\nmember, it has not ratified all core conventions.\nStatement 2 is correct: India ratified both C138 and\nC182 in June 2017.\nStatement 3 is incorrect: India has not ratified\nConvention No. 87 and Convention No. 98 due to\ncertain technical adjustments required in domestic\nservice rules for government employees.\nChapter 12: International Industrial Relations — Test 2 • 29 Questions | Marks: 72.5\nFont Size 10 Edition • Full Solutions\nTest 2", "page": 7}, {"id": 26, "qnum": 26, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following pairs of ILO\nFundamental Conventions:\n1. Convention No. 29: Forced Labour\n2. Convention No. 100: Equal Remuneration\n3. Convention No. 111: Minimum Age for Employment\nHow many of the pairs given above are correctly\nmatched?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Pair 1 is correct: Pair 1 is correctly matched:\nConvention No. 29 is the fundamental instrument\naddressing the suppression of forced or compulsory\nlabor.\nPair 2 is correct: Pair 2 is correctly matched:\nConvention No. 100 ensures equal remuneration for\nmen and women workers for work of equal value.\nPair 3 is incorrect: Pair 3 is incorrectly matched:\nConvention No. 111 addresses Discrimination\n(Employment and Occupation). The Minimum Age\nConvention is Convention No. 138.", "page": 7}, {"id": 27, "qnum": 27, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following bodies/components of\nthe International Labour Organisation and their\nstructural design attributes:\nInternational Labour Conference: Works as the\nlegislative assembly where each country gets exactly 4\nvotes split unevenly across social domains.\nGoverning Body: Functions as the executive council\ncomposed of 56 titular members (28 Governments, 14\nEmployers, 14 Workers).\nInternational Labour Office: Serves as the\nadministrative secretariat entirely staffed by career\ndiplomats nominated exclusively by the I-JN Security\nCouncil.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: The ILC allows 4 delegates\nper country (2 Govt, 1 Employer, 1 Worker) who vote\nindividually.\nStatement 2 is correct: The Governing Body consists\nof 56 titular members split in a 2:1:1 ratio (28\nGovernment seats, 14 Employers, 14 Workers).\nStatement 3 is incorrect: The International Labour\nOffice is staffed by independent global civil servants\nunder the leadership of the elected ILO Director-\nGeneral, completely independent of the UN Security\nCouncil nomination loops.", "page": 7}, {"id": 28, "qnum": 28, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following international models of\nWorkers' Participation in Management (WPM) and\ntheir respective historical setups:\nCo-determination (Mitbestimmung): Legal right of\nworkers in Germany to be represented on the\nsupervisory boards of companies.\nShop Floor Councils: Highly atomized enterprise-level\nstructures aimed exclusively at organizing industry-wide\naggressive picketing.\nWorks Committees: Bodies mandated under the Indian\nIndustrial Disputes Act, 1947, in factories employing\n100 or more workers to promote workplace harmony.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None Chapter 12: International Industrial Relations — Test 2 • 29 Questions | Marks: 72.5 Font Size 10 Edition • Question Paper Test 2"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: German Mitbestimmung gives\nemployees a statutory voice on company boards,\nallowing them a direct hand in management strategy.\nStatement 2 is incorrect: Shop floor or works councils\nare meant for day-to-day internal communication,\nhealth, safety, and operational issues. They are\ndesigned to streamline internal peace and productivity,\nnot to plan or organize aggressive picketing or strikes.\nStatement 3 is correct: Under Section 3 of the Indian\nIndustrial Disputes Act, 1947, the appropriate\ngovernment may order the constitution of a Works\nCommittee in an industrial establishment containing\n100 or more workmen.\nChapter 12: International Industrial Relations — Test 2 • 29 Questions | Marks: 72.5\nFont Size 10 Edition • Full Solutions\nTest 2", "page": 7}, {"id": 29, "qnum": 29, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding\nIndia's historic role and structural position in the\nInternational Labour Organisation (ILO):\nIndia is a founding member of the ILO and has held a\npermanent seat on the ILO Governing Body as one of\nthe ten countries of chief industrial importance since\n1922.\nThe first National Labour Commission of India explicitly\nrecommended that India must automatically ratify every\nILO Convention within six months of its adoption by the\nInternational Labour Conference.\nIndia's participation in the ILO is strictly bipartite,\ncompletely excluding employer federations from the\nannual international delegations to maintain state\nneutrality.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1, 2 and 3 Chapter 12: International Industrial Relations — Test 2 • 29 Questions | Marks: 72.5 Font Size 10 Edition • Question Paper"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: India has been a member of\nthe ILO since its inception in 1919 (as a signatory to the\nTreaty of Versailles). Furthermore, it holds a non-\nelective, permanent seat on the ILO Governing Body as\none of the 10 member states of \"chief industrial\nimportance.\"\nStatement 2 is incorrect: No commission or legal\nframework mandates the automatic ratification of ILO\nconventions. In India, ratification is a deliberate\nsovereign process. Conventions are carefully evaluated\nby the Ministry of Labour and Employment and the\ntripartite Indian Labour Conference against existing\ndomestic laws before any formal ratification is made.\nStatement 3 is incorrect: India's alignment with the\nILO strictly follows a tripartite structure, not a bipartite\none. The Indian delegation to the International Labour\nConference consistently includes representatives from\nthree distinct groups: the Government, Central Trade\nUnion Organisations (representing workers), and\nCouncil of Indian Employers (representing\nmanagement).\nChapter 12: International Industrial Relations — Test 2 • 29 Questions | Marks: 72.5\nFont Size 10 Edition • Full Solutions", "page": 8}];
+    const STORE_KEY = 'visionias_state_international_ir_test_2_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_006_international_ir_test_2_quiz", "title": "International IR Test 2", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "International_IR_Test_2.pdf", "href": "../pdfs/f08/International_IR_Test_2.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

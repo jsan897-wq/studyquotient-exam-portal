@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accountancy Chapter 17 Accounting Standard for Plant</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Accountancy Chapter 17 Accounting Standard for Plant</h1>
+          <p>30 EPFO Questions • 30 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Accountancy Chapter 17 Accounting Standard for Plant", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The book-keeper at Bobby Kapoor and Co. discovered\ncertain errors affecting the value of Property, Plant and\nEquipment.\nAn amount of Rs 2,300 included in repairs should have\nbeen ______. A food processor costing Rs 237 was\n______ recorded in PPE. Insurance payment of Rs 1,800\nrelating to property was ______ included in PPE. The\ncorrection of these errors will result in net change in PPE\nof ______.", "options": {"A": "Increase, Doubly, Incorrectly, Increase by Rs 263", "B": "Capitalized, Doubly, Incorrectly, Increase by Rs 263", "C": "Capitalized, Correctly, Incorrectly, Decrease by Rs 263", "D": "Expensed, Doubly, Correctly, Increase by Rs 263"}, "correctAnswer": "B", "explanation": "Capitalized, Doubly, Incorrectly,\nIncrease by Rs 263\nRepairs of Rs 2,300 should have been capitalized:\ntherefore PPE will increase. The food processor of Rs 237\nwas recorded twice: leading to overstatement: hence it\nmust be reduced. Insurance of Rs 1,800 is a revenue\nexpense: but it was incorrectly included in PPE- so it must\nbe removed.\nNet impact is calculated as follows: Increase of Rs 2,300\nminus Rs 237 minus Rs 1,800 results in net increase of\nRs 263.\nThus, the correct combination is Capitalized: Doubly\nrecorded, Incorrectly included: and Increase by Rs 263.", "page": 1}, {"id": 2, "qnum": 2, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Computer software bought for use during a single\naccounting period is ______ a machine bought for use in\nmore than one accounting period is ______, and a\nmachine bought for resale to a customer is ______.", "options": {"A": "PPE, PPE, Inventory", "B": "Expense, PPE, Inventory C. Expense, Inventory, PPE D. PPE, Expense, Inventory"}, "correctAnswer": "B", "explanation": "Expense, PPE, Inventory\nComputer software used for a single accounting period\ndoes not provide future economic benefits: hence it is\ntreated as an expense.\nA machine used for more than one accounting period\nprovides long-term benefits: therefore it is classified as\nProperty, Plant and Equipment. A machine purchased for\nresale is not used in operations but is held for sale, hence\nit is treated as inventory.", "page": 1}, {"id": 3, "qnum": 3, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements should be recognized\nas a financial asset ?\n1. A plant and machinery is purchased for Rs. 20 lakhs.\nThe future economic benefits will flow to the entity in the\nform of the capability to produce goods using the\nmachinery, sell them and earn profits. Its price can be\nmeasured reliably from the purchase invoice.\n2. Small spare parts for machinery are purchased at a\ncost of Rs. 1.25 lakhs and stored by the entity. These are\nregularly issued whenever required by the maintenance\ndepartment. The balance of the spares on hand at the\nBalance Sheet date was worth Rs. 70,000. The consumed\npart was Rs. 55,000\n3. Induga Ltd. purchased an item of machinery for Rs. 2\nlakhs, together with major spares parts worth Rs- 25,000\nnot readily available in the market.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "C", "explanation": "1 and 3\nAccording to the provisions of the Accounting Standard for\nProperty, Plant and Equipment, For an item to be\nconsidered as PPE, the following criteria should be met - It\nshould be tangible Held for use in production or supply of\nGoods or Services Held for rental to others Held for\nadministrative purposes Expected to be used for more\nthan 12 months\nHence, statements 1 and 3 should be recognized as a\nfinancial asset\nTherefore, Option C is the correct answer. All other\noptions are incorrect.\nNOTE Major Spare parts or any standby Equipment is\ntreated as asset when they are expected to be used over\nmore than one period\nAdditional Information:\nAdministrative Purposes have been included to make the\nscope wider so that the assets used for following purposes\ncomes under PPE:\n1 Selling and Distribution. (Ex: Buying a building to set up\na sales office)\n2. Financing and Accounting. (Ex: Buying a machine to\ncount notes)\n3. Personnel and other Functions. (Buying equipment for\nthe attendance of employees)\nChapter 17 | Accounting Standard for Plant", "page": 1}, {"id": 4, "qnum": 4, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "According to the provisions of AS 10 on Property, Plant\nand Equipment, the cost of excess materials resulting\nfrom a purchase error is ______ the cost of training staff\non the new asset is ______ the cost of preparing the site\nfor installation is ______ the cost of testing whether the\nasset works properly is ______ and initial operating losses\nwhile demand builds up are ______ . Identify the correct\ncombination that can be capitalized as PPE.", "options": {"A": "Capitalized, Capitalized, Capitalized, Capitalized, Capitalized", "B": "Expensed, Capitalized, Capitalized, Capitalized, Expensed", "C": "Expensed, Expensed, Capitalized, Capitalized, Expensed", "D": "Expensed, Expensed, Capitalized, Expensed, Capitalized"}, "correctAnswer": "C", "explanation": "Expensed, Expensed, Capitalized,\nCapitalized, Expensed\nCost of excess materials due to a purchase error is\nabnormal in nature and must be expensed- not\ncapitalized.\nCost of training staff does not bring the asset to its present\nlocation and condition: hence it is expensed.\nCost of preparing the site is directly attributable to making\nthe asset ready for use: therefore it is capitalized.\nCost of testing whether the asset works properly is\nnecessary to ensure the asset is ready for use: hence it is\ncapitalized. Initial operating losses while demand builds\nup are not related to bringing the asset to working\ncondition: hence they are expensed.", "page": 2}, {"id": 5, "qnum": 5, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Entity A purchased an asset on 1st January 2015 for Rs\n1,00,000 with an estimated useful life of 10 years and nil\nresidual value. On 1st January 2019, after completion of\nfour years, the directors reviewed the useful life and\nconcluded that the asset would be useful for a further 4\nyears only. The depreciation to be charged per year from\nthe 5th year onwards is ______.", "options": {"A": "Rs 10,000", "B": "Rs 15,000", "C": "Rs 60,000", "D": "Rs 40,000"}, "correctAnswer": "B", "explanation": "Rs 15,000\nInitially: depreciation per year is calculated using the\nStraight Line Method over 10 years: resulting in annual\ndepreciation of Rs 10.000. After four years: total\ndepreciation charged is Rs 40,000: leaving a carrying\namount of Rs 60,000.\nOn revision, the remaining useful life is 4 years, so the\nremaining carrying amount of Rs 60,000 is allocated over\nthese 4 years.\nThus, revised depreciation per year becomes Rs 60,000\ndivided by 4, which equals Rs 15,000 per year.\nThis change is treated as a change in accounting\nestimate: and is applied prospectively", "page": 2}, {"id": 6, "qnum": 6, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Company A buys a piece of equipment for Rs 10,700. The\nequipment has an expected life of 10 years and a salvage\nvalue of Rs 1400. Calculate the depreciation amount per\nyear under straight line basis.", "options": {"A": "Rs 1,210", "B": "Rs 1,070", "C": "Rs 930", "D": "Rs 1,033.33"}, "correctAnswer": "C", "explanation": "Rs 930\nDepreciation under straight-line basis =(Purchase Price -\nSalvage Value) / Useful Life\n= (Rs 10700 - Rs 1400) / 10 = Rs 930 per year\nHence, Option C is the correct answer. All other options\nare incorrect.", "page": 2}, {"id": 7, "qnum": 7, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following will not be included in the cost of\nPPE?", "options": {"A": "Cost of Advertising of a newly inaugurated plant", "B": "Costs of staff training of handling the machinery", "C": "Administration costs", "D": "All of the above"}, "correctAnswer": "D", "explanation": "All of the above\nCost of PPE includes -\nPurchase Price:\nIt includes import duties and non-refundable purchase\ntaxes.\nIt requires the deduction of Trade Discounts and rebates\nand any scrap value from that asset.\nDirectly Attributable costs:\nCosts of employee benefits such as water coolers, and\nmedical aid devices arising directly from the construction\nor the acquisition of the PPE-\nCosts of site preparation.\nInitial delivery and handling costs.\nInstallation and Assembly Costs.\nCosts of testing whether the asset is functioning properly:\nafter deducting the net proceeds from selling any items\nproduced while bringing the asset to that location and\ncondition.\nProfessional Fees\nDecommissioning, Restoration, or Similar Liabilities:\nInitial estimates of the cost of dismantling/\ndecommissioning: removing: and site restoration at\npresent value if the entity has an obligation that it Incurs\non the acquisition of the asset.\nAll of the options are not included in the cost of PPE-\nHence, Option D is the correct answer. All other options\nare incorrect.\nChapter 17 | Accounting Standard for Plant", "page": 2}, {"id": 8, "qnum": 8, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "James & Arun Ltd. is purchasing a second-hand grinding\nmachine from a competitor who has gone bankrupt.\nJames & Arun Ltd. will incur the following costs:\n-Agreed price to be paid to vendor, Rs 16,000\n- Dismantling the machine at its current location, Rs 1,300\n- Transportation to James & Arun's factory, Rs 700\n- Machine refurbishment costs prior to re-installation, Rs\n350\n- Re-installation, Rs 550\nAccording to AS 10 - 'Property, Plant and Equipment', the\ntotal cost included in PPE in respect of the machine\nshould be ______.", "options": {"A": "Rs 18,550", "B": "Rs 17,050", "C": "Rs 18,900", "D": "Rs 16,550"}, "correctAnswer": "C", "explanation": "Rs 18,900\nAccording to the provisions of AS - 10, all the costs\ninvolved in purchasing the asset and bringing it to put to\nuse will be added to the cost of the asset\nHence, total cost to be added here = Rs (16,000 + 1,300 +\n700 + 350 + 550) = Rs 18,900\nHence, Option C is the correct answer. All other options\nare incorrect.", "page": 3}, {"id": 9, "qnum": 9, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Cost of medical benefits to employees arising directly out\nof acquisition of PPE is ______ cost of site preparation is\n______ initial handling and delivery costs are ______ and\ncost of testing the functioning of a newly purchased asset\nis ______ with respect to directly attributable costs.", "options": {"A": "Not directly attributable, Directly attributable, Directly attributable, Directly attributable", "B": "Directly attributable, Directly attributable, Directly attributable, Directly attributable", "C": "Not directly attributable, Not directly attributable, Directly attributable, Directly attributable", "D": "Directly attributable, Not directly attributable, Directly attributable, Not directly attributable"}, "correctAnswer": "B", "explanation": "As per AS 10: directly attributable costs are those\nnecessary to bring the asset to its location and working\ncondition.\nEmployee benefits such as medical benefits arising\ndirectly from acquisition or construction of PPE are\nconsidered directly attributable.\nCost of site preparation is essential to install the asset,\nhence it is directly attributable.\nInitial handling and delivery costs are Incurred to bring the\nasset to its location, so they are directly attributable.\nCost of testing whether the asset functions properly is\nrequired before it is ready for use, thus it is directly\nattributable.\nTherefore, all the given costs qualify as directly\nattributable costs.", "page": 3}, {"id": 10, "qnum": 10, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the provisions of Company Law, if part of PPE\ncosts ______ % of the total cost of PPE, then it should be\ndepreciated separately.", "options": {"A": "2%", "B": "5%", "C": "10%", "D": "15%"}, "correctAnswer": "C", "explanation": "10%\nIn AS-10 nothing is mentioned about what is a significant\npart of the cost of PPE.\nBut schedule 2 of Company law mentions that significant\ncost means 10% i.e. part of PPE which is 10% of the cost\nof PPE shall be depreciated separately\nHence, Option C is the correct answer. All other options\nare incorrect.", "page": 3}, {"id": 11, "qnum": 11, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following with respect to cost of PPE:\nParticulars\nTreatment", "options": {"A": "Purchase Price a. Included in cost of PPE A-c, B-b, C-a", "B": "Directly Attributable Costs b. Included in cost of PPE c. Not included in cost of PPE (treated as expense) A-b, B-a, C-c", "C": "A-a, B-c, C-b Cost of inauguration of new plant", "D": "A-a, B-b, C-c"}, "correctAnswer": "D", "explanation": "A-a, B-b, C-c\nAs per AS 10 (Property, Plant and Equipment):\nPurchase Price is a basic component of asset cost and is\nalways capitalized.\nDirectly attributable costs such as installation: site\npreparation, and testing are necessary to bring the asset\nto working condition, hence included in PPE cost.\nInauguration expenses are promotional or ceremonial in\nnature and do not contribute to bringing the asset to\nusable condition: so they are expensed.\nHence, A - a, B - b, C - c- and therefore Option D is the\ncorrect answer.\nChapter 17 | Accounting Standard for Plant", "page": 3}, {"id": 12, "qnum": 12, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "An entity installed an assembly line in Year 1. Four years\nlater, Rs 1,00,000 was invested to automate the line. The\nautomation increased the market value and productive\ncapacity of the assembly line but did not affect its useful\nlife. Proper accounting for the cost of the automation\nshould be to ______.", "options": {"A": "Report it as an expense in Year 5", "B": "Establish a separate account for the Rs 1,00,000.", "C": "Allocate the cost of automation between the asset and accumulated depreciation accounts.", "D": "Debit the cost to the property, plant, and equipment account."}, "correctAnswer": "D", "explanation": "Subsequent costs are added to the carrying amount of an\nitem of PPE if it is probable that, as a result, future\neconomic benefits will be received, and the costs are\nreliably measurable.\nAn extended useful life, improved output quantity or\nquality, and reduced operating costs are all future\neconomic benefits.\nHence, the cost will be debited to the property, plant, and\nequipment account\nTherefore, Option D is the correct answer. All other\noptions are incorrect.", "page": 4}, {"id": 13, "qnum": 13, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Entity A has an existing freehold factory property, which it\nintends to knock down and redevelop. During the\nredevelopment period, the company will move its\nproduction facilities to another (temporary) site.\nWhich of the following costs can be capitalized into the\ncost of the new building?", "options": {"A": "Setup costs of Rs 5,00,000 to install machinery in the new location", "B": "Rent of Rs 15,00,000", "C": "Removal costs of Rs 3,00,000 to transport the machinery from the old location to the temporary location", "D": "None of the above"}, "correctAnswer": "D", "explanation": "None of the above\nThe costs to be Incurred by the company are costs of\nrelocating or reorganizing operations of the company and\ndo not meet the requirement of AS 10 (Revised) and\ntherefore: cannot be capitalized.\nHence, Option D is the correct answer. All other options\nare incorrect.\nAdditional Information:\nCosts that are not included as part of Cost of PPE:\nCosts of openmg a new facility or business: such as,\nInauguration costs.\nCosts of introducing a new product or service.\nCosts of conducting business in a new location or with a\nnew class of customers.\nGovernment grants for PPE-\nAdministration and other general overhead costs.\nCosts Incurred while an asset: capable of being used as\nintended, is yet to brought into use, is left idle, or is\noperating at below full capacity.\nInitial operating losses.\nCosts of relocating or reorganizing part or all of an entity's\noperations.\nChapter 17 | Accounting Standard for Plant", "page": 4}, {"id": 14, "qnum": 14, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Match the following with respect to criteria of Bearer\nPlants:\nStatements\nCriteria", "options": {"A": "Used in the production or supply of agricultural produce a. Essential condition for classification as bearer plant A-a, B-b, C-c", "B": "Expected to bear produce for more than 12 months b. Long-term productive use condition A-b, B-a, C-c", "C": "Remote likelihood of being sold as agricultural produce except scrap c. Not held for sale but for repeated use A-a, B-c, C-b", "D": "A-c, B-b, C-a"}, "correctAnswer": "A", "explanation": "A-a, B-b, C-c\nAs per Ind AS 16 (Bearer Plants):\nA bearer plant must be used in the production or supply of\nagricultural produce: hence A matches with essential\ncondition.\nIt should be expected to bear produce for more than one\nperiod (more than 12 months): indicating long-term use:\nhence B matches correctly\nThere should be a remote likelihood of sale as agricultural\nproduce: except incidental scrap: meaning it is not held for\nsale but for continuous use, hence C is correct. Thus, all\nthree conditions are satisfied together, giving the correct\nmatch A - a, B - b, C - c", "page": 5}, {"id": 15, "qnum": 15, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "An asset has a useful life of 3 years.\nCost of the asset is Rs 3,000.\nResidual Value is Rs 600.\nRate of depreciation is 50%.\nUsing Diminishing Balance Method, Depreciation expense\nfor the 3rd year will be ______.", "options": {"A": "Rs 800", "B": "Rs 300", "C": "Rs 600", "D": "Rs 900"}, "correctAnswer": "C", "explanation": "Rs 600\nYear 1 - Depreciation = Rs (3000 - 600) x 50% = Rs 1200,\nCarried forward = Rs 1,200\nYear 2 - Depreciation = Rs 1200 x 50% = Rs 600, Carried\nForward = Rs 600\nYear 3 - Depreciation = Rs 600 x 50% = Rs 600, Carried\nForward - NIL\nUnder the reducing balance method, depreciation for the\nlast year of the asset's useful life is the difference between\nthe net book value at the start of the period and the\nestimated residual value.\nBecause here accumulated depreciation = Rs 1200 + Rs\n600 + Rs 600 = Rs 2400 is same as calculated as the\nvalue of the asset reduced by the amount of salvage value\n= Rs 600, hence total cost matching as Rs 2400 + Rs 600\n= Rs 3000.\nHence, Option C is the correct answer. All other options\nare incorrect.\nSource note: The depreciation calculations and marked\nanswer are reproduced as shown; the source contains\ninconsistent arithmetic.\nChapter 17 | Accounting Standard for Plant", "page": 5}, {"id": 16, "qnum": 16, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statement is not an appropriate\nbasis for measuring the cost of property, plant, and\nequipment?\n1. The purchase price and installation costs of a\nproductive asset should be included in the asset's cost\n2. Proceeds obtained in the process of readying the land\nfor its intended purpose, such as from the sale of cleared\ntimber, should be recognized immediately as income.\n3. The costs of improvements to equipment incurred after\nits acquisition should be added to the asset's cost if they\nincrease future service potential.\n4. All costs incurred in the construction of a plant building,\nfrom excavation to completion, should be considered as\npart of the asset's cost.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "only 2"}, "correctAnswer": "D", "explanation": "only 2\nAccordingly, items of property, plant, and equipment\n(PPE) that meet the recognition criterion are initially\nmeasured at cost\nThe cost includes the purchase price (minus trade\ndiscounts and rebates, plus purchase taxes) and the\ndirectly attributable costs of bringing the assets to working\ncondition for their intended use. Hence, Statement 1 is\ncorrect.\nDirectly attributable costs include site preparation,\ninstallation, initial delivery and handling, architect and\nequipment fees, costs of removing the assets and\nrestoring the site, etc.\nThe costs of improvements to equipment incurred after its\nacquisition should be added to the asset's cost if they\nincrease future service potential. Hence, Statement 3 is\ncorrect.\nAll costs incurred in the construction of a plant building,\nfrom excavation to completion, should be considered as\npart of the asset's cost. Hence, Statement 4 is correct.\nAccordingly, the cost of land includes the cost of obtaining\nthe land and readying it for its intended uses, but it is\ninappropriate to recognize the proceeds related to site\npreparation immediately in profit or loss. Hence,\nStatement 2 is incorrect.\nThey should be treated as reductions in the price of the\nland.", "page": 6}, {"id": 17, "qnum": 17, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following will be the cost of PPE and be\nincluded in the asset in the financial statements?", "options": {"A": "The director of ABC Ltd purchases a villa for his personal use", "B": "ABC Ltd buys a land in a remotest part of Africa whose cost can't be measured reliably", "C": "ABC Ltd purchases a hotel but it has no use to the company", "D": "None of the above"}, "correctAnswer": "D", "explanation": "None of the above\nFor the cost of PPE to be included in the asset in the\nfinancial statements: the following conditions should be\nmet -\n1. The item should be expected to provide future\neconomic benefits to the enterprise.\n2. The cost of the item can be measured reliably.\nOption A, Option B, and Option C does not follow the\nabove conditions.\nHence, Option D is the correct answer. All other options\nare incorrect.\nChapter 17 | Accounting Standard for Plant", "page": 6}, {"id": 18, "qnum": 18, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A manufacturing entity, Alpha Ltd., has been using a\nmachine for the past few years. The machine was\noriginally purchased at a cost of Rs 10,00,000. Over time,\nthe company has charged depreciation amounting to Rs\n3,00,000 and has also recognized an impairment loss of\nRs 1,00,000 due to a decline in its recoverable value.\nWhile preparing the balance sheet, the accountant needs\nto determine the correct amount at which this asset should\nbe reflected, commonly referred to as its \"carrying value.\"\nIn this context, the accountant evaluates different possible\ninterpretations of carrying value such as whether it\nrepresents the cost less residual value, or the higher of\nvalue in use and recoverable amount, or the amount after\nadjusting for depreciation and impairment.", "options": {"A": "The amount at which the asset is recognised in the balance sheet after deducting any accumulated depreciation and accumulated impairment losses", "B": "The higher of the asset's value in use and its recoverable amount", "C": "The cost of the asset less its residual value", "D": "The higher of the asset's NRV and its value in use"}, "correctAnswer": "A", "explanation": "The term \"carrying value\" (or carrying amount) refers to\nthe amount at which an asset is recognized in the balance\nsheet after adjusting for accumulated depreciation and\naccumulated impairment losses.\nIn the given case, the asset's original cost is reduced by\nboth depreciation (Rs 3,00,000) and impairment loss (Rs\n1,00,000) to arrive at its carrying amount.\nOption B is Incorrect because recoverable amount itself is\ndefined as the higher of value in use and fair value less\ncosts to sell: not carrying value.\nOption C only considers depreciation logic but ignores\nimpairment: hence it is Incomplete.\nOption D confuses concepts with NRV, which is relevant\nfor inventory: not PPE.\nHence: the correct Interpretation is that carrying value\nequals cost minus accumulated depreciation minus\naccumulated impairment losses.", "page": 7}, {"id": 19, "qnum": 19, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The objective of this Standard is to prescribe the\naccounting treatment for property, plant and equipment so\nthat users of the financial statements can discern\ninformation about an entity's investment in its property,\nplant and equipment and the changes in such investment.\nWhich of the following Ind AS constitutes the above\nobjective ?", "options": {"A": "Ind AS 10", "B": "Ind AS 107", "C": "Ind AS 16", "D": "Ind AS 113"}, "correctAnswer": "C", "explanation": "Ind AS 16\nInd AS 16 - Property Plant and Equipment\nThe objective of this Standard is to prescribe the\naccounting treatment for property, plant and equipment so\nthat users of the financial statements can discern\ninformation about an entity's investment in its property\nplant and equipment and the changes in such investment.\nThe principal issues in accounting for property, plant and\nequipment are the recognition of the assets, the\ndetermination of their carrying amounts and the\ndepreciation charges and impairment losses to be\nrecognised in relation to them.\nHence, Option C is the correct answer. All other options\nare incorrect.", "page": 7}, {"id": 20, "qnum": 20, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "The H&W Co. acquired a new industrial washing machine,\nthe list price of which was Rs 52,000. The supplier allowed\na trade discount of Rs 4,000 off the list price. On delivery,\nthe cost of installing the machine in its desired location\nwas Rs 950.\nAccording to AS - 10 - 'Property, Plant and Equipment',\nwhat is the cost of the machine to be capitalised?", "options": {"A": "RS 48,000", "B": "Rs 52,950", "C": "Rs 48,950", "D": "Rs 56,950"}, "correctAnswer": "C", "explanation": "Rs 48,950\nAccording to the provisions of AS - 10, all the costs\ninvolved in purchasing the asset and bringing it to put to\nuse will be added to the cost of the asset\nHence, total cost to be added here = Rs ( 52,000 - 4,000)\n+ Rs 950 = Rs 48,950\nTherefore, Option C is the correct answer. All other\noptions are incorrect.\nNOTE Trade discount will not be added to the cost of the\nmachine\nChapter 17 | Accounting Standard for Plant", "page": 7}, {"id": 21, "qnum": 21, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements is/are correct?\n1. Agricultural Produce is the harvested product of\nbiological assets of the enterprise.\n2. Depreciable amount is the cost of an asset, or other\namount substituted for cost, less its residual value.\n3. Fair value is the amount for which an asset could be\nexchanged between knowledgeable, willing parties in an\narm's length transaction.", "options": {"A": "1 and 2", "B": "2 and 3", "C": "1 and 3", "D": "All of the above"}, "correctAnswer": "D", "explanation": "All of the above\nAgricultural Produce is the harvested product of biological\nassets of the enterprise. Hence, Statement 1 is correct.\nBiological Asset is a living animal or plant.\nDepreciable amount is the cost of an asset or other\namount substituted for cost: less its residual value. Hence,\nStatement 2 is correct.\nDepreciation is the systematic allocation of the\ndepreciable amount of an asset over its useful life.\nThe residual value of an asset is the estimated amount\nthat an enterprise would currently obtain from disposal of\nthe asset: after deducting the estimated costs of disposal:\nif the asset were already of the age and in the condition\nexpected at the end of its useful life.\nFair value is the amount for which an asset could be\nexchanged between knowledgeable, willing parties in an\narm's length transaction. Hence, Statement 3 is correct.", "page": 8}, {"id": 22, "qnum": 22, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "An ______ is the amount by which the carrying amount of\nan asset exceeds its recoverable amount.", "options": {"A": "impairment profit", "B": "impairment loss", "C": "impairment income D. impairment gain"}, "correctAnswer": "B", "explanation": "impairment loss\nAn impairment loss is the amount by which the carrying\namount of an asset exceeds its recoverable amount\nAn impairment loss is a recognized reduction in the\ncarrying amount of an asset that is triggered by a decline\nin its fair value.\nHence, Option B is the correct answer. All other options\nare incorrect.\nExample:\nCar: Carrying value in Balance sheet = 200000\nNew model is launched for the car and old models are not\nselling in market now. Their value has reduced by huge\namount\nSuddenly fair value becomes = 1,000000\nAn asset impairment arises when there is a sudden drop\nin the fair value of an asset below its recorded cost\nImpairment loss = 200000 - 100000 = 100000\nSometimes the impairment loss is compensated through\ninsurance or other agreements\nSource note: The diagram shows fair value as 1,000000,\nwhile its loss calculation uses 100000; both are retained\nfrom the source.", "page": 8}, {"id": 23, "qnum": 23, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following situations and identify the correct\nmatch:\n1. AS 10 is also known as Accounting Standard for Fixed\nAssets.\n2. AS 6 was withdrawn after the issuance of AS 10\nProperty, Plant and Equipment.\n3. Ind AS 16 deals with Property, Plant and Equipment.", "options": {"A": "Incorrect, Incorrect, Correct", "B": "Correct, Incorrect, Correct C. Incorrect, Correct, Incorrect D. Incorrect, Correct, Correct"}, "correctAnswer": "D", "explanation": "Incorrect, Correct, Correct\nStatement 1 is Incorrect because the revised AS 10 is\ntitled \"Property, Plant and Equipment\", not \"Fixed Assets.\"\nThe earlier version used that terminology, but the revised\nstandard changed its scope and name. Statement 2 is\ncorrect since AS 6 (Depreciation Accounting) was\nwithdrawn after the revised AS 10 incorporated\ndepreciation principles within itself Statement 3 is correct\nbecause Ind AS 16 specifically governs Property: Plant\nand Equipment under the Ind AS framework. Thus, the\ncorrect sequence is: Incorrect: Correct: Correct\nChapter 17 | Accounting Standard for Plant", "page": 8}, {"id": 24, "qnum": 24, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following will be the correct journal entry for\nthe depreciation on Machinery?", "options": {"A": "Depreciation A/c Dr. To Machinery A/c", "B": "Machinery A/c Dr To Depreciation A/c", "C": "Depreciation A/c Dr. To Asset A/c", "D": "Asset A/c Dr. To Depreciation A/c"}, "correctAnswer": "A", "explanation": "Depreciation A/c Dr. To Machinery\nA/c\nThe correct journal entry-\nDepreciation A/c Dr.\nTo Machinery A/c\nHence, Option A is the correct answer. All other options\nare incorrect.\nDepreciation A/c debit because depreciation is (Nominal\nAccount) depreciation is one type of expenditure. We all\nknow expenditure A/c is debit, based on the Debit and\nCredit Rule.\nMachinery A/c is assets and assets is (Real Account).\nTherefore Machinery A/c Credit because of machinery a/c\ndecrease, machinery a/c credit based on the Debit and\nCredit Rule.", "page": 9}, {"id": 25, "qnum": 25, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements is/are incorrect?", "options": {"A": "A decrease in the carrying amount of an asset arising on revaluation should be credited directly to owners' interests under the heading of revaluation surplus.", "B": "An increase in the carrying amount of an asset arising on revaluation should be charged to the statement of profit and loss.", "C": "Depreciation is the decrease in the value of assets", "D": "Both A and B"}, "correctAnswer": "D", "explanation": "Both A and B\nAn increase in the carrying amount of an asset arising on\nrevaluation should be credited directly to owners' interests\nunder the heading of revaluation surplus. Hence, Option A\nis incorrect. However, the increase should be recognised\nin the statement of profit and loss to the extent that it\nreverses a revaluation decrease of the same asset\npreviously recognised in the statement of profit and loss.\nA decrease in the carrying amount of an asset arising on\nrevaluation should be charged to the statement of profit\nand loss. However, the decrease should be debited\ndirectly to owners' interests under the heading of\nrevaluation surplus to the extent of any credit balance\nexisting in the revaluation surplus in respect of that asset\nHence, Option B is incorrect.\nDepreciation is the decrease in the value of assets.\nHence, Option C is a correct statement.", "page": 9}, {"id": 26, "qnum": 26, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements is/are correct?", "options": {"A": "Freehold land is depreciable.", "B": "If land and building is acquired together then building will not be depreciated.", "C": "Units of production method is a type of method of production.", "D": "Methods of depreciation are of three types."}, "correctAnswer": "D", "explanation": "Methods of depreciation are of\nthree types.\nFree hold Land is not depreciated because the land is\nassumed to have an unlimited useful life. Hence, Option A\nis incorrect.\nLand and Building will be accounted separately. Land has\nunlimited useful life so it will not be depreciated. However,\nBuilding has limited useful life. Therefore: it will be\ndepreciated. Hence, Option B is incorrect.\nUnits of production method is a type of method of\ndepreciation. Hence, Option C is incorrect.\nMethods of depreciation are of three types. Hence, Option\nD is the correct answer. Straight Line Method. Diminishing\nBalance Method. Units of Production Method.\nAdditional Information: Methods of Depreciation\nStraight-line method: Results in a constant charge over\nthe useful life if the residual value of the asset does not\nchange.\nDiminishing balance method: Results in a decreasing\ncharge over the useful life.\nUnits of production method: Results in a charge based on\nthe expected use or output.", "page": 9}, {"id": 27, "qnum": 27, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "______ is the estimated book value of an asset after\ndepreciation is complete.", "options": {"A": "Premium Value", "B": "Salvage Value", "C": "Par Value D. Final Value"}, "correctAnswer": "B", "explanation": "Salvage Value\nSalvage value is the estimated book value of an asset\nafter depreciation is complete. Hence, Option B is the\ncorrect answer.\nThe salvage value of an asset is based on what a\ncompany expects to receive in exchange for selling or\nparting out the asset at the end of its useful life.\nHence, Option B is the correct answer. All other options\nare irrelevant.\nChapter 17 | Accounting Standard for Plant", "page": 9}, {"id": 28, "qnum": 28, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "A manufacturing entity, Beta Ltd., has recently acquired a\nmachine for its production process. While finalizing its\naccounting policies, the finance team is discussing how to\ndetermine the useful life of the asset. One view suggests\nthat useful life should be based on the time period for\nwhich the asset is expected to be available for use, while\nanother view argues that it should depend on the total\noutput or number of units expected to be produced using\nthe asset. Meanwhile, a junior accountant mistakenly\nconfuses useful life with the concept of recoverable\namount, which is based on net selling price and value in\nuse. The management now needs to identify the correct\nunderstanding of useful life as per accounting standards.", "options": {"A": "The period over which an asset is expected to be available for use by an enterprise", "B": "The number of production or similar units expected to be obtained from the asset by an enterprise", "C": "The higher of an asset's net selling price and its value in use", "D": "Both A and B"}, "correctAnswer": "D", "explanation": "Both A and B\nIt may be the period of time over which the asset is\nexpected to be used by the enterprise.\nAlternatively: it may be based on the number of units of\nproduction or similar output expected from the asset.\nThus, both time-based and output-based approaches are\nvalid for determining useful life.\nOption C is Incorrect because it describes recoverable\namount: which is the higher of net selling price and value\nin use, and is unrelated to useful life.\nHence: both A and B are correct.", "page": 10}, {"id": 29, "qnum": 29, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is not a class of PPE?", "options": {"A": "Land", "B": "Machinery", "C": "Aircraft", "D": "None of the above"}, "correctAnswer": "D", "explanation": "None of the above\nClass of PPE is a grouping of assets of a similar nature\nand use in operations of an enterprise:\nLand\nLand and Buildings\nMachinery\nShips\nAircraft\nMotor Vehicles\nFurniture and Fixtures\nOffice Equipments\nBearer Plants\nAll options are class of PPE. Hence, Option D is the\ncorrect answer.", "page": 10}, {"id": 30, "qnum": 30, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following is the correct formula for\nstraight-line depreciation?", "options": {"A": "Straight-Line Depreciation = (Purchase Price + Salvage Value) / Useful Life", "B": "Straight-Line Depreciation = (Purchase Price - Salvage Value) / Useful Life", "C": "Straight-Line Depreciation = Purchase Price - Salvage Value", "D": "Straight-Line Depreciation = Purchase Price/ Useful Life"}, "correctAnswer": "B", "explanation": "Straight-Line Depreciation Formula Straight-Line\nDepreciation = (Purchase Price - Salvage Value) / Useful\nLife\nDepreciation is defined as the gradual decline in value of a\nfixed asset (i.e. property, plant & equipment) over its\nuseful life, which is the estimated duration that the asset is\nexpected to provide economic benefits.\nIn the straight-line method of depreciation, the value of an\nasset is reduced in equal installments in each period until\nthe end of its useful life.\nHence, Option B is the correct answer. All other options\nare incorrect.", "page": 10}];
+    const STORE_KEY = 'visionias_state_accountancy_chapter_17_accounting_standard_for_plant_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_103_accountancy_chapter_17_accounting_standard", "title": "Accountancy Chapter 17 Accounting Standard for Plant", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Accountancy_Chapter_17_Accounting_Standard_for_Plant.pdf", "href": "../pdfs/f42/Accountancy_Chapter_17_Accounting_Standard_for_Plant.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

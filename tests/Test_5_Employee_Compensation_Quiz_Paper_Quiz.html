@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test 5 Employee Compensation - Quiz Paper</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Test 5 Employee Compensation - Quiz Paper</h1>
+          <p>29 EPFO Questions • 29 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Test 5 Employee Compensation - Quiz Paper", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the legislative history and background of the Employee's\nCompensation Act, 1923:\n1. The introduction of modern machinery and factory systems increased occupational hazards,\nprompting the need for legal safeguards for workers.\n2. The Act was enacted primarily to replace common law doctrines such as the doctrine of common\nemployment and defense of assumed risk which favored employers.\n3. The Employee's Compensation Act was originally enacted under the title of the Workmen's\nCompensation Act, 1923.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is CORRECT: Industrial expansion and mechanization increased workplace hazards,\ncreating an urgent legislative need for workers' social security and statutory compensation.\nStatement 2 is CORRECT: The Act was enacted to replace archaic common-law defenses (such as\nthe doctrine of common employment, voluntary assumption of risk, and contributory negligence)\nwhich severely prejudiced workers.\nStatement 3 is CORRECT: The Act was originally enacted under the title of the Workmen's\nCompensation Act, 1923, and was renamed the Employee's Compensation Act, 1923 through the\n2009 Amendment.", "page": 2}, {"id": 2, "qnum": 2, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the primary objectives of the Employee's Compensation\nAct, 1923:\n1. To provide suitable financial relief to employees and their dependents in case of industrial\naccidents resulting in death or disablement.\n2. To cast a statutory liability upon the employer to pay compensation irrespective of personal fault or\nnegligence.\n3. To establish an exclusive criminal prosecution tribunal against employers for unsafe working\nconditions.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: The primary objective of the Act is to provide expeditious financial relief\nand social security to employees and their dependents in cases of industrial accidents resulting in\ndeath or disablement.\nStatement 2 is CORRECT: The Act establishes strict statutory liability on the employer to pay\ncompensation irrespective of personal fault, negligence, or lack thereof.\nStatement 3 is INCORRECT: The Act is a civil social security measure providing monetary\ncompensation; it does not function as an exclusive criminal prosecution tribunal against employers.", "page": 2}, {"id": 3, "qnum": 3, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding key definitions under Section 2 of the Employee's\nCompensation Act, 1923:\n1. Dependent includes a widow, a minor legitimate son, and an unmarried legitimate daughter\nregardless of their financial dependency.\n2. Partial disablement refers to disablement that reduces the earning capacity of an employee in\nevery employment which he was capable of undertaking at that time.\n3. Total disablement is deemed to result from every injury specified in Part I of Schedule I of the Act.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is CORRECT: Under Section 2(1)(d)(i), primary dependents (widow, minor legitimate\nson, unmarried legitimate daughter) qualify as statutory dependents unconditionally without needing\nproof of financial dependency.\nStatement 2 is INCORRECT: Reducing earning capacity in every employment defines total\ndisablement under Section 2(1)(l); partial disablement under Section 2(1)(g) reduces capacity in the\nemployment the worker was capable of undertaking at the time of the accident.\nStatement 3 is CORRECT: Section 2(1)(l) explicitly deems permanent total disablement to result\nfrom every injury specified in Part I of Schedule I.", "page": 2}, {"id": 4, "qnum": 4, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the employer's liability under Section 3 of the Act:\n1. The employer is liable if personal injury is caused to an employee by accident arising out of and in\nthe course of employment.\n2. The employer is liable to pay compensation for any injury which does not result in total or partial\ndisablement for a period exceeding three days.\n3. The employer is not liable for non-fatal injuries if the accident is directly attributable to the\nemployee being under the influence of drink or drugs.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is CORRECT: Section 3(1) establishes the foundational condition for employer liability:\npersonal injury caused to an employee by accident arising out of and in the course of employment.\nStatement 2 is INCORRECT: Section 3(1)(a) specifically relieves the employer from liability for any\ninjury which does not result in total or partial disablement exceeding three days (statutory waiting\nperiod).\nStatement 3 is CORRECT: Under Section 3(1)(b)(i), the employer is not liable for non-fatal injuries if\nthe accident was directly attributable to the employee being under the influence of drink or drugs at\nthe time.", "page": 3}, {"id": 5, "qnum": 5, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the principles affirmed in judicial decisions like Shahu\nSampatrao Jadhavar v. Chairman, Sugar Factory (2025):\n1. The expression \"arising out of employment\" denotes a causal connection between the\nemployment and the accidental injury.\n2. An accident occurring during travel provided by the employer as a duty or obligation falls within the\ndoctrine of implied extension of employment.\n3. Injuries sustained by an employee off-duty far outside workplace premises without any nexus to\nwork are always compensable under Section 3.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Courts consistently hold that \"arising out of employment\" requires a\ncausal link showing that the employment duties or workplace environment contributed to the injury.\nStatement 2 is CORRECT: Under the doctrine of notional extension reaffirmed in recent judicial\nprecedents, traveling to or from work using employer-provided or authorized transport falls within the\ncourse of employment.\nStatement 3 is INCORRECT: Purely private accidents occurring off-duty outside workplace\npremises without any causal or geographical nexus to employment duties are not compensable\nunder Section 3.", "page": 3}, {"id": 6, "qnum": 6, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Prabhakar Maruti Garvali v. Another (2025) and its\ninterpretation of Section 3:\n1. Reaffirmed that the burden of proof initially lies on the claimant to establish that the accident arose\nout of and in the course of employment.\n2. Held that stress and strain inherent in industrial employment causing heart failure can constitute\npersonal injury by accident.\n3. Ruled that pre-existing medical conditions automatically disqualify an employee from receiving\nstatutory compensation.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: The burden of proof rests primarily upon the claimant to establish that\nthe injury or accident arose out of and in the course of employment.\nStatement 2 is CORRECT: Judicial precedent affirms that severe stress, strain, or physical exertion\ninherent in work duties causing sudden heart failure can constitute personal injury by accident.\nStatement 3 is INCORRECT: A pre-existing disease or condition does not disqualify a claimant from\nreceiving compensation if work-related exertion aggravated or accelerated the collapse.", "page": 3}, {"id": 7, "qnum": 7, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the calculation of compensation under Section 4 in case\nof death:\n1. Compensation in case of death is calculated as an amount equal to 50% of the monthly wages of\nthe deceased employee multiplied by the relevant factor.\n2. The minimum statutory compensation amount prescribed for death resulting from injury is fixed by\ncentral notification.\n3. Monthly wages for the purpose of statutory calculation are subject to a maximum ceiling limit\nspecified by the Central Government.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is CORRECT: Under Section 4(1)(a), where death results from injury, statutory\ncompensation is 50% of the deceased employee's monthly wages multiplied by the relevant factor.\nStatement 2 is CORRECT: The Act specifies a statutory minimum floor limit (currently I1,20,000)\nbelow which fatal accident compensation cannot fall.\nStatement 3 is CORRECT: Under Section 4(1B), monthly wages for computing compensation are\nsubject to a statutory ceiling limit specified by Central Government notification (currently I15,000 per\nmonth).", "page": 4}, {"id": 8, "qnum": 8, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 4 for permanent total disablement:\n1. The percentage taken for calculating compensation in permanent total disablement is 60% of\nmonthly wages multiplied by the relevant factor.\n2. The relevant factor decreases as the age of the injured employee increases.\n3. In addition to statutory compensation, the employer is liable to pay simple funeral expenses up to\nthe prescribed limit in all disablement cases.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Under Section 4(1)(b), compensation for permanent total disablement is\ncalculated as 60% of monthly wages multiplied by the relevant factor.\nStatement 2 is CORRECT: In Schedule IV, the statutory relevant factor systematically decreases as\nage increases, reflecting remaining working life expectancy.\nStatement 3 is INCORRECT: Under Section 4(4), funeral expenses (up to I15,000) are statutory\ndues payable specifically in cases resulting in death, not in non-fatal permanent disablement cases.", "page": 4}, {"id": 9, "qnum": 9, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 4A of the Employee's Compensation Act:\n1. Compensation under Section 4 shall be paid as soon as it falls due.\n2. If an employer defaults in paying compensation within one month from the date it fell due, simple\ninterest is payable.\n3. The penalty imposed under Section 4A for unjustifiable delay cannot exceed 50% of the\ncompensation amount.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is CORRECT: Section 4A(1) mandates that compensation shall be disbursed by the\nemployer as soon as it becomes due.\nStatement 2 is CORRECT: Section 4A(3)(a) provides that if an employer defaults in paying\ncompensation within one month from the due date, simple interest at 12% per annum (or specified\nhigher bank lending rate) must be paid.\nStatement 3 is CORRECT: Section 4A(3)(b) empowers the Commissioner to levy a statutory penalty\nup to 50% of the compensation amount if the employer's delay is unjustifiable.", "page": 4}, {"id": 10, "qnum": 10, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the ruling in Mohammad Masood v. The New India\nAssurance Co. Ltd. (2025):\n1. Clarified that interest under Section 4A accrues from the date of the accident and not from the date\nof adjudication.\n2. Held that insurance companies are liable to reimburse the statutory penalty imposed on the\nemployer for default.\n3. Emphasized that statutory liability to pay interest for delay is integral to the beneficial character of\nthe Act.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is CORRECT: The Supreme Court confirmed in settled jurisprudence that statutory\ncompensation falls due on the date of the accident, and interest under Section 4A runs from the\naccident date, not from the date of the award.\nStatement 2 is INCORRECT: While insurers are liable for basic compensation and statutory interest,\npenalties imposed under Section 4A(3)(b) for personal employer default are the liability of the\nemployer and cannot be passed to the insurer.\nStatement 3 is CORRECT: The Supreme Court emphasized that statutory interest is an integral\nfacet of beneficial social legislation meant to cushion the claimant against wrongful withholding.", "page": 5}, {"id": 11, "qnum": 11, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements in light of Kamal Dev Prasad v. Mahesh Forge (2025):\n1. Assessed loss of earning capacity in non-scheduled injuries must be determined with expert\nmedical evidence.\n2. The Commissioner cannot arbitrarily ignore certified medical opinion regarding functional disability.\n3. Loss of earning capacity is strictly equal to physical disability percentage in every mechanical\ntrade.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Under Section 4(1)(c)(ii), in cases of non-scheduled injuries, the loss of\nearning capacity must be evaluated and assessed by a qualified medical practitioner.\nStatement 2 is CORRECT: Judicial precedent establishes that Commissioners cannot arbitrarily\ndisregard or substitute certified expert medical opinions regarding loss of earning capacity without\nsound legal grounds.\nStatement 3 is INCORRECT: Physical disability percentage does not automatically equate to loss of\nearning capacity; a minor physical disability can result in 100% loss of earning capacity depending on\nthe specific trade requirements.", "page": 5}, {"id": 12, "qnum": 12, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 5 for method of calculating monthly wages:\n1. Where the employee was in continuous service for twelve months prior to the accident, the\nmonthly wage is one-twelfth of total wages due in that period.\n2. Where continuous service was less than a month, wages are computed based on average monthly\nearnings of a similarly employed worker.\n3. Monthly wages include travel allowances, bonus payments, and employer contributions to pension\nfunds.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Section 5(a) provides that where service was continuous for twelve\nmonths prior to the accident, monthly wages equal one-twelfth of the total wages earned during that\nperiod.\nStatement 2 is CORRECT: Section 5(b) provides that where service was less than one month,\nwages are calculated based on the monthly earnings of a similarly employed worker in the same\nlocality and grade.\nStatement 3 is INCORRECT: Under Section 2(1)(m), wages exclude traveling\nallowances/concessions, pension contributions, special expenses, and discretionary bonuses.", "page": 5}, {"id": 13, "qnum": 13, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 7 regarding half-monthly payments:\n1. Half-monthly payments are paid for temporary total or partial disablement.\n2. Any agreement for commutation of half-monthly payments into a lump sum must be registered with\nthe Commissioner.\n3. Half-monthly payments can be converted into a lump sum only by a bilateral agreement and never\nby Commissioner order.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Under Section 4(1)(d), half-monthly payments are payable to an\nemployee during periods of temporary total or partial disablement.\nStatement 2 is CORRECT: Under Section 7 read with Section 28, any memorandum of agreement\nfor commuting half-monthly payments into a lump sum must be submitted to and registered by the\nCommissioner.\nStatement 3 is INCORRECT: Section 7 expressly empowers the Commissioner, upon application by\neither party, to commute half-monthly payments into a lump sum after payments have continued for\nnot less than six months.", "page": 6}, {"id": 14, "qnum": 14, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 8 on distribution of compensation:\n1. Compensation for death or to a person under legal disability cannot be paid directly by the\nemployer to the employee or dependent.\n2. All compensation for death must be deposited by the employer with the Commissioner.\n3. Direct payment made by an employer to dependents in fatal cases is recognized as valid\ndischarge of statutory debt.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Section 8(1) strictly prohibits direct payment of compensation by the\nemployer to an employee or dependent where the injury results in death or the person is under legal\ndisability.\nStatement 2 is CORRECT: All compensation payable in fatal cases must be deposited directly with\nthe Commissioner, who possesses exclusive authority to apportion and disburse it.\nStatement 3 is INCORRECT: Direct payments made by the employer to dependents of a deceased\nworker are not recognized as valid discharge of statutory debt under Section 8(1), subject only to\nsmall advances for funeral expenses up to I15,000.", "page": 6}, {"id": 15, "qnum": 15, "section": "Questions 1–15", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 9 regarding protection of compensation:\n1. Compensation payable under the Act cannot be assigned, charged, or attached by court decree.\n2. Compensation cannot pass to any person other than the employee or dependents by operation of\nlaw.\n3. Set-offs against employer loans or wage advances can be deducted directly from statutory\ncompensation without Commissioner sanction.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Section 9 provides statutory protection ensuring that compensation\ncannot be assigned, charged, or attached under any decree or court order.\nStatement 2 is CORRECT: Compensation cannot pass to any person other than the employee or\nstatutory dependents by operation of law, ensuring social security benefits remain with beneficiaries.\nStatement 3 is INCORRECT: Section 9 prohibits any set-off or deduction against employer loans or\nclaims from statutory compensation payable under the Act.", "page": 6}, {"id": 16, "qnum": 16, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 10 on notice and claim procedures:\n1. No claim for compensation shall be entertained by a Commissioner unless notice of the accident is\ngiven as soon as practicable.\n2. The statutory claim for compensation must ordinarily be preferred before the Commissioner within\ntwo years of the occurrence of the accident or death.\n3. The Commissioner has no discretionary power to condone delays in filing claims beyond the\nstatutory period.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Under Section 10(1), notice of the accident must be served on the\nemployer as soon as practicable before a claim is entertained.\nStatement 2 is CORRECT: Section 10(1) establishes an ordinary statutory limitation period of two\nyears from the occurrence of the accident or death for preferring claims before the Commissioner.\nStatement 3 is INCORRECT: The 5th proviso to Section 10(1) expressly empowers the\nCommissioner to condone delays and entertain claims filed after two years if satisfied there was\nsufficient cause.", "page": 7}, {"id": 17, "qnum": 17, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 10A (Statements regarding fatal accidents):\n1. Where a Commissioner receives information regarding a fatal accident, he may send a notice\nrequiring the employer to submit a statement.\n2. The employer must submit a statement within 30 days explaining whether he is liable to deposit\ncompensation.\n3. If the employer disclaims liability, he must state the grounds on which he disclaims it.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is CORRECT: Under Section 10A(1), when a Commissioner receives information of a\nfatal accident, he may issue notice requiring the employer to submit a detailed statement.\nStatement 2 is CORRECT: The employer is required to submit a statement within 30 days of notice\nstating whether he accepts liability to deposit compensation.\nStatement 3 is CORRECT: If the employer disclaims liability, Section 10A mandates that he must\nindicate the specific factual and legal grounds on which liability is disclaimed.", "page": 7}, {"id": 18, "qnum": 18, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 10B (Reports of fatal accidents and serious\nbodily injuries):\n1. Employer must report fatal accidents or serious bodily injuries occurring on premises to the\nauthority within seven days.\n2. Serious bodily injury means injury involving permanent loss of or injury to sight, hearing, or limb.\n3. Notice is not required if the accident is governed by the Factories Act or Mines Act reporting\nmechanisms.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Under Section 10B(1), employers must send a formal report of fatal\naccidents and serious bodily injuries occurring on their premises within seven days to the\nCommissioner.\nStatement 2 is CORRECT: Section 10B(2) defines serious bodily injury as involving permanent loss\nof or injury to sight, hearing, or limb, or fractures of major bones.\nStatement 3 is INCORRECT: The statutory reporting duty under Section 10B applies concurrently;\nobligations under the Factories Act or Mines Act do not absolve compliance under this Act.", "page": 7}, {"id": 19, "qnum": 19, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 11 (Medical Examination):\n1. An employee giving notice of an accident must submit to a free medical examination provided by\nthe employer.\n2. If the employee refuses to submit to medical examination, his right to compensation is suspended\nduring the continuance of refusal.\n3. If an employee dies during the period of suspension, the employer remains liable to pay full\ncompensation unconditionally.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Section 11(1) requires an employee who has given notice of an accident\nto submit to medical examination by a qualified practitioner provided free of cost by the employer.\nStatement 2 is CORRECT: Section 11(2) specifies that unjustified refusal or obstruction to undergo\nmedical examination results in suspension of the right to compensation during such refusal.\nStatement 3 is INCORRECT: Under Section 11(6), if the worker dies during refusal without\nsubmitting to examination, the Commissioner has full discretion to withhold or reduce compensation.", "page": 7}, {"id": 20, "qnum": 20, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 15 (Masters and Seamen):\n1. The Act extends compensation rights to masters and seamen employed on Indian ships.\n2. Notice of accident and claim for compensation may be served on the master of the ship.\n3. Compensation claim time limits begin from the date the ship is reported lost with all hands in cases\nof total loss.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "Statement 1 is CORRECT: Section 15 extends and modifies the provisions of the Act to apply to\nmasters, seamen, and apprentices serving aboard Indian-registered vessels.\nStatement 2 is CORRECT: Section 15(1)(a) provides that service of notice on the master of the ship\nis deemed to be valid service of notice on the employer.\nStatement 3 is CORRECT: Section 15(1)(e) provides that where a ship is lost with all hands, the\nclaim limitation period commences from the date the ship is officially presumed lost.", "page": 8}, {"id": 21, "qnum": 21, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 15A (Captains and Crew of Aircrafts):\n1. Applies to aircraft commanders, pilots, and crew members employed on aircraft registered in India.\n2. Protects crew members employed outside India on foreign aircraft owned by Indian companies.\n3. Excludes all personal injuries occurring during international air routes over international waters.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Section 15A explicitly protects aircraft commanders, pilots, navigators,\nand crew members employed on aircraft registered in India.\nStatement 2 is CORRECT: Section 15A protects aircrew employed outside India on aircraft owned\nby Indian citizens or entities having their principal office in India.\nStatement 3 is INCORRECT: Coverage applies globally to work-related flights; personal injuries\noccurring during international air routes over international waters are fully covered under Section\n15A.", "page": 8}, {"id": 22, "qnum": 22, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 15B (Employees abroad of companies and\nmotor vehicles):\n1. Applies to drivers and helpers of motor vehicles recruited in India and sent abroad for work.\n2. Applies to employees recruited in India by Indian companies for employment outside India.\n3. Denies compensation if the foreign country's territorial court has territorial jurisdiction.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Section 15B protects drivers, helpers, mechanics, and cleaners of motor\nvehicles recruited in India and stationed abroad for employment.\nStatement 2 is CORRECT: Section 15B covers employees recruited in India by Indian companies or\ndomestic entities for service outside the territory of India.\nStatement 3 is INCORRECT: Foreign court jurisdiction does not extinguish or bar statutory\nremedies available to locally recruited Indian employees before Indian Commissioners under Section\n15B.", "page": 8}, {"id": 23, "qnum": 23, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 19 (Reference to Commissioners):\n1. Any question regarding liability, quantum of compensation, or dependency shall be settled by the\nCommissioner if not settled by agreement.\n2. Civil Courts have full jurisdiction to entertain suits for recovery of compensation governed by the\nAct.\n3. The Commissioner acts as a quasi-judicial authority having powers of a Civil Court.\nWhich of the statements given above are correct?", "options": {"A": "1 and 3 only", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Section 19(1) vests sole adjudicatory jurisdiction in the Commissioner to\ndecide questions of liability, quantum of compensation, and dependency.\nStatement 2 is INCORRECT: Section 19(2) explicitly bars Civil Courts from settling or dealing with\nquestions required to be handled by the Commissioner under the Act.\nStatement 3 is CORRECT: The Commissioner functions as a statutory quasi-judicial tribunal\nequipped with Civil Court powers under the Code of Civil Procedure for enforcing attendance,\nexamining witnesses, and compelling documents.", "page": 9}, {"id": 24, "qnum": 24, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 25A (Time limit for disposal of cases):\n1. Mandates that the Commissioner shall dispose of the matter within a period of three months from\nthe date of reference.\n2. Was inserted to ensure speedy trial and prompt delivery of social security benefits.\n3. Exceeding three months renders the proceedings void and invalid automatically.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Section 25A specifies that the Commissioner shall dispose of\ncompensation proceedings within a period of three months from the date of reference.\nStatement 2 is CORRECT: Section 25A was inserted to expedite justice, curb prolonged procedural\nlitigation, and ensure rapid delivery of social security compensation.\nStatement 3 is INCORRECT: The statutory period of three months is directory in nature; exceeding\nit does not vitiate the proceedings, strip jurisdiction, or render the final award void.", "page": 9}, {"id": 25, "qnum": 25, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding jurisdictional aspects under Section 21:\n1. Claims can be filed before the Commissioner having jurisdiction over the area where the accident\noccurred.\n2. Claims can be filed where the claimant/employee resides or where the employer has an office.\n3. Venue selection is strictly restricted solely to the place where the registered corporate office of the\nemployer is situated.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Section 21(1) permits filing a claim before the Commissioner having\njurisdiction over the area where the accident occurred.\nStatement 2 is CORRECT: Section 21(1) also allows filing where the employee or dependent\nresides, or where the employer has an office, ensuring maximum accessibility to justice.\nStatement 3 is INCORRECT: Venue selection is employee-friendly; the statute does not confine\njurisdiction exclusively to the employer's registered corporate headquarters.", "page": 9}, {"id": 26, "qnum": 26, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding occupational diseases under Section 3:\n1. Contracting an occupational disease listed in Schedule III is deemed an injury by accident arising\nout of employment.\n2. No compensation is payable for occupational diseases if employment duration was less than six\nmonths in continuous service.\nWhich of the statements given above are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: Under Section 3(2), contracting any disease specified in Schedule III\npeculiar to that employment is deemed an injury by accident arising out of and in the course of\nemployment.\nStatement 2 is INCORRECT: Diseases specified in Part A of Schedule III do not require any\nminimum qualifying duration of service; continuous service of six months is required only for Part B\ndiseases. Hence, a blanket six-month requirement is incorrect.", "page": 10}, {"id": 27, "qnum": 27, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the 2025 judicial affirmation in Shahu Sampatrao\nJadhavar v. Chairman, Sugar Factory:\n1. The doctrine of notional extension was applied to cover workers traveling in vehicles organized by\nthe employer.\n2. Casual visitors entering factory grounds without employment contracts are fully covered under\nSection 3.\nWhich of the statements given above are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "Statement 1 is CORRECT: The Supreme Court in Shahu Sampatrao Jadhavar affirmed that when\ntransit is organized, sponsored, or provided by the employer, the doctrine of notional extension\nencompasses travel to and from work.\nStatement 2 is INCORRECT: Section 3 applies strictly to employees under a contract of\nemployment or apprenticeship; casual visitors or third parties visiting premises are not covered under\nthe Act.", "page": 10}, {"id": 28, "qnum": 28, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding legal definitions under Section 2:\n1. A minor brother or unmarried sister is considered a dependent if wholly or partially dependent on\nthe employee's earnings.\n2. Partial disablement means disablement that temporarily or permanently reduces the earning\ncapacity of an employee.\n3. Schedule I Part I lists injuries deemed to result in permanent partial disablement.\nHow many of the above statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "– Only two (Statements 1 and 2 are correct\nStatement 1 is CORRECT: Under Section 2(1)(d)(iii)(d), a minor brother or unmarried sister qualifies\nas a dependent subject to establishing that they were wholly or partly dependent on the worker's\nearnings.\nStatement 2 is CORRECT: Section 2(1)(g) defines partial disablement as disablement which\nreduces earning capacity in the employment in which the worker was engaged at that time.\nStatement 3 is INCORRECT: Schedule I Part I lists injuries deemed to result in permanent total\ndisablement; Schedule I Part II lists injuries resulting in permanent partial disablement.", "page": 10}, {"id": 29, "qnum": 29, "section": "Questions 16–29", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 10A and Section 10B:\n1. Section 10A mandates employers to submit statements regarding fatal accidents within 30 days of\nnotice.\n2. Section 10B obligates reports of serious bodily injuries within seven days to the Commissioner.\n3. Failure to comply with Section 10A or 10B attracts financial penalties under the Act.\nHow many of the above statements are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "C", "explanation": "Statement 1 is CORRECT: Section 10A mandates employers to submit statements regarding fatal\naccidents within 30 days of receiving notice from the Commissioner.\nStatement 2 is CORRECT: Section 10B requires the employer to report serious bodily injuries and\nfatal accidents occurring on premises within seven days to the Commissioner.\nStatement 3 is CORRECT: Failure to submit required reports or statements under Section 10A or\n10B constitutes an offense punishable with fine under Section 18A.\nQ#\nCorrect Answer\nQ#\nCorrect Answer\nQ.1\nOption D – 1, 2 and 3\nQ.16\nOption A – 1 and 2 only\nQ.2\nOption A – 1 and 2 only\nQ.17\nOption D – 1, 2 and 3\nQ.3\nOption C – 1 and 3 only\nQ.18\nOption A – 1 and 2 only\nQ.4\nOption B – 1 and 3 only\nQ.19\nOption A – 1 and 2 only\nQ.5\nOption A – 1 and 2 only\nQ.20\nOption D – 1, 2 and 3\nQ.6\nOption A – 1 and 2 only\nQ.21\nOption A – 1 and 2 only\nQ.7\nOption D – 1, 2 and 3\nQ.22\nOption A – 1 and 2 only\nQ.8\nOption A – 1 and 2 only\nQ.23\nOption A – 1 and 3 only\nQ.9\nOption D – 1, 2 and 3\nQ.24\nOption A – 1 and 2 only\nQ.10\nOption B – 1 and 3 only\nQ.25\nOption A – 1 and 2 only\nQ.11\nOption A – 1 and 2 only\nQ.26\nOption A – 1 only\nQ.12\nOption A – 1 and 2 only\nQ.27\nOption A – 1 only\nQ.13\nOption A – 1 and 2 only\nQ.28\nOption B – Only two (Statements 1 and 2 are correct)\nQ.14\nOption A – 1 and 2 only\nQ.29\nOption C – All three\nQ.15\nOption A – 1 and 2 only", "page": 10}];
+    const STORE_KEY = 'visionias_state_test_5_employee_compensation_quiz_paper_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_119_test_5_employee_compensation_quiz_paper_qu", "title": "Test 5 Employee Compensation - Quiz Paper", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Test 5 Employee Compensation - Quiz Paper.pdf", "href": "../pdfs/f43/Test%205%20Employee%20Compensation%20-%20Quiz%20Paper.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

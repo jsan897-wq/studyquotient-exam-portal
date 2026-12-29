@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GMAT Verbal Sample Paper 2 - Master Quiz</title>
+  <!-- Self-Contained Offline Stylesheet (Modeled on gre_verbal_quiz.html) -->
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border: 0 solid #e2e8f0;
+    }
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    body { margin: 0; line-height: inherit; }
+    h1, h2, h3, h4, h5, h6, p { margin: 0; font-size: inherit; font-weight: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button {
+      font-family: inherit;
+      font-size: 100%;
+      font-weight: inherit;
+      line-height: inherit;
+      color: inherit;
+      margin: 0;
+      padding: 0;
+      background-color: transparent;
+      background-image: none;
+      text-transform: none;
+      cursor: pointer;
+    }
+    button:disabled { cursor: default; }
+    #prevSectionBtn:disabled, #nextSectionBtn:disabled { opacity: 0.45; cursor: not-allowed; }
+    svg { display: block; vertical-align: middle; }
+
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    .passage-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    .correct-choice {
+      background-color: #D1FAE5 !important;
+      border-color: #10B981 !important;
+      color: #065F46 !important;
+    }
+    .incorrect-choice {
+      background-color: #FFEDD5 !important;
+      border-color: #F97316 !important;
+      color: #9A3412 !important;
+    }
+
+    .hidden { display: none; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-6 { gap: 1.5rem; }
+
+    .sticky { position: sticky; }
+    .top-0 { top: 0px; }
+    .top-24 { top: 6rem; }
+    .z-40 { z-index: 40; }
+
+    .min-h-screen { min-height: 100vh; }
+    .w-full { width: 100%; }
+    .w-10 { width: 2.5rem; }
+    .w-6 { width: 1.5rem; }
+    .w-4 { width: 1rem; }
+    .w-3 { width: 0.75rem; }
+    .w-px { width: 1px; }
+    .h-16 { height: 4rem; }
+    .h-10 { height: 2.5rem; }
+    .h-6 { height: 1.5rem; }
+    .h-4 { height: 1rem; }
+    .h-3 { height: 0.75rem; }
+    .h-2 { height: 0.5rem; }
+    .max-w-7xl { max-width: 80rem; }
+    .max-h-48 { max-height: 12rem; }
+    .max-h-\[32rem\] { max-height: 32rem; }
+
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .ml-1 { margin-left: 0.25rem; }
+    .ml-2 { margin-left: 0.5rem; }
+    .mr-2 { margin-right: 0.5rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-5 { margin-top: 1.25rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .pr-3 { padding-right: 0.75rem; }
+    .space-x-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.375rem; }
+    .space-x-2 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.5rem; }
+    .space-x-3 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.75rem; }
+    .space-x-4 > :not([hidden]) ~ :not([hidden]) { margin-left: 1rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+    .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+
+    .font-sans { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    .font-serif { font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .text-\[10px\] { font-size: 10px; line-height: 1.2; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.3; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-black { font-weight: 900; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .uppercase { text-transform: uppercase; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-pre-line { white-space: pre-line; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .text-justify { text-align: justify; }
+
+    .text-white { color: #ffffff; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-800 { color: #1e293b; }
+    .text-slate-900 { color: #0f172a; }
+    .text-sky-700 { color: #0369a1; }
+    .text-sky-800 { color: #075985; }
+    .text-sky-900 { color: #0c4a6e; }
+    .text-emerald-600 { color: #059669; }
+    .text-emerald-700 { color: #047857; }
+    .text-emerald-800 { color: #065f46; }
+    .text-orange-800 { color: #9a3412; }
+    .text-amber-800 { color: #92400e; }
+
+    .bg-white { background-color: #ffffff; }
+    .bg-slate-50 { background-color: #f8fafc; }
+    .bg-slate-50\/60 { background-color: rgb(248 250 252 / 0.6); }
+    .bg-slate-50\/70 { background-color: rgb(248 250 252 / 0.7); }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .bg-slate-100\/80 { background-color: rgb(241 245 249 / 0.8); }
+    .bg-slate-200 { background-color: #e2e8f0; }
+    .bg-sky-50 { background-color: #f0f9ff; }
+    .bg-sky-100 { background-color: #e0f2fe; }
+    .bg-sky-200 { background-color: #bae6fd; }
+    .bg-sky-600 { background-color: #0284c7; }
+    .bg-sky-700 { background-color: #0369a1; }
+    .bg-emerald-50 { background-color: #ecfdf5; }
+    .bg-emerald-100 { background-color: #d1fae5; }
+    .bg-emerald-500 { background-color: #10b981; }
+    .bg-emerald-600 { background-color: #059669; }
+    .bg-orange-100 { background-color: #ffedd5; }
+    .bg-orange-500 { background-color: #f97316; }
+    .bg-amber-100 { background-color: #fef3c7; }
+    .bg-gradient-to-tr { background-image: linear-gradient(to top right, var(--grad-from, #075985), var(--grad-to, #0284c7)); }
+    .from-sky-800 { --grad-from: #075985; }
+    .to-sky-600 { --grad-to: #0284c7; }
+    .selection\:bg-sky-200::selection { background-color: #bae6fd; }
+
+    .border { border-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-transparent { border-color: transparent; }
+    .border-slate-100 { border-color: #f1f5f9; }
+    .border-slate-200 { border-color: #e2e8f0; }
+    .border-slate-300 { border-color: #cbd5e1; }
+    .border-sky-100 { border-color: #e0f2fe; }
+    .border-sky-300 { border-color: #7dd3fc; }
+    .border-emerald-200 { border-color: #a7f3d0; }
+    .border-emerald-400 { border-color: #34d399; }
+    .border-emerald-500 { border-color: #10b981; }
+    .border-emerald-700 { border-color: #047857; }
+    .border-orange-400 { border-color: #fb923c; }
+    .border-orange-500 { border-color: #f97316; }
+    .divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; border-bottom-width: 0px; }
+    .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #e2e8f0; }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-full { border-radius: 9999px; }
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+    .shadow-sky-800\/20 { box-shadow: 0 4px 6px -1px rgb(7 89 133 / 0.2), 0 2px 4px -2px rgb(7 89 133 / 0.2); }
+    .opacity-60 { opacity: 0.6; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .duration-200 { transition-duration: 200ms; }
+    .duration-300 { transition-duration: 300ms; }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-default { cursor: default; }
+
+    .hover\:bg-slate-50:hover { background-color: #f8fafc; }
+    .hover\:bg-slate-100:hover { background-color: #f1f5f9; }
+    .hover\:bg-slate-200:hover { background-color: #e2e8f0; }
+    .hover\:bg-sky-50\/50:hover { background-color: rgb(240 249 255 / 0.5); }
+    .hover\:bg-sky-800:hover { background-color: #075985; }
+    .hover\:bg-emerald-700:hover { background-color: #047857; }
+    .hover\:bg-rose-50:hover { background-color: #fff1f2; }
+    .hover\:border-sky-400:hover { border-color: #38bdf8; }
+    .hover\:text-slate-600:hover { color: #475569; }
+    .hover\:text-slate-900:hover { color: #0f172a; }
+    .hover\:text-rose-600:hover { color: #e11d48; }
+
+    @media (min-width: 640px) {
+      .sm\:block { display: block; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:space-x-4 > :not([hidden]) ~ :not([hidden]) { margin-left: 1rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:flex { display: flex; }
+      .md\:flex-row { flex-direction: row; }
+      .md\:w-72 { width: 18rem; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-6 { grid-column: span 6 / span 6; }
+      .lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+      .lg\:divide-y-0 > :not([hidden]) ~ :not([hidden]) { border-top-width: 0px; border-bottom-width: 0px; }
+      .lg\:divide-x > :not([hidden]) ~ :not([hidden]) { border-left-width: 1px; border-right-width: 0px; }
+    }
+
+    html.dark { color-scheme: dark; }
+    html.dark body { background-color: #0f172a; color: #e2e8f0; }
+    html.dark .passage-scroll::-webkit-scrollbar-track { background: #1e293b; }
+    html.dark .passage-scroll::-webkit-scrollbar-thumb { background: #475569; }
+    html.dark .passage-scroll::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+    html.dark .bg-white { background-color: #1e293b; }
+    html.dark .bg-slate-50 { background-color: #0f172a; }
+    html.dark .bg-slate-50\/60 { background-color: rgb(15 23 42 / 0.55); }
+    html.dark .bg-slate-50\/70 { background-color: rgb(15 23 42 / 0.7); }
+    html.dark .bg-slate-100 { background-color: #334155; }
+    html.dark .bg-slate-100\/80 { background-color: rgb(51 65 85 / 0.85); }
+    html.dark .bg-slate-200 { background-color: #475569; }
+
+    html.dark .text-slate-900 { color: #f8fafc; }
+    html.dark .text-slate-800 { color: #e2e8f0; }
+    html.dark .text-slate-700 { color: #cbd5e1; }
+    html.dark .text-slate-600 { color: #94a3b8; }
+    html.dark .text-slate-500 { color: #94a3b8; }
+    html.dark .text-slate-400 { color: #94a3b8; }
+
+    html.dark .border-slate-100 { border-color: #334155; }
+    html.dark .border-slate-200 { border-color: #334155; }
+    html.dark .border-slate-300 { border-color: #475569; }
+    html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #334155; }
+
+    html.dark .bg-sky-50 { background-color: rgb(14 165 233 / 0.15); }
+    html.dark .bg-sky-100 { background-color: rgb(14 165 233 / 0.22); }
+    html.dark .bg-sky-200 { background-color: rgb(14 165 233 / 0.32); }
+    html.dark .border-sky-100 { border-color: rgb(56 189 248 / 0.3); }
+    html.dark .border-sky-300 { border-color: rgb(56 189 248 / 0.55); }
+    html.dark .text-sky-700 { color: #38bdf8; }
+    html.dark .text-sky-800 { color: #7dd3fc; }
+    html.dark .text-sky-900 { color: #e0f2fe; }
+    html.dark .selection\:bg-sky-200::selection { background-color: #0369a1; color: #f8fafc; }
+
+    html.dark .bg-emerald-50 { background-color: rgb(16 185 129 / 0.14); }
+    html.dark .bg-emerald-100 { background-color: rgb(16 185 129 / 0.22); }
+    html.dark .border-emerald-200 { border-color: rgb(16 185 129 / 0.35); }
+    html.dark .border-emerald-400 { border-color: #10b981; }
+    html.dark .text-emerald-600 { color: #34d399; }
+    html.dark .text-emerald-700 { color: #34d399; }
+    html.dark .text-emerald-800 { color: #6ee7b7; }
+
+    html.dark .bg-orange-100 { background-color: rgb(249 115 22 / 0.2); }
+    html.dark .border-orange-400 { border-color: #f97316; }
+    html.dark .text-orange-800 { color: #fdba74; }
+
+    html.dark .bg-amber-100 { background-color: rgb(245 158 11 / 0.2); }
+    html.dark .text-amber-800 { color: #fcd34d; }
+
+    html.dark .correct-choice {
+      background-color: rgb(16 185 129 / 0.2) !important;
+      border-color: #10b981 !important;
+      color: #a7f3d0 !important;
+    }
+    html.dark .incorrect-choice {
+      background-color: rgb(249 115 22 / 0.2) !important;
+      border-color: #f97316 !important;
+      color: #fed7aa !important;
+    }
+
+    html.dark .hover\:bg-slate-50:hover { background-color: #334155; }
+    html.dark .hover\:bg-slate-100:hover { background-color: #334155; }
+    html.dark .hover\:bg-slate-200:hover { background-color: #475569; }
+    html.dark .hover\:bg-sky-50\/50:hover { background-color: rgb(14 165 233 / 0.12); }
+    html.dark .hover\:bg-rose-50:hover { background-color: rgb(244 63 94 / 0.16); }
+    html.dark .hover\:text-slate-600:hover { color: #cbd5e1; }
+    html.dark .hover\:text-slate-900:hover { color: #f8fafc; }
+    html.dark .hover\:text-rose-600:hover { color: #fda4af; }
+    html.dark .shadow-sm { box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.35); }
+  </style>
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('gmat2_quiz_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans antialiased selection:bg-sky-200">
+
+  <!-- TOP HEADER / DASHBOARD BAR -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Brand & Title -->
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-800 to-sky-600 text-white flex items-center justify-center font-black text-xs shadow-md shadow-sky-800/20">
+            GMAT
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">GMAT Verbal Reasoning Sample Paper 2</h1>
+            <p class="text-xs text-slate-500 hidden sm:block">Reading Comprehension Set (Q49 &ndash; Q65) &bull; 3 Passages &bull; 17 Questions</p>
+          </div>
+        </div>
+
+        <!-- Dashboard Stats & Tools -->
+        <div class="flex items-center space-x-2 sm:space-x-4 text-sm">
+
+          <!-- Timer -->
+          <div class="flex items-center bg-slate-100/80 rounded-lg px-3 py-1.5 border border-slate-200">
+            <svg class="w-4 h-4 text-slate-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timerDisplay" class="font-mono font-semibold text-slate-700 text-sm">00:00</span>
+            <button id="toggleTimerBtn" onclick="toggleTimer()" title="Play/Pause Timer" class="ml-2 text-xs bg-white hover:bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded border border-slate-300 transition">
+              Pause
+            </button>
+            <button onclick="resetTimer()" title="Reset Timer" class="ml-1 text-xs text-slate-400 hover:text-slate-600 transition">
+              &#x21bb;
+            </button>
+          </div>
+
+          <!-- Total Score Card -->
+          <div class="hidden md:flex items-center space-x-4 bg-slate-50 border border-slate-200 px-3.5 py-1.5 rounded-lg">
+            <div>
+              <span class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Answered:</span>
+              <span id="answeredCount" class="ml-1 font-bold text-slate-800">0/17</span>
+            </div>
+            <div class="h-4 w-px bg-slate-200"></div>
+            <div>
+              <span class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Verbal Score:</span>
+              <span id="scoreTracker" class="ml-1 font-bold text-emerald-700">0 pts</span>
+            </div>
+            <div class="h-4 w-px bg-slate-200"></div>
+            <div>
+              <span class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Accuracy:</span>
+              <span id="accuracyPercent" class="ml-1 font-bold text-sky-700">0%</span>
+            </div>
+          </div>
+
+          <!-- Dark Mode Toggle -->
+          <button id="themeToggleBtn" type="button" onclick="toggleDarkMode()" title="Toggle Dark Mode" aria-label="Toggle Dark Mode" class="flex items-center space-x-1.5 text-xs text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-200 transition font-medium">
+            <svg id="themeIconSun" class="w-4 h-4 hidden flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="themeIconMoon" class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+            <span id="themeToggleLabel" class="hidden sm:block">Dark</span>
+          </button>
+
+          <!-- Reset Section Answers -->
+          <button onclick="resetCurrentQuiz()" class="text-xs text-slate-600 hover:text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg border border-slate-200 transition font-medium">
+            Reset Section
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-1 flex flex-col md:flex-row gap-6">
+
+    <!-- LEFT / SIDEBAR -->
+    <aside class="w-full md:w-72 flex-shrink-0">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sticky top-24 space-y-5">
+
+        <!-- Section Selection List -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Verbal Passages</h2>
+            <span class="text-[11px] font-semibold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-100">3 Sets</span>
+          </div>
+          <nav id="sectionNav" class="space-y-1.5">
+            <!-- Dynamically populated sections -->
+          </nav>
+        </div>
+
+        <!-- Section Progress Bar -->
+        <div class="pt-2 border-t border-slate-100">
+          <div class="flex justify-between items-center text-xs font-medium text-slate-600 mb-1">
+            <span>Section Progress</span>
+            <span id="sectionProgressText" class="font-bold text-slate-800">0%</span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden border border-slate-200">
+            <div id="sectionProgressBar" class="bg-sky-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Quick Jump Question Grid -->
+        <div class="pt-2 border-t border-slate-100">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Questions in Section</h3>
+            <span id="gridRangeLabel" class="text-[11px] text-slate-400">49 &ndash; 53</span>
+          </div>
+          <div id="questionGrid" class="grid grid-cols-5 gap-1.5 max-h-48 overflow-y-auto passage-scroll pr-1">
+            <!-- Question numbers dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Feedback Color Legend -->
+        <div class="pt-3 border-t border-slate-100 text-[11px] text-slate-500 space-y-1.5">
+          <div class="flex items-center">
+            <span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-500 mr-2 inline-block"></span>
+            <span>Correct Answer (#D1FAE5)</span>
+          </div>
+          <div class="flex items-center">
+            <span class="w-3 h-3 rounded bg-orange-100 border border-orange-500 mr-2 inline-block"></span>
+            <span>Incorrect Selection (#FFEDD5)</span>
+          </div>
+          <div class="flex items-center">
+            <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 mr-2 inline-block"></span>
+            <span>Unanswered Option</span>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- RIGHT: QUESTIONS WORKSPACE -->
+    <main class="flex-1 flex flex-col space-y-6">
+
+      <!-- Current Section Title Banner -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center space-x-2 mb-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800 tracking-wide uppercase">
+              GMAT Verbal Practice
+            </span>
+            <span class="text-xs text-slate-400">Sample Paper 2</span>
+          </div>
+          <h2 id="activeSectionTitle" class="text-xl font-extrabold text-slate-900">Loading Section...</h2>
+        </div>
+        <div class="flex items-center space-x-3 text-right">
+          <div id="sectionQuestionsCount" class="text-sm font-semibold text-slate-600">
+            0 Questions
+          </div>
+          <div id="sectionScoreBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
+            0/0 Correct
+          </div>
+        </div>
+      </div>
+
+      <!-- Container where question cards are dynamically rendered -->
+      <div id="questionsContainer" class="space-y-6">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Section Bottom Navigation -->
+      <div class="bg-white rounded-xl p-4 border border-slate-200 flex items-center justify-between">
+        <button id="prevSectionBtn" onclick="navigateSection(-1)" class="px-4 py-2 text-xs font-semibold rounded-lg border border-slate-200 hover:bg-slate-50 transition text-slate-700">
+          &larr; Previous Section
+        </button>
+        <span id="sectionIndicator" class="text-xs text-slate-400 font-medium">Section 1 of 3</span>
+        <button id="nextSectionBtn" onclick="navigateSection(1)" class="px-4 py-2 text-xs font-semibold rounded-lg bg-sky-700 hover:bg-sky-800 text-white transition shadow-sm">
+          Next Section &rarr;
+        </button>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    const QUIZ_DATA = [{"id": 49, "page": 1, "section": "Passage 1: Advertising & Signaling (Q49–Q53)", "type": "Reading Comprehension", "passage": "Line  According to economic signaling theory, consumers may perceive the frequency with which an unfamiliar brand is advertised as a cue that the brand is of high quality. The notion that highly advertised brands are associated with\n(5)  high-quality products does have some empirical support. Marquardt and McGann found that heavily advertised products did indeed rank high on certain measures of product quality. **Because\n(10) large advertising expenditures represent a significant investment on the part of a manufacturer, only companies that expect to recoup these costs in the long run, through consumers' repeat purchases of the product,\n(15) can afford to spend such amounts.**\n\n      However, two studies by Kirmani have found that although consumers initially perceive expensive advertising as a signal of high brand quality, at some level of spending the manufacturer's\n(20) advertising effort may be perceived as unreasonably high, implying low manufacturer confidence in product quality. If consumers perceive excessive advertising effort as a sign of a manufacturer's desperation, the result may be less favorable\n(25) brand perceptions. In addition, a third study by Kirmani, of print advertisements, found that the use of color affected consumer perception of brand quality. Because consumers recognize that color advertisements are more expensive than\n(30) black and white, the point at which repetition of an advertisement is perceived as excessive comes sooner for a color advertisement than for a black-and-white advertisement.", "question": "Which of the following best describes the purpose of the sentence in lines 10–15?", "options": {"A": "To show that economic signaling theory fails to explain a finding", "B": "To introduce a distinction not accounted for by economic signaling theory", "C": "To account for an exception to a generalization suggested by Marquardt and McGann", "D": "To explain why Marquardt and McGann's research was conducted", "E": "To offer an explanation for an observation reported by Marquardt and McGann"}, "correctAnswer": "E", "explanation": "Official Answer Key: (E). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 50, "page": 1, "section": "Passage 1: Advertising & Signaling (Q49–Q53)", "type": "Reading Comprehension", "passage": "Line  According to economic signaling theory, consumers may perceive the frequency with which an unfamiliar brand is advertised as a cue that the brand is of high quality. The notion that highly advertised brands are associated with\n(5)  high-quality products does have some empirical support. Marquardt and McGann found that heavily advertised products did indeed rank high on certain measures of product quality. **Because\n(10) large advertising expenditures represent a significant investment on the part of a manufacturer, only companies that expect to recoup these costs in the long run, through consumers' repeat purchases of the product,\n(15) can afford to spend such amounts.**\n\n      However, two studies by Kirmani have found that although consumers initially perceive expensive advertising as a signal of high brand quality, at some level of spending the manufacturer's\n(20) advertising effort may be perceived as unreasonably high, implying low manufacturer confidence in product quality. If consumers perceive excessive advertising effort as a sign of a manufacturer's desperation, the result may be less favorable\n(25) brand perceptions. In addition, a third study by Kirmani, of print advertisements, found that the use of color affected consumer perception of brand quality. Because consumers recognize that color advertisements are more expensive than\n(30) black and white, the point at which repetition of an advertisement is perceived as excessive comes sooner for a color advertisement than for a black-and-white advertisement.", "question": "The primary purpose of the passage is to", "options": {"A": "present findings that contradict one explanation for the effects of a particular advertising practice", "B": "argue that theoretical explanations about the effects of a particular advertising practice are of limited value without empirical evidence", "C": "discuss how and why particular advertising practices may affect consumers' perceptions", "D": "contrast the research methods used in two different studies of a particular advertising practice", "E": "explain why a finding about consumer responses to a particular advertising practice was unexpected"}, "correctAnswer": "C", "explanation": "Official Answer Key: (C). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 51, "page": 2, "section": "Passage 1: Advertising & Signaling (Q49–Q53)", "type": "Reading Comprehension", "passage": "Line  According to economic signaling theory, consumers may perceive the frequency with which an unfamiliar brand is advertised as a cue that the brand is of high quality. The notion that highly advertised brands are associated with\n(5)  high-quality products does have some empirical support. Marquardt and McGann found that heavily advertised products did indeed rank high on certain measures of product quality. **Because\n(10) large advertising expenditures represent a significant investment on the part of a manufacturer, only companies that expect to recoup these costs in the long run, through consumers' repeat purchases of the product,\n(15) can afford to spend such amounts.**\n\n      However, two studies by Kirmani have found that although consumers initially perceive expensive advertising as a signal of high brand quality, at some level of spending the manufacturer's\n(20) advertising effort may be perceived as unreasonably high, implying low manufacturer confidence in product quality. If consumers perceive excessive advertising effort as a sign of a manufacturer's desperation, the result may be less favorable\n(25) brand perceptions. In addition, a third study by Kirmani, of print advertisements, found that the use of color affected consumer perception of brand quality. Because consumers recognize that color advertisements are more expensive than\n(30) black and white, the point at which repetition of an advertisement is perceived as excessive comes sooner for a color advertisement than for a black-and-white advertisement.", "question": "Kirmani's research, as described in the passage, suggests which of the following regarding consumers' expectations about the quality of advertised products?", "options": {"A": "Those expectations are likely to be highest if a manufacturer runs both black-and-white and color advertisements for the same product.", "B": "Those expectations can be shaped by the presence of color in an advertisement as well as by the frequency with which an advertisement appears.", "C": "Those expectations are usually high for frequently advertised new brands but not for frequently advertised familiar brands.", "D": "Those expectations are likely to be higher for products whose black-and-white advertisements are often repeated than for those whose color advertisements are less often repeated.", "E": "Those expectations are less definitively shaped by the manufacturer's advertisements than by information that consumers gather from other sources."}, "correctAnswer": "B", "explanation": "Official Answer Key: (B). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 52, "page": 2, "section": "Passage 1: Advertising & Signaling (Q49–Q53)", "type": "Reading Comprehension", "passage": "Line  According to economic signaling theory, consumers may perceive the frequency with which an unfamiliar brand is advertised as a cue that the brand is of high quality. The notion that highly advertised brands are associated with\n(5)  high-quality products does have some empirical support. Marquardt and McGann found that heavily advertised products did indeed rank high on certain measures of product quality. **Because\n(10) large advertising expenditures represent a significant investment on the part of a manufacturer, only companies that expect to recoup these costs in the long run, through consumers' repeat purchases of the product,\n(15) can afford to spend such amounts.**\n\n      However, two studies by Kirmani have found that although consumers initially perceive expensive advertising as a signal of high brand quality, at some level of spending the manufacturer's\n(20) advertising effort may be perceived as unreasonably high, implying low manufacturer confidence in product quality. If consumers perceive excessive advertising effort as a sign of a manufacturer's desperation, the result may be less favorable\n(25) brand perceptions. In addition, a third study by Kirmani, of print advertisements, found that the use of color affected consumer perception of brand quality. Because consumers recognize that color advertisements are more expensive than\n(30) black and white, the point at which repetition of an advertisement is perceived as excessive comes sooner for a color advertisement than for a black-and-white advertisement.", "question": "Kirmani's third study, as described in the passage, suggests which of the following conclusions about a black-and-white advertisement?", "options": {"A": "It can be repeated more frequently than a comparable color advertisement could before consumers begin to suspect low manufacturer confidence in the quality of the advertised product.", "B": "It will have the greatest impact on consumers' perceptions of the quality of the advertised product if it appears during periods when a color version of the same advertisement is also being used.", "C": "It will attract more attention from readers of the print publication in which it appears if it is used only a few times.", "D": "It may be perceived by some consumers as more expensive than a comparable color advertisement.", "E": "It is likely to be perceived by consumers as a sign of higher manufacturer confidence in the quality of the advertised product than a comparable color advertisement would be."}, "correctAnswer": "A", "explanation": "Official Answer Key: (A). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 53, "page": 2, "section": "Passage 1: Advertising & Signaling (Q49–Q53)", "type": "Reading Comprehension", "passage": "Line  According to economic signaling theory, consumers may perceive the frequency with which an unfamiliar brand is advertised as a cue that the brand is of high quality. The notion that highly advertised brands are associated with\n(5)  high-quality products does have some empirical support. Marquardt and McGann found that heavily advertised products did indeed rank high on certain measures of product quality. **Because\n(10) large advertising expenditures represent a significant investment on the part of a manufacturer, only companies that expect to recoup these costs in the long run, through consumers' repeat purchases of the product,\n(15) can afford to spend such amounts.**\n\n      However, two studies by Kirmani have found that although consumers initially perceive expensive advertising as a signal of high brand quality, at some level of spending the manufacturer's\n(20) advertising effort may be perceived as unreasonably high, implying low manufacturer confidence in product quality. If consumers perceive excessive advertising effort as a sign of a manufacturer's desperation, the result may be less favorable\n(25) brand perceptions. In addition, a third study by Kirmani, of print advertisements, found that the use of color affected consumer perception of brand quality. Because consumers recognize that color advertisements are more expensive than\n(30) black and white, the point at which repetition of an advertisement is perceived as excessive comes sooner for a color advertisement than for a black-and-white advertisement.", "question": "The passage suggests that Kirmani would be most likely to agree with which of the following statements about consumers' perceptions of the relationship between the frequency with which a product is advertised and the product's quality?", "options": {"A": "Consumers' perceptions about the frequency with which an advertisement appears are their primary consideration when evaluating an advertisement's claims about product quality.", "B": "Because most consumers do not notice the frequency of advertisement, it has little impact on most consumers' expectations regarding product quality.", "C": "Consumers perceive frequency of advertisement as a signal about product quality only when the advertisement is for a product that is newly on the market.", "D": "The frequency of advertisement is not always perceived by consumers to indicate that manufacturers are highly confident about their products' quality.", "E": "Consumers who try a new product that has been frequently advertised are likely to perceive the advertisement's frequency as having been an accurate indicator of the product's quality."}, "correctAnswer": "D", "explanation": "Official Answer Key: (D). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 54, "page": 3, "section": "Passage 2: Brain-as-Computer Metaphor (Q54–Q59)", "type": "Reading Comprehension", "passage": "Line  The idea of the brain as an information processor—a machine manipulating blips of energy according to fathomable rules—has come to dominate neuroscience. However, one enemy of\n(5)  the brain-as-computer metaphor is John R. Searle, a philosopher who argues that since computers simply follow algorithms, they cannot deal with important aspects of human thought such as meaning and content. Computers are syntactic,\n(10) rather than semantic, creatures. People, on the other hand, understand meaning because they have something Searle obscurely calls the causal powers of the brain.\n\n      Yet how would a brain work if not by reducing\n(15) what it learns about the world to information—some kind of code that can be transmitted from neuron to neuron? What else could meaning and content be? If the code can be cracked, a computer should be able to simulate it, at least in principle. But\n(20) even if a computer could simulate the workings of the mind, Searle would claim that the machine would not really be thinking; it would just be acting as if it were. His argument proceeds thus: if a computer were used to simulate a stomach, with\n(25) the stomach's churnings faithfully reproduced on a video screen, the machine would not be digesting real food. It would just be blindly manipulating the symbols that generate the visual display.\n\n      Suppose, though, that a stomach were simulated\n(30) using plastic tubes, a motor to do the churning, a supply of digestive juices, and a timing mechanism. If food went in one end of the device, what came out the other end would surely be digested food. Brains, unlike stomachs, are information processors, and if\n(35) one information processor were made to simulate another information processor, it is hard to see how one and not the other could be said to think. Simulated thoughts and real thoughts are made of the same element: information. The representations\n(40) of the world that humans carry around in their heads are already simulations. To accept Searle's argument, one would have to deny the most fundamental notion in psychology and neuroscience: that brains work by processing information.", "question": "The main purpose of the passage is to", "options": {"A": "propose an experiment", "B": "analyze a function", "C": "refute an argument", "D": "explain a contradiction", "E": "simulate a process"}, "correctAnswer": "C", "explanation": "Official Answer Key: (C). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 55, "page": 3, "section": "Passage 2: Brain-as-Computer Metaphor (Q54–Q59)", "type": "Reading Comprehension", "passage": "Line  The idea of the brain as an information processor—a machine manipulating blips of energy according to fathomable rules—has come to dominate neuroscience. However, one enemy of\n(5)  the brain-as-computer metaphor is John R. Searle, a philosopher who argues that since computers simply follow algorithms, they cannot deal with important aspects of human thought such as meaning and content. Computers are syntactic,\n(10) rather than semantic, creatures. People, on the other hand, understand meaning because they have something Searle obscurely calls the causal powers of the brain.\n\n      Yet how would a brain work if not by reducing\n(15) what it learns about the world to information—some kind of code that can be transmitted from neuron to neuron? What else could meaning and content be? If the code can be cracked, a computer should be able to simulate it, at least in principle. But\n(20) even if a computer could simulate the workings of the mind, Searle would claim that the machine would not really be thinking; it would just be acting as if it were. His argument proceeds thus: if a computer were used to simulate a stomach, with\n(25) the stomach's churnings faithfully reproduced on a video screen, the machine would not be digesting real food. It would just be blindly manipulating the symbols that generate the visual display.\n\n      Suppose, though, that a stomach were simulated\n(30) using plastic tubes, a motor to do the churning, a supply of digestive juices, and a timing mechanism. If food went in one end of the device, what came out the other end would surely be digested food. Brains, unlike stomachs, are information processors, and if\n(35) one information processor were made to simulate another information processor, it is hard to see how one and not the other could be said to think. Simulated thoughts and real thoughts are made of the same element: information. The representations\n(40) of the world that humans carry around in their heads are already simulations. To accept Searle's argument, one would have to deny the most fundamental notion in psychology and neuroscience: that brains work by processing information.", "question": "Which of the following is most consistent with Searle's reasoning as presented in the passage?", "options": {"A": "Meaning and content cannot be reduced to algorithms.", "B": "The process of digestion can be simulated mechanically, but not on a computer.", "C": "Simulated thoughts and real thoughts are essentially similar because they are composed primarily of information.", "D": "A computer can use \"causal powers\" similar to those of the human brain when processing information.", "E": "Computer simulations of the world can achieve the complexity of the brain's representations of the world."}, "correctAnswer": "A", "explanation": "Official Answer Key: (A). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 56, "page": 3, "section": "Passage 2: Brain-as-Computer Metaphor (Q54–Q59)", "type": "Reading Comprehension", "passage": "Line  The idea of the brain as an information processor—a machine manipulating blips of energy according to fathomable rules—has come to dominate neuroscience. However, one enemy of\n(5)  the brain-as-computer metaphor is John R. Searle, a philosopher who argues that since computers simply follow algorithms, they cannot deal with important aspects of human thought such as meaning and content. Computers are syntactic,\n(10) rather than semantic, creatures. People, on the other hand, understand meaning because they have something Searle obscurely calls the causal powers of the brain.\n\n      Yet how would a brain work if not by reducing\n(15) what it learns about the world to information—some kind of code that can be transmitted from neuron to neuron? What else could meaning and content be? If the code can be cracked, a computer should be able to simulate it, at least in principle. But\n(20) even if a computer could simulate the workings of the mind, Searle would claim that the machine would not really be thinking; it would just be acting as if it were. His argument proceeds thus: if a computer were used to simulate a stomach, with\n(25) the stomach's churnings faithfully reproduced on a video screen, the machine would not be digesting real food. It would just be blindly manipulating the symbols that generate the visual display.\n\n      Suppose, though, that a stomach were simulated\n(30) using plastic tubes, a motor to do the churning, a supply of digestive juices, and a timing mechanism. If food went in one end of the device, what came out the other end would surely be digested food. Brains, unlike stomachs, are information processors, and if\n(35) one information processor were made to simulate another information processor, it is hard to see how one and not the other could be said to think. Simulated thoughts and real thoughts are made of the same element: information. The representations\n(40) of the world that humans carry around in their heads are already simulations. To accept Searle's argument, one would have to deny the most fundamental notion in psychology and neuroscience: that brains work by processing information.", "question": "The author of the passage would be most likely to agree with which of the following statements about the simulation of organ functions?", "options": {"A": "An artificial device that achieves the functions of the stomach could be considered a valid model of the stomach.", "B": "Computer simulations of the brain are best used to crack the brain's codes of meaning and content.", "C": "Computer simulations of the brain challenge ideas that are fundamental to psychology and neuroscience.", "D": "Because the brain and the stomach both act as processors, they can best be simulated by mechanical devices.", "E": "The computer's limitations in simulating digestion suggest equal limitations in computer-simulated thinking."}, "correctAnswer": "A", "explanation": "Official Answer Key: (A). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 57, "page": 4, "section": "Passage 2: Brain-as-Computer Metaphor (Q54–Q59)", "type": "Reading Comprehension", "passage": "Line  The idea of the brain as an information processor—a machine manipulating blips of energy according to fathomable rules—has come to dominate neuroscience. However, one enemy of\n(5)  the brain-as-computer metaphor is John R. Searle, a philosopher who argues that since computers simply follow algorithms, they cannot deal with important aspects of human thought such as meaning and content. Computers are syntactic,\n(10) rather than semantic, creatures. People, on the other hand, understand meaning because they have something Searle obscurely calls the causal powers of the brain.\n\n      Yet how would a brain work if not by reducing\n(15) what it learns about the world to information—some kind of code that can be transmitted from neuron to neuron? What else could meaning and content be? If the code can be cracked, a computer should be able to simulate it, at least in principle. But\n(20) even if a computer could simulate the workings of the mind, Searle would claim that the machine would not really be thinking; it would just be acting as if it were. His argument proceeds thus: if a computer were used to simulate a stomach, with\n(25) the stomach's churnings faithfully reproduced on a video screen, the machine would not be digesting real food. It would just be blindly manipulating the symbols that generate the visual display.\n\n      Suppose, though, that a stomach were simulated\n(30) using plastic tubes, a motor to do the churning, a supply of digestive juices, and a timing mechanism. If food went in one end of the device, what came out the other end would surely be digested food. Brains, unlike stomachs, are information processors, and if\n(35) one information processor were made to simulate another information processor, it is hard to see how one and not the other could be said to think. Simulated thoughts and real thoughts are made of the same element: information. The representations\n(40) of the world that humans carry around in their heads are already simulations. To accept Searle's argument, one would have to deny the most fundamental notion in psychology and neuroscience: that brains work by processing information.", "question": "It can be inferred that the author of the passage believes that Searle's argument is flawed by its failure to", "options": {"A": "distinguish between syntactic and semantic operations", "B": "explain adequately how people, unlike computers, are able to understand meaning", "C": "provide concrete examples illustrating its claims about thinking", "D": "understand how computers use algorithms to process information", "E": "decipher the code that is transmitted from neuron to neuron in the brain"}, "correctAnswer": "B", "explanation": "Official Answer Key: (B). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 58, "page": 4, "section": "Passage 2: Brain-as-Computer Metaphor (Q54–Q59)", "type": "Reading Comprehension", "passage": "Line  The idea of the brain as an information processor—a machine manipulating blips of energy according to fathomable rules—has come to dominate neuroscience. However, one enemy of\n(5)  the brain-as-computer metaphor is John R. Searle, a philosopher who argues that since computers simply follow algorithms, they cannot deal with important aspects of human thought such as meaning and content. Computers are syntactic,\n(10) rather than semantic, creatures. People, on the other hand, understand meaning because they have something Searle obscurely calls the causal powers of the brain.\n\n      Yet how would a brain work if not by reducing\n(15) what it learns about the world to information—some kind of code that can be transmitted from neuron to neuron? What else could meaning and content be? If the code can be cracked, a computer should be able to simulate it, at least in principle. But\n(20) even if a computer could simulate the workings of the mind, Searle would claim that the machine would not really be thinking; it would just be acting as if it were. His argument proceeds thus: if a computer were used to simulate a stomach, with\n(25) the stomach's churnings faithfully reproduced on a video screen, the machine would not be digesting real food. It would just be blindly manipulating the symbols that generate the visual display.\n\n      Suppose, though, that a stomach were simulated\n(30) using plastic tubes, a motor to do the churning, a supply of digestive juices, and a timing mechanism. If food went in one end of the device, what came out the other end would surely be digested food. Brains, unlike stomachs, are information processors, and if\n(35) one information processor were made to simulate another information processor, it is hard to see how one and not the other could be said to think. Simulated thoughts and real thoughts are made of the same element: information. The representations\n(40) of the world that humans carry around in their heads are already simulations. To accept Searle's argument, one would have to deny the most fundamental notion in psychology and neuroscience: that brains work by processing information.", "question": "From the passage, it can be inferred that the author would agree with Searle on which of the following points?", "options": {"A": "Computers operate by following algorithms.", "B": "The human brain can never fully understand its own functions.", "C": "The comparison of the brain to a machine is overly simplistic.", "D": "The most accurate models of physical processes are computer simulations.", "E": "Human thought and computer-simulated thought involve similar processes of representation."}, "correctAnswer": "A", "explanation": "Official Answer Key: (A). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 59, "page": 4, "section": "Passage 2: Brain-as-Computer Metaphor (Q54–Q59)", "type": "Reading Comprehension", "passage": "Line  The idea of the brain as an information processor—a machine manipulating blips of energy according to fathomable rules—has come to dominate neuroscience. However, one enemy of\n(5)  the brain-as-computer metaphor is John R. Searle, a philosopher who argues that since computers simply follow algorithms, they cannot deal with important aspects of human thought such as meaning and content. Computers are syntactic,\n(10) rather than semantic, creatures. People, on the other hand, understand meaning because they have something Searle obscurely calls the causal powers of the brain.\n\n      Yet how would a brain work if not by reducing\n(15) what it learns about the world to information—some kind of code that can be transmitted from neuron to neuron? What else could meaning and content be? If the code can be cracked, a computer should be able to simulate it, at least in principle. But\n(20) even if a computer could simulate the workings of the mind, Searle would claim that the machine would not really be thinking; it would just be acting as if it were. His argument proceeds thus: if a computer were used to simulate a stomach, with\n(25) the stomach's churnings faithfully reproduced on a video screen, the machine would not be digesting real food. It would just be blindly manipulating the symbols that generate the visual display.\n\n      Suppose, though, that a stomach were simulated\n(30) using plastic tubes, a motor to do the churning, a supply of digestive juices, and a timing mechanism. If food went in one end of the device, what came out the other end would surely be digested food. Brains, unlike stomachs, are information processors, and if\n(35) one information processor were made to simulate another information processor, it is hard to see how one and not the other could be said to think. Simulated thoughts and real thoughts are made of the same element: information. The representations\n(40) of the world that humans carry around in their heads are already simulations. To accept Searle's argument, one would have to deny the most fundamental notion in psychology and neuroscience: that brains work by processing information.", "question": "Which of the following most accurately represents Searle's criticism of the brain-as-computer metaphor, as that criticism is described in the passage?", "options": {"A": "The metaphor is not experimentally verifiable.", "B": "The metaphor does not take into account the unique powers of the brain.", "C": "The metaphor suggests that a brain's functions can be simulated as easily as those of a stomach.", "D": "The metaphor suggests that a computer can simulate the workings of the mind by using the codes of neural transmission.", "E": "The metaphor is unhelpful because both the brain and the computer process information."}, "correctAnswer": "B", "explanation": "Official Answer Key: (B). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 60, "page": 5, "section": "Passage 3: Progressive Era Reforms (Q60–Q65)", "type": "Reading Comprehension", "passage": "Line  Women's grassroots activism and their vision of a new civic consciousness lay at the heart of social reform in the United States throughout the Progressive Era, the period between the depression\n(5)  of 1893 and America's entry into the Second World War. Though largely disenfranchised except for school elections, white middle-class women reformers won a variety of victories, notably in the improvement of working conditions, especially\n(10) for women and children. Ironically, though, child labor legislation pitted women of different classes against one another. To the reformers, child labor and industrial home work were equally inhumane practices that should be outlawed, but,\n(15) as a number of women historians have recently observed, working-class mothers did not always share this view. Given the precarious finances of working-class families and the necessity of pooling the wages of as many family members as possible,\n(20) working-class families viewed the passage and enforcement of stringent child labor statutes as a personal economic disaster and made strenuous efforts to circumvent child labor laws. Yet reformers rarely understood this resistance in terms\n(25) of the desperate economic situation of working-class families, interpreting it instead as evidence of poor parenting. This is not to dispute women reformers' perception of child labor as a terribly exploitative practice, but their understanding of\n(30) child labor and their legislative solutions for ending it failed to take account of the economic needs of working-class families.", "question": "The primary purpose of the passage is to", "options": {"A": "explain why women reformers of the Progressive Era failed to achieve their goals", "B": "discuss the origins of child labor laws in the late nineteenth and early twentieth centuries", "C": "compare the living conditions of working-class and middle-class women in the Progressive Era", "D": "discuss an oversight on the part of women reformers of the Progressive Era", "E": "revise a traditional view of the role played by women reformers in enacting Progressive Era reforms"}, "correctAnswer": "D", "explanation": "Official Answer Key: (D). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 61, "page": 5, "section": "Passage 3: Progressive Era Reforms (Q60–Q65)", "type": "Reading Comprehension", "passage": "Line  Women's grassroots activism and their vision of a new civic consciousness lay at the heart of social reform in the United States throughout the Progressive Era, the period between the depression\n(5)  of 1893 and America's entry into the Second World War. Though largely disenfranchised except for school elections, white middle-class women reformers won a variety of victories, notably in the improvement of working conditions, especially\n(10) for women and children. Ironically, though, child labor legislation pitted women of different classes against one another. To the reformers, child labor and industrial home work were equally inhumane practices that should be outlawed, but,\n(15) as a number of women historians have recently observed, working-class mothers did not always share this view. Given the precarious finances of working-class families and the necessity of pooling the wages of as many family members as possible,\n(20) working-class families viewed the passage and enforcement of stringent child labor statutes as a personal economic disaster and made strenuous efforts to circumvent child labor laws. Yet reformers rarely understood this resistance in terms\n(25) of the desperate economic situation of working-class families, interpreting it instead as evidence of poor parenting. This is not to dispute women reformers' perception of child labor as a terribly exploitative practice, but their understanding of\n(30) child labor and their legislative solutions for ending it failed to take account of the economic needs of working-class families.", "question": "The view mentioned in line 17 of the passage refers to which of the following?", "options": {"A": "Some working-class mothers' resistance to the enforcement of child labor laws", "B": "Reformers' belief that child labor and industrial home work should be abolished", "C": "Reformers' opinions about how working-class families raised their children", "D": "Certain women historians' observation that there was a lack of consensus between women of different classes on the issue of child labor and industrial home work", "E": "Working-class families' fears about the adverse consequences that child labor laws would have on their ability to earn an adequate living"}, "correctAnswer": "B", "explanation": "Official Answer Key: (B). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 62, "page": 5, "section": "Passage 3: Progressive Era Reforms (Q60–Q65)", "type": "Reading Comprehension", "passage": "Line  Women's grassroots activism and their vision of a new civic consciousness lay at the heart of social reform in the United States throughout the Progressive Era, the period between the depression\n(5)  of 1893 and America's entry into the Second World War. Though largely disenfranchised except for school elections, white middle-class women reformers won a variety of victories, notably in the improvement of working conditions, especially\n(10) for women and children. Ironically, though, child labor legislation pitted women of different classes against one another. To the reformers, child labor and industrial home work were equally inhumane practices that should be outlawed, but,\n(15) as a number of women historians have recently observed, working-class mothers did not always share this view. Given the precarious finances of working-class families and the necessity of pooling the wages of as many family members as possible,\n(20) working-class families viewed the passage and enforcement of stringent child labor statutes as a personal economic disaster and made strenuous efforts to circumvent child labor laws. Yet reformers rarely understood this resistance in terms\n(25) of the desperate economic situation of working-class families, interpreting it instead as evidence of poor parenting. This is not to dispute women reformers' perception of child labor as a terribly exploitative practice, but their understanding of\n(30) child labor and their legislative solutions for ending it failed to take account of the economic needs of working-class families.", "question": "The author of the passage mentions the observations of women historians (lines 15–17) most probably in order to", "options": {"A": "provide support for an assertion made in the preceding sentence (lines 10–12)", "B": "raise a question that is answered in the last sentence of the passage (lines 27–32)", "C": "introduce an opinion that challenges a statement made in the first sentence of the passage", "D": "offer an alternative view to the one attributed in the passage to working-class mothers", "E": "point out a contradiction inherent in the traditional view of child labor reform as it is presented in the passage"}, "correctAnswer": "A", "explanation": "Official Answer Key: (A). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 63, "page": 6, "section": "Passage 3: Progressive Era Reforms (Q60–Q65)", "type": "Reading Comprehension", "passage": "Line  Women's grassroots activism and their vision of a new civic consciousness lay at the heart of social reform in the United States throughout the Progressive Era, the period between the depression\n(5)  of 1893 and America's entry into the Second World War. Though largely disenfranchised except for school elections, white middle-class women reformers won a variety of victories, notably in the improvement of working conditions, especially\n(10) for women and children. Ironically, though, child labor legislation pitted women of different classes against one another. To the reformers, child labor and industrial home work were equally inhumane practices that should be outlawed, but,\n(15) as a number of women historians have recently observed, working-class mothers did not always share this view. Given the precarious finances of working-class families and the necessity of pooling the wages of as many family members as possible,\n(20) working-class families viewed the passage and enforcement of stringent child labor statutes as a personal economic disaster and made strenuous efforts to circumvent child labor laws. Yet reformers rarely understood this resistance in terms\n(25) of the desperate economic situation of working-class families, interpreting it instead as evidence of poor parenting. This is not to dispute women reformers' perception of child labor as a terribly exploitative practice, but their understanding of\n(30) child labor and their legislative solutions for ending it failed to take account of the economic needs of working-class families.", "question": "The passage suggests that which of the following was a reason for the difference of opinion between working-class mothers and women reformers on the issue of child labor?", "options": {"A": "Reformers' belief that industrial home work was preferable to child labor outside the home", "B": "Reformers' belief that child labor laws should pertain to working conditions but not to pay", "C": "Working-class mothers' resentment at reformers' attempts to interfere with their parenting", "D": "Working-class mothers' belief that child labor was an inhumane practice", "E": "Working-class families' need for every employable member of their families to earn money"}, "correctAnswer": "E", "explanation": "Official Answer Key: (E). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 64, "page": 6, "section": "Passage 3: Progressive Era Reforms (Q60–Q65)", "type": "Reading Comprehension", "passage": "Line  Women's grassroots activism and their vision of a new civic consciousness lay at the heart of social reform in the United States throughout the Progressive Era, the period between the depression\n(5)  of 1893 and America's entry into the Second World War. Though largely disenfranchised except for school elections, white middle-class women reformers won a variety of victories, notably in the improvement of working conditions, especially\n(10) for women and children. Ironically, though, child labor legislation pitted women of different classes against one another. To the reformers, child labor and industrial home work were equally inhumane practices that should be outlawed, but,\n(15) as a number of women historians have recently observed, working-class mothers did not always share this view. Given the precarious finances of working-class families and the necessity of pooling the wages of as many family members as possible,\n(20) working-class families viewed the passage and enforcement of stringent child labor statutes as a personal economic disaster and made strenuous efforts to circumvent child labor laws. Yet reformers rarely understood this resistance in terms\n(25) of the desperate economic situation of working-class families, interpreting it instead as evidence of poor parenting. This is not to dispute women reformers' perception of child labor as a terribly exploitative practice, but their understanding of\n(30) child labor and their legislative solutions for ending it failed to take account of the economic needs of working-class families.", "question": "The author of the passage asserts which of the following about women reformers who tried to abolish child labor?", "options": {"A": "They alienated working-class mothers by attempting to enlist them in agitating for progressive causes.", "B": "They underestimated the prevalence of child labor among the working classes.", "C": "They were correct in their conviction that child labor was deplorable but shortsighted about the impact of child labor legislation on working-class families.", "D": "They were aggressive in their attempts to enforce child labor legislation, but were unable to prevent working-class families from circumventing them.", "E": "They were prevented by their nearly total disenfranchisement from making significant progress in child labor reform."}, "correctAnswer": "C", "explanation": "Official Answer Key: (C). Note: The source PDF provides the answer key letter without printed explanations."}, {"id": 65, "page": 6, "section": "Passage 3: Progressive Era Reforms (Q60–Q65)", "type": "Reading Comprehension", "passage": "Line  Women's grassroots activism and their vision of a new civic consciousness lay at the heart of social reform in the United States throughout the Progressive Era, the period between the depression\n(5)  of 1893 and America's entry into the Second World War. Though largely disenfranchised except for school elections, white middle-class women reformers won a variety of victories, notably in the improvement of working conditions, especially\n(10) for women and children. Ironically, though, child labor legislation pitted women of different classes against one another. To the reformers, child labor and industrial home work were equally inhumane practices that should be outlawed, but,\n(15) as a number of women historians have recently observed, working-class mothers did not always share this view. Given the precarious finances of working-class families and the necessity of pooling the wages of as many family members as possible,\n(20) working-class families viewed the passage and enforcement of stringent child labor statutes as a personal economic disaster and made strenuous efforts to circumvent child labor laws. Yet reformers rarely understood this resistance in terms\n(25) of the desperate economic situation of working-class families, interpreting it instead as evidence of poor parenting. This is not to dispute women reformers' perception of child labor as a terribly exploitative practice, but their understanding of\n(30) child labor and their legislative solutions for ending it failed to take account of the economic needs of working-class families.", "question": "According to the passage, one of the most striking achievements of white middle-class women reformers during the Progressive Era was", "options": {"A": "gaining the right to vote in school elections", "B": "mobilizing working-class women in the fight against child labor", "C": "uniting women of different classes in grassroots activism", "D": "improving the economic conditions of working-class families", "E": "improving women's and children's working conditions"}, "correctAnswer": "E", "explanation": "Official Answer Key: (E). Note: The source PDF provides the answer key letter without printed explanations."}];
+
+    let currentSection = "";
+    let userAnswers = {};
+    let timerSeconds = 0;
+    let timerInterval = null;
+    let isTimerRunning = true;
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatPassageHTML(text) {
+      if (!text) return "";
+      return text.split("\n\n").map(p => {
+        const escaped = escapeHTML(p).replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-slate-900">$1</strong>');
+        return `<p class="whitespace-pre-line">${escaped}</p>`;
+      }).join("");
+    }
+
+    function initApp() {
+      updateThemeToggleUI();
+      const sections = [...new Set(QUIZ_DATA.map(q => q.section))];
+      if (sections.length > 0) currentSection = sections[0];
+      renderSectionNav(sections);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function updateThemeToggleUI() {
+      const isDark = document.documentElement.classList.contains("dark");
+      const sunIcon = document.getElementById("themeIconSun");
+      const moonIcon = document.getElementById("themeIconMoon");
+      const label = document.getElementById("themeToggleLabel");
+      if (sunIcon) sunIcon.classList.toggle("hidden", !isDark);
+      if (moonIcon) moonIcon.classList.toggle("hidden", isDark);
+      if (label) label.textContent = isDark ? "Light" : "Dark";
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      try { localStorage.setItem("gmat2_quiz_theme", isDark ? "dark" : "light"); } catch (e) {}
+      updateThemeToggleUI();
+    }
+
+    function renderSectionNav(sections) {
+      const nav = document.getElementById("sectionNav");
+      nav.innerHTML = "";
+      sections.forEach(secName => {
+        const count = QUIZ_DATA.filter(q => q.section === secName).length;
+        const answeredInSec = QUIZ_DATA.filter(q => q.section === secName && userAnswers[q.id]).length;
+        const button = document.createElement("button");
+        button.onclick = () => switchSection(secName);
+        const isActive = secName === currentSection;
+        button.className = `w-full text-left px-3 py-2.5 rounded-lg text-xs font-medium transition flex items-center justify-between ${
+          isActive
+            ? "bg-sky-50 text-sky-800 font-bold border border-sky-300 shadow-sm"
+            : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-transparent"
+        }`;
+        button.innerHTML = `
+          <span class="truncate mr-2 font-medium">${escapeHTML(secName)}</span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold flex-shrink-0 ${isActive ? "bg-sky-200 text-sky-900" : "bg-slate-100 text-slate-500"}">
+            ${answeredInSec}/${count}
+          </span>
+        `;
+        nav.appendChild(button);
+      });
+
+      const currentIdx = sections.indexOf(currentSection);
+      document.getElementById("sectionIndicator").textContent = `Section ${currentIdx + 1} of ${sections.length}`;
+      document.getElementById("prevSectionBtn").disabled = currentIdx === 0;
+      document.getElementById("nextSectionBtn").disabled = currentIdx === sections.length - 1;
+    }
+
+    function switchSection(secName) {
+      currentSection = secName;
+      const sections = [...new Set(QUIZ_DATA.map(q => q.section))];
+      renderSectionNav(sections);
+      renderQuestions();
+      updateDashboard();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function navigateSection(direction) {
+      const sections = [...new Set(QUIZ_DATA.map(q => q.section))];
+      const targetIdx = sections.indexOf(currentSection) + direction;
+      if (targetIdx >= 0 && targetIdx < sections.length) switchSection(sections[targetIdx]);
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      const activeTitle = document.getElementById("activeSectionTitle");
+      const countEl = document.getElementById("sectionQuestionsCount");
+      const quickGrid = document.getElementById("questionGrid");
+      const gridRange = document.getElementById("gridRangeLabel");
+
+      activeTitle.textContent = currentSection;
+      const filtered = QUIZ_DATA.filter(q => q.section === currentSection);
+      countEl.textContent = `${filtered.length} Questions`;
+      gridRange.textContent = filtered.length > 0 ? `${filtered[0].id} \u2013 ${filtered[filtered.length - 1].id}` : "0";
+
+      container.innerHTML = "";
+      quickGrid.innerHTML = "";
+
+      filtered.forEach(q => {
+        const qNumber = q.id;
+        const answerData = userAnswers[q.id];
+        const isAnswered = !!answerData;
+
+        const gridBtn = document.createElement("a");
+        gridBtn.href = `#question-${q.id}`;
+        gridBtn.textContent = qNumber;
+        let gridBtnStyle = "bg-slate-100 text-slate-600 hover:bg-slate-200 border-slate-200";
+        if (isAnswered) {
+          gridBtnStyle = answerData.isCorrect
+            ? "bg-emerald-100 text-emerald-800 border-emerald-400 font-bold"
+            : "bg-orange-100 text-orange-800 border-orange-400 font-bold";
+        }
+        gridBtn.className = `w-full text-center py-1.5 rounded text-xs border transition ${gridBtnStyle}`;
+        quickGrid.appendChild(gridBtn);
+
+        const card = document.createElement("div");
+        card.id = `question-${q.id}`;
+        card.className = "bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden transition-all duration-200";
+
+        card.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+            <div class="lg:col-span-6 p-5 sm:p-6 bg-slate-50/70">
+              <div class="flex items-center space-x-2 mb-3">
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800 uppercase tracking-wide">
+                  Reading Passage
+                </span>
+                <span class="text-xs text-slate-400">Comprehension Text</span>
+              </div>
+              <div class="text-slate-700 text-xs sm:text-sm leading-relaxed font-serif max-h-[32rem] overflow-y-auto passage-scroll pr-3 text-justify space-y-3">
+                ${formatPassageHTML(q.passage)}
+              </div>
+            </div>
+            <div class="lg:col-span-6 p-5 sm:p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-sky-700 uppercase tracking-wider">Question ${qNumber} &bull; ${escapeHTML(q.type)} &bull; Page ${q.page}</span>
+                  ${isAnswered ? `<span class="text-xs font-semibold px-2 py-0.5 rounded ${answerData.isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-orange-100 text-orange-800"}">${answerData.isCorrect ? "Correct (+1)" : "Incorrect (0)"}</span>` : ""}
+                </div>
+                <h3 class="text-sm sm:text-base font-semibold text-slate-900 mb-4 leading-snug">${escapeHTML(q.question)}</h3>
+                <div class="space-y-2.5" id="options-for-${q.id}">${renderOptionsHTML(q, answerData)}</div>
+              </div>
+              <div id="explanation-${q.id}" class="${isAnswered ? "block" : "hidden"} mt-5 pt-4 border-t border-slate-200">
+                <div class="p-4 rounded-lg ${isAnswered && answerData.isCorrect ? "bg-emerald-50 border border-emerald-200" : "bg-slate-50 border border-slate-200"}">
+                  <div class="flex items-center space-x-1.5 mb-1 text-slate-900 font-bold text-xs uppercase tracking-wide">
+                    <svg class="w-4 h-4 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>GMAT Official Answer Key</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHTML(q.explanation)}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderOptionsHTML(q, answerData) {
+      const isAnswered = !!answerData;
+      const optionKeys = Object.keys(q.options || {});
+      return optionKeys.map(key => {
+        const optionText = q.options[key];
+        let buttonClasses = "w-full text-left p-3.5 rounded-lg border text-xs sm:text-sm transition flex items-start space-x-3 ";
+        let badgeClasses = "w-6 h-6 rounded-md flex items-center justify-center font-bold text-xs flex-shrink-0 transition ";
+        if (!isAnswered) {
+          buttonClasses += "bg-white border-slate-200 hover:border-sky-400 hover:bg-sky-50/50 cursor-pointer text-slate-700";
+          badgeClasses += "bg-slate-100 text-slate-600 border border-slate-300";
+        } else {
+          const isUserPick = answerData.selected === key;
+          const isCorrectChoice = q.correctAnswer === key;
+          if (isCorrectChoice) {
+            buttonClasses += "correct-choice font-medium cursor-default shadow-sm";
+            badgeClasses += "bg-emerald-500 text-white";
+          } else if (isUserPick && !isCorrectChoice) {
+            buttonClasses += "incorrect-choice font-medium cursor-default shadow-sm";
+            badgeClasses += "bg-orange-500 text-white";
+          } else {
+            buttonClasses += "bg-slate-50/60 border-slate-200 text-slate-400 opacity-60 cursor-default";
+            badgeClasses += "bg-slate-100 text-slate-400 border border-slate-200";
+          }
+        }
+        return `
+          <button type="button" ${isAnswered ? "disabled" : ""} onclick="handleOptionClick(${q.id}, '${key}')" class="${buttonClasses}">
+            <span class="${badgeClasses}">${escapeHTML(key)}</span>
+            <span class="flex-1 mt-0.5">${escapeHTML(optionText)}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function handleOptionClick(questionId, optionKey) {
+      const q = QUIZ_DATA.find(item => item.id === questionId);
+      if (!q || userAnswers[questionId]) return;
+      const isCorrect = optionKey === q.correctAnswer;
+      userAnswers[questionId] = { selected: optionKey, isCorrect };
+
+      const optionsContainer = document.getElementById(`options-for-${q.id}`);
+      if (optionsContainer) optionsContainer.innerHTML = renderOptionsHTML(q, userAnswers[questionId]);
+
+      const expBlock = document.getElementById(`explanation-${q.id}`);
+      if (expBlock) {
+        expBlock.classList.remove("hidden");
+        expBlock.classList.add("block");
+      }
+
+      updateDashboard();
+      const sections = [...new Set(QUIZ_DATA.map(item => item.section))];
+      renderSectionNav(sections);
+
+      const activeFiltered = QUIZ_DATA.filter(item => item.section === currentSection);
+      const qIndex = activeFiltered.findIndex(item => item.id === questionId);
+      if (qIndex !== -1) {
+        const quickGrid = document.getElementById("questionGrid");
+        if (quickGrid && quickGrid.children[qIndex]) {
+          quickGrid.children[qIndex].className = `w-full text-center py-1.5 rounded text-xs border transition font-bold ${
+            isCorrect ? "bg-emerald-100 text-emerald-800 border-emerald-400" : "bg-orange-100 text-orange-800 border-orange-400"
+          }`;
+        }
+      }
+    }
+
+    function updateDashboard() {
+      const totalQuestions = QUIZ_DATA.length;
+      const answeredKeys = Object.keys(userAnswers);
+      const answeredCount = answeredKeys.length;
+      let totalCorrect = 0;
+      answeredKeys.forEach(id => { if (userAnswers[id] && userAnswers[id].isCorrect) totalCorrect++; });
+      const accuracy = answeredCount > 0 ? Math.round((totalCorrect / answeredCount) * 100) : 0;
+
+      document.getElementById("answeredCount").textContent = `${answeredCount}/${totalQuestions}`;
+      document.getElementById("scoreTracker").textContent = `${totalCorrect} pts`;
+      document.getElementById("accuracyPercent").textContent = `${accuracy}%`;
+
+      const sectionQuestions = QUIZ_DATA.filter(q => q.section === currentSection);
+      const sectionTotal = sectionQuestions.length;
+      const sectionAnswered = sectionQuestions.filter(q => userAnswers[q.id]).length;
+      const secProgressPct = sectionTotal > 0 ? Math.round((sectionAnswered / sectionTotal) * 100) : 0;
+      let sectionCorrect = 0;
+      sectionQuestions.forEach(q => { if (userAnswers[q.id] && userAnswers[q.id].isCorrect) sectionCorrect++; });
+
+      document.getElementById("sectionProgressText").textContent = `${secProgressPct}%`;
+      document.getElementById("sectionProgressBar").style.width = `${secProgressPct}%`;
+      document.getElementById("sectionScoreBadge").textContent = `${sectionCorrect}/${sectionTotal} Correct`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const mins = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+          const secs = String(timerSeconds % 60).padStart(2, "0");
+          document.getElementById("timerDisplay").textContent = `${mins}:${secs}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      const btn = document.getElementById("toggleTimerBtn");
+      btn.textContent = isTimerRunning ? "Pause" : "Start";
+      btn.className = isTimerRunning
+        ? "ml-2 text-xs bg-white hover:bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded border border-slate-300 transition"
+        : "ml-2 text-xs bg-emerald-600 hover:bg-emerald-700 text-white px-1.5 py-0.5 rounded border border-emerald-700 transition";
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById("timerDisplay").textContent = "00:00";
+    }
+
+    function resetCurrentQuiz() {
+      if (confirm(`Do you want to reset your answers for ${currentSection}?`)) {
+        QUIZ_DATA.filter(q => q.section === currentSection).forEach(q => delete userAnswers[q.id]);
+        renderQuestions();
+        renderSectionNav([...new Set(QUIZ_DATA.map(q => q.section))]);
+        updateDashboard();
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "gmat_verbal_2", "title": "GMAT Verbal Sample Paper 2 Master Quiz", "category": "GRE & GMAT Verbal / Quant", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "GMAT-Verbal-Sample-Paper-2-with-Answers.pdf", "href": "../pdfs/f50/GMAT-Verbal-Sample-Paper-2-with-Answers.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wages Test 1</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Wages Test 1</h1>
+          <p>33 EPFO Questions • 33 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Wages Test 1", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nconcept and philosophy of Tripartism in Industrial\nRelations:\n1. The basic purpose of tripartite consultation is to bring\nthe opposing parties (Labour and Capital) together on a\ncommon platform to settle differences with the State\nacting as a facilitator or mediator.\n2. Decisions taken at tripartite forums in India are\nlegally binding on all parties and enforceable in a court\nof law under the Industrial Disputes Act.\n3. Tripartism relies heavily on the principle of voluntary\ncooperation and moral suasion rather than legislative\ncompulsion.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: The fundamental bedrock of\ntripartism is to bridge the structural divide between\nCapital and Labour by involving a third balancing entity\n—the State—to ensure harmony.\nStatement 2 is incorrect: Decisions and conclusions\nreached at tripartite forums like the Indian Labour\nConference (ILC) are recommendatory and advisory in\nnature. They carry high moral weight but are not legally\nbinding or directly enforceable unless enacted into\nstatutory law by Parliament.\nStatement 3 is correct: Tripartism operates primarily\nthrough consensus-building, dialogue, voluntary codes\n(such as the Code of Discipline), and moral suasion.", "page": 1}, {"id": 2, "qnum": 2, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "According to Jooyeon Jeong's framework on the\nrole of the State in industrial relations, consider the\nfollowing statements:\n1. The State can transition from a laissez-faire\nspectator to an active regulator or interventionist\ndepending on the economic and political climate.\n2. In developing economies, the State frequently adopts\nan interventionist role to maintain industrial peace and\nalign labor movements with national economic plans.\n3. Jeong highlights that the State's role is purely static,\nremaining strictly neutral regardless of changes in\ncapital accumulation or labor market pressures.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Jeong's analysis shows the\nState is a dynamic actor. Its role changes along a\nspectrum from passive observation to heavy regulatory\ncontrol based on historical contexts.\nStatement 2 is correct: In late-industrializing or\ndeveloping countries (like India), the State cannot afford\nprolonged industrial unrest as it disrupts national\neconomic goals. Hence, it intervenes aggressively via\nlegislative frameworks, wage boards, and dispute\nadjudication mechanisms.\nStatement 3 is incorrect: Jeong's model rejects the\nidea of a completely static or permanently neutral state;\nrather, the state's behavior is influenced by shifts in\npolitical economy, union density, and global market\npressures.", "page": 1}, {"id": 3, "qnum": 3, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the historical evolution of\ntripartite bodies in India, consider the following\nstatements:\n1. The genesis of tripartite consultations in India can be\ntraced back to the British era, accelerated by the need\nto maintain unhindered wartime production during\nWorld War II.\n2. The Royal Commission on Labour recommended the\nsetting up of an organization in India on the lines of the\nInternational Labour Organization (ILO) to foster\ncollaborative consultation.\n3. The first Tripartite National Labour Conference was\nconvened after independence in 1950 under the\nchairmanship of Jawaharlal Nehru.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: World War II necessitated\nmaximum production. To prevent strikes, the British\ngovernment set up collaborative channels, giving birth\nto regular national labor consultations.\nStatement 2 is correct: The Royal Commission on\nLabour (1931) chaired by John Henry Whitley noted\nthat India needed a tripartite platform akin to the\nInternational Labour Organization (ILO) to build a stable\nindustrial relations ecosystem.\nStatement 3 is incorrect: The first Tripartite National\nLabour Conference (initially called the Tripartite Labour\nConference) was convened in 1942 (pre-independence)\nunder the chairmanship of Dr. B.R. Ambedkar, who was\nthen the Labour Member of the Viceroy's Executive\nCouncil.\nChapter 10: Wages — Test 1 • 33 Questions | Marks: 82.5\nFont Size 10 Edition • Full Solutions", "page": 1}, {"id": 4, "qnum": 4, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the basic concepts of wages and\nindustrial relations economics, consider the\nfollowing statements:\n1. Wages are not merely a cost of production for\nentrepreneurs; they represent the purchasing power of\nthe working class and serve as a vital component of\nsocial justice.\n2. The conflict over wage determination stems from the\nfact that workers view wages as a means of\nsubsistence/living standards, whereas employers view\nthem as a variable factor cost impacting\ncompetitiveness.\n3. State intervention in wage fixation becomes\nnecessary only when there is perfect equilibrium and\nequal bargaining power between employers and trade\nunions.\nHow many of the statements given above are\nincorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None Chapter 10: Wages — Test 1 • 33 Questions | Marks: 82.5 Font Size 10 Edition • Question Paper"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Wages are multi-dimensional.\nFor an economy, they drive demand and spending\npower; for the worker, they ensure dignity and life\nstability.\nStatement 2 is correct: This captures the core\nstructural tension in industrial relations: workers aim to\nmaximize wages to counter inflation and improve living\nstandards, while management views wages as an input\ncost that must be minimized to preserve profit margins\nand market price competitiveness.\nStatement 3 is incorrect: State intervention is\nprecisely required because there is a structural\nasymmetry or imbalance of power. Unorganized labor\ncannot bargain effectively with powerful capital, making\ngovernment intervention (e.g., Minimum Wages\nAct/Code) necessary to protect the weaker party.", "page": 1}, {"id": 5, "qnum": 5, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nIndian Labour Conference (ILC) and the Standing\nLabour\n1. Committee (SLC): Both the ILC and SLC are\nstatutory bodies established under the provisions of the\nConstitution of India.\n2. The composition of these bodies is tripartite,\nensuring equal representation from the Central\nGovernment, State Governments, and Central\nOrganizations of Employers and Workers.\n3. The ILC meets less frequently to deliberate on\nbroader policy frameworks, while the SLC was\ndesigned to meet more frequently to handle operational\ndetails and prepare the ground for ILC agendas.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: Both the Indian Labour\nConference (ILC) and the Standing Labour Committee\n(SLC) are non-statutory, advisory bodies. They are\napex-level consultative forums created through\nexecutive conventions rather than provisions explicitly\nwritten into the text of the Constitution.\nStatement 2 is correct: They strictly adhere to the\nILO's tripartite design pattern: equal parity between\nworkers' groups and employers' groups, alongside\nrepresentatives from central and state governments.\nStatement 3 is correct: Historically, the SLC acted as\nthe steering/working committee for the ILC, convening\nregularly to sort through dense structural agendas so\nthe larger, plenary style ILC could deliberate on\nsystemic shifts efficiently.", "page": 2}, {"id": 6, "qnum": 6, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding\nspecific tripartite mechanisms operating in India:\n1. Industrial Committees are set up for specific sectors\n(like textiles, coal, cement) to discuss industry-specific\nproblems away from general labor politics.\n2. The Wage Boards in India traditionally functioned as\ntripartite bodies consisting of equal representatives of\nemployers and workers, along with an independent\nchairman.\n3. The Central Advisory Council set up under specific\nlabor legislations is an example of a bipartite body that\nstrictly excludes government representatives.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Industrial Committees (e.g., for\nJute, Plantations, or Building & Construction) isolate\nlocalized, unique occupational hazards and financial\nissues from generalized national political rhetoric.\nStatement 2 is correct: Traditional Tripartite Wage\nBoards comprised an independent chairman,\nindependent members, and matching numbers of\nrepresentatives safeguarding both management and\nunion interests.\nStatement 3 is incorrect: Central Advisory Councils or\nBoards (such as those under the Minimum Wages Act\nor the newer Code on Wages) are tripartite in nature.\nThey contain independent members appointed by the\ngovernment alongside worker and employer\nrepresentatives; they are not bipartite.", "page": 2}, {"id": 7, "qnum": 7, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "In the context of Indian industrial relations,\nconsider the following structural assertions:\n1. Tripartite bodies serve as an institutional safety valve\nto channel industrial conflict into peaceful, deliberative\nnegotiations before policies are codified into laws.\n2. Under the Code on Wages, 2019, the legacy of\ntripartite consultation is completely discarded, giving the\nCentral Government absolute unilateral authority over\nwage determination without advisory boards.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Tripartite structures allow all\nstakeholders to vent grievances, voice objections, and\ncompromise. This processes industrial conflict before it\nmutates into strikes or rigid legislative deadlocks.\nStatement 2 is incorrect: The Code on Wages does\nnot discard tripartism. It consolidates the framework by\ninstitutionalizing Central and State Advisory Boards\nwhich retain a tripartite composition (employers,\nemployees, and independent members) to guide the\ngovernment on minimum wage fixation and floor wages.", "page": 2}, {"id": 8, "qnum": 8, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding\nlabor policy and wage determination during the\nFirst and Second Five- Year Plans:\n1. The First Five-Year Plan strongly emphasized the\nreduction of industrial disputes through internal\nsettlement and collective bargaining, viewing industrial\npeace as a prerequisite for post-independence\nrehabilitation.\n2. The Second Five-Year Plan marked a structural shift\nby recommending the setting up of Tripartite Wage\nBoards to determine wage structures for major\nindustries, moving away from purely judicial\nadjudication.\n3. The First Five-Year Plan explicitly recommended a\nblanket, immediate freezing of all industrial wages to\ncontain post-WWII inflationary pressures across public\nand private sectors.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3 Chapter 10: Wages — Test 1 • 33 Questions | Marks: 82.5 Font Size 10 Edition • Question Paper"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: In the immediate post-\nindependence era, the First Plan viewed labor peace as\ncrucial for production. It prioritized the prevention of\nstrikes and lockouts by strengthening internal\nconciliation, joint consultation, and structured collective\nbargaining.\nStatement 2 is correct: Recognizing that judicial\nadjudication through tribunals was time- consuming and\nadversarial, the Second Plan introduced Tripartite Wage\nBoards. These boards included equal representatives\nof employers and workers along with independent\nmembers to fix industry-wide wages through\nconsensus.\nStatement 3 is incorrect: The First Plan did not\nrecommend a blanket freezing of wages. Instead, it\nargued that wage increases should be structured to\nprevent inflation, allowing for adjustments to correct\nanomalies, eliminate exceptionally low wages, and\nprotect real wages against price hikes.", "page": 2}, {"id": 9, "qnum": 9, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to labor and wage governance\nduring the Third and Fourth Five-Year Plans,\nconsider the following statements:\n1. The Third Five-Year Plan relied heavily on moral\ninstruments and voluntary arrangements, giving\nprominence to the Code of Discipline adopted at the\nIndian Labour Conference.\n2. The National Commission on Labour (First NCL),\nchaired by P.B. Gajendragadkar, was set up during the\ninter-plan period/Fourth Plan window to\ncomprehensively review labor conditions and minimum\nwage implementations.\n3. The Fourth Five-Year Plan shifted away from the\nvoluntary system of Tripartite Wage Boards because\ntheir recommendations were increasingly delayed and\nlacked statutory enforcement.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: The Third Plan placed\nsignificant reliance on moral and voluntary instruments\nrather than legal coercion. The Code of Discipline\n(evolved in 1958 at the ILC) became the central tool for\nmaintaining industrial harmony during this period.\nStatement 2 is correct: The First National Commission\non Labour (NCL), chaired by former Chief Justice P.B.\nGajendragadkar, was appointed in December 1966 and\nsubmitted its seminal report in 1969, fundamentally\nsteering the labour policy environment of the Fourth\nPlan.\nStatement 3 is correct: By the Fourth Plan, the\nvoluntary Wage Board system began to decline.\nBecause their recommendations were non-statutory,\nemployers frequently delayed implementation, leading\nthe Plan to shift its preference back toward bilateral\nnegotiations and statutory minimum wage mechanisms.\nChapter 10: Wages — Test 1 • 33 Questions | Marks: 82.5\nFont Size 10 Edition • Full Solutions", "page": 3}, {"id": 10, "qnum": 10, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "In the context of wage and employment\nstrategies during the Fifth and Sixth Five-Year\nPlans, consider the following\n1. statements: The Fifth Five-Year Plan linked wage\nincreases directly to changes in productivity and the\ncost of living, explicitly\n2. advocating for a national wage structure to reduce\nregional disparities. The Sixth Five-Year Plan\nintroduced a targeted, dual strategy: protecting the real\nwages of organized sector workers\n3. through Dearness Allowance (DA) formulas while\nlaunching massive direct rural employment programs\n(like NREP) to support unorganized labor.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: The Fifth Plan explicitly noted\nthat wage growth must align with productivity growth to\nprevent stagflation. It supported the creation of a\nnational wage structure to balance inter-regional and\ninter-industry wage differences.\nStatement 2 is correct: The Sixth Plan dealt with\nsevere inflationary pressures. It protected organized\nsector workers by standardizing the Dearness\nAllowance (DA) linked to the Consumer Price Index\n(CPI). Concurrently, to support unorganized rural\nworkers who lacked collective bargaining power, it\nscaled up direct wage-employment initiatives like the\nNational Rural Employment Programme (NREP) and\nthe Rural Landless Employment Guarantee Programme\n(RLEGP).", "page": 3}, {"id": 11, "qnum": 11, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the policy focus during the Seventh\nand Eighth Five-Year Plans, consider the following\nstatements: The Seventh Five-Year Plan explicitly\ncautioned that any rise in money wages without a\ncorresponding improvement\n1. in labor productivity would worsen inflation and\nreduce global competitiveness.\n2. The Eighth Five-Year Plan, being the first plan\nlaunched after the 1991 Economic Reforms, shifted its\ncore labor\n3. objective toward absolute statutory wage control and\nthe nationalization of private industrial units. The Eighth\nFive-Year Plan prioritized human resource\ndevelopment, emphasizing the retraining and\nredeployment of labor displaced by structural economic\nchanges through mechanisms like the National\nRenewal Fund (NRF).\nHow many of the statements given above are\nincorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: The Seventh Plan emphasized\nproductivity-linked wage agreements. It noted that\nexpanding nominal money wages without a matching\nreal increase in productivity simply drives up unit costs\nof production, fueling inflation.\nStatement 2 is incorrect: Launched in the wake of the\n1991 structural reforms, the Eighth Plan shifted away\nfrom central command-and-control, statutory wage\ncaps, and nationalization. It prioritized economic\nliberalization, labor flexibility, and market-driven\nefficiency.\nStatement 3 is correct: To mitigate the social costs of\nliberalization (like industrial restructuring and closure of\nsick units), the Eighth Plan focused on safety nets. It\nchampioned the National Renewal Fund (NRF) to\nretrain, redeploy, and provide voluntary retirement\ncompensation to affected workers.", "page": 3}, {"id": 12, "qnum": 12, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding\nlabor policy changes in the Ninth and Tenth Five-\nYear Plans:\n1. The Ninth Five-Year Plan highlighted that the bulk of\nemployment generation was occurring in the\ninformal/unorganized sector, calling for extended social\nsecurity and minimum wage protection for these\nworkers.\n2. The Second National Commission on Labour\n(Second NCL), which submitted its report during the\nTenth Plan period, fundamentally recommended the\nconsolidation and simplification of complex legacy labor\nlaws into broader\n3. functional codes. The Tenth Five-Year Plan\nadvocated for a rigid, upward revision of minimum\nwages irrespective of a state's economic capacity,\ncompletely discouraging the concept of a national floor\nwage.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3 Chapter 10: Wages — Test 1 • 33 Questions | Marks: 82.5 Font Size 10 Edition • Question Paper"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: The Ninth Plan explicitly\npointed out a structural reality: employment in the\nformal sector was stagnating, while over 90% of job\ngrowth was concentrated in the unorganized sector.\nHence, it directed policy attention toward safeguarding\ninformal wage earners.\nStatement 2 is correct: The Second NCL (chaired by\nRavindra Varma) was set up in 1999 and submitted its\nreport in 2002 (at the start of the Tenth Plan). Its core\nrecommendation—rationalizing dozens of confusing\ncentral labor laws into a few cohesive codes—laid the\ngroundwork for India's modern Labor Codes.\nStatement 3 is incorrect: The Tenth Plan emphasized\nrealistic minimum wage determination based on local\neconomic factors. It strongly supported regular updates\nto the National Floor Level Minimum Wage to prevent a\nrace to the bottom among states competing for\ninvestments.", "page": 3}, {"id": 13, "qnum": 13, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "The Eleventh Five-Year Plan focused heavily on\n\"Inclusive Growth. • In this context, consider the\nfollowing assertions:\n1. The Eleventh Plan marked the operational expansion\nof the National Rural Employment Guarantee Act\n(NREGA), establishing a statutory baseline for rural\nminimum wages.\n2. The Plan actively called for skill development\ninitiatives via a public-private partnership (PPP) model\nto bridge the wage gap between skilled and unskilled\nlabor.\n3. The Eleventh Plan recommended a complete phase-\nout of the Unorganized Workers' Social Security Act to\nencourage unorganized labor to transition into the\nformal corporate sector without state safety nets.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: The Eleventh Plan saw the full\nnationwide rollout of NREGA (later MGNREGA), which\naltered rural labor markets by providing a guaranteed\nlegislative floor for rural daily wages and increasing the\nbargaining power of agricultural laborers.\nStatement 2 is correct: Recognizing that a severe skill\npremium was widening the income gap between formal-\nskilled and informal-unskilled workers, the Eleventh\nPlan launched the National Skill Development Mission\nto enhance employability and entry-level wages via\nPPP frameworks.\nStatement 3 is incorrect: The Eleventh Plan did not\nphase out social security for informal workers; rather, it\nemphasized strengthening the implementation of the\nUnorganized Workers' Social Security Act, 2008,\nrecognizing that social protection is a core component\nof inclusive growth.\nChapter 10: Wages — Test 1 • 33 Questions | Marks: 82.5\nFont Size 10 Edition • Full Solutions", "page": 4}, {"id": 14, "qnum": 14, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the final Twelfth Five-Year\nPlan, consider the following statements regarding\nits vision for labor welfare and wage governance:\n1. The Twelfth Plan prioritized the convergence of\nvarious social security schemes (like RSBY and\npension schemes) into a unified framework to reduce\nadministrative leakages for unorganized wage earners.\n2. It emphasized \"Faster, Sustainable, and More\nInclusive Growth,\" highlighting that formal job creation\nwith fair, inflation-indexed wages in the manufacturing\nsector was critical to absorbing surplus agricultural\nlabor.\n3. The Plan explicitly recommended removing all labor\ninspection mechanisms and giving corporate\nmanagements absolute freedom to determine wages\nwithout any state-mandated minimum floor wages.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: The Twelfth Plan focused\nheavily on improving delivery systems. It pushed for the\nconvergence of scattered health insurance (Rashtriya\nSwasthya Bima Yojana) and life/pension coverages into\nunified smart cards for unorganized workers.\nStatement 2 is correct: Under its overarching theme of\n\"Faster, Sustainable, and More Inclusive Growth,\" the\nTwelfth Plan emphasized that long-term poverty\nalleviation requires transitioning workers out of low-\nproductivity agriculture into formal manufacturing and\nservice jobs that offer stable, fair wages.\nStatement 3 is incorrect: The Twelfth Plan did not\nadvocate for abandoning labor regulations or minimum\nwage protections. Instead, it advocated for\nadministrative reforms—such as transparent, web-\nbased inspection systems and simplified compliance—\nto eliminate corruption and harassment while\nsafeguarding statutory labor rights.", "page": 4}, {"id": 15, "qnum": 15, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\noverarching philosophy of recent Labour Law\nReforms and Labour Policy in India:\n1. The fundamental objective of transitioning from\ndozens of legacy central labor acts to four consolidated\nLabour Codes is to balance the •ease of doing business\n• with the \"universalization of labor welfare and social\nsecurity.\"\n2. Under the reformed framework, the definition of\n'Wages' has been systematically varied across different\ncodes to ensure that manufacturing and service\nindustries can maintain distinct compliance parameters.\n3. The modern labor policy paradigm explicitly favors a\nshift from physical, discretionary inspections to web-\nbased, randomized, and transparent labor inspection\nsystems to eliminate inspector-raj.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: The primary policy thesis of\nthe current labor law reform wave is a double-\noptimization strategy: lowering the compliance burden\nfor employers to catalyze economic investment while\nexpanding basic legal safeguards (like minimum wages\nand social security) to the entire domestic workforce.\nStatement 2 is incorrect: One of the most significant\nbreakthroughs of the Working Group on labor reforms\nwas the creation of a uniform, harmonized definition of\n'Wages' across all four Labour Codes. This eliminates\nhistorical confusion where different acts defined wages\ndifferently, which complicated calculation sheets for PF,\nESI, and bonuses.\nStatement 3 is correct: The revised policy structure\nemphasizes replacing subjective physical inspections\nwith a randomized, centralized computer-generated\ninspection scheme (the Shram Suvidha Portal),\nrequiring inspectors to upload their reports within 24\nhours to reduce institutional corruption.", "page": 4}, {"id": 16, "qnum": 16, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the amendment proposals\nconsidered during the drafting and evolution of the\nLabour Codes (specifically regarding rationalizing\noperational thresholds), consider the following\nstatements:\n1. Under the traditional Industrial Disputes Act,\nestablishments employing 100 or more workers\nrequired prior government permission for layoffs,\nretrenchments, or closures; amendment proposals\nsuccessfully raised this threshold to 300 workers.\n2. To protect small-scale enterprises from immediate\nunion friction, the threshold for the mandatory\nconstitution of a Works Committee was proposed to be\nincreased to a baseline of 500 workers across all\ncommercial establishments.\n3. Amendment proposals surrounding fixed-term\nemployment explicitly state that fixed-term workers\nmust receive statutory hours of work, wages, and social\nsecurity benefits on par with permanent workers doing\nsimilar work.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None Chapter 10: Wages — Test 1 • 33 Questions | Marks: 82.5 Font Size 10 Edition • Question Paper"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: In a major push for labor\nmarket flexibility, amendment proposals raised the\nemployee threshold under the Industrial Relations Code\nfrom 100 to 300 workers. Establishments with fewer\nthan 300 workers can now lay off or retrench without\nneeding prior state approvals.\nStatement 2 is incorrect: Under the Industrial\nRelations Code framework, the threshold for mandating\na joint Works Committee remains at an establishment\nbaseline of 100 or more workers (not 500).\nStatement 3 is correct: To prevent the exploitation of\ncasual labor, the policy explicitly introduces statutory\nparity for Fixed-Term Employment (FTE). An FTE\nworker is contractually entitled to the exact same\nproportional hours, wages, benefits, and gratuity as a\npermanent employee.", "page": 4}, {"id": 17, "qnum": 17, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nkey recommendations of the Working Groups and\nExpert Committees tasked with simplifying wage\ndynamics in India:\n1. The Working Group recommended that the\n•allowances\" component of an employee's total\ncompensation package should be structurally capped at\n50% of the total remuneration to prevent the artificially\nlow calculation of basic wages.\n2. It recommended that the National Floor Level\nMinimum Wage should be legally non-binding, allowing\nindividual state governments the absolute statutory\nfreedom to lower minimum wages below the floor to\nattract competitive capital.\n3. The Working Group emphasized that the review and\nrevision of minimum wages across scheduled\nemployments must be strictly indexed to the Consumer\nPrice Index (CPI) at regular intervals not exceeding five\nyears.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Historically, companies broke\ndown compensation packages into numerous tiny\nallowances to suppress the \"Basic Wage\" component,\nthereby minimizing their financial contributions toward\nProvident Fund (PF) and Gratuity. The Working Group\nfixed this by mandating that if allowances exceed 50%\nof total remuneration, the excess amount will\nautomatically be added back to the basic wage.\nStatement 2 is incorrect: The Working Group and\nsubsequent legislation explicitly designed the National\nFloor Level Minimum Wage to be statutory and legally\nbinding. Once the Central Government dictates the floor\nwage based on living standards, state governments are\nlegally barred from fixing minimum wages below that\nbaseline.\nStatement 3 is correct: To prevent the erosion of real\nincome by inflation, the policy establishes that the\nvariable dearness allowance component of minimum\nwages must be reviewed and re- indexed to the CPI at\nregular administrative intervals not exceeding five\nyears.\nChapter 10: Wages — Test 1 • 33 Questions | Marks: 82.5\nFont Size 10 Edition • Full Solutions", "page": 5}, {"id": 18, "qnum": 18, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the policy adjustments and\nrecommendations for extending wage security and\nsocial protection to the informal economy, consider\nthe following statements:\n1. Working groups strongly recommended the formal\nlegislative integration of •gig workers\" and \"platform\nworkers • into the social security net, establishing\nspecialized funds contributed to by aggregators.\n2. To simplify institutional compliance, amendment\nproposals advocated for the complete merger of the\nEmployees' Provident Fund Organization (EPFO) and\nthe Employees' State Insurance Corporation (ESIC) into\na single, centrally\n3. managed corporate asset management body. The\nCode on Wages completely expands the scope of\nminimum wage protections to cover all employees\nacross both organized and unorganized sectors,\ndismantling the legacy constraint of •scheduled\nemployments.\"\nHow many of the statements given above are\nincorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: A landmark recommendation\nof modern labor working groups was recognizing the\nemerging digital gig economy. The reforms explicitly\nbring platform and gig workers into the regulatory\npurview, recommending social security boards funded\nby a percentage of aggregator revenues.\nStatement 2 is incorrect: While administrative\nsimplification was a high priority, amendment proposals\ndid not recommend the complete institutional merger of\nEPFO and ESIC into a singular body. They maintain\ndistinct corporate identities but are unified through\ndigital single-window access (UAN) and standardized\ndefinitions.\nStatement 3 is correct: Legacy minimum wage\nframeworks only applied to a narrow list of \"scheduled\nemployments\" updated manually by states. The Code\non Wages radically removes this restriction, expanding\nstatutory minimum wage coverage universally to every\nemployee across all sectors.", "page": 5}, {"id": 19, "qnum": 19, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\ninstitutional reforms introduced via amendment\nproposals for resolving wage disputes and\nmaintaining industrial peace:\n1. The traditional multi-layered adjudication system\n(comprising Conciliation Officers, Labour Courts, and\nIndustrial Tribunals) is completely replaced under the\nnew codes by a singular central bureaucratic arbitrator\nwhose rulings\n2. cannot be challenged in High Courts. Amendment\nproposals introduced the concept of a \"Reskilling Fund\"\nto support workers retrenched from industries,\n3. funded partially by contributions from the employer\nmatching a set number of days' wages. To discourage\nlightning wildcat strikes that paralyze critical public\nutility services, the requirement of a mandatory 14-day\nadvance notice for strikes was proposed to be extended\nto all industrial establishments uniformly.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "Statement 1 is incorrect: The reforms did not\neliminate judicial review or establish an\nunchallengeable bureaucratic dictator. They rationalized\nthe dispute resolution framework by creating a\nstreamlined, two-member Industrial Tribunal setup and\nintroducing a specialized dispute mechanism, but\njudicial review before the constitutional High Courts\nremains entirely intact.\nStatement 2 is correct: To buffer the impact of\nindustrial restructuring, a dedicated Worker Reskilling\nFund was introduced. When a worker is retrenched, the\nemployer must contribute an amount equivalent to 15\ndays of the worker's last drawn wages to help fund\nretraining programs.\nStatement 3 is correct: Under legacy laws, only\ndefined \"public utility services\" (like railways or\nelectricity) required a mandatory 14-day advance notice\nbefore executing a strike. The Industrial Relations Code\nnormalizes this protection across all industrial\nestablishments to give conciliation mechanisms a fair\nchance to resolve the deadlock before production\nstops.", "page": 5}, {"id": 20, "qnum": 20, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the recommendations of the\nWorking Group and legislative provisions regarding\ngender equality and women's participation in the\nlabor force, consider the following statements:\n1. The Code on Wages strictly prohibits discrimination\non the ground of gender in matters relating to wages for\nthe same work or work of a similar nature.\n2. To optimize gender diversity in heavy industries, the\nWorking Group recommended the mandatory\nemployment of women in night shifts across all\nmanufacturing units without needing any specific\nemployer-funded safety\n3. protocols. The definition of •employee\" across the\nconsolidated codes was specifically amended to include\ntransgender workers explicitly, ensuring equitable\naccess to statutory minimum wages.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None Chapter 10: Wages — Test 1 • 33 Questions | Marks: 82.5 Font Size 10 Edition • Question Paper"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: The Code on Wages\nreinforces gender justice by explicitly barring any wage\ndiscrimination between male, female, or alternative\ngender employees for performing identical or\nsubstantially similar work profiles.\nStatement 2 is incorrect: The Working Group explicitly\nstated that while women can work night shifts (beyond\n7 PM and before 6 AM), this is strictly conditional on the\nemployer providing comprehensive, prior-verified\noccupational safety, transport facility, and basic\nworkplace amenities. It cannot be enforced without\nprotective protocols.\nStatement 3 is correct: In a significant leap for\nprogressive labor policy, gender neutrality has been\nreinforced by ensuring that statutory definitions and\nanti-discrimination provisions actively cover and shield\ntransgender individuals.", "page": 5}, {"id": 21, "qnum": 21, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "In the context of the legislative compromises\nhammered out between trade unions, employer\nfederations, and the\n1. state during the finalization of labor policy reforms,\nconsider the following assertions: The modern policy\nframework introduces a \"Limitation Period\" of three\nyears for filing claims related to minimum\n2. wages, bonus payments, and equal remuneration,\nreplacing varying archaic timelines to streamline\ncorporate financial planning.\n3. The concept of \"Compounding of Offences\" was\nintroduced into labor policy to allow first-time, non-\nserious offenders to settle compliance slip-ups\nfinancially without facing immediate criminal\nprosecution or imprisonment.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: Prior laws had highly\nfragmented, confusing timelines for workers to file\nclaims (ranging from 6 months to 2 years). The\nconsolidated Code on Wages standardizes a uniform\nlimitation period of three years, offering ample time for\nemployees to claim unpaid dues while providing\nfinancial predictability for corporate compliance.\nStatement 2 is correct: To reduce unnecessary\nlitigation, the modern labor policy introduces the\nCompounding of Offences. For statutory compliance\ninfractions that do not carry an exclusive punishment of\nimprisonment, first-time offenders can pay a specified\nfine to compound the issue, avoiding long, disruptive\ncriminal trials.\nChapter 10: Wages — Test 1 • 33 Questions | Marks: 82.5\nFont Size 10 Edition • Full Solutions", "page": 6}, {"id": 22, "qnum": 22, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nlegislative provisions safeguarding gender parity\nand wage equality for women workers in India:\n1. The Principle of Equal Remuneration for equal work\nor work of a similar nature is a statutory obligation\nunder the Code on Wages, 2019, tracing its\nconstitutional lineage directly to the Directive Principles\nof State Policy (Article 39).\n2. The Code on Wages permits an employer to pay\nlower wages to female workers if the physical\nconditions or occupational hazards of a particular\nmanufacturing sector naturally reduce their net hourly\noutput.\n3. Under the consolidated codes, the prohibition of\ngender-based discrimination applies to recruitment,\ntraining, and promotion opportunities, extending beyond\nmere daily wage rates.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: Equal pay for equal work is a\nstatutory mandate anchored in India's labor law codes,\ncarrying forward the spirit of Article 39(d) of the\nConstitution, which instructs the State to ensure no\ndiscrimination occurs in compensation on the ground of\ngender.\nStatement 2 is incorrect: The Code on Wages does\nnot allow an employer to lower wage rates for women\nbased on arbitrary arguments like lower physical\ncapacity or sector-specific hazards. If the work profile,\nskills required, and responsibilities are identical or of a\nsimilar nature, identical wage parity must be\nmaintained.\nStatement 3 is correct: The scope of gender equality\nunder the modern codes has been widened. Employers\nare prohibited from discriminating against women\nduring initial recruitment, occupational training,\ntransfers, or promotional pathway.", "page": 6}, {"id": 23, "qnum": 23, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the recommendations and\nlegislative amendments concerning the\nemployment of women workers during night shifts\n(specifically under the Occupational Safety, Health\nand Working Conditions Code),\n1. consider the following statements: Women are legally\npermitted to be employed during night shifts (between 7\nPM and 6 AM) across all industrial establishments,\nsubject to their explicit prior consent.\n2. The legal mandate places the financial burden of\nproviding safe transport, adequate lighting, and\nseparate workplace amenities during night shifts\nentirely on the state labor welfare boards, completely\nexempting private employers.\n3. Establishments failing to provide verified\noccupational safety and transport facilities for female\nnight shift workers can face severe financial penalties\nand compounding restrictions under modern labor\nenforcement rules.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: Modern labor rules allow\nwomen to be employed in late evening/night shifts\nacross industrial units. However, this is strictly subject\nto the woman worker giving explicit, uncoerced prior\nconsent.\nStatement 2 is incorrect: The complete legal,\nlogistical, and financial obligation to ensure safety rests\nsquarely on the employer, not on the state labor welfare\nboards. The employer must provide secure door-to-\ndoor transportation, internal security, well-lit spaces,\nand separate washroom facilities.\nStatement 3 is correct: Non-compliance with safety\nand transportation protocols for female night- shift\nworkers is classified as a serious operational breach. It\ntriggers steep financial penalties and strict enforcement,\nreflecting a zero-tolerance approach toward workplace\nsafety.", "page": 6}, {"id": 24, "qnum": 24, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "In the context of the Maternity Benefit Act, 1961,\nand its integration into the Code on Social Security,\nconsider the following statements:\n1. The statutory duration of paid maternity leave for a\nwoman worker who has fewer than two surviving\nchildren is 26 weeks, of which not more than 8 weeks\nshall precede the expected date of delivery.\n2. Every establishment employing 20 or more women\nworkers is legally mandated to provide a creche facility\nwithin a prescribed distance, either independently or\nthrough a shared hub-and-spoke model.\n3. To protect temporary laborers, a woman must have\nactually worked in an establishment for a baseline\nperiod of at least 80 days in the 12 months immediately\npreceding her expected delivery date to claim maternity\nbenefit payouts.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3 Chapter 10: Wages — Test 1 • 33 Questions | Marks: 82.5 Font Size 10 Edition • Question Paper"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: The current framework allows\na maximum of 26 weeks of paid maternity leave for\nwomen with up to two surviving children. For a woman\nwho has more than two surviving children, the statutory\npaid leave period drops to 12 weeks.\nStatement 2 is incorrect: The threshold for a\nmandatory creche facility is an establishment employing\n50 or more employees (not 20 women workers). This\nthreshold is inclusive, requiring the creche to be\naccessible to children of all employees, both male and\nfemale.\nStatement 3 is correct: To prevent casual or transient\nworkers from exploiting the system right after joining,\nthe law requires that a female worker must have been\nemployed with the establishment for at least 80 days in\nthe 12 months immediately preceding her expected\ndelivery date to qualify for full paid maternity benefits.", "page": 6}, {"id": 25, "qnum": 25, "section": "Questions 1–25", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the constitutional design and\nevolutionary framework of child labor laws in India,\nconsider the following statements:\n1. Article 24 of the Constitution of India provides an\nabsolute, non-derogable Fundamental Right prohibiting\nthe employment of children below the age of 14 years\nin any factory, mine, or other hazardous employment.\n2. The Child Labour (Prohibition and Regulation) Act\nwas originally enacted in 1986 following the critical\npolicy recommendations of the Gurupadaswamy\nCommittee, which comprehensively studied the socio-\neconomic causes\n3. of child exploitation. The original 1986 framework\ncompletely banned child labor across all economic\nsectors without exception, treating both hazardous and\nnon-hazardous family-run trades under identical penal\nclassifications.\nHow many of the statements given above are\ncorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Article 24 explicitly states that\nno child below the age of fourteen years shall be\nemployed to work in any factory or mine or engaged in\nany other hazardous employment. This is an absolute\nfundamental right designed to safeguard early\nchildhood.\nStatement 2 is correct: The Child Labour (Prohibition\nand Regulation) Act, 1986, was a direct outcome of the\nGurupadaswamy Committee (1979), which noted that\nchild labor cannot be eliminated by mere legislative\ndecrees without tackling underlying economic\nproblems, and thus recommended a dual strategy of\nprohibiting hazardous work while regulating conditions\nin non- hazardous setups.\nStatement 3 is incorrect: The original 1986 Act did not\nban child labor across all sectors. It only prohibited the\nemployment of children in specific, listed \"hazardous\noccupations and processes\" (Part A & Part B of the\nSchedule), allowing unregulated child labor to persist in\nnon-hazardous family trades and agricultural fields.\nChapter 10: Wages — Test 1 • 33 Questions | Marks: 82.5\nFont Size 10 Edition • Full Solutions", "page": 7}, {"id": 26, "qnum": 26, "section": "Questions 26–33", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nlandmark amendments introduced by the Child and\nAdolescent Labour (Prohibition and Regulation)\nAmendment Act, 2016:\n1. The amendment introduces a strict structural\nbifurcation between a \"Child\" (below 14 years) and an\n•Adolescent • (between 14 to 18 years), expanding the\nscope of prohibitions to align with the Right to\nEducation Act.\n2. Under the amended framework, a \"Child- is permitted\nto help in a family enterprise or work as an artist in the\naudio- visual entertainment industry, provided it occurs\nafter school hours or during vacations and does not\ncompromise\n3. their formal education. The 2016 Amendment\ncompletely expanded the list of hazardous occupations\nfor \"Adolescents,\" legally prohibiting them from working\nin over 80 distinct industrial processes including\nagriculture and domestic help.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: The 2016 Amendment brought\nthe labor framework into perfect alignment with the\nRight to Education (RTE) Act, 2009, by instituting a\ncomplete ban on employing anyone under 14 years\nacross all economic activities. It introduced the category\nof \"Adolescents\" (14—18 years) to regulate older\nminors.\nStatement 2 is correct: The law makes a calculated\nexception to preserve family heritage and cultural\nlearning. A child under 14 may help in a family-run non-\nhazardous enterprise or perform as an artist, but this\nwork is strictly constrained to after-school hours or\nvacation days to ensure formal schooling is never\ndisrupted.\nStatement 3 is incorrect: The 2016 Amendment\nactually slashed the scheduled hazardous categories\nfrom over 83 down to just 3 core hazardous areas for\nadolescents: Mines, Inflammable\nsubstances/Explosives, and Hazardous processes as\ndefined under the Factories Act. This narrowing of the\nlist was a major point of debate among child rights\nadvocates.", "page": 7}, {"id": 27, "qnum": 27, "section": "Questions 26–33", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the specific administrative\npolicies and enforcement programs deployed in\nIndia to eradicate child labor, consider the following\nstatements:\n1. The National Child Labour Project (NCLP) scheme\nwas designed to operate at the district level, focusing\non rescuing and rehabilitating child workers by placing\nthem in special bridge schools with stipend and\nnutritional inputs.\n2. Under modern policy directives, the penalties for\nemployers violating child labor laws have been made\ncognizable and non-bailable, making it an offense\nwhere first-time offenders can easily compound their\nfines out of court\n3. without judicial trials. The National Policy on Child\nLabour explicitly advocates for a purely punitive\napproach, intentionally ignoring the economic\nrehabilitation of the child's parents or their access to\nrural wage employment programs.\nHow many of the statements given above are\nincorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: The NCLP was a benchmark\ndistrict-level administrative scheme. It deployed a field\nmethodology to identify child workers in hazardous\nclusters, withdraw them, and enroll them in Special\nTraining Centres (bridge schools) to prepare them for\nmainstream education.\nStatement 2 is incorrect: To create a powerful\ndeterrent, the 2016 Amendment made the offense of\nemploying a child or adolescent in violation of the law a\ncognizable and non-bailable offense. Because of its\ncriminal nature under child welfare metrics, first-time\noffenders face strict judicial trials and cannot simply\ncompound or bypass jail time with an out-of-court fine.\nStatement 3 is incorrect: The National Policy on Child\nLabour relies on a holistic, multi-pronged approach. It\ncombines punitive actions with rehabilitation measures,\nlinking the child's family to poverty alleviation schemes\nand rural employment opportunities (like MGNREGA) to\nresolve the economic root causes of child labor.", "page": 7}, {"id": 28, "qnum": 28, "section": "Questions 26–33", "type": "EPFO Practice MCQ", "passage": null, "question": "In the context of the modern integrated labor\ngovernance framework, consider the following\nstructural assertions:\n1. The Occupational Safety, Health and Working\nConditions Code explicitly prohibits the employment of\nadolescents in mines and hazardous occupations\ndefined under the code, aligning with the core\nprovisions of the Child Labour Act.\n2. Under current judicial interpretations, any enterprise\nfound employing a child worker faces a dual liability:\ncriminal prosecution under specialized child protection\nlaws and a mandatory financial contribution toward a\ndedicated Child Labour Rehabilitation-cum-Welfare\nFund.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2 Chapter 10: Wages — Test 1 • 33 Questions | Marks: 82.5 Font Size 10 Edition • Question Paper"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: The modern OSHWC Code\nintegrates the protective tenets of the Child Labour Act.\nIt explicitly bars the entry and employment of\nadolescents in mining sectors, deep underground\noperations, and heavy chemical industrial processes to\nprotect their physical development.\nStatement 2 is correct: Following the landmark\nSupreme Court ruling in the M.C. Mehta vs. State of\nTamil Nadu (1996) case, an employer caught exploiting\na child worker faces criminal charges and must pay a\nmandatory financial penalty (typically t20,OOO per\nchild) into a dedicated Child Labour Rehabilitation-cum-\nWelfare Fund to sponsor the child's rehabilitation.", "page": 7}, {"id": 29, "qnum": 29, "section": "Questions 26–33", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nclassical theories of wage determination:\n1. The Subsistence Theory of Wages (also called the\n\"Iron Law of Wages\") posits that market wages over the\nlong run naturally tend to adjust to a level just sufficient\nto maintain the worker and their family at a bare\nsubsistence level.\n2. According to the Wages Fund Theory, wages are\ndetermined by a rigid mathematical ratio between the\ndirect supply of labor and a predetermined, fixed fund of\ncirculating capital set aside by employers.\n3. The Wages Fund Theory structurally implies that\naggressive collective bargaining by trade unions can\npermanently raise the aggregate wage level of the\nentire working class without triggering unemployment.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Advanced by David Ricardo\nand Ferdinand Lassalle, the Subsistence Theory states\nthat if wages rise above subsistence, population\nincreases, expanding labor supply and driving wages\nback down. If wages fall below it, poverty reduces the\npopulation, lowering labor supply and forcing wages up.\nThus, wages remain fixed around the bare minimum\nrequired for survival.\nStatement 2 is correct: The Wages Fund Theory\n(Adam Smith, J.S. Mill) states that employers set aside\na fixed fund of capital solely to pay workers. The\naverage wage rate is calculated by dividing this fund by\nthe total labor force (Wage = Wages Fund/Labour\nSupply).\nStatement 3 is incorrect: Because the fund is fixed in\nthe short run, the theory implies that if one group of\nworkers bargains to raise their wages, it reduces the\nremaining fund available for others. This inevitably\ncauses either a wage reduction for other workers or\nstructural unemployment. Therefore, classical\neconomists argued that unions could not permanently\nraise aggregate wages.\nChapter 10: Wages — Test 1 • 33 Questions | Marks: 82.5\nFont Size 10 Edition • Full Solutions", "page": 8}, {"id": 30, "qnum": 30, "section": "Questions 26–33", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the neoclassical and historical\ntheories of wage determination, consider the\nfollowing statements: The Marginal Productivity\nTheory of Wages assumes that under perfect\ncompetition, an employer will continue to\n1. hire workers until the wage rate exactly equals the\nmarginal revenue product (MRP) of the last worker\nemployed.\n2. The Residual Claimant Theory, advanced by Francis", "options": {"A": "Walker, argues that wages are paid out first as a fixed cost, 3. leaving rent, interest, and profits to be determined by whatever surplus remains from production. The Purchasing Power Theory of Wages emphasizes a macroeconomic view, asserting that keeping wages high during economic downturns expands aggregate demand and helps clear industrial surpluses. How many of the statements given above are correct? Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Statement 1 is correct: Under the neoclassical\nMarginal Productivity Theory (J.B. Clark, Marshall), a\nrational employer maximizes profit by expanding hiring\nuntil the cost of the last worker (Wage Rate) matches\nthe value of what that worker produces (Marginal\nRevenue Product).\nStatement 2 is incorrect: Francis A. Walker's Residual\nClaimant Theory argues that rent, interest, and profits\nare determined by distinct economic laws and paid out\nfirst. Whatever residual value remains from the total\nproduction surplus goes entirely to labor as wages.\nStatement 3 is correct: The Purchasing Power Theory\nis a macroeconomic framework. It argues that during\neconomic slowdowns, cutting wages reduces the\naggregate purchasing power of the working class,\nworsening the demand crisis. To stimulate the economy,\nwages must be supported or increased to drive\nconsumption demand.", "page": 8}, {"id": 31, "qnum": 31, "section": "Questions 26–33", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding\nmodern economic models of wage determination:\nThe Bargaining Theory of Wages suggests that\nwages are not fixed by rigid natural laws but settle\nwithin a spectrum\n1. bounded by an upper limit (the employer's maximum\npaying capacity) and a lower limit (the worker's\nsubsistence baseline), depending on the relative\norganizational strength of unions and management.\n2. The Efficiency Wage Theory/Hypothesis posits that\npaying workers above the market-clearing equilibrium\nrate decreases a firm's profitability due to inflated\nvariable factor costs.\nWhich of the statements given above is/are\ncorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2 Chapter 10: Wages — Test 1 • 33 Questions | Marks: 82.5 Font Size 10 Edition • Question Paper"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: John Davidson's Bargaining\nTheory rejects rigid natural limits. It views wage\ndetermination as an outcome of collective bargaining\npower. The actual wage rate settles somewhere\nbetween the employer's maximum paying capacity and\nthe worker's minimum living requirements, depending\non who holds superior bargaining leverage.\nStatement 2 is incorrect: The Efficiency Wage Theory\nexplains why employers choose to pay premium wages\nabove market equilibrium. Higher wages improve\nnutrition and morale, lower job turnover costs, reduce\nshirking, and attract high-quality talent, making the\nhigher wage self-funding through increased productivity.", "page": 8}, {"id": 32, "qnum": 32, "section": "Questions 26–33", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the application of the Demand and\nSupply Theory to labor markets, consider the\nfollowing statements:\n1. The demand for labor is conceptualized as a \"derived\ndemand,\" meaning it is directly determined by the\nconsumer demand for the final goods or services that\nthe labor helps produce.\n2. The short-run supply curve of labor can exhibit a\n\"backward-bending\" structural shape when the income\neffect overrides the substitution effect at exceptionally\nhigh wage rates.\n3. A leftward shift in the market supply curve of labor,\nholding market demand constant, structurally leads to\nan immediate decrease in the equilibrium real wage\nrate.\nHow many of the statements given above are\nincorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "A", "explanation": "Statement 1 is correct: Labor is not demanded for\ndirect consumption. The demand for labor is a derived\ndemand because it depends on the market demand for\nthe final commodity or service that the labor creates.\nStatement 2 is correct: The backward—bending\nsupply curve of labor shows that at very high wage\nrates, workers feel financially secure. The income effect\n(choosing more leisure now that they are wealthier)\noverrides the substitution effect (working more hours\nbecause leisure has become more expensive), leading\nthem to work fewer hours as wages rise further.\nStatement 3 is incorrect: A leftward shift in the supply\ncurve means fewer workers are entering the market at\nevery wage level (decrease in supply). Holding demand\nconstant, this deficit creates an upward pressure on the\nmarket-clearing price of labor, leading to an increase\n(not a decrease) in the equilibrium wage rate.", "page": 9}, {"id": 33, "qnum": 33, "section": "Questions 26–33", "type": "EPFO Practice MCQ", "passage": null, "question": "In the context of the functional responsibilities\nassigned to Wage Boards, consider the following\nassertions: The primary function of a Wage Board\nis to work out a comprehensive wage structure for\na specific industry,\n1. balancing the principles of fair wages, regional socio-\neconomic variations, and the industry's capacity to pay.\n2. Wage Boards are strictly restricted to calculating\nbasic minimum daily wage rates; they possess zero\njurisdiction\n3. over determining occupational grading, dearness\nallowance structures, or fringe benefits. A Wage Board\nhas the operational authority to recommend \"interim\nwage relief • to workers to cushion them against rapid\ninflation while its final comprehensive report is being\nfinalized.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3 Chapter 10: Wages — Test 1 • 33 Questions | Marks: 82.5 Font Size 10 Edition • Question Paper"}, "correctAnswer": "C", "explanation": "Statement 1 is correct: The core task of a Wage\nBoard is to establish an industry-wide wage structure.\nThis requires balancing workers' needs (fair wages)\nwith the industry's financial realities (capacity to pay)\nand regional variations in the cost of living.\nStatement 2 is incorrect: Wage Boards have a broad\noperational scope. They do not just calculate basic\nminimum wage rates; they also design dearness\nallowance (DA) indexing systems, grade skills into\nspecific job categories (unskilled, semi-skilled, skilled),\nand evaluate standard allowances and bonus\nstructures.\nStatement 3 is correct: Because compiling an\nindustry-wide report can take years, Wage Boards have\nthe authority to recommend interim relief—an\nimmediate, provisional wage increase to protect\nworkers from inflation while the comprehensive final\nreport is being drafted.\nChapter 10: Wages — Test 1 • 33 Questions | Marks: 82.5\nFont Size 10 Edition • Full Solutions", "page": 9}];
+    const STORE_KEY = 'visionias_state_wages_test_1_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_001_wages_test_1_quiz", "title": "Wages Test 1", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Wages_Test_1.pdf", "href": "../pdfs/f06/Wages_Test_1.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 9 Contract Labour Act 1970 Tests</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Chapter 9 Contract Labour Act 1970 Tests</h1>
+          <p>65 EPFO Questions • 65 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Chapter 9 Contract Labour Act 1970 Tests", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nbackground of the Contract Labour (Regulation and\nAbolition) Act, 1970:\n1. The Act was enacted to completely abolish the practice\nof contract labour across all industries in India.\n2. The Royal Commission on Labour (1931) had\nrecommended the gradual abolition of the contract labour\nsystem where possible.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "B", "explanation": "2 only\nStatement 1 is incorrect: The primary objective of the Act\nis to regulate the employment of contract labour in certain\nestablishments and to provide for its abolition only in\ncertain circumstances (e.g.: when the work is perennial:\ncore, etc.), not a blanket complete abolition.\nStatement 2 is correct: The Royal Commission on Labour\nin 1931 explicitly discussed the evils of the contract\nsystem and recommended its gradual elimination and\nregulation.", "page": 1}, {"id": 2, "qnum": 2, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\napplicability of the Contract Labour Act, 1970:\n1. It applies to every establishment in which twenty or\nmore workmen are employed or were employed on any\nday of the preceding twelve months as contract labour.\n2. It applies to every contractor who employs twenty or\nmore workmen on any day of the preceding twelve\nmonths.\n3. The appropriate Government may, after giving not less\nthan two months' notice, apply the provisions of this Act to\nany establishment employing less than twenty workmen.\nSelect the correct answer using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "1, 2 and 3\nStatement 1 is correct: As per Section the Act applies to\nestablishments employing 20 or more contract workers on\nany day of the preceding 12 months.\nStatement 2 is correct: As per Section it applies to\ncontractors employing 20 or more workers on any day of\nthe preceding 12 months.\nStatement 3 is correct: The proviso to Section 1 (4)\nempowers the appropriate Government to extend the Act\nto smaller establishments by giving at least two months'\nnotice in the Official Gazette.", "page": 1}, {"id": 3, "qnum": 3, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding exemptions\nunder Section 1 of the Contract Labour (Regulation and\nAbolition) Act, 1970:\n1. The act does not apply to establishments in which work\nof an intermittent or casual nature is performed.\n2. If a question arises whether work performed in an\nestablishment is of an intermittent or casual nature, the\ndecision of the principal employer shall be final.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: According to Section the Contract\nLabour (Regulation and Abolition) Act: 1970 explicitly\nexcludes establishments where the work performed is of\nan intermittent or casual nature.\nStatement 2 is incorrect: Section clearly states that if any\ndispute arises regarding whether the work is intermittent\nor casual, the matter must be referred to the appropriate\ngovernment, whose decision after consultation with the\nBoard shall be final, not the decision of the principal\nemployer", "page": 1}, {"id": 4, "qnum": 4, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 2 of the Contract Labour\n(Regulation and Abolition) Act, 1970, consider the\nfollowing statements regarding the definition of a\ncontractor:\n1. A contractor means a person who undertakes to\nproduce a given result for the establishment through\ncontract labour.\n2. A contractor includes a person who supplies contract\nlabour for any work of the establishment.\n3. A contractor includes a person who is merely a\nsub-contractor.\nSelect the correct answer using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "D", "explanation": "1, 2 and 3\nStatement 1 is correct: Under Section a contractor is\ndefined as someone who supplies labour or undertakes to\nproduce a given result for the establishment other than a\nmere supply of goods or articles of manufacture.\nStatement 2 is correct: The statutory definition expressly\ncovers those who supply contract labour for any work of\nthe establishment.\nStatement 3 is correct: The legal definition of a contractor\nunder the Contract Labour (Regulation and Abolition) Act,\n1970 explicitly states that it includes a sub-contractor.\nChapter 9 | Contract Labour Act, 1970", "page": 1}, {"id": 5, "qnum": 5, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the Central Advisory Contract Labour\nBoard under Section 3 of the Contract Labour (Regulation\nand Abolition) Act, 1970, consider the following\nstatements:\n1. The chairman of the Central Advisory Board is\nappointed by the President of India.\n2. The number of non-official members representing\nworkers shall not be less than the number of members\nrepresenting the principal employers and contractors.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "B", "explanation": "2 only\nStatement 1 is incorrect: Section 3(2)(a) states that the\nChairman of the Central Board is appointed by the Central\nGovernment, not specifically by the President of India in\nan Independent capacity.\nStatement 2 is correct: Section 3(3) mandates that the\nnumber of nominated non-official members representing\nthe workmen must not be less than the number of\nmembers nominated to represent the interests of the\nprincipal employers and the contractors combined.", "page": 2}, {"id": 6, "qnum": 6, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the State\nAdvisory Contract Labour Board under Section 4 of the\nContract Labour (Regulation and Abolition) Act, 1970:\n1. The State Board contains the Labour Commissioner of\nthe state as an ex-officio member.\n2. The number of members of the State Board is decided\nby the State Government but cannot exceed fifteen\nmembers excluding the chairman.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: Section 4(2)(b) clarifies that the\nLabour Commissioner of the State (or in his absence: any\nother officer nominated by the State Government) serves\nas an ex-officio member\nStatement 2 is incorrect: According to Section the number\nof other members shall be such as the State Government\nmay appoint: but it must not exceed eleven members (not\nfifteen): excluding the Chairman.", "page": 2}, {"id": 7, "qnum": 7, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 5 of the Contract Labour\n(Regulation and Abolition) Act, 1970, consider the\nfollowing statements regarding committees:\n1. The Central Board or the State Board can constitute\ncommittees for such purpose or purposes as it may think\nfit.\n2. A committee constituted under this section can consist\nsolely of persons who are not members of the respective\nBoard.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1 is correct: Section 5(1) empowers both the\nCentral and State Advisory Boards to appoint committees\nto assist them in discharging their statutory functions.\nStatement 2 is correct: Section 5(2) explicitly provides that\na committee may consist of a mtx of Board members or\neven wholly of persons who are not members of the\nBoard, depending on the expert technical assistance\nrequired.", "page": 2}, {"id": 8, "qnum": 8, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the\nregistration process under Section 7 of the Contract\nLabour (Regulation and Abolition) Act, 1970:\n1. Every principal employer of an establishment to which\nthis act applies must make an application to the\nregistering officer within the prescribed period.\n2. If the application is complete in all respects, the\nregistering officer shall register the establishment and\nissue a certificate of registration.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1 is correct: Section 7(1) creates a mandatory\nobligation on the principal employer to apply to the\nRegistering Officer within the fixed time frame for\nregistering the establishment.\nStatement 2 is correct: Section 7(2) notes that upon\nreceipt of a valid and fully complete application containing\nall necessary forms and fees: the registering officer shall\nregister the establishment and deliver a formal certificate\nof registration.\nChapter 9 | Contract Labour Act, 1970", "page": 2}, {"id": 9, "qnum": 9, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 8 regarding the revocation of\nregistration under the Contract Labour (Regulation and\nAbolition) Act, 1970, consider the following statements:\n1. The registering officer can revoke a registration if it was\nobtained by misrepresentation or suppression of any\nmaterial fact.\n2. The registering officer can revoke the registration\nwithout giving an opportunity to the principal employer to\nbe heard, provided reasons are recorded in writing.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: Section S explicitly empowers the\nRegistering Officer to revoke registration if it is discovered\nthat it was procured via misrepresentation or suppression\nof crucial facts.\nStatement 2 is incorrect: The proviso to Section S\nexplicitly protects the principles of natural justice; the\nregistering officer must give an opportunity to the principal\nemployer to be heard before executing a revocation order", "page": 3}, {"id": 10, "qnum": 10, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the legal\nconsequences under Section 9 of the Contract Labour\n(Regulation and Abolition) Act, 1970:\n1. No principal employer of an establishment can employ\ncontract labour if the establishment has not been\nregistered within the prescribed time.\n2. If a registration is revoked under Section 8, the principal\nemployer can continue employing contract labour for up to\nsix months while appealing.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: Section 9 outlines the effect of\nnon-registration, stating that no principal employer can\nlegally employ contract labour in an establishment that\nlacks a valid certificate of registration after the expiry of\nthe deadline.\nStatement 2 is incorrect: Once a registration IS revoked\nunder Section S, the bar under Section 9 applies\nimmediately. There is no statutory grace period of six\nmonths permitting the continued employment of contract\nlabour during the pendency of an appeal.", "page": 3}, {"id": 11, "qnum": 11, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 10 of the Contract Labour\n(Regulation and Abolition) Act, 1970, consider the\nfollowing statements regarding the prohibition of contract\nlabour:\n1. The appropriate government may, after consultation\nwith the Central Board or State Board, prohibit\nemployment of contract labour in any process, operation\nor other work in any establishment.\n2. Before issuing a prohibition notification, the government\nmust consider whether the work is perennial in nature and\nsufficient to occupy a considerable wholetime employment\nof workmen.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1 is correct: Under Section 10(1), the\nappropriate government has the absolute statutory power\nto issue notifications prohibiting contract labour in specific\noperations after consulting the relevant Advisory Board.\nStatement 2 is correct: Section 10(2) explicitly lays down\nthe conditions to look into, which include checking if the\nwork is perennial (continuous duration), if it is incidental to\nor necessary for the industry: and whether it can occupy\nfull-time workers.", "page": 3}, {"id": 12, "qnum": 12, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the landmark\njudicial precedents under the Contract Labour (Regulation\nand Abolition) Act, 1970:\n1. In the Air India Statutory Corporation case, the\nSupreme Court held that upon the issuance of a\nprohibition notification under Section 10, the contract\nworkers are automatically absorbed by the principal\nemployer.\n2. The Steel Authority of India Ltd. (SAIL) case later\nupheld the Air India judgment entirely and made automatic\nabsorption a mandatory provision of Section 10.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: In Air India Statutory Corporation v.\nUnited Labour Union (1997), the Supreme Court ruled that\na direct relationship is triggered upon abolition, meaning\nthe contract labour is automatically absorbed by the\nprincipal employer.\nStatement 2 is incorrect: A Constitution Bench of the\nSupreme Court in Steel Authority of India Ltd. (SAIL) v.\nNational Union Waterfront Workers (2001) overruled the\nAir India judgment: holding that the Contract Labour\n(Regulation and Abolition) Act, 1970 does not implicitly or\nexplicitly intend automatic absorption of contract workers\nupon issuance of a prohibition notificatio:u\nChapter 9 | Contract Labour Act, 1970", "page": 3}, {"id": 13, "qnum": 13, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to licensing under Section 12 of the\nContract Labour (Regulation and Abolition) Act, 1970,\nconsider the following statements:\n1. No contractor to whom this act applies shall undertake\nor execute any work through contract labour except under\nand in accordance with a licence issued by the licensing\nofficer\n2. A licence issued under this section may contain\nconditions relating to hours of work, fixation of wages, and\nother essential amenities.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1 is correct: Section 12(1) creates a strict\nstatutory prohibition against any contractor executing work\nusing contract labour without a valid license issued by the\ndesignated Licensing Officer.\nStatement 2 is correct: Section 12(2) states that licenses\ncan be issued with explicit parameters regarding wages,\nworking hours, and other amenities as prescribed by the\nrules under the Act.", "page": 4}, {"id": 14, "qnum": 14, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the grant and\namendment of licences under Section 13 and Section 14\nof the Contract Labour (Regulation and Abolition) Act,\n1970:\n1. An application for the grant of a licence must be\naccompanied by a certificate from the principal employer\nthat the contractor has been employed by him.\n2. A licensing officer can amend or revoke a licence if the\ncontractor has failed to comply with the conditions subject\nto which the licence was granted.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1 is correct: To apply for a license under\nSection 13, a contractor must furnish a Form V (Certificate\nby Principal Employer) confirming that the establishment\nhas engaged that particular contractor.\nStatement 2 is correct: Section 14 grants clear power to\nthe licensing officer to revoke, suspend, or amend the\ncontractor's license if they violate the conditions or\nprovisions of the Contract Labour (Regulation and\nAbolition) Act, 1970.", "page": 4}, {"id": 15, "qnum": 15, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the appellate mechanism under Section\n15 of the Contract Labour (Regulation and Abolition) Act,\n1970, consider the following statements:\n1. Any person aggrieved by an order made under Section\n7, 8, 12, 13 or 14 may prefer an appeal within thirty days\nfrom the date on which the order is communicated.\n2. The appellate officer has no power to entertain an\nappeal after the expiry of thirty days under any\ncircumstances.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: Section 15(1) states that an\naggrieved party can file an appeal against orders\nconcerning registration or licensing within a thirty-day\nwindow.\nStatement 2 is incorrect: The proviso to Section 15(1)\nexplicitly permits the appellate officer to entertain an\nappeal even after the 30-day limit if they are satisfied that\nthe appellant was prevented by sufficient cause from filing\nthe appeal on time.", "page": 4}, {"id": 16, "qnum": 16, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the welfare\nfacility of canteens under Section 16 of the Contract\nLabour (Regulation and Abolition) Act, 1970:\n1. The appropriate government may make rules requiring\nthat in every establishment where one hundred or more\ncontract labour are ordinarily employed, one or more\ncanteens shall be provided.\n2. The maintenance and standard of the canteen are\nentirely left to the discretion of the contractor without any\ngovernmental interference.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only\nStatement 1 is correct: Section 16(1) provides that rules\ncan mandate the provision of one or more canteens in\nestablishments where 100 or more contract workers are\nordinarily employed.\nStatement 2 is incorrect: Section 16(2) provides that the\nappropriate government may frame strict rules regarding\nthe foodstuffs to be served, the charges to be made: and\nthe overall construction and accommodation standards of\nthe canteen.\nChapter 9 | Contract Labour Act, 1970", "page": 4}, {"id": 17, "qnum": 17, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 17 of the Contract Labour\n(Regulation and Abolition) Act, 1970, consider the\nfollowing statements regarding rest-rooms:\n1. Rest-rooms must be provided in every establishment\nwhere contract labour is required to halt at night for the\nperformance of work.\n2. The facilities in the rest-rooms must be sufficiently\nlighted, ventilated, and maintained in a clean and\ncomfortable condition.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1 is correct: Section 17(1) mandates that in\nevery place where contract labour is required to halt at\nnight for work, the contractor must provide adequate\nrest-rooms or altemative accommodation.\nStatement 2 is correct: Section 17(2) lays down that such\nrest-room facilities must be properly lighted, ventilated,\nand kept clean and comfortable to ensure basic hygienic\nconditions.", "page": 5}, {"id": 18, "qnum": 18, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding general\nhealth and safety amenities under Section 18 and Section\n19 of the Contract Labour (Regulation and Abolition) Act,\n1970:\n1. It is the mandatory duty of the contractor to provide a\nsufficient supply of wholesome drinking water at\nconvenient places.\n2. A first-aid box equipped with the prescribed contents\nmust be provided so as to be readily accessible during all\nworking hours.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1 is correct: Section IS dictates that contractors\nmust provide basic structural necessities: which includes a\nsufficient supply of wholesome drinking water, along with\nsufficient latrines and urinals\nStatement 2 is correct: Section 19 dictates that a first-aid\nbox containing the prescribed items must be readily\naccessible at the workplace during all operational shifts.", "page": 5}, {"id": 19, "qnum": 19, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to Section 20 of the Contract Labour\n(Regulation and Abolition) Act, 1970, consider the\nfollowing statements regarding the liability of the principal\nemployer:\n1. If any amenity like canteens or rest-rooms is not\nprovided by the contractor, it is the statutory duty of the\nprincipal employer to provide such amenity\n2. All expenses incurred by the principal employer in\nproviding these amenities can be recovered from the\ncontractor.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1 is correct: Section 20(1) states that if a\ncontractor fails to provide the basic welfare amenities\nspecified under Sections 16: 17: 18: and 19: the principal\nemployer becomes legally bound to provide them.\nStatement 2 is correct: Section 20(2) gives the principal\nemployer the right to recover all expenses incurred in\nproviding those amenities from the contractor: either by\ndeducting from amounts owed or as a debt.", "page": 5}, {"id": 20, "qnum": 20, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the payment\nof wages under Section 21 of the Contract Labour\n(Regulation and Abolition) Act, 1970:\n1. The contractor is responsible for the payment of wages\nto each worker employed by him as contract labour.\n2. Every principal employer must nominate a\nrepresentative to be present at the time of disbursement of\nwages by the contractor.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1 is correct: Section 21(1) states that the\nprimary liability for paying timely wages rests squarely with\nthe contractor.\nStatement 2 is correct: Section 21(2) strictly requires the\nprincipal employer to nominate a representative to witness\nand certify the wage disbursement process to ensure\ntransparency.\nChapter 9 | Contract Labour Act, 1970", "page": 5}, {"id": 21, "qnum": 21, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the ultimate responsibility for unpaid\nwages under Section 21 of the Contract Labour\n(Regulation and Abolition) Act, 1970, consider the\nfollowing statements:\n1. In case the contractor fails to make payment of wages,\nthe principal employer is liable to pay the wages in full.\n2. The principal employer can recover the wage amounts\npaid to workers from the contractor.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1 is correct: Section 21(4) declares that if a\ncontractor fails to pay wages within the prescribed period,\nthe principal employer is liable to step in and pay the\nunpaid balance.\nStatement 2 is correct: Section 21(4) explicitly allows the\nprincipal employer to recover the paid wage amounts from\nthe contractor's bills or securities.", "page": 6}, {"id": 22, "qnum": 22, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the legal\nprovisions under Section 26 of the Contract Labour\n(Regulation and Abolition) Act, 1970:\n1. No court shall take cognizance of any offence under\nthis act except on a complaint made by, or with the\nprevious sanction in writing of, the inspector.\n2. No court inferior to that of a Presidency Magistrate or a\nMagistrate of the first class shall try any offence\npunishable under this act.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1 is correct: Section 26(1) states that courts\ncan only take cognizance of offences under the Act upon\na formal complaint made by an inspector or with their\nv.Written sanction.\nStatement 2 is correct: Section 26(2) explicitly limits\njurisdiction: declaring that no court inferior to a Presidency\nMagistrate or a Magistrate of the First Class can a-y\noffences under this Act.", "page": 6}, {"id": 23, "qnum": 23, "section": "Test 1", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Section 28 of\nthe Contract Labour (Regulation and Abolition) Act, 1970:\n1. An inspector appointed under this section has the\npower to enter any premises where contract labour is\nemployed to examine registers or records.\n2. The inspector has the power to seize or take copies of\nregisters or records that he considers relevant to an\noffence.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "C", "explanation": "Both 1 and 2\nStatement 1 is correct: Section 2S(2)(a) gives powers to\nthe inspecting staff to enter work premises at all\nreasonable times to audit compliance documents and\nrecords.\nStatement 2 is correct: Section 2S(2)(c) gives inspectors\nthe power to seize or take copies of records if they\nsuspect an offence has been committed.\nChapter 9 | Contract Labour Act, 1970", "page": 6}, {"id": 24, "qnum": 1, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "What is the primary objective of the Contract Labour\n(Regulation and Abolition) Act, 1970?", "options": {"A": "To promote the employment of contract labour in all establishments.", "B": "To regulate and abolish the employment of contract labour in certain establishments.", "C": "To provide permanent employment to all contract labourers.", "D": "To encourage the use of contract labour for seasonal work."}, "correctAnswer": "B", "explanation": "The Contract Labour (Regulation and Abolition) Act, 1970,\naims to:\nRegulate the employment of contract labour in specific\nestablishments to ensure fair conditions of work.\nAbolish contract labour in certain circumstances to\nprevent exploitation.\nAddress matters related to the employment and abolition\nof contract labour in establishments.", "page": 7}, {"id": 25, "qnum": 2, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "The Contract Labour (Regulation and Abolition) Act, 1970,\napplies to every establishment in which ______ or more\nworkmen are employed or were employed on any day of\nthe preceding 12 months as contract labour.", "options": {"A": "10", "B": "15", "C": "18", "D": "20"}, "correctAnswer": "D", "explanation": "20\nThe Act applies to every establishment where 20 or more\nworkmen are employed or were employed as contract\nlabour on any day of the preceding 12 months. The\nthreshold of 20 ensures the regulation targets medium to\nlarge establishments vchile excluding smaller ones.", "page": 7}, {"id": 26, "qnum": 3, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "The Contract Labour (Regulation and Abolition) Act, 1970,\napplies to every contractor who employs or employed\n______ or more workmen on any day of the preceding 12\nmonths.", "options": {"A": "10", "B": "15", "C": "20", "D": "25"}, "correctAnswer": "C", "explanation": "20\nThe Act is applicable to every contractor who employs or\nemployed 20 or more workmen on any day of the\npreceding 12 months.", "page": 7}, {"id": 27, "qnum": 4, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "If a question arises whether the work performed in an\nestablishment is of an intermittent or casual nature under\nthe Contract Labour (Regulation and Abolition) Act, 1970,\nwho is responsible for deciding the matter?", "options": {"A": "The employer of the establishment", "B": "The Labour Commissioner C. The Central Board D. The appropriate Government"}, "correctAnswer": "D", "explanation": "The appropriate Government\nUnder the Act: if there is a question about whether the\nwork in an establishment is of an Intermittent or casual\nnature: the appropriate Government has the authority to\ndecide the matter. The decision is made after consultation\nwith either the Central Board or a State Board and is\nconsidered final", "page": 7}, {"id": 28, "qnum": 5, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Contract Labour (Regulation and Abolition) Act,\n1970, work performed in an establishment shall not be\nconsidered intermittent if:", "options": {"A": "It was performed for more than 90 days in the preceding 12 months or for more than 45 days in a year for seasonal work.", "B": "It was performed for more than 120 days in the preceding 12 months or for more than 60 days in a year for seasonal work.", "C": "It was performed for more than 150 days in the preceding 12 months or for more than 90 days in a year for seasonal work.", "D": "It was performed for more than 180 days in the preceding 12 months or for more than 75 days in a year for seasonal work."}, "correctAnswer": "B", "explanation": "Work in an establishment is not considered intermittent if:\nIt is performed for more than 120 days in the preceding 12\nmonths.\nIt is of a seasonal character and performed for more than\n60 days in a year.", "page": 7}, {"id": 29, "qnum": 6, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Contract Labour (Regulation and Abolition) Act,\n1970, what does \"contract labour\" mean?", "options": {"A": "A workman hired directly by the principal employer", "B": "A workman hired through a contractor with or without the knowledge of the principal employer", "C": "A workman hired under an agreement between the workman and the principal employer", "D": "A workman hired temporarily for seasonal work"}, "correctAnswer": "B", "explanation": "The Contract Labour (Regulation and Abolition) Act, 1970\ndefines a workman as \"contract labour\" when hired\nthrough a contractor-This hiring can occur with or without\nthe knowledge of the principal employer.\nChapter 9 | Contract Labour Act, 1970", "page": 7}, {"id": 30, "qnum": 7, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Contract Labour (Regulation and Abolition) Act,\n1970, who can be considered a \"principal employer\"?\n1. In relation to a Government office or local authority, the\nhead of the office or department, or another officer\ndesignated by the Government or local authority.\n2. In a factory, the owner or occupier, or the manager\nnamed under the Factories Act, 1948.\n3. In a mine, the owner or agent, or the manager named\nunder the Mines Act, 1952.\nSelect the correct combination:", "options": {"A": "Only 1 and 2", "B": "Only 2 and 3", "C": "All of the above D. Only 1 and 3"}, "correctAnswer": "C", "explanation": "All of the above\nStatement 1 is correct: In the context of a Government\noffice or local authority: the head of the office or\ndepartment or an officer designated by the authority is\nconsidered the principal employer.\nStatement 2 is correct: In a factory, the owner or occupier,\nor the manager named under the Factories Act, 1948: is\nidentified as the principal employer.\nStatement 3 is correct: In a mine: the owner, agent, or\nmanager named under the Mines Act is considered the\nprincipal employerA11 statements align with the definition\nof \"principal employer\" under the Contract Labour\n(Regulation and Abolition) Act, 1970.", "page": 8}, {"id": 31, "qnum": 8, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Contract Labour (Regulation and Abolition) Act,\n1970, which of the following is NOT included under the\ndefinition of a 'Workman\"?", "options": {"A": "A person employed in a skilled, semiskilled, or unskilled manual work for hire or reward", "B": "A person employed to perform technical or clerical work on an implied contract", "C": "A person employed to perform supervisory work earning wages below Rs. 500 per month", "D": "A person employed in a supervisory capacity earning wages exceeding Rs. 500 per month"}, "correctAnswer": "D", "explanation": "' 'Workman\" is defined as any person employed in skilled,\nsemiskilled: unskilled manual, supervisory: technical, or\nclerical work for hire or reward: whether the terms of\nemployment are express or implied.However, the Act\nexcludes individuals in certain roles:\nThose employed mainly in a managerial or administrative\ncapacity.\nThose employed in a supervisory capacity earning wages\nexceeding Rs. 500 per month or performing functions\nprimarily of a managerial nature.\nOut-workers who are not directly connected with the\nestablishment", "page": 8}, {"id": 32, "qnum": 9, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements about the Central\nAdvisory Contract Labour Board is/are correct as per the\nContract Labour (Regulation and Abolition) Act, 1970?\n1. The Chairman of the Board is appointed by the Central\nGovernment.\n2. The Chief Labour Commissioner (Central) serves as an\nex officio member.\n3. The Board must have exactly 17 members representing\nthe Government, Railways, and coal industries.\nSelect the correct combination:", "options": {"A": "Only 1 and 2", "B": "Only 2 and 3", "C": "Only 1 and 3", "D": "All of the above"}, "correctAnswer": "A", "explanation": "Only 1 and 2\nStatement 1 is correct: The Chairman of the Central\nAdvisory Contract Labour Board is appointed by the\nCentral Government.\nStatement 2 is correct: The Chief Labour Commissioner\n(Central) is an ex officio member of the Board.\nStatement 3 is incorrect: The Board has not less than 11\nand not more than 17 members, including representatives\nfrom the Government- Railways, coal industry, mining\nindustry: contractors: workmen: and other interests\ndeemed important by the Central Government. The\nstatement incorrectly restricts representation to only three\nsectors and mandates a fixed number of members.", "page": 8}, {"id": 33, "qnum": 10, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Contract Labour (Regulation and Abolition) Act,\n1970, regarding the Central Advisory Contract Labour\nBoard, what is the rule for the number of members\nrepresenting the workmen?", "options": {"A": "It shall be greater than the number of members representing principal employers and contractors.", "B": "It shall not be less than the number of members representing principal employers and contractors.", "C": "It shall be equal to the number of members representing principal employers only.", "D": "It shall always exceed the number of members representing the contractors."}, "correctAnswer": "B", "explanation": "The Central Advisory Contract Labour Board is constituted\nunder the Contract Labour (Regulation and Abolition) Act-\n1970. The Act mandates that the number of members\nnominated to represent workmen shall not be less than\nthe number of members nominated to represent principal\nemployers and contractors combined-This ensures\nbalanced representation for all stakeholders.\nChapter 9 | Contract Labour Act, 1970", "page": 8}, {"id": 34, "qnum": 11, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Contract Labour (Regulation and Abolition) Act,\n1970, who serves as an ex officio member of the State\nAdvisory Contract Labour Board?", "options": {"A": "Labour Commissioner", "B": "Chief Secretary of the State", "C": "Director of Employment and Training", "D": "Secretary of the Labour Department"}, "correctAnswer": "A", "explanation": "Labour Commissioner\nThe State Advisory Contract Labour Board is constituted\nby the State Government to advise on matters related to\nthe administration of the Act and perform assigned\nfunctions.\nIts composition Includes: A Chairman, appointed by the\nState Government. The Labour Commissioner as an ex\nofficio member. In the Labour Commissioner's absence:\nanother officer may be nominated by the State\nGovernment.", "page": 9}, {"id": 35, "qnum": 12, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Contract Labour (Regulation and Abolition) Act,\n1970, what is the permissible range for the number of\nmembers in the State Advisory Contract Labour Board,\nexcluding the Chairman and Labour Commissioner?", "options": {"A": "Not exceeding 15 but not less than 10", "B": "Not exceeding 12 but not less than 8", "C": "Not exceeding 11 but not less than 9", "D": "Not exceeding 10 but not less than 7"}, "correctAnswer": "C", "explanation": "Not exceeding 11 but not less than\n9\nThe State Advisory Contract Labour Board is constituted\nby the State Government to advise on matters related to\nthe administration of the Act.\nThe Act specifies that the board must consist of: A\nChairman, appointed by the State Government. The\nLabour Commissioner as an ex officio member (or another\nofficer nominated their absence). Such number of\nmembers, not exceeding 11 but not less than 9.", "page": 9}, {"id": 36, "qnum": 13, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Contract Labour (Regulation and Abolition) Act,\n1970, a licence may include conditions related to which of\nthe following?", "options": {"A": "Hours of work for contract labour", "B": "Fixation of wages for contract labour", "C": "Provision of essential amenities for contract labour", "D": "All of the above"}, "correctAnswer": "D", "explanation": "All of the above\nUnder the Contract Labour (Regulation and Abolition) Act,\n1970: a licence granted for contract labour may include\nconditions deemed fit by the appropriate Government.\nThese conditions may pertain to:\nHours of work to ensure fair labor practices. Fixation of\nwages to safeguard minimum wage requirements.\nProvision of essential amenities for the well-being of\ncontract workers.", "page": 9}, {"id": 37, "qnum": 14, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Contract Labour (Regulation and Abolition) Act,\n1970, which of the following can lead to the revocation,\nsuspension, or amendment of a license by the licensing\nofficer?\n1. The license was obtained through misrepresentation or\nsuppression of material facts.\n2. The holder of the license failed, without reasonable\ncause, to comply with the conditions of the license.\n3. The holder of the license contravened provisions or\nrules under the Act.\nSelect the correct combination:", "options": {"A": "Only 1 and 2", "B": "Only 2 and 3", "C": "Only 1 and 3", "D": "All of the above"}, "correctAnswer": "D", "explanation": "All of the above\nStatement 1 is correct: A license can be revoked or\nsuspended if it is found to have been obtained through\nmisrepresentation or suppression of material facts: as it\nundermines the legality of the license.\nStatement 2 is correct: Failure to comply with the\nconditions of the license, without reasonable cause,\nviolates the terms under which the license was granted.\nStatement 3 is correct: Contravening the provisions or\nrules of the Act constitutes a breach of the law and is a\nvalid ground for license action. The licensing officer may\nrevoke: suspend: or amend the license after giving the\nholder an opportunity to present their case.\nChapter 9 | Contract Labour Act, 1970", "page": 9}, {"id": 38, "qnum": 15, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Contract Labour (Regulation and Abolition) Act,\n1970, which of the following statements regarding the\nappeal process is correct?\n1. An aggrieved person may file an appeal within 45 days\nfrom the date the order is communicated.\n2. The appellate officer has the authority to entertain\nappeals after the 30-day period if there is a valid reason\nfor the delay.\n3. The appellate officer must dispose of the appeal after\nproviding the appellant with an opportunity to be heard.\nSelect the correct combination:", "options": {"A": "Only 1 and 2", "B": "Only 1 and 3", "C": "Only 2 and 3", "D": "[Not visible in screenshot]"}, "correctAnswer": "C", "explanation": "Only 2 and 3\nStatement 1 is Incorrect: The Act specifies that any person\naggrieved by an order may file an appeal within 30 days\nfrom the date on which the order is communicated.\nStatement 2 is correct: The appellate officer may accept\nan appeal after the 30-day period if the officer is satisfied\nthat the delay was due to valid reasons: ensuring fairness\nin the appeal process\nStatement 3 is correct: The appellate officer must give the\nappellant an opportunity to be heard and ensure the\nappeal is disposed of expeditiously", "page": 10}, {"id": 39, "qnum": 16, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Contract Labour (Regulation and Abolition) Act,\n1970, in which case is it mandatory for contractors to\nprovide canteens for contract labour?", "options": {"A": "Where 50 or more contract labourers are employed", "B": "Where 100 or more contract labourers are employed", "C": "Where 200 or more contract labourers are employed", "D": "Where any number of contract labourers are employed"}, "correctAnswer": "B", "explanation": "Where 100 or more contract\nlabourers are employed\nUnder the Contract Labour (Regulation and Abolition) Act,\n1970, the appropriate Government can mandate\ncontractors to provide and maintain canteens in\nestablishments:\nTo which the Act applies.\nWhere work requiring the employment of contract labour is\nlikely to continue.\nWhere 100 or more contract labourers are ordinarily\nemployed by a contractor.", "page": 10}, {"id": 40, "qnum": 17, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Contract Labour (Regulation and Abolition) Act,\n1970, restrooms or alternative accommodations must be\nprovided in places where contract labour is required to\n______ in connection with the work of an establishment.", "options": {"A": "Work in shifts", "B": "Stay during weekends", "C": "Halt at night D. Attend training sessions"}, "correctAnswer": "C", "explanation": "Halt at night\nThe Act mandates that restrooms or alternative\naccommodations must be provided in every place where\ncontract labour is required to halt at night in connection\nwith the work of an establishment.\nThese accommodations must be sufficiently lighted,\nventilated, and maintained in a clean and comfortable\ncondition to ensure the well-being of workers.", "page": 10}, {"id": 41, "qnum": 18, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Contract Labour (Regulation and Abolition) Act,\n1970, it is the duty of the ______ to provide and maintain\nfacilities like drinking water, latrines, urinals, and washing\nfacilities for contract labour.", "options": {"A": "Principal Employer", "B": "Contractor", "C": "Labour Commissioner D. Establishment Owner"}, "correctAnswer": "B", "explanation": "Contractor\nUnder the Act, the contractor is responsible for ensuring\nthe provision and maintenance of:\nA sufficient supply of wholesome drinking water at\nconvenient places.\nA sufficient number of latrines and urinals that are easily\naccessible.\nAdequate washing facilities for the welfare of the contract\nlabourers.\nChapter 9 | Contract Labour Act, 1970", "page": 10}, {"id": 42, "qnum": 19, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Contract Labour (Regulation and Abolition) Act,\n1970, which of the following statements regarding the\nprovision of amenities is correct?\n1. If a contractor fails to provide canteens, restrooms, or\nother prescribed amenities, the principal employer must\nprovide them within the prescribed time.\n2. The principal employer can recover the expenses\nincurred for providing the amenities by deducting the\namount from payments due to the contractor\n3. Any expenses not deducted from the contractor's\npayments can be recovered as a debt payable by the\ncontractor.\nSelect the incorrect combination:", "options": {"A": "only 3", "B": "only 2", "C": "All of the above", "D": "[Not visible in screenshot]"}, "correctAnswer": "D", "explanation": "Statement 1 is correct: If the contractor does not provide\nthe required amenities under Section 16 (Canteens),\nSection 17 (Rest rooms), Section IS (Other facilities), or\nSection 19 (First aid facilities) within the prescribed time:\nthe principal employer must ensure their provision.\nStatement 2 is correct: The Act permits the principal\nemployer to recover the Incurred expenses by deducting\nthem from any amount payable to the contractor under\nany contract.\nStatement 3 is correct: If deductions cannot be made: the\nincurred expenses are recoverable as a debt payable by\nthe contractor to the principal employer.", "page": 11}, {"id": 43, "qnum": 20, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Contract Labour (Regulation and Abolition) Act,\n1970, within what time frame must a complaint be made\nfor an offence to be taken cognizance of by a court?", "options": {"A": "Within 2 months from the date the offence was committed", "B": "Within 3 months from the date the offence came to the knowledge of an inspector", "C": "Within 6 months from the date the offence came to the knowledge of an inspector", "D": "None of the above"}, "correctAnswer": "B", "explanation": "For a court to take cognizance of an offence under the\nAct: A complaint must be made within 3 months from the\ndate on which the alleged commission of the offence\ncame to the knowledge of an inspector. For offences\nInvolving the disobedience of a written order by an\ninspector: the complaint may be filed within 6 months from\nthe date the offence was committed.", "page": 11}, {"id": 44, "qnum": 21, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the Contract Labour (Regulation and Abolition) Act,\n1970, which of the following powers are granted to\ninspectors?\n1. Inspectors can enter premises where contract labour is\nemployed at reasonable hours to examine registers or\nrecords.\n2. Inspectors can require any person giving out work or\nany workman to provide information about payments or\npersons involved in the work.\n3. Inspectors can seize or take copies of registers,\nrecords, or notices related to wages if they suspect an\noffence has been committed.\nSelect the correct combination:", "options": {"A": "Only 1 and 2", "B": "Only 2 and 3", "C": "Only 1 and 3", "D": "[Not visible in screenshot]"}, "correctAnswer": "D", "explanation": "Statement 1 is correct: Inspectors are authorized to enter,\nat reasonable hours: any premises or place where\ncontract labour is employed to examine registers: records:\nand notices and may require their production for\ninspection.\nStatement 2 is correct: Inspectors can demand\ninformation from any person giving out work or workmen\nabout names, addresses, and payments associated with\nthe work.\nStatement 3 is correct: Inspectors have the power to seize\nor take copies of registers: records of wages: or notices if\nthey believe an offence has been committed by the\nprincipal employer or contractor.", "page": 11}, {"id": 45, "qnum": 22, "section": "Test 2", "type": "EPFO Practice MCQ", "passage": null, "question": "As per Section 30 of the Contract Labour (Regulation and\nAbolition) Act, 1970, what happens if contract labourers\nare entitled to more favorable benefits under an\nagreement or contract than those provided under the Act?", "options": {"A": "The contract labourers must choose between the benefits under the Act and those under the agreement.", "B": "The contract labourers are entitled to receive only the benefits specified under the Act.", "C": "The contract labourers are entitled to receive the more favorable benefits provided under the agreement or contract.", "D": "The benefits under the Act take precedence, regardless of any agreement or contract."}, "correctAnswer": "C", "explanation": "Section 30 ensures that contract labourers are not\nprecluded from entering Into agreements or contracts with\nthe principal employer or contractor that grant them more\nfavorable rights or privileges than those provided under\nthe Act. This provision upholds the principle that workers\nshould benefit from the best terms available, whether\nunder the Act or through separate agreements.\nChapter 9 | Contract Labour Act, 1970", "page": 11}, {"id": 46, "qnum": 1, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the provisions of the Contract Labour (Regulation\nand Abolition) Act 1970, how many members may be\nnominated by the Central Government while constituting\nthe Central Advisory Board?", "options": {"A": "Not exceeding seventeen but not less than eleven", "B": "Not exceeding fifteen but not less than ten", "C": "Not exceeding twenty but not less than fifteen", "D": "Not exceeding twelve but not less than seven"}, "correctAnswer": "A", "explanation": "Not exceeding seventeen but not\nless than eleven\nCentral Advisory Board - such number of members, not\nexceeding seventeen but not less than eleven: as the\nCentral Government may nominate to represent that\nGovernment, the Railways, the coal industry, the mining\nindustry, the contractors: the workmen and any other\ninterests which, in the opinion of the Central Government,\nought to be represented on the Central Board.", "page": 12}, {"id": 47, "qnum": 2, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the provisions of the Contract Labour (Regulation\nand Abolition) Act 1970, a contractor has to provide and\nmaintain a canteen wherein ordinarily a minimum of:", "options": {"A": "50 contract workers are employed by a contractor", "B": "100 contract workers are employed by a contractor", "C": "20 contract workers are employed by a contractor", "D": "70 contract workers are employed by a contractor"}, "correctAnswer": "B", "explanation": "100 contract workers are employed\nby a contractor\nCanteens - wherein contract labour numbering one\nhundred or more is ordinarily employed by a contractor:\none or more canteens shall be provided and maintained\nby the contractor for the use of such contract labour.", "page": 12}, {"id": 48, "qnum": 3, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Which one of the following provisions is NOT covered\nunder the Contract Labour (Regulation and Abolition) Act\n1970?", "options": {"A": "Sufficient supply of wholesome drinking water", "B": "Rest rooms", "C": "First aid facilities", "D": "Creches"}, "correctAnswer": "D", "explanation": "Creches\nProvisions related to Creches is not covered under the\nContract Labour (Regulation and Abolition) Act 1970.", "page": 12}, {"id": 49, "qnum": 4, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the provisions of the Contract Labour (Regulation\nand Abolition) Act 1970, which one of the following\nstatements is true relating to the appointment of the\nChairman of the State Advisory Board?", "options": {"A": "The Chairman is to be appointed by the State Government", "B": "The Labour Commissioner of the State shall be the ex-officio Chairman", "C": "The Chairman is to be appointed by the State Government in consultation with the Central Government", "D": "Labour Minister of the State shall be the ex-officio Chairman"}, "correctAnswer": "A", "explanation": "The Chairman is to be appointed\nby the State Government\nState Advisory Board. - a Chairman to be appointed by the\nState Government;", "page": 12}, {"id": 50, "qnum": 5, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "The Contract Labour (Regulation and Abolition) Act, 1970\nis applicable to establishments in which:\n1. A minimum of fifty workmen are employed or were\nemployed on any day of the preceding twelve months as\ncontract labour.\n2. Work of an intermittent nature is performed for more\nthan one hundred twenty days in the preceding twelve\nmonths.\n3. Work of seasonal character is performed for more than\nsixty days in a year.\nSelect the correct answer using the code given below:", "options": {"A": "1 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "[Not visible in screenshot]"}, "correctAnswer": "B", "explanation": "2 and 3 only\nStatement 1: This is incorrect: because the threshold is\ntwenty or more workmen, not fifty\nStatement 2: This is correct: because work of an\nintermittent nature performed for more than one hundred\ntwenty days in the preceding twelve months is not deemed\nintermittent.\nStatement 3: This is correct: because work of a seasonal\ncharacter performed for more than sixty days in a year is\nnot considered intermittent.\nChapter 9 | Contract Labour Act, 1970", "page": 12}, {"id": 51, "qnum": 6, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the Contract Labour (Regulation and Abolition) Act,\n1970, the Chairman of the Central Advisory Contract\nLabour Board is appointed by:", "options": {"A": "The President of India", "B": "The Central Government", "C": "The Employers of the establishments by a secret ballot", "D": "The Chief Labour Commissioner"}, "correctAnswer": "B", "explanation": "The Central Government\nCentral Advisory Board - a Chairman to be appointed by\nthe Central Government;", "page": 13}, {"id": 52, "qnum": 7, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "The Contract Labour (Regulation and Abolition) Act, 1970,\nexcludes from the definition of 'contractor' one who:", "options": {"A": "undertakes to produce a given result for an establishment through contract labour", "B": "supplies contract labour for any work of the establishment", "C": "supplies goods and articles of manufacture to an establishment", "D": "is a subcontractor"}, "correctAnswer": "C", "explanation": "\"Contractor\": in relation to an establishment: means a\nperson who undertakes to produce a given result for the\nestablishment: other than a mere supply of goods of\narticles of manufacture to such establishment: through\ncontract labour or who supplies contract labour for any\nwork of the establishment and includes a sub-contractor.", "page": 13}, {"id": 53, "qnum": 8, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "No Court shall take cognizance of an offence under the\nContract Labour (Regulation and Abolition) Act, 1970,\nexcept on a complaint by or with the previous sanction in\nwriting of:", "options": {"A": "Appropriate Government", "B": "Labour Commissioner", "C": "the Inspector", "D": "an officer not below the rank of Class One Gazetted Officer of the Government"}, "correctAnswer": "C", "explanation": "the Inspector\nCognizance of offences - No court shall take cognizance\nof any offence under this Act except on a complaint made\nby: or with the previous sanction in writing of, the inspector\nand no court inferior to that of a Presidency Magistrate or\na magistrate of the first class shall try any offence\npunishable under this Act.", "page": 13}, {"id": 54, "qnum": 9, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "An 'out-worker' is expressly excluded from the definition of\nworkman' under which one of the following legislations?", "options": {"A": "The Factories Act, 1948", "B": "The Plantations Labour Act, 1951", "C": "The Contract Labour (Regulation and Abolition) Act, 1970", "D": "The Inter-State Migrant Workmen (Regulation of Employment and Conditions of Service) Act, 1979"}, "correctAnswer": "C", "explanation": "The Contract Labour (Regulation\nand Abolition) Act, 1970\nThe Contract Labour (Regulation and Abolition) Act,\n1970): since the definition of \"workman\" under this Act\nexplicitly states that it does not include a person who is an\nout-worker.", "page": 13}, {"id": 55, "qnum": 10, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Which one of the following nature of work shall not be\ntaken into account while the Appropriate Government\nconsiders prohibiting employment of contract labour in an\nestablishment under the Contract Labour (Regulation and\nAbolition) Act, 1970?", "options": {"A": "The process, operation or other work is incidental to industry or necessary for the industry", "B": "The work is of a permanent nature", "C": "The work is done ordinarily through regular workmen", "D": "The work is of intermittent nature"}, "correctAnswer": "D", "explanation": "The work is of intermittent nature\nThe work is of intermittent nature is incorrect: because the\nAct does not require this factor to be taken Into account\nwhile prohibiting contract labour.", "page": 13}, {"id": 56, "qnum": 11, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Appropriate Government may apply the provisions of the\nContract Labour (Regulation and Abolition) Act, 1970 to\nany establishment employing number of workmen less\nthan twenty after giving notice of:", "options": {"A": "not less than one month", "B": "not less than two months C. not less than three months D. not less than six months'"}, "correctAnswer": "B", "explanation": "not less than two months\nThe appropriate Government may, after giving not less\nthan two months' notice of its intention so to do: by\nnotification in the Official Gazette: apply the provisions of\nthis Act to any establishment or contractor employing such\nnumber of workmen less than twenty as may be specified\nin the notification.\nChapter 9 | Contract Labour Act, 1970", "page": 13}, {"id": 57, "qnum": 12, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the provisions of the Contract Labour (Regulation\nand Abolition) Act 1970, how many members may be\nnominated by the State Government while constituting the\nState Advisory Board?", "options": {"A": "not exceeding eleven but not less than nine", "B": "not exceeding thirteen but not less than nine", "C": "not exceeding nine but not less than seven", "D": "not exceeding fifteen but not less than eleven"}, "correctAnswer": "A", "explanation": "not exceeding eleven but not less\nthan nine\nState Advisory Board. - Not exceeding eleven but not less\nthan nine, as the State Government may nominate to\nrepresent that Government, the industry, the contractors:\nthe workmen and any other interests which: in the opinion\nof the State Government, ought to be represented on the\nState Board.", "page": 14}, {"id": 58, "qnum": 13, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Who shall appoint the Registering Officer under the\nprovisions of the Contract Labour (Regulation and\nAbolition) Act 1970?", "options": {"A": "Central Advisory Board", "B": "State Advisory Board", "C": "Appropriate Government", "D": "An inspector appointed under the Act"}, "correctAnswer": "C", "explanation": "Appropriate Government\nAppointment of registering officers - The appropriate\nGovernment may: by an order notified in the Official\nGazette -\nappoint such persons: being Gazetted Officers of\nGovernment: as it thinks fit to be registering officers for the\npurposes of this Chapter; and\ndefine the limits: within which a registering officer shall\nexercise the powers conferred on him by or under this Act.", "page": 14}, {"id": 59, "qnum": 14, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "If a question arises whether any process or operation or\nother work is of perennial nature, whose decision shall be\nfinal under the provisions of the Contract Labour\n(Regulation and Abolition) Act 1970?", "options": {"A": "Central Advisory Board", "B": "State Advisory Board C. Inspector D. Appropriate Government"}, "correctAnswer": "D", "explanation": "Appropriate Government\nIf a question arses whether any process or operation or\nother work is of perennial nature: the decision of the\nappropriate Government thereon shall be final", "page": 14}, {"id": 60, "qnum": 15, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Application for the grant of a licence shall contain which of\nthe following particulars under the provisions of the\nContract Labour (Regulation and Abolition) Act 1970?\n1. Location of the establishment\n2. The nature of the process for which contract labour is to\nbe employed\n3. The nature of work for which contract labour is to be\nemployed\nChoose the correct option using the code given below:", "options": {"A": "1 and 3", "B": "2 and 3", "C": "1 and 2", "D": "[Not visible in screenshot]"}, "correctAnswer": "D", "explanation": "Statement 1 (Location of the establishment): Correct, as\nthe application must include the location of the\nestablishment.\nStatement 2 (The nature of the process for which contract\nlabour is to be employed): Correct, smce the application\nmust specify the nature of the process, operation, or work\nfor which contract labour is to be employed.\nStatement 3 (The nature of work for which contract labour\nis to be employed): Correct: because the particulars also\ncover the type of work where contract labour is intended to\nbe used.", "page": 14}, {"id": 61, "qnum": 16, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Any person aggrieved by an order of revocation of license\nmay prefer an appeal to an appellate officer within how\nmany days under the provisions of the Contract Labour\n(Regulation and Abolition) Act 1970?", "options": {"A": "30 days", "B": "60 days", "C": "45 days", "D": "90 days"}, "correctAnswer": "A", "explanation": "30 days\nAppeal - (1) Any person aggrieved by an order of\nrevocation of license may, within thirty days from the date\non which the order is communicated to him: prefer an\nappeal to an appellate officer v.'ho shall be a person\nnominated in this behalf by the appropriate Government:\nChapter 9 | Contract Labour Act, 1970", "page": 14}, {"id": 62, "qnum": 17, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Appropriate Government may make rules on which of the\nfollowing matters with respect to the canteen facilities to\nbe provided to the contract labour under the provisions of\nthe Contract Labour (Regulation and Abolition) Act 1970?\n1. the date by which the canteens shall be provided\n2. the number of canteens that shall be provided, and the\nstandards in respect of construction, accommodation,\nfurniture and other equipment of the canteens\n3. the foodstuffs which may be served therein and the\ncharges which may be made therefor\nChoose the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "[Not visible in screenshot]"}, "correctAnswer": "D", "explanation": "Statement 1 (The date by which the canteens shall be\nprovided): Correct: as the rules may specify the date by\nwhich canteens are to be established.\nStatement 2 (The number of canteens that shall be\nprovided, and the standards in respect of construction,\naccommodation, furniture and other equipment of the\ncanteens): Correct, since the rules may govern both the\nnumber of canteens and their standards.\nStatement 3 (The foodstuffs which may be served therein\nand the charges which may be made therefor): Correct,\nbecause the rules may also regulate the food served and\nthe related charges.", "page": 15}, {"id": 63, "qnum": 18, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "In case the contractor fails to make payment of wages,\nthen who shall be liable to make payment of the same\nunder the provisions of the Contract Labour (Regulation\nand Abolition) Act 1970?", "options": {"A": "Appropriate Government", "B": "Central Advisory Board C. Inspector D. Principal Employer"}, "correctAnswer": "D", "explanation": "Principal Employer\nIn case the contractor fails to make payment of wages\nwithin the prescribed period or makes short payment: then\nthe principal employer shall be liable to make payment of\nwages in full or the unpaid balance due, as the case may\nbe: to the contract labour employed by the contractor and\nrecover the amount so paid from the contractor either by\ndeduction from any amount payable to the contractor\nunder any contract or as a debt payable by the contractor.", "page": 15}, {"id": 64, "qnum": 19, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "As per the provisions of the Contract Labour (Regulation\nand Abolition) Act 1970, no court shall take cognizance of\nan offence punishable under this Act unless the complaint\nis made within:", "options": {"A": "1 month", "B": "2 months", "C": "3 months", "D": "6 months"}, "correctAnswer": "C", "explanation": "3 months\nLimitation of prosecutions - No court shall take cognizance\nof an offence punishable under this Act unless the\ncomplaint thereof is made within three months from the\ndate on which the alleged commission of the offence\ncame to the knowledge of an inspector:\nProvided that where the offence consists of disobeying a\nwritten order made by an Inspector: complaint thereof may\nbe made within six months of the date on which the\noffence is alleged to have been committed.", "page": 15}, {"id": 65, "qnum": 20, "section": "Test 3", "type": "EPFO Practice MCQ", "passage": null, "question": "Who shall maintain register under the provisions of the\nContract Labour (Regulation and Abolition) Act 1970?", "options": {"A": "Principal Employer", "B": "Contractor", "C": "Inspector", "D": "Every principal employer and every contractor"}, "correctAnswer": "D", "explanation": "Every principal employer and\nevery contractor\nRegisters and other records to be maintained\nEvery principal employer and every contractor shall\nmaintain such registers and records giving such\nparticulars of contract labour employed: the nature of work\nperformed by the contract labour, the rates of wages paid\nto the contract labour and such other particulars in such\nform as may be prescribed.\nEvery principal employer and every contractor shall keep\nexhibited in such manner as may be prescribed within the\npremises of the establishment where the contract labour is\nemployed: notices in the prescribed form containing\nparticulars about the hours of work: nature of duty and\nsuch other information as may be prescribed.", "page": 15}];
+    const STORE_KEY = 'visionias_state_chapter_9_contract_labour_act_1970_tests_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_094_chapter_9_contract_labour_act_1970_tests_q", "title": "Chapter 9 Contract Labour Act 1970 Tests", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Chapter_9_Contract_Labour_Act_1970_Tests.pdf", "href": "../pdfs/f38/Chapter_9_Contract_Labour_Act_1970_Tests.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>

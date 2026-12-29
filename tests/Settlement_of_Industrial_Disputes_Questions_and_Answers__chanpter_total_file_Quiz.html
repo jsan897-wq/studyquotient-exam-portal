@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settlement of Industrial Disputes Questions and Answers (2    labour code 4 chanpter total file)</title>
+  <script>
+    try {
+      if (localStorage.getItem('visionias_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e2e8f0; }
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #cbd5e1;
+      --text: #0f172a; --muted: #64748b; --subtle: #334155;
+      --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985;
+      --ok-bg: #d1fae5; --ok-border: #10b981; --ok-text: #065f46;
+      --bad-bg: #ffedd5; --bad-border: #f97316; --bad-text: #9a3412;
+      --rev-bg: #fef3c7; --rev-border: #f59e0b; --rev-text: #92400e;
+    }
+    html.dark {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #0f172a; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --subtle: #cbd5e1;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.14); --accent-text: #7dd3fc;
+      --ok-bg: rgba(16, 185, 129, 0.18); --ok-border: #10b981; --ok-text: #a7f3d0;
+      --bad-bg: rgba(249, 115, 22, 0.20); --bad-border: #f97316; --bad-text: #fed7aa;
+      --rev-bg: rgba(245, 158, 11, 0.16); --rev-border: #f59e0b; --rev-text: #fde68a;
+    }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .passage-scroll::-webkit-scrollbar { width: 6px; }
+    .passage-scroll::-webkit-scrollbar-track { background: var(--surface-2); }
+    .passage-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .topbar-inner {
+      max-width: 82rem; margin: 0 auto; padding: 0.6rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #075985, #0284c7); color: #fff;
+      font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(2,132,199,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .brand p { margin: 0; font-size: 0.74rem; color: var(--muted); }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    }
+    .stat-group { display: flex; align-items: center; gap: 0.9rem; font-size: 0.82rem; }
+    .stat-box { text-align: center; }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-val { font-weight: 800; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); transition: all 0.14s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-xs { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 6px; }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 82rem; margin: 0 auto; padding: 1.25rem;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky; top: 5.2rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-height: calc(100vh - 6.5rem); overflow-y: auto;
+    }
+    @media (max-width: 960px) { .sidebar { position: static; max-height: none; } }
+
+    .sec-title {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 0 0 0.5rem 0;
+    }
+    .sec-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sec-btn {
+      width: 100%; text-align: left; padding: 0.5rem 0.7rem; border-radius: 8px;
+      font-size: 0.78rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid transparent; color: var(--subtle);
+    }
+    .sec-btn:hover { background: var(--surface-2); }
+    .sec-btn.active { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); font-weight: 700; }
+    .sec-cnt { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--surface-2); }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.45rem; }
+    .q-jump {
+      text-align: center; padding: 0.35rem 0; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--subtle); text-decoration: none;
+      position: relative;
+    }
+    .q-jump.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 800; }
+    .q-jump.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 800; }
+    .q-jump.rev { background: var(--rev-bg); border-color: var(--rev-border); color: var(--rev-text); font-weight: 800; }
+    .q-jump.flagged::after {
+      content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #eab308;
+    }
+
+    .progress-bg { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04); overflow: hidden;
+    }
+    .sec-banner {
+      padding: 0.9rem 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .split-wrap { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1024px) { .split-wrap { grid-template-columns: 1fr; } }
+    .passage-pane {
+      padding: 1.25rem 1.35rem; background: var(--surface-2); border-right: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .passage-pane { border-right: none; border-bottom: 1px solid var(--border); } }
+    .passage-body {
+      font-family: ui-serif, Georgia, Cambria, serif; font-size: 0.92rem; line-height: 1.72;
+      max-height: 30rem; overflow-y: auto; padding-right: 0.5rem; white-space: pre-wrap; color: var(--subtle);
+    }
+    .q-pane { padding: 1.25rem 1.4rem; }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .q-badge { font-size: 0.74rem; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stem { font-size: 0.96rem; font-weight: 600; line-height: 1.62; white-space: pre-wrap; margin: 0 0 1rem 0; }
+    .opts-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 0.68rem 0.9rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.9rem; line-height: 1.48;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .opt-key {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .opt-btn.correct-choice { background: var(--ok-bg) !important; border-color: var(--ok-border) !important; color: var(--ok-text) !important; }
+    .opt-btn.incorrect-choice { background: var(--bad-bg) !important; border-color: var(--bad-border) !important; color: var(--bad-text) !important; }
+
+    .exp-box {
+      margin-top: 1rem; padding: 0.95rem 1.05rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .exp-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .exp-box.bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .exp-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .exp-text { font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; color: var(--text); margin: 0; }
+    .input-search {
+      width: 100%; padding: 0.42rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/custom-test-addon.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EPFO</div>
+        <div>
+          <h1>Settlement of Industrial Disputes Questions and Answers (2    labour code 4 chanpter total file)</h1>
+          <p>32 EPFO Questions • 32 Keyed Answers &amp; Explanations</p>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="timer-pill">
+          <span>⏱</span><span id="timerDisplay">00:00</span>
+          <button id="toggleTimerBtn" class="btn btn-xs" onclick="toggleTimer()">Pause</button>
+          <button class="btn btn-xs" onclick="resetTimer()" title="Reset timer">↺</button>
+        </div>
+        <div class="stat-group">
+          <div class="stat-box"><span class="stat-lbl">Answered</span><span class="stat-val" id="answeredCount">0/0</span></div>
+          <div class="stat-box"><span class="stat-lbl">Correct</span><span class="stat-val" id="scoreTracker" style="color:#059669;">0</span></div>
+          <div class="stat-box"><span class="stat-lbl">UPSC Marks</span><span class="stat-val" id="upscMarks" style="color:var(--accent);">0.00</span></div>
+          <div class="stat-box"><span class="stat-lbl">Accuracy</span><span class="stat-val" id="accuracyPercent">0%</span></div>
+        </div>
+        <button id="darkBtn" class="btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="btn" onclick="resetSection()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:0.9rem;">
+        <h3 class="sec-title">Sections</h3>
+        <div id="sectionNav" class="sec-nav"></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.35rem;">
+          <span style="font-weight:700;">Progress</span>
+          <span id="secProgTxt" style="font-weight:700;color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-bg"><div id="secProgBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="statusFilter" style="display:block;">Filter Questions</label>
+        <select id="statusFilter" class="input-search" onchange="renderQuestions()">
+          <option value="all">All in Section</option>
+          <option value="unanswered">Unanswered Only</option>
+          <option value="wrong">Wrong Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+      <div style="margin-bottom:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border);">
+        <h3 class="sec-title">Question Jump Grid</h3>
+        <div id="questionGrid" class="q-grid"></div>
+      </div>
+      <div style="padding-top:0.8rem; border-top:1px solid var(--border);">
+        <label class="sec-title" for="searchInput" style="display:block;">Search Questions</label>
+        <input id="searchInput" class="input-search" type="search" placeholder="Filter by keyword..." oninput="renderQuestions()" />
+      </div>
+    </aside>
+
+    <section>
+      <div class="card sec-banner">
+        <div>
+          <h2 id="activeSectionTitle" style="margin:0;font-size:1.15rem;font-weight:800;"></h2>
+          <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--muted);" id="sectionSummary"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;">
+          <button id="prevSecBtn" class="btn" onclick="navSection(-1)">← Prev</button>
+          <span id="secIndicator" style="font-size:0.75rem;color:var(--muted);padding:0 0.3rem;"></span>
+          <button id="nextSecBtn" class="btn" onclick="navSection(1)">Next →</button>
+        </div>
+      </div>
+      <div id="questionsContainer" style="display:flex;flex-direction:column;gap:1.15rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    const QUIZ_META = {"title": "Settlement of Industrial Disputes Questions and Answers (2    labour code 4 chanpter total file)", "posMark": 2.5, "negMark": 0.83};
+    const QUIZ_DATA = [{"id": 1, "qnum": 1, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the preventive machinery under the Industrial Disputes Act, 1947:\n1. A Works Committee must be constituted in every industrial establishment employing 50 or more workmen on any\nday in the preceding 12 months.\n2. The primary duty of the Works Committee is to resolve specific individual grievances regarding disciplinary actions\nand wage cuts.\n3. The number of representatives of workmen on the Works Committee must not be less than the number of\nrepresentatives of the employer.\nWhich of the statements given above is/are incorrect?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only", "page": 1}, {"id": 2, "qnum": 2, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following authorities constituted under the Industrial Disputes Act, 1947:\n1. Conciliation Officers\n2. Board of Conciliation\n3. Courts of Inquiry\n4. Industrial Tribunals\nHow many of the above authorities have the power to issue a legally binding judgment/award that can be enforced\njudicially?", "options": {"A": "Only one", "B": "Only two", "C": "Only three", "D": "All four"}, "correctAnswer": "A", "explanation": "Only one", "page": 1}, {"id": 3, "qnum": 3, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the non-statutory/voluntary methods of preventing industrial disputes, consider the following\nstatements:\n1. Joint Management Councils (JMCs) are legally mandated bodies under the Factories Act to ensure worker\nparticipation in management.\n2. The Code of Discipline, ratified voluntarily by central employers' and workers' organizations, aims to prevent\nunilateral actions and encourage settlement via internal negotiation.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "B", "explanation": "2 only", "page": 1}, {"id": 4, "qnum": 4, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the reference of disputes to Adjudication:\n1. The appropriate government has the discretionary power to refer any existing or apprehended industrial dispute to a\nLabor Court or Tribunal.\n2. If a dispute relates to a Public Utility Service and a strike notice has been given, it is mandatory for the government to\nrefer it to adjudication immediately, bypassing conciliation.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only", "page": 1}, {"id": 5, "qnum": 5, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements:\n1. A Court of Inquiry is primarily an investigatory body rather than a dispute-settling body.\n2. The report submitted by a Court of Inquiry must be published by the appropriate government within 30 days of its\nreceipt.\n3. Parties to the dispute are legally prohibited from declaring a strike or lockout while the proceedings before a Court of\nInquiry are pending.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "C", "explanation": "All three", "page": 2}, {"id": 6, "qnum": 6, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements comparing Arbitration and Conciliation:\n1. A Conciliator acts as an active decision-maker who evaluates evidence to pass a judgment, whereas an Arbitrator\nmerely facilitates a friendly discussion between the disputing parties.\n2. Conciliation is completely informal and non-judicial, while Voluntary Arbitration carries quasi-judicial elements as the\narbitrator is bound to hear both sides and evaluate merits objectively.\nWhich of the statements given above is/are incorrect?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only", "page": 2}, {"id": 7, "qnum": 7, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the legal validity of outcomes in dispute settlement, analyze the following statements:\n1. A settlement reached during conciliation proceedings before a Conciliation Officer is binding only on the specific\nmembers of the trade union that signed the agreement.\n2. An award delivered by a mutually chosen Voluntary Arbitrator has the same legal binding force as an award passed\nby a statutory Industrial Tribunal.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "B", "explanation": "2 only", "page": 2}, {"id": 8, "qnum": 8, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the selection of dispute-settlement personnel:\n1. Conciliation Officers are exclusively appointed by the appropriate government via an official gazette notification.\n2. Arbitrators in industrial disputes can only be appointed by the government from a pre-approved panel of retired High\nCourt judges.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "A", "explanation": "1 only", "page": 2}, {"id": 9, "qnum": 9, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following differences between Conciliation and Arbitration:\n1. In conciliation, the final outcome (settlement) requires the voluntary, mutual consent of both parties.\n2. In arbitration, the final outcome (award) can be passed even if one party disagrees with the final conclusion of the\narbitrator\n3. Conciliation is generally a step that precedes arbitration or adjudication in the chronological ladder of dispute\nsettlement.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "C", "explanation": "All three", "page": 2}, {"id": 10, "qnum": 10, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements is/are incorrect regarding the statutory position of Arbitration and Conciliation?\n1. The Industrial Disputes Act, 1947, did not originally contain provisions for Voluntary Arbitration; it was inserted later\nvia an amendment (Section 10A).\n2. If a Conciliation Officer fails to bring about a settlement, they must submit a Failure of Conciliation (FOC) report to the\nappropriate government within 14 days from the commencement of the proceedings, unless an extension is agreed\nupon.\nSelect the incorrect option using the code given below:", "options": {"A": "1 only", "B": "2 only", "C": "Both 1 and 2", "D": "Neither 1 nor 2"}, "correctAnswer": "D", "explanation": "Neither 1 nor 2", "page": 3}, {"id": 11, "qnum": 11, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the Works Committee constituted under the Industrial Disputes Act, 1947:\n1. Any industrial establishment employing 50 or more workmen on any day in the preceding 12 months can be ordered\nby the appropriate government to constitute a Works Committee.\n2. The number of representatives of workmen on the committee must not be less than the number of representatives of\nthe employer\n3. The primary mandate of the Works Committee is to resolve specific individual grievances regarding disciplinary\nactions and terminations.\nWhich of the statements given above is/are incorrect?", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "1 and 3 only", "page": 3}, {"id": 12, "qnum": 12, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the Conciliation Officer and Board of Conciliation, evaluate the following statements:\n1. While a Conciliation Officer is a standing administrative authority appointed by the government, a Board of\nConciliation is an ad-hoc tripartite body created for a specific dispute.\n2. A Conciliation Officer must submit their final report to the appropriate government within 14 days of the\ncommencement of conciliation proceedings, unless the time is extended.\n3. If a settlement is arrived at during conciliation, it becomes binding only on the specific members of the trade union\nthat signed the agreement.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two", "page": 3}, {"id": 13, "qnum": 13, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the Court of Inquiry under the industrial dispute settlement framework:\n1. The appropriate government can refer any matter connected with or relevant to an industrial dispute to a Court of\nInquiry, irrespective of whether the dispute is apprehended or existing.\n2. The primary objective of the Court of Inquiry is to provide a binding arbitral award to resolve an ongoing strike.\n3. A Court of Inquiry must inquiry into the matters referred to it and report thereon to the appropriate government,\nordinarily within a period of six months from the commencement of its inquiry.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "1 and 3 only", "page": 3}, {"id": 14, "qnum": 14, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The statutory machinery provides for three tiers of adjudication: Labor Courts, Industrial Tribunals, and National\nTribunals. Examine the following statements:\n1. Labor Courts primarily adjudicate matters listed in the Second Schedule, which include the propriety or legality of an\nemployer's order under standing orders, discharge, and dismissal of workmen.\n2. Industrial Tribunals handle matters of the Second and Third Schedules, which encompass broader economic issues\nlike wages, allowances, bonus, and profit-sharing.\n3. A National Tribunal is constituted by the Central Government alone to adjudicate disputes involving questions of\nnational importance or establishments situated in more than one State.\nWhich of the statements given above is/are incorrect?", "options": {"A": "1 and 2 only", "B": "3 only", "C": "1, 2 and 3", "D": "None of the above"}, "correctAnswer": "D", "explanation": "None of the above", "page": 4}, {"id": 15, "qnum": 15, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding Workers' Participation in Management (WPM) in India, consider the following statements:\n1. WPM was given constitutional status via the 42nd Amendment Act, 1976, which inserted Article 43A into the\nDirective Principles of State Policy.\n2. Joint Management Councils (JMCs), as a non-statutory measure, operate strictly with an unequal hierarchy, giving a\nveto power to the management representatives on financial decisions.\n3. Shop Councils and Plant Councils during the emergency era were entirely voluntary and carried no statutory backing\nunder any subsequent government schemes.\nWhich of the statements given above is/are correct?", "options": {"A": "1 only", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 only", "page": 4}, {"id": 16, "qnum": 16, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Collective bargaining acts as a core non-statutory mechanism for industrial peace. Consider the following structural\nclassifications:\n1. Concessionary Bargaining: Occurs when unions agree to give up previous gains in wages or benefits in exchange for\njob security during economic downturns.\n2. Productivity Bargaining: A system where management rewards workers with increased pay or bonuses only when\nthey achieve specific performance metrics or alter restrictive work practices.\n3. Distributive Bargaining: A win-win negotiation strategy where both management and labor expand the pool of\nresources together to share mutual gains.\nHow many of the statements given above are incorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "A", "explanation": "Only one", "page": 4}, {"id": 17, "qnum": 17, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The Code of Discipline, evolved at the 15th Indian Labour Conference (ILC) in 1957, is a pivotal non-statutory measure.\nConsider the following statements:\n1. The Code applies voluntarily to both public and private sector enterprises and lays down specific obligations for both\nmanagement and trade unions.\n2. Under the Code, no strike or lockout can be declared without giving a minimum notice of 3 days to the other party.\n3. Trade unions that violate the provisions of the Code face the penalty of losing their recognition from the\nmanagement.\nWhich of the statements given above are correct?", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "C", "explanation": "1 and 3 only", "page": 4}, {"id": 18, "qnum": 18, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Evaluate the following statements regarding the non-statutory Tripartite Bodies operating in India:\n1. The Indian Labour Conference (ILC) and the Standing Labour Committee (SLC) were modeled closely along the\nlines of the International Labour Organization (ILO) structures.\n2. The Indian Labour Conference meets every year without fail, and its recommendations are statutorily binding on the\nParliament of India.\n3. The main function of these tripartite bodies is to bring state governments, employers, and central trade unions onto a\ncommon platform to forge a consensus on labor policy.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two", "page": 5}, {"id": 19, "qnum": 19, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to the Industrial Employment (Standing Orders) Act, 1946 (which bridges statutory enforcement with the\nstructural setting of workplace rules), consider the following:\n1. Every industrial establishment employing 100 or more workers (or a lower limit set by the state government) must\nclearly define and submit draft standing orders for certification.\n2. Once the Certifying Officer certifies the standing orders, they supersede any individual employment contract terms\nthat run contrary to them.\n3. The draft standing orders submitted by the employer can be certified even if they do not contain provisions for a\ngrievance redressal procedure, as that falls under separate voluntary frameworks.\nWhich of the statements given above is/are incorrect?", "options": {"A": "1 and 2 only", "B": "3 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "3 only", "page": 5}, {"id": 20, "qnum": 20, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the systemic differences between statutory and non-statutory settlement\nmeasures:\n1. Statutory measures focus predominantly on ex-post facto settlement and legal adjudication of disputes, whereas\nnon-statutory measures emphasize ex-ante prevention and voluntary compliance.\n2. While an award passed by an Industrial Tribunal can be challenged in higher courts via writ petitions, a decision\nreached through a voluntary Grievance Procedure cannot be legally converted into an enforceable decree under\nSection 18 of the ID Act.\n3. Non-statutory measures rely entirely on legal sanctions, fines, and imprisonment terms to ensure compliance among\nunruly employers.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two", "page": 5}, {"id": 21, "qnum": 21, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding the Conciliation Officer appointed under the framework of State\nintervention:\n1. A Conciliation Officer is a public servant within the meaning of Section 21 of the Indian Penal Code.\n2. The Conciliation Officer has the adjudicatory power to pass a binding final award if both parties fail to reach a mutual\nsettlement.\n3. If a settlement is arrived at during conciliation proceedings, it comes into operation on the date agreed upon by the\nparties, or if no date is agreed upon, on the date the memorandum of settlement is signed.\n4. Submission of a failure report to the appropriate government is mandatory only in the case of disputes involving\npublic utility services.\nHow many of the statements given above are incorrect?", "options": {"A": "Only one", "B": "Only two", "C": "Only three", "D": "All three"}, "correctAnswer": "B", "explanation": "Only two\nSource note: Four statements are listed, but option D reads \"All three\" in the screenshot.", "page": 5}, {"id": 22, "qnum": 22, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding dispute resolution methods:\n1. Voluntary Arbitration falls under the category of settlement without any statutory or state intervention framework\nwhatsoever\n2. An arbitrator's award must be submitted to the appropriate government, which is then published within a statutory\nperiod of 30 days.\n3. The arbitrator has the power to bind employers and workmen who were not original parties to the arbitration\nagreement if a notification is issued by the government under specified conditions.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two", "page": 6}, {"id": 23, "qnum": 23, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding non-adjudicatory bodies:\n1. Unlike a solitary Conciliation Officer, a Board of Conciliation is a tripartite body consisting of an independent\nchairman and equal representatives of employers and party workers.\n2. A Court of Inquiry is primarily an adjudicatory body tasked with forcefully resolving industrial deadlocks when\nconciliation fails.\n3. The report of a Court of Inquiry must be published by the appropriate government within 30 days of its receipt.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two", "page": 6}, {"id": 24, "qnum": 24, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The Second National Commission on Labour (2002) proposed a major structural overhaul of the Indian dispute\nsettlement architecture. Review these statements:\n1. The SNCL recommended a permanent, three-tier system of Labor Courts consisting of Lok Adalats, Labor Courts,\nand the Labor Relations Commission.\n2. The Commission recommended that the Labor Relations Commission should function as an appellate body over the\nawards passed by the lower Labor Courts.\n3. The SNCL proposed that individual disputes regarding termination or dismissal could be directly taken to the Labor\nCourt by the worker without passing through lengthy conciliation procedures.\nHow many of the statements given above are incorrect?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "D", "explanation": "None", "page": 6}, {"id": 25, "qnum": 25, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "With reference to settlement without state intervention, evaluate the following statements:\n1. Code of Discipline and Works Committees are examples of purely statutory, non-interventionist bipartite dispute\nmanagement systems.\n2. Grievance Redressal Committees are mandatory for every industrial establishment employing 20 or more workers\nunder current evolved frameworks.\n3. A bipartite settlement signed outside of official conciliation proceedings is binding only on the actual signing parties to\nthe agreement.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two", "page": 6}, {"id": 26, "qnum": 26, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Consider the following statements regarding Adjudication Machineries:\n1. A National Tribunal can be constituted by either the State Government or the Central Government depending on the\nlocation of the industry.\n2. Industrial Tribunals handle a broader range of matters listed in both the Second Schedule and the Third Schedule of\nthe ID Act compared to Labor Courts.\n3. If a matter is referred to a National Tribunal by the Central Government, no State-level Labor Court or Industrial\nTribunal can adjudicate upon that specific matter.\nHow many of the statements given above are correct?", "options": {"A": "Only one", "B": "Only two", "C": "All three", "D": "None"}, "correctAnswer": "B", "explanation": "Only two", "page": 7}, {"id": 27, "qnum": 27, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following conditions must be met for a settlement arrived at with state intervention via a Conciliation Officer\nto be valid and widely binding?\n1. The settlement document must be signed by the parties to the dispute.\n2. A copy of the signed agreement must be forwarded jointly to the appropriate government and the authorized\nlicensing officer\n3. The dispute must be resolved within 14 days from the commencement of conciliation proceedings, failing which the\nsettlement is rendered legally void unless the time is extended in writing.\nSelect the correct option using the code given below:", "options": {"A": "1 only", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 only", "page": 7}, {"id": 28, "qnum": 28, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The Second National Commission on Labour (SNCL) recommended specific guardrails concerning strikes, lockouts,\nand essential services. Which of the following accurately reflect its recommendations?\n1. Every strike or lockout must be preceded by a mandatory strike notice period of 14 days.\n2. A strike ballot must be conducted before a strike call, and it must be supported by at least 51% of the total workers of\nthe establishment.\n3. The commission recommended completely banning strikes in all essential services, classifying them as absolute\nnon-strike zones under any circumstance.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "2 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "A", "explanation": "1 and 2 only", "page": 7}, {"id": 29, "qnum": 29, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Which of the following statements highlight the core structural differences between Settlement without State\nIntervention (Collective Bargaining) and Settlement with State Intervention (Adjudication)?\n1. Collective Bargaining preserves the autonomy of industrial democracy, whereas Adjudication represents an external,\nimposed legal solution.\n2. While an adjudication award can be challenged in higher courts via writ petitions, a collective bargaining agreement\ncannot be superseded or altered by any later state intervention.\n3. Adjudication can create fresh obligations and write new contracts between parties, whereas ordinary civil courts can\nonly enforce existing contractual terms.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "1 and 3 only", "C": "3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "1 and 3 only", "page": 7}, {"id": 30, "qnum": 30, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Under the statutory framework designed to promote internal peace, which of the following matters fall under the\nstandard advisory purview of a Works Committee?\n1. Fixing and modifying basic wage structures and dearness allowances.\n2. Discussion on ventilation, lighting, and sanitation facilities within the shop floor.\n3. Implementation of broad retrenchment policies and layoff compensation methods.\n4. Organization of recreational activities and educational facilities for workers' children.\nSelect the correct option using the code given below:", "options": {"A": "1, 2 and 3 only", "B": "2 and 4 only", "C": "2, 3 and 4 only", "D": "1 and 3 only"}, "correctAnswer": "B", "explanation": "2 and 4 only", "page": 8}, {"id": 31, "qnum": 31, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "The Second National Commission on Labour made key recommendations to simplify settlement negotiations by\norganizing trade union verification. Which of the following statements are correct regarding its recommendations?\n1. The commission recommended that a union must secure at least 66% of votes in a secret ballot to be recognized as\nthe single negotiating agent for an enterprise.\n2. If no single union passes the threshold, a negotiating college should be formed consisting of representatives of\nunions that pull above a certain minimum percentage of votes.\n3. It recommended checking membership via check-off systems or secret ballots to definitively establish negotiating\npower.\nSelect the correct option using the code given below:", "options": {"A": "1 and 2 only", "B": "2 and 3 only", "C": "1 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "2 and 3 only", "page": 8}, {"id": 32, "qnum": 32, "section": "All Questions", "type": "EPFO Practice MCQ", "passage": null, "question": "Regarding the finality and enforcement of an award given by a Labor Court or Industrial Tribunal:\n1. An award becomes enforceable upon the expiry of 30 days from the date of its publication by the appropriate\ngovernment.\n2. The appropriate government can reject or modify an award if it feels the award will severely hurt the national\neconomy or public interest.\n3. An award normally remains in operation for a maximum baseline period of 5 years unless shortened by the court.\nSelect the correct option using the code given below:", "options": {"A": "1 only", "B": "1 and 2 only", "C": "2 and 3 only", "D": "1, 2 and 3"}, "correctAnswer": "B", "explanation": "1 and 2 only", "page": 8}];
+    const STORE_KEY = 'visionias_state_settlement_of_industrial_disputes_questions_and_answers__chanpter_total_file_quiz';
+    const THEME_KEY = 'visionias_theme';
+
+    let currentSection = '';
+    let userAnswers = {}; // { qid: { selected, isCorrect, revealed } }
+    let flags = {};
+    let timerSeconds = 0;
+    let isTimerRunning = true;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          userAnswers = obj.answers || {};
+          flags = obj.flags || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ answers: userAnswers, flags }));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function initApp() {
+      loadState();
+      syncThemeUI();
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      if (secs.length) currentSection = secs[0];
+      renderSections(secs);
+      renderQuestions();
+      updateDashboard();
+      startTimer();
+    }
+
+    function syncThemeUI() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('darkBtn').textContent = dark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleDarkMode() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeUI();
+    }
+
+    function renderSections(secs) {
+      const nav = document.getElementById('sectionNav');
+      nav.innerHTML = '';
+      secs.forEach((sec) => {
+        const qs = QUIZ_DATA.filter((q) => q.section === sec);
+        const solved = qs.filter((q) => userAnswers[q.id]).length;
+        const btn = document.createElement('button');
+        btn.className = `sec-btn ${sec === currentSection ? 'active' : ''}`;
+        btn.onclick = () => { currentSection = sec; renderSections(secs); renderQuestions(); updateDashboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        btn.innerHTML = `<span>${esc(sec)}</span><span class="sec-cnt">${solved}/${qs.length}</span>`;
+        nav.appendChild(btn);
+      });
+      const idx = secs.indexOf(currentSection);
+      document.getElementById('secIndicator').textContent = `${idx + 1} / ${secs.length}`;
+      document.getElementById('prevSecBtn').disabled = idx <= 0;
+      document.getElementById('nextSecBtn').disabled = idx >= secs.length - 1;
+    }
+
+    function navSection(dir) {
+      const secs = [...new Set(QUIZ_DATA.map((q) => q.section))];
+      const idx = secs.indexOf(currentSection) + dir;
+      if (idx >= 0 && idx < secs.length) {
+        currentSection = secs[idx];
+        renderSections(secs);
+        renderQuestions();
+        updateDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderQuestions() {
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const stFilter = document.getElementById('statusFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = secQs.filter((q) => {
+        const rec = userAnswers[q.id];
+        if (stFilter === 'unanswered' && rec) return false;
+        if (stFilter === 'wrong' && (!rec || rec.isCorrect)) return false;
+        if (stFilter === 'flagged' && !flags[q.id]) return false;
+        if (kw) {
+          const hay = `${q.passage || ''} ${q.question} ${Object.values(q.options || {}).join(' ')} ${q.explanation || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('activeSectionTitle').textContent = currentSection;
+      document.getElementById('sectionSummary').textContent = `Showing ${filtered.length} of ${secQs.length} question(s)`;
+
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      secQs.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const a = document.createElement('a');
+        a.href = `#q-${q.id}`;
+        a.textContent = q.qnum;
+        let cls = 'q-jump';
+        if (rec) cls += rec.revealed ? ' rev' : (rec.isCorrect ? ' ok' : ' bad');
+        if (flags[q.id]) cls += ' flagged';
+        a.className = cls;
+        grid.appendChild(a);
+      });
+
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="padding:2rem;text-align:center;color:var(--muted);">No questions match the current filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const rec = userAnswers[q.id];
+        const hasOpts = q.options && Object.keys(q.options).length > 0;
+        const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+        const card = document.createElement('div');
+        card.id = `q-${q.id}`;
+        card.className = 'card';
+
+        const optsHtml = hasOpts ? `<div class="opts-col">${
+          Object.entries(q.options).map(([k, v]) => {
+            let cls = 'opt-btn';
+            if (rec) {
+              if (hasAns && k === q.correctAnswer) cls += ' correct-choice';
+              else if (rec.selected === k && !rec.isCorrect) cls += ' incorrect-choice';
+            }
+            return `<button class="${cls}" ${rec ? 'disabled' : ''} onclick="chooseOption(${q.id}, '${k}')">
+              <span class="opt-key">${k}</span><span>${esc(v)}</span>
+            </button>`;
+          }).join('')
+        }</div>` : '';
+
+        let expHtml = '';
+        if (rec || !hasOpts) {
+          const boxCls = rec ? (rec.revealed ? 'exp-box' : (rec.isCorrect ? 'exp-box ok' : 'exp-box bad')) : 'exp-box';
+          const statusLbl = !rec
+            ? 'Model Answer / Solution'
+            : (rec.revealed ? (hasAns ? `Answer: (${q.correctAnswer})` : 'Solution') : (rec.isCorrect ? `✓ Correct (+${QUIZ_META.posMark})` : `✗ Incorrect (−${QUIZ_META.negMark.toFixed(2)}) • Correct: (${q.correctAnswer})`));
+          const visible = rec ? 'block' : 'none';
+          expHtml = `<div id="exp-${q.id}" class="${boxCls}" style="display:${visible};">
+            <div class="exp-title">${esc(statusLbl)}</div>
+            <p class="exp-text">${esc(q.explanation || 'No explanation provided in the source PDF.')}</p>
+          </div>`;
+        }
+
+        const rightBody = `
+          <div class="q-pane">
+            <div class="q-meta">
+              <span class="q-badge">Question ${q.qnum} &bull; ${esc(q.type)} ${q.page ? `· p.${q.page}` : ''}</span>
+              <div style="display:flex;gap:0.4rem;">
+                ${!rec ? `<button class="btn btn-xs" onclick="revealAnswer(${q.id})">Show Explanation</button>` : `<button class="btn btn-xs" onclick="clearOne(${q.id})">Clear</button>`}
+                <button class="btn btn-xs" onclick="toggleFlag(${q.id})">${flags[q.id] ? '⚑ Flagged' : '⚐ Flag'}</button>
+              </div>
+            </div>
+            <pre class="q-stem">${esc(q.question)}</pre>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+
+        if (q.passage && q.passage.trim().length > 0) {
+          card.innerHTML = `<div class="split-wrap">
+            <div class="passage-pane">
+              <div class="q-meta"><span class="q-badge">Reading Passage</span></div>
+              <div class="passage-body passage-scroll">${esc(q.passage)}</div>
+            </div>
+            ${rightBody}
+          </div>`;
+        } else {
+          card.innerHTML = rightBody;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function chooseOption(qid, optKey) {
+      const q = QUIZ_DATA.find((x) => x.id === qid);
+      if (!q || userAnswers[qid]) return;
+      const hasAns = q.correctAnswer && ['A','B','C','D'].includes(String(q.correctAnswer).toUpperCase());
+      if (!hasAns) {
+        userAnswers[qid] = { selected: optKey, isCorrect: false, revealed: true };
+      } else {
+        userAnswers[qid] = { selected: optKey, isCorrect: optKey === q.correctAnswer, revealed: false };
+      }
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function revealAnswer(qid) {
+      if (userAnswers[qid]) return;
+      userAnswers[qid] = { selected: null, isCorrect: false, revealed: true };
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function clearOne(qid) {
+      delete userAnswers[qid];
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleFlag(qid) {
+      if (flags[qid]) delete flags[qid];
+      else flags[qid] = true;
+      saveState();
+      renderQuestions();
+    }
+
+    function updateDashboard() {
+      const total = QUIZ_DATA.length;
+      const graded = Object.values(userAnswers).filter((r) => !r.revealed);
+      const correct = graded.filter((r) => r.isCorrect).length;
+      const wrong = graded.filter((r) => !r.isCorrect).length;
+      const marks = correct * QUIZ_META.posMark - wrong * QUIZ_META.negMark;
+      const acc = graded.length ? Math.round((correct / graded.length) * 100) : 0;
+
+      document.getElementById('answeredCount').textContent = `${Object.keys(userAnswers).length}/${total}`;
+      document.getElementById('scoreTracker').textContent = `${correct}`;
+      document.getElementById('upscMarks').textContent = marks.toFixed(2);
+      document.getElementById('accuracyPercent').textContent = `${acc}%`;
+
+      const secQs = QUIZ_DATA.filter((q) => q.section === currentSection);
+      const secAns = secQs.filter((q) => userAnswers[q.id]).length;
+      const pct = secQs.length ? Math.round((secAns / secQs.length) * 100) : 0;
+      document.getElementById('secProgTxt').textContent = `${pct}%`;
+      document.getElementById('secProgBar').style.width = `${pct}%`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+          const s = String(timerSeconds % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      document.getElementById('toggleTimerBtn').textContent = isTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function resetTimer() {
+      timerSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+    }
+
+    function resetSection() {
+      if (!confirm(`Clear your saved responses in ${currentSection}?`)) return;
+      QUIZ_DATA.filter((q) => q.section === currentSection).forEach((q) => delete userAnswers[q.id]);
+      saveState();
+      renderSections([...new Set(QUIZ_DATA.map((x) => x.section))]);
+      renderQuestions();
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  
+    window.__PORTAL_DATA__ = { kind: "QUIZ_DATA", data: QUIZ_DATA };
+  </script>
+  <script>window.__PORTAL_META__ = {"id": "epfnwe_077_settlement_of_industrial_disputes_question", "title": "Settlement of Industrial Disputes Questions and Answers (2    labour code 4 chanpter total file)", "category": "UPSC EPFO & Labour Laws", "nativeCustom": false, "homeUrl": "../index.html", "sitemapUrl": "../sitemap.html", "ncertUrl": "../ncert.html", "sourcePdfs": [{"name": "Settlement_of_Industrial_Disputes_Questions_and_Answers.pdf", "href": "../pdfs/f33/Settlement_of_Industrial_Disputes_Questions_and_Answers.pdf"}]};</script>
+  <script src="../assets/custom-test-addon.js"></script>
+</body>
