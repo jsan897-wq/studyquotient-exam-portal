@@ -259,15 +259,12 @@
 
     /* ---- Floating Search & Filter Dock ---- */
     .floating-search-dock {
-      position: sticky;
-      top: 72px;
-      z-index: 30;
-      background: color-mix(in srgb, var(--bg-elev) 93%, transparent);
-      backdrop-filter: blur(14px);
+      position: static;
+      background: var(--bg-elev);
       border: 1px solid var(--line);
       border-radius: 18px;
       padding: 14px 18px;
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-sm);
       display: flex;
       align-items: center;
       justify-content: space-between;
