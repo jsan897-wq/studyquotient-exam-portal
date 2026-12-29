@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subject Compendiums &amp; GS — StudyQuotient Exam Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --bg-elev: #fffdf8;
+      --bg-soft: #efe7d8;
+      --ink: #221d16;
+      --ink-muted: #615749;
+      --line: #e2d6c3;
+      --accent: #1f4e43;
+      --accent-soft: #e6f0ec;
+      --warm: #8a4b14;
+      --warm-soft: #f5eadb;
+      --shadow-sm: 0 4px 14px rgba(45, 34, 18, 0.06);
+      --shadow-md: 0 12px 32px rgba(45, 34, 18, 0.10);
+      --serif-font: "Newsreader", Georgia, "Times New Roman", serif;
+      --ui-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body[data-theme="sepia"] {
+      --bg: #efe5d1;
+      --bg-elev: #f9f2e3;
+      --bg-soft: #e4d6ba;
+      --ink: #2c2216;
+      --ink-muted: #685640;
+      --line: #d6c5a7;
+    }
+
+    body[data-theme="paper"] {
+      --bg: #faf9f6;
+      --bg-elev: #ffffff;
+      --bg-soft: #f0eee8;
+      --ink: #1a1a18;
+      --ink-muted: #5a5952;
+      --line: #e2dfd7;
+    }
+
+    body[data-theme="night"] {
+      --bg: #171614;
+      --bg-elev: #201e1a;
+      --bg-soft: #2a2621;
+      --ink: #eae3d5;
+      --ink-muted: #ada393;
+      --line: #363028;
+      --accent: #5bb8a1;
+      --accent-soft: rgba(91, 184, 161, 0.14);
+      --warm: #e2a05e;
+      --warm-soft: rgba(226, 160, 94, 0.14);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.48);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--ui-font);
+      line-height: 1.6;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    a { color: inherit; }
+
+    /* ---- Top Navigation Bar ---- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #1f4e43, #357666);
+      color: #fffdf8;
+      display: grid;
+      place-items: center;
+      font-family: var(--serif-font);
+      font-weight: 600;
+      font-size: 17px;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-title { font-weight: 700; font-size: 16px; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 12px; color: var(--ink-muted); }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .pill-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .pill-btn.primary {
+      background: var(--accent);
+      color: #fffdf8;
+      border-color: var(--accent);
+    }
+    .pill-btn.primary:hover { filter: brightness(1.06); }
+    .pill-btn.warm {
+      background: var(--warm-soft);
+      color: var(--warm);
+      border-color: color-mix(in srgb, var(--warm) 30%, var(--line));
+    }
+    .ctrl-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .ctrl-btn.active { background: var(--accent); color: #fffdf8; border-color: var(--accent); }
+
+    /* ---- Main Wrapper & Hero ---- */
+    .library-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 34px 24px 80px;
+    }
+    .hero {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 34px 36px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--warm);
+      background: var(--warm-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--serif-font);
+      font-size: clamp(28px, 3.8vw, 42px);
+      line-height: 1.12;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 15px;
+      max-width: 650px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .stat-tile {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 17px;
+      text-decoration: none;
+      display: block;
+      transition: border-color 0.14s ease, transform 0.14s ease;
+    }
+    .stat-tile:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .stat-num {
+      font-family: var(--serif-font);
+      font-size: 27px;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    .stat-lbl { font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
+
+    /* ---- Quick Portal Pillar Strip ---- */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .pillar-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pillar-card h3 {
+      margin: 0;
+      font-family: var(--serif-font);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .pillar-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* ---- Floating Search & Filter Dock ---- */
+    .floating-search-dock {
+      position: sticky;
+      top: 72px;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg-elev) 93%, transparent);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .search-box {
+      flex: 1 1 280px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 14px;
+    }
+    .search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 14.5px;
+      font-family: var(--ui-font);
+    }
+    .filter-chips {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chip.active, .chip:hover {
+      background: var(--accent);
+      color: #fffdf8;
+      border-color: var(--accent);
+    }
+
+    /* ---- Search Matches Drawer ---- */
+    .search-results-panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 22px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+      display: none;
+    }
+    .search-results-panel.open { display: block; }
+    .search-match-item {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      border-radius: 10px;
+    }
+    .search-match-item:hover { background: var(--bg); }
+    .search-match-item:last-child { border-bottom: none; }
+
+    /* ---- Section Headings & Editorial Cards Grid ---- */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 26px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--serif-font);
+      font-size: 26px;
+      font-weight: 600;
+    }
+    .section-meta {
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(540px, 1fr));
+      gap: 20px;
+      margin-bottom: 34px;
+    }
+    .book-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 146px 1fr;
+      gap: 20px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .book-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    }
+    .book-cover {
+      border-radius: 12px 16px 16px 12px;
+      padding: 16px 14px;
+      color: #fffdf8;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 205px;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      box-shadow: inset 6px 0 0 rgba(255, 255, 255, 0.16), 0 8px 20px rgba(0, 0, 0, 0.14);
+    }
+    .book-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255,255,255,0.18), transparent 60%);
+      pointer-events: none;
+    }
+    .cover-cat {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      opacity: 0.88;
+      font-weight: 600;
+    }
+    .cover-title {
+      font-family: var(--serif-font);
+      font-size: 17.5px;
+      line-height: 1.2;
+      font-weight: 600;
+      margin: 10px 0;
+    }
+    .cover-author {
+      font-size: 11.5px;
+      opacity: 0.92;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      padding-top: 8px;
+    }
+
+    .book-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .book-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+    .badge.warm {
+      background: var(--warm-soft);
+      color: var(--warm);
+    }
+    .book-title {
+      margin: 4px 0 2px;
+      font-family: var(--serif-font);
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.22;
+    }
+    .book-title a { text-decoration: none; }
+    .book-title a:hover { color: var(--accent); }
+    .book-sub-author { font-size: 12.5px; color: var(--warm); font-weight: 500; }
+    .book-desc { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-muted); line-height: 1.5; }
+
+    .chapter-preview-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .ch-mini-pill {
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+      text-decoration: none;
+      max-width: 210px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ch-mini-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    .book-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    /* ---- Archive Vault / Quick Links Footer Box ---- */
+    .pdf-vault {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+      margin-top: 18px;
+    }
+    .pdf-vault h2 {
+      margin: 0 0 6px;
+      font-family: var(--serif-font);
+      font-size: 24px;
+    }
+    .pdf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .pdf-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      text-decoration: none;
+      transition: border-color 0.14s ease, transform 0.14s ease;
+    }
+    .pdf-item:hover { border-color: var(--warm); transform: translateY(-1px); }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-muted);
+      background: var(--bg-elev);
+    }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding: 24px; }
+      .books-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .book-card { grid-template-columns: 1fr; }
+      .book-cover { min-height: 128px; }
+    }
+
+    /* ---- Expandable Vision IAS Series Drawer ---- */
+    .series-drawer {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin: 6px 0 34px;
+      box-shadow: var(--shadow-sm);
+    }
+    .series-drawer > summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-weight: 600;
+      user-select: none;
+    }
+    .series-drawer > summary::-webkit-details-marker { display: none; }
+    .drawer-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .drawer-caret {
+      display: inline-grid; place-items: center; width: 26px; height: 26px;
+      border-radius: 8px; background: var(--accent-soft); color: var(--accent);
+      font-size: 13px; transition: transform 0.16s ease;
+    }
+    .series-drawer[open] > summary .drawer-caret { transform: rotate(90deg); }
+    .drawer-body { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .subseries-group {
+      margin-bottom: 16px; border: 1px solid var(--line); border-radius: 14px;
+      padding: 12px 16px; background: var(--bg);
+    }
+    .subseries-group > summary {
+      cursor: pointer; font-weight: 600; font-size: 15px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .subseries-group .books-grid { margin-top: 14px; margin-bottom: 4px; }
+  
+
+  </style>
+</head>
+<body data-theme="beige">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-mark">SQ</div>
+        <div>
+          <div class="brand-title">Subject Compendiums &amp; GS &mdash; StudyQuotient</div>
+          <div class="brand-sub">3 Interactive Portals &middot; 3,800 Questions &middot; 6 Source PDFs</div>
+        </div>
+      </a>
+      <div class="topbar-actions">
+        <a class="pill-btn" href="index.html">&larr; Main Portal</a>
+        <a class="pill-btn warm" href="mains.html">UPSC Mains PYQs</a>
+        <a class="pill-btn" href="sitemap.html">Flowchart Site Map</a>
+        <a class="pill-btn" href="ncert.html">NCERT Books</a>
+        <a class="pill-btn" href="other-books/index.html">Other Books</a>
+        <div style="display:flex; gap:4px; align-items:center;" aria-label="Reading theme">
+          <button type="button" class="ctrl-btn active" data-theme-btn="beige">Beige</button>
+          <button type="button" class="ctrl-btn" data-theme-btn="sepia">Sepia</button>
+          <button type="button" class="ctrl-btn" data-theme-btn="paper">Paper</button>
+          <button type="button" class="ctrl-btn" data-theme-btn="night">Night</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="library-wrap">
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow">Standard GS Question Banks &amp; Explanatory Notes</div>
+        <h1>Subject Compendiums — Disha 700 Economy, 1000+ Polity &amp; 2000+ History</h1>
+        <p>Chapter-wise and subtopic-filtered General Studies MCQ portals covering Indian Economy, Indian Polity, and Ancient, Medieval, Modern &amp; World History along with source &amp; marked-answer PDFs.</p>
+      </div>
+      <div class="hero-stats">
+        <a class="stat-tile" href="#segSuites">
+          <div class="stat-num">3</div>
+          <div class="stat-lbl">Interactive Test Suites</div>
+        </a>
+        <a class="stat-tile" href="#segSuites">
+          <div class="stat-num">3,800</div>
+          <div class="stat-lbl">Practice Questions</div>
+        </a>
+        <a class="stat-tile" href="#segPdfs">
+          <div class="stat-num">6</div>
+          <div class="stat-lbl">Source Question &amp; Sol PDFs</div>
+        </a>
+        <a class='stat-tile' href='index.html'><div class='stat-num'>All</div><div class='stat-lbl'>Back to Main Hub</div></a>
+      </div>
+    </section>
+
+    <div class="floating-search-dock">
+      <div class="search-box">
+        <span aria-hidden="true">&#128269;</span>
+        <input type="search" id="segSearchInput" placeholder="Search tests or PDFs in Subject Compendiums &amp; GS..." />
+      </div>
+      <div class="filter-chips">
+        <a class="chip" href="index.html">All Tracks (203 Tests + 8 Books)</a>
+        <a class="chip" href="upsc-cse.html">UPSC Civil Services (62)</a>
+        <a class="chip" href="state-pcs.html">State PCS (MPPSC &amp; UPPSC) (3)</a>
+        <a class="chip active" href="compendiums-gs.html">Subject Compendiums &amp; GS (3)</a>
+        <a class="chip" href="upsc-epfo.html">UPSC EPFO &amp; Labour Laws (126)</a>
+        <a class="chip" href="gre-gmat.html">GRE &amp; GMAT Verbal / Quant (9)</a>
+        <a class="chip" href="other-books/index.html">Curated Books (8)</a>
+      </div>
+    </div>
+
+    <section id="segSuites"></section>
+
+    
+
+    <section id="segPdfs" class="pdf-vault">
+      <h2>All Related Source PDFs &amp; Quick Links (6 PDFs)</h2>
+      <p style="margin:0; color:var(--ink-muted); font-size:14px;">Direct downloads and official links associated with <strong>Subject Compendiums &amp; GS</strong>.</p>
+      <div class="pdf-grid" id="segPdfGrid">
+        
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    StudyQuotient Portal &bull; Subject Compendiums &amp; GS &bull; 3 Interactive Suites (3,800 Questions) &bull; 6 Source PDFs
+  </footer>
+
+  <script>
+    const SEG_TESTS = [{"id": "disha_700", "category": "Subject Compendiums & GS", "title": "Disha 700 Economy MCQs Test Portal", "subtitle": "Chapter-wise Indian Economy MCQs with explanatory notes", "dest_href": "tests/Disha_700_Economy_MCQs_Test_Portal.html", "dest_name": "Disha_700_Economy_MCQs_Test_Portal.html", "question_count": 696, "native_custom": false, "pdfs": [{"name": "700_ MCQs with Explanatory Note - Disha Experts.pdf", "href_from_site": "pdfs/f01/700_%20MCQs%20with%20Explanatory%20Note%20-%20Disha%20Experts.pdf", "size_mb": 3.2}, {"name": "Answer 700_.pdf", "href_from_site": "pdfs/f02/Answer%20700_.pdf", "size_mb": 2.47}], "coverTone": "linear-gradient(145deg, #253b4e 0%, #3d6280 62%, #c99d57 155%)"}, {"id": "disha_1000_polity", "category": "Subject Compendiums & GS", "title": "Disha 1000+ Indian Polity MCQs Test Portal", "subtitle": "9 Chapters • Topic & Subtopic Filters with Explanatory Notes", "dest_href": "tests/Disha_1000_Polity_MCQs_Test_Portal.html", "dest_name": "Disha_1000_Polity_MCQs_Test_Portal.html", "question_count": 1088, "native_custom": false, "pdfs": [{"name": "1000_ MCQs with Explanatory Not - Disha Experts(1).pdf", "href_from_site": "pdfs/f01/1000_%20MCQs%20with%20Explanatory%20Not%20-%20Disha%20Experts%281%29.pdf", "size_mb": 4.45}, {"name": "Answer 1000_.pdf", "href_from_site": "pdfs/f02/Answer%201000_.pdf", "size_mb": 3.54}], "coverTone": "linear-gradient(145deg, #1b365d 0%, #27548a 62%, #6fb3e0 155%)"}, {"id": "disha_2000_history", "category": "Subject Compendiums & GS", "title": "Disha 2000+ History MCQs Test Portal", "subtitle": "Ancient, Medieval, Modern & World History with Explanatory Notes", "dest_href": "tests/Disha_2000_History_MCQs_Test_Portal.html", "dest_name": "Disha_2000_History_MCQs_Test_Portal.html", "question_count": 2016, "native_custom": false, "pdfs": [{"name": "2000_ MCQs with Explanatory Not - Disha Experts.pdf", "href_from_site": "pdfs/f01/2000_%20MCQs%20with%20Explanatory%20Not%20-%20Disha%20Experts.pdf", "size_mb": 6.95}, {"name": "Answer 2000_ MCQs.pdf", "href_from_site": "pdfs/f02/Answer%202000_%20MCQs.pdf", "size_mb": 2.42}], "coverTone": "linear-gradient(145deg, #5c2b16 0%, #8a4322 62%, #e09f5a 155%)"}];
+    const SEG_PDFS = [{"name": "1000_ MCQs with Explanatory Not - Disha Experts(1).pdf", "href": "pdfs/f01/1000_%20MCQs%20with%20Explanatory%20Not%20-%20Disha%20Experts%281%29.pdf", "size_mb": 4.45, "suite": "Disha 1000+ Indian Polity MCQs Test Portal"}, {"name": "2000_ MCQs with Explanatory Not - Disha Experts.pdf", "href": "pdfs/f01/2000_%20MCQs%20with%20Explanatory%20Not%20-%20Disha%20Experts.pdf", "size_mb": 6.95, "suite": "Disha 2000+ History MCQs Test Portal"}, {"name": "700_ MCQs with Explanatory Note - Disha Experts.pdf", "href": "pdfs/f01/700_%20MCQs%20with%20Explanatory%20Note%20-%20Disha%20Experts.pdf", "size_mb": 3.2, "suite": "Disha 700 Economy MCQs Test Portal"}, {"name": "Answer 1000_.pdf", "href": "pdfs/f02/Answer%201000_.pdf", "size_mb": 3.54, "suite": "Disha 1000+ Indian Polity MCQs Test Portal"}, {"name": "Answer 2000_ MCQs.pdf", "href": "pdfs/f02/Answer%202000_%20MCQs.pdf", "size_mb": 2.42, "suite": "Disha 2000+ History MCQs Test Portal"}, {"name": "Answer 700_.pdf", "href": "pdfs/f02/Answer%20700_.pdf", "size_mb": 2.47, "suite": "Disha 700 Economy MCQs Test Portal"}];
+    const SEG_CAT = "Subject Compendiums & GS";
+
+    const el = (id) => document.getElementById(id);
+    const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    const theme = localStorage.getItem("ob_theme") || localStorage.getItem("sq_site_theme") || "beige";
+    let curTheme = theme === "dark" ? "night" : (theme === "light" ? "beige" : theme);
+    function applyTheme() {
+      document.body.setAttribute("data-theme", curTheme);
+      document.querySelectorAll("[data-theme-btn]").forEach(b => b.classList.toggle("active", b.getAttribute("data-theme-btn") === curTheme));
+      try { localStorage.setItem("ob_theme", curTheme); } catch(e) {}
+    }
+    document.querySelectorAll("[data-theme-btn]").forEach(btn => {
+      btn.addEventListener("click", () => { curTheme = btn.getAttribute("data-theme-btn"); applyTheme(); });
+    });
+    applyTheme();
+
+    function renderTestCard(t) {
+      const firstPdfs = t.pdfs.slice(0, 4).map(
+        p => `<a href="${esc(p.href_from_site)}" download class="ch-mini-pill" title="${esc(p.name)}">&#128196; ${esc(p.name)} (${p.size_mb} MB)</a>`
+      );
+      const extraCount = t.pdfs.length > 4 ? `<a href="#segPdfs" class="ch-mini-pill">+${t.pdfs.length - 4} more PDFs &rarr;</a>` : "";
+      const pdfChips = t.pdfs.length ? firstPdfs.join("") + extraCount : `<span class="ch-mini-pill" style="opacity:0.8;">Web-Extracted Archive</span>`;
+      const primaryPdfBtn = t.pdfs.length === 1
+        ? `<a href="${esc(t.pdfs[0].href_from_site)}" download class="pill-btn warm">&#8681; PDF (${t.pdfs[0].size_mb} MB)</a>`
+        : t.pdfs.length > 1
+        ? `<a href="#segPdfs" class="pill-btn warm">&#8681; ${t.pdfs.length} PDFs</a>`
+        : "";
+      return `
+        <article class="book-card">
+          <a class="book-cover" style="background:${t.coverTone};" href="${esc(t.dest_href)}">
+            <div class="cover-cat">${esc(t.category)}</div>
+            <div class="cover-title">${esc(t.title)}</div>
+            <div class="cover-author">${t.question_count.toLocaleString()} Questions</div>
+          </a>
+          <div class="book-body">
+            <div>
+              <div class="book-meta-row">
+                <span class="badge">${t.question_count.toLocaleString()} Questions</span>
+                <span class="badge warm">Normal + Custom 1.5m/Q</span>
+              </div>
+              <h3 class="book-title"><a href="${esc(t.dest_href)}">${esc(t.title)}</a></h3>
+              <p class="book-desc">${esc(t.subtitle)}</p>
+              <div class="chapter-preview-pills">${pdfChips}</div>
+            </div>
+            <div class="book-actions">
+              <a class="pill-btn primary" href="${esc(t.dest_href)}">Open Interactive Test &rarr;</a>
+              ${primaryPdfBtn}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSegmentSuites() {
+      const q = (el("segSearchInput").value || "").trim().toLowerCase();
+      const items = SEG_TESTS.filter(t => {
+        if (!q) return true;
+        return (t.title + " " + t.subtitle + " " + (t.series || "") + " " + t.pdfs.map(p => p.name).join(" ")).toLowerCase().includes(q);
+      });
+      const wrap = el("segSuites");
+      if (!items.length) {
+        wrap.innerHTML = '<div class="pdf-vault" style="text-align:center;">No matching interactive tests in this segment.</div>';
+        return;
+      }
+      const totalQ = items.reduce((a, it) => a + it.question_count, 0);
+      const directItems = items.filter(t => !t.series);
+      const nestedItems = items.filter(t => Boolean(t.series));
+      let bodyHtml = directItems.length ? `<div class="books-grid">${directItems.map(renderTestCard).join("")}</div>` : "";
+      if (nestedItems.length) {
+        const nestedQs = nestedItems.reduce((a, it) => a + it.question_count, 0);
+        const seriesOrder = [...new Set(nestedItems.map(t => t.series))];
+        const openByDefault = true;
+        const subHtml = seriesOrder.map(sname => {
+          const subList = nestedItems.filter(t => t.series === sname);
+          const subQs = subList.reduce((a, it) => a + it.question_count, 0);
+          return `
+            <details class="subseries-group" open>
+              <summary>
+                <span>${esc(sname)}</span>
+                <span class="badge">${subList.length} Tests &middot; ${subQs.toLocaleString()} Qs</span>
+              </summary>
+              <div class="books-grid">${subList.map(renderTestCard).join("")}</div>
+            </details>
+          `;
+        }).join("");
+        bodyHtml += `
+          <details class="series-drawer" ${openByDefault ? "open" : ""}>
+            <summary>
+              <div class="drawer-title-row">
+                <span class="drawer-caret">&#9654;</span>
+                <div>
+                  <div style="font-family:var(--serif-font); font-size:19px; color:var(--ink);">Expandable Test Series Archive (${nestedItems.length} Tests)</div>
+                  <div style="font-size:12.5px; color:var(--ink-muted); font-weight:400;">${nestedQs.toLocaleString()} Questions across ${seriesOrder.length} sub-series</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <span class="badge">${nestedItems.length} Suites</span>
+                <span class="badge warm">${nestedQs.toLocaleString()} Qs</span>
+              </div>
+            </summary>
+            <div class="drawer-body">${subHtml}</div>
+          </details>
+        `;
+      }
+      wrap.innerHTML = `
+        <div class="section-head">
+          <h2>${esc(SEG_CAT)} &mdash; Interactive Test Portals</h2>
+          <span class="section-meta">${items.length} Suites &middot; ${totalQ.toLocaleString()} Questions</span>
+        </div>
+        ${bodyHtml}
+      `;
+    }
+
+    function renderSegmentPdfs() {
+      const q = (el("segSearchInput").value || "").trim().toLowerCase();
+      const filtered = SEG_PDFS.filter(p => !q || (p.name + " " + p.suite).toLowerCase().includes(q));
+      const grid = el("segPdfGrid");
+      const staticHtml = "";
+      grid.innerHTML = staticHtml + filtered.map(p => `
+        <a class="pdf-item" href="${esc(p.href)}" download title="${esc(p.name)}">
+          <div>
+            <div style="font-weight:600; font-size:13.5px; word-break:break-word;">${esc(p.name)}</div>
+            <div style="font-size:11.5px; color:var(--ink-muted);">${esc(p.suite)} &middot; ${p.size_mb} MB</div>
+          </div>
+          <span class="badge warm">PDF &#8681;</span>
+        </a>
+      `).join("");
+    }
+
+    el("segSearchInput").addEventListener("input", () => {
+      renderSegmentSuites();
+      renderSegmentPdfs();
+    });
+    renderSegmentSuites();
+    renderSegmentPdfs();
+    
+    
+  </script>
+</body>
+</html>
