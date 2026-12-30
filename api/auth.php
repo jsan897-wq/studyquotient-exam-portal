@@ -39,7 +39,7 @@ function resolve_data_dir(array $config): string {
     return $fallback;
 }
 
-function open_db(string $dataDir, string $ownerEmail): PDO {
+function open_db(string $dataDir): PDO {
     $dbPath = $dataDir . DIRECTORY_SEPARATOR . 'accounts.sqlite';
     $pdo = new PDO('sqlite:' . $dbPath, null, null, [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
@@ -65,26 +65,8 @@ function open_db(string $dataDir, string $ownerEmail): PDO {
         )'
     );
 
-    if ($ownerEmail !== '') {
-        $stmt = $pdo->prepare('SELECT id FROM accounts WHERE lower(email) = lower(:email) LIMIT 1');
-        $stmt->execute([':email' => $ownerEmail]);
-        if (!$stmt->fetch()) {
-            $now = gmdate('c');
-            $ins = $pdo->prepare(
-                'INSERT INTO accounts (uid, provider, role, name, email, created_at, last_login_at)
-                 VALUES (:uid, :provider, :role, :name, :email, :created_at, :last_login_at)'
-            );
-            $ins->execute([
-                ':uid' => 'owner_' . bin2hex(random_bytes(8)),
-                ':provider' => 'google',
-                ':role' => 'owner',
-                ':name' => 'StudyQuotients Owner',
-                ':email' => strtolower($ownerEmail),
-                ':created_at' => $now,
-                ':last_login_at' => $now,
-            ]);
-        }
-    }
+    // Clean up any previously pre-seeded placeholder row that had no password and no Google login.
+    $pdo->exec("DELETE FROM accounts WHERE uid LIKE 'owner_%' AND google_sub IS NULL AND password_hash = ''");
 
     return $pdo;
 }
@@ -180,7 +162,6 @@ function sanitize_user(array $row): array {
     return [
         'uid' => $row['uid'],
         'provider' => $row['provider'],
-        'role' => $row['role'],
         'name' => $row['name'],
         'email' => $row['email'],
         'phone' => $row['phone'],
@@ -268,9 +249,8 @@ function verify_google_id_token(string $idToken, string $expectedClientId): arra
 
 try {
     $dataDir = resolve_data_dir($config);
-    $ownerEmail = strtolower(trim((string)($config['owner_email'] ?? 'sjay467@gmail.com')));
     $googleClientId = trim((string)($config['google_client_id'] ?? ''));
-    $pdo = open_db($dataDir, $ownerEmail);
+    $pdo = open_db($dataDir);
     $secret = get_session_secret($dataDir);
 
     $action = (string)($_GET['action'] ?? 'me');
@@ -289,21 +269,9 @@ try {
             'serverAvailable' => true,
             'storage' => 'hostinger-sqlite',
             'googleConfigured' => $googleClientId !== '',
-            'ownerEmail' => $ownerEmail,
             'accountCount' => $count,
             'user' => $currentUserRow ? sanitize_user($currentUserRow) : null,
         ]);
-    }
-
-    if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'admin_accounts') {
-        if (!$currentUserRow || $currentUserRow['role'] !== 'owner') {
-            json_response(403, ['ok' => false, 'error' => 'Owner Google Sign-In required to view all saved Hostinger accounts.']);
-        }
-        $rows = $pdo->query(
-            'SELECT uid, provider, role, name, email, phone, created_at, last_login_at
-             FROM accounts ORDER BY id DESC LIMIT 200'
-        )->fetchAll();
-        json_response(200, ['ok' => true, 'accounts' => $rows]);
     }
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -327,15 +295,14 @@ try {
         $existing = $stmt->fetch();
 
         if ($existing) {
-            $role = ($g['email'] === $ownerEmail) ? 'owner' : (string)$existing['role'];
+            // Preserve password_hash if the user previously registered with Email+Password so both work.
             $upd = $pdo->prepare(
                 'UPDATE accounts
-                 SET provider = "google", role = :role, name = :name, email = :email,
+                 SET provider = "google", role = "user", name = :name, email = :email,
                      google_sub = :sub, avatar_url = :pic, last_login_at = :now
                  WHERE id = :id'
             );
             $upd->execute([
-                ':role' => $role,
                 ':name' => $g['name'],
                 ':email' => $g['email'],
                 ':sub' => $g['sub'],
@@ -346,14 +313,12 @@ try {
             $accountUid = (string)$existing['uid'];
         } else {
             $accountUid = 'g_' . bin2hex(random_bytes(8));
-            $role = ($g['email'] === $ownerEmail) ? 'owner' : 'user';
             $ins = $pdo->prepare(
                 'INSERT INTO accounts (uid, provider, role, name, email, google_sub, avatar_url, created_at, last_login_at)
-                 VALUES (:uid, "google", :role, :name, :email, :sub, :pic, :created, :last)'
+                 VALUES (:uid, "google", "user", :name, :email, :sub, :pic, :created, :last)'
             );
             $ins->execute([
                 ':uid' => $accountUid,
-                ':role' => $role,
                 ':name' => $g['name'],
                 ':email' => $g['email'],
                 ':sub' => $g['sub'],
@@ -422,7 +387,7 @@ try {
         $row = $stmt->fetch();
 
         if (!$row) {
-            json_response(401, ['ok' => false, 'error' => 'No account found for that email.']);
+            json_response(401, ['ok' => false, 'error' => 'No account found for that email. Create an account first if you are new.']);
         }
         if ((string)$row['password_hash'] === '') {
             json_response(401, ['ok' => false, 'error' => 'This email uses Google Sign-In. Please sign in with Google.']);

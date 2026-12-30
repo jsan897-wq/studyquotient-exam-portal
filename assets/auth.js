@@ -19,15 +19,15 @@
     serverAvailable: false,
     googleConfigured: false,
     googleClientId: "",
-    ownerEmail: "sjay467@gmail.com",
     user: null,
     activeTab: "google",
     emailMode: "login",
     phoneMode: "login",
     error: "",
-    notice: "",
-    adminAccounts: null
+    notice: ""
   };
+
+  var initPromise = null;
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -83,24 +83,14 @@
     try {
       var list = JSON.parse(localStorage.getItem(LOCAL_ACCOUNTS_KEY) || "[]");
       if (!Array.isArray(list)) list = [];
-      var hasOwner = list.some(function (a) {
-        return a.email && a.email.toLowerCase() === state.ownerEmail.toLowerCase();
+      // Remove any old pre-seeded placeholder owner account so users can register/sign in normally.
+      var filtered = list.filter(function (a) {
+        return a && a.uid !== "owner_local";
       });
-      if (!hasOwner) {
-        list.unshift({
-          uid: "owner_local",
-          provider: "google",
-          role: "owner",
-          name: "StudyQuotients Owner",
-          email: state.ownerEmail,
-          phone: null,
-          avatarUrl: "",
-          createdAt: new Date().toISOString(),
-          lastLoginAt: new Date().toISOString()
-        });
-        localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(list));
+      if (filtered.length !== list.length) {
+        localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(filtered));
       }
-      return list;
+      return filtered;
     } catch (e) {
       return [];
     }
@@ -121,7 +111,12 @@
 
   function getLocalSession() {
     try {
-      return JSON.parse(localStorage.getItem(LOCAL_SESSION_KEY) || "null");
+      var u = JSON.parse(localStorage.getItem(LOCAL_SESSION_KEY) || "null");
+      if (u && u.uid === "owner_local") {
+        localStorage.removeItem(LOCAL_SESSION_KEY);
+        return null;
+      }
+      return u;
     } catch (e) {
       return null;
     }
@@ -161,7 +156,6 @@
     await loadScriptOnce(assetsBase + "/auth-config.js");
     var cfg = window.__SQ_AUTH_CONFIG__ || {};
     state.googleClientId = String(cfg.googleClientId || "").trim();
-    if (cfg.ownerEmail) state.ownerEmail = String(cfg.ownerEmail).trim().toLowerCase();
 
     if (window.location.protocol === "http:" || window.location.protocol === "https:") {
       try {
@@ -313,11 +307,11 @@
     var userObj = {
       uid: idx >= 0 ? list[idx].uid : "g_" + Date.now(),
       provider: "google",
-      role: email === state.ownerEmail ? "owner" : "user",
       name: claims.name || email.split("@")[0],
       email: email,
-      phone: null,
+      phone: idx >= 0 ? (list[idx].phone || null) : null,
       avatarUrl: claims.picture || "",
+      passHash: idx >= 0 ? (list[idx].passHash || undefined) : undefined,
       createdAt: idx >= 0 ? list[idx].createdAt : new Date().toISOString(),
       lastLoginAt: new Date().toISOString()
     };
@@ -332,6 +326,7 @@
   }
 
   async function renderGoogleButton() {
+    if (initPromise) await initPromise;
     var box = document.getElementById("sq-google-btn-slot");
     if (!box) return;
     if (!state.googleClientId) {
@@ -340,6 +335,8 @@
       return;
     }
     await loadScriptOnce("https://accounts.google.com/gsi/client");
+    box = document.getElementById("sq-google-btn-slot");
+    if (!box) return;
     if (!window.google || !window.google.accounts || !window.google.accounts.id) {
       box.innerHTML = '<div class="sq-auth-err">Could not load Google Sign-In script. Check your internet connection.</div>';
       return;
@@ -359,6 +356,7 @@
 
   async function submitEmailAuth(e) {
     e.preventDefault();
+    if (initPromise) await initPromise;
     state.error = "";
     state.notice = "";
     var name = (document.getElementById("sq-em-name") || {}).value || "";
@@ -404,7 +402,6 @@
       var newUser = {
         uid: "em_" + Date.now(),
         provider: "email",
-        role: "user",
         name: name.trim() || email.split("@")[0],
         email: email,
         phone: null,
@@ -441,6 +438,7 @@
 
   async function submitPhoneAuth(e) {
     e.preventDefault();
+    if (initPromise) await initPromise;
     state.error = "";
     state.notice = "";
     var name = (document.getElementById("sq-ph-name") || {}).value || "";
@@ -487,7 +485,6 @@
       var newUser = {
         uid: "ph_" + Date.now(),
         provider: "phone",
-        role: "user",
         name: name.trim() || ("User " + phone.slice(-4)),
         email: null,
         phone: phone,
@@ -525,26 +522,9 @@
       try { await apiRequest("logout", "POST", {}); } catch (e) {}
     }
     state.user = null;
-    state.adminAccounts = null;
     setLocalSession(null);
     updateTriggers();
     state.notice = "Signed out.";
-    renderModal();
-  }
-
-  async function loadAdminAccounts() {
-    state.error = "";
-    if (!state.serverAvailable) {
-      state.adminAccounts = getLocalAccounts();
-      renderModal();
-      return;
-    }
-    var r = await apiRequest("admin_accounts", "GET");
-    if (r.data && r.data.ok) {
-      state.adminAccounts = r.data.accounts || [];
-    } else {
-      state.error = (r.data && r.data.error) || "Could not load accounts.";
-    }
     renderModal();
   }
 
@@ -562,21 +542,6 @@
     if (state.user) {
       var u = state.user;
       var contact = u.email || u.phone || "";
-      var adminBlock = "";
-      if (u.role === "owner") {
-        adminBlock +=
-          '<button type="button" class="sq-auth-secondary" id="sq-btn-view-accounts">View Saved Accounts on Hostinger</button>';
-        if (Array.isArray(state.adminAccounts)) {
-          adminBlock += '<div class="sq-auth-accounts-list">' +
-            (state.adminAccounts.length
-              ? state.adminAccounts.map(function (a) {
-                  return '<div class="sq-auth-acc-row"><strong>' + esc(a.name || "User") + "</strong> (" + esc(a.provider) + (a.role === "owner" ? " · owner" : "") + ")<br>" +
-                    esc(a.email || a.phone || "") + "</div>";
-                }).join("")
-              : "No accounts yet.") +
-            "</div>";
-        }
-      }
 
       bodyHtml =
         alertsHtml +
@@ -590,10 +555,9 @@
               '<div style="font-size:12px;opacity:0.8;">' + esc(contact) + "</div>" +
             "</div>" +
           "</div>" +
-          '<span class="sq-auth-status-pill">' + esc(u.provider.toUpperCase()) + (u.role === "owner" ? " · OWNER" : "") + "</span>" +
+          '<span class="sq-auth-status-pill">' + esc(u.provider.toUpperCase()) + "</span>" +
           '<div style="margin-top:8px;font-size:11.5px;opacity:0.8;">Storage: ' + esc(storageLabel) + "</div>" +
         "</div>" +
-        adminBlock +
         '<button type="button" class="sq-auth-secondary" id="sq-btn-logout">Sign Out</button>';
     } else {
       var tabsHtml =
@@ -608,7 +572,7 @@
         tabContent =
           '<div class="sq-auth-google-wrap">' +
             '<div id="sq-google-btn-slot">Loading Google Sign-In...</div>' +
-            '<div style="font-size:11.5px;opacity:0.75;text-align:center;">Owner account: <strong>' + esc(state.ownerEmail) + "</strong><br>Storage: " + esc(storageLabel) + "</div>" +
+            '<div style="font-size:11.5px;opacity:0.75;text-align:center;">Storage: ' + esc(storageLabel) + "</div>" +
           "</div>";
       } else if (state.activeTab === "email") {
         var isReg = state.emailMode === "register";
@@ -670,9 +634,6 @@
     var logoutBtn = document.getElementById("sq-btn-logout");
     if (logoutBtn) logoutBtn.addEventListener("click", handleLogout);
 
-    var viewAccBtn = document.getElementById("sq-btn-view-accounts");
-    if (viewAccBtn) viewAccBtn.addEventListener("click", loadAdminAccounts);
-
     var emForm = document.getElementById("sq-email-form");
     if (emForm) emForm.addEventListener("submit", submitEmailAuth);
 
@@ -702,7 +663,7 @@
     loadCss();
     ensureTriggerButton();
     updateTriggers();
-    initState();
+    initPromise = initState();
   }
 
   if (document.readyState === "loading") {
