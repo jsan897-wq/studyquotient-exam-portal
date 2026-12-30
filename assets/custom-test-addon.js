@@ -1,6 +1,9 @@
 (function () {
   "use strict";
 
+  const ADDON_ASSETS_BASE = (document.currentScript && document.currentScript.src)
+    ? document.currentScript.src.replace(/\/custom-test-addon\.js(\?.*)?$/i, "")
+    : "../assets";
   const MINUTES_PER_Q = 1.5;
   let NORMALIZED_QUESTIONS = [];
   let SECTIONS = [];
@@ -829,6 +832,11 @@
     });
     injectPortalBar();
     injectModalAndRunner();
+    if (!window.__SQ_AUTH_LOADED__) {
+      const authScript = document.createElement("script");
+      authScript.src = ADDON_ASSETS_BASE + "/auth.js";
+      document.body.appendChild(authScript);
+    }
   }
 
   if (document.readyState === "loading") {
