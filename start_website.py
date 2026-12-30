@@ -22,7 +22,7 @@ def main():
     with socketserver.ThreadingTCPServer(("127.0.0.1", port), handler) as httpd:
         actual_port = httpd.server_address[1]
         url = f"http://127.0.0.1:{actual_port}/index.html"
-        print(f"Serving StudyQuotient Portal at {url}")
+        print(f"Serving StudyQuotients Portal at {url}")
         print("Press Ctrl+C to stop.")
         threading.Timer(0.6, lambda: webbrowser.open(url)).start()
         try:

@@ -1,4 +1,4 @@
-# StudyQuotient — Complete Exam & NCERT Portal (Portable Package)
+# StudyQuotients — Complete Exam & NCERT Portal (Portable Package)
 
 Self-contained offline & GitHub Pages package containing **203 interactive test suites (23,782 questions)**, **310 source PDFs**, **Other Books Interactive Reader**, and **215 Official NCERT links**.
 
@@ -13,7 +13,7 @@ Self-contained offline & GitHub Pages package containing **203 interactive test 
 cd StudyQuotient_Website_All
 git init
 git add .
-git commit -m "Add complete StudyQuotient interactive quiz and PDF portal"
+git commit -m "Add complete StudyQuotients interactive quiz and PDF portal"
 git branch -M main
 git remote add origin https://github.com/<YOUR_USERNAME>/<YOUR_REPO>.git
 git push -u origin main
