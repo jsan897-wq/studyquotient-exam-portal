@@ -213,7 +213,7 @@
     bar.innerHTML = `
       <div class="sq-bar-inner">
         <div class="sq-bar-group">
-          <span class="sq-brand">StudyQuotient</span>
+          <span class="sq-brand">StudyQuotients</span>
           <a href="${esc(meta.homeUrl || '../index.html')}" class="sq-nav-link">&larr; Home</a>
           <a href="${esc(meta.sitemapUrl || '../sitemap.html')}" class="sq-nav-link">Site Map</a>
           <a href="${esc(meta.ncertUrl || '../ncert.html')}" class="sq-nav-link">NCERT Books</a>
