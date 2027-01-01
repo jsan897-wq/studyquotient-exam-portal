@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Essential Applications (Android &amp; Windows PC) — StudyQuotients</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --bg-elev: #fffdf8;
+      --bg-soft: #efe7d8;
+      --ink: #221d16;
+      --ink-muted: #615749;
+      --line: #e2d6c3;
+      --accent: #1f4e43;
+      --accent-soft: #e6f0ec;
+      --warm: #8a4b14;
+      --warm-soft: #f5eadb;
+      --shadow-sm: 0 4px 14px rgba(45, 34, 18, 0.06);
+      --shadow-md: 0 12px 32px rgba(45, 34, 18, 0.10);
+      --serif-font: "Newsreader", Georgia, "Times New Roman", serif;
+      --ui-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body[data-theme="sepia"] {
+      --bg: #efe5d1;
+      --bg-elev: #f9f2e3;
+      --bg-soft: #e4d6ba;
+      --ink: #2c2216;
+      --ink-muted: #685640;
+      --line: #d6c5a7;
+    }
+
+    body[data-theme="paper"] {
+      --bg: #faf9f6;
+      --bg-elev: #ffffff;
+      --bg-soft: #f0eee8;
+      --ink: #1a1a18;
+      --ink-muted: #5a5952;
+      --line: #e2dfd7;
+    }
+
+    body[data-theme="night"] {
+      --bg: #171614;
+      --bg-elev: #201e1a;
+      --bg-soft: #2a2621;
+      --ink: #eae3d5;
+      --ink-muted: #ada393;
+      --line: #363028;
+      --accent: #5bb8a1;
+      --accent-soft: rgba(91, 184, 161, 0.14);
+      --warm: #e2a05e;
+      --warm-soft: rgba(226, 160, 94, 0.14);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.48);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--ui-font);
+      line-height: 1.6;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    a { color: inherit; }
+
+    /* ---- Top Navigation Bar ---- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #1f4e43, #357666);
+      color: #fffdf8;
+      display: grid;
+      place-items: center;
+      font-family: var(--serif-font);
+      font-weight: 600;
+      font-size: 17px;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-title { font-weight: 700; font-size: 16px; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 12px; color: var(--ink-muted); }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .pill-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .pill-btn.primary {
+      background: var(--accent);
+      color: #fffdf8;
+      border-color: var(--accent);
+    }
+    .pill-btn.primary:hover { filter: brightness(1.06); }
+    .pill-btn.warm {
+      background: var(--warm-soft);
+      color: var(--warm);
+      border-color: color-mix(in srgb, var(--warm) 30%, var(--line));
+    }
+    .ctrl-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .ctrl-btn.active { background: var(--accent); color: #fffdf8; border-color: var(--accent); }
+
+    /* ---- Main Wrapper & Hero ---- */
+    .library-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+    .hero {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 32px 34px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 26px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--warm);
+      background: var(--warm-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--serif-font);
+      font-size: clamp(28px, 3.6vw, 40px);
+      line-height: 1.12;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 15px;
+      max-width: 720px;
+      line-height: 1.62;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .stat-tile {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 17px;
+      text-decoration: none;
+      display: block;
+      transition: border-color 0.14s ease, transform 0.14s ease;
+    }
+    .stat-tile:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .stat-num {
+      font-family: var(--serif-font);
+      font-size: 25px;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    .stat-lbl { font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
+
+    /* ---- Essential Applications Directory ---- */
+    .essential-apps-section {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .apps-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .apps-head h2 {
+      margin: 0;
+      font-family: var(--serif-font);
+      font-size: clamp(22px, 2.4vw, 27px);
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .apps-summary-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .apps-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .apps-stat-pill.android {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 28%, var(--line));
+    }
+    .apps-stat-pill.windows {
+      background: var(--warm-soft);
+      color: var(--warm);
+      border-color: color-mix(in srgb, var(--warm) 28%, var(--line));
+    }
+    .apps-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    .apps-platform-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .apps-plat-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--ink-muted);
+      font-family: var(--ui-font);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .apps-plat-btn:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+    .apps-plat-btn.active {
+      background: var(--accent);
+      color: #fffdf8;
+      border-color: var(--accent);
+    }
+    .apps-search-wrap {
+      flex: 1 1 240px;
+      max-width: 360px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 13px;
+    }
+    .apps-search-wrap input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--ui-font);
+      font-size: 13px;
+    }
+    .apps-cat-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .apps-cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chip.active, .chip:hover {
+      background: var(--accent);
+      color: #fffdf8;
+      border-color: var(--accent);
+    }
+    .apps-count-label {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 14px;
+    }
+    .app-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .app-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    }
+    .app-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .app-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      font-weight: 700;
+      color: #fffdf8;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .app-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+    .app-name {
+      margin: 0;
+      font-family: var(--serif-font);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .app-cat-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .app-plat-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .app-plat-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .app-plat-tag.android {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .app-plat-tag.windows {
+      background: var(--warm-soft);
+      color: var(--warm);
+    }
+    .app-plat-tag.license {
+      background: var(--bg-soft);
+      color: var(--ink-muted);
+    }
+    .app-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+    .app-use-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .app-use-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--ink-muted);
+    }
+    .app-card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+    .app-card-foot .pill-btn {
+      padding: 5px 11px;
+      font-size: 12px;
+    }
+    .empty-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 24px;
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+
+    .site-footer {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px 36px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 24px; }
+    }
+  </style>
+</head>
+<body data-theme="beige">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-mark">SQ</div>
+        <div>
+          <div class="brand-title">StudyQuotients — Essential Applications</div>
+          <div class="brand-sub">Everyday Android &amp; Windows PC Software Directory</div>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <a class="pill-btn" href="index.html">&larr; Main Portal</a>
+        <a class="pill-btn primary" href="essential-applications.html">Essential Applications</a>
+        <a class="pill-btn" href="ncert.html">NCERT Books</a>
+        <a class="pill-btn" href="mains.html">UPSC Mains PYQs</a>
+        <div style="display:flex; gap:4px; align-items:center;" aria-label="Reading theme">
+          <button type="button" class="ctrl-btn active" data-theme-btn="beige">Beige</button>
+          <button type="button" class="ctrl-btn" data-theme-btn="sepia">Sepia</button>
+          <button type="button" class="ctrl-btn" data-theme-btn="paper">Paper</button>
+          <button type="button" class="ctrl-btn" data-theme-btn="night">Night</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="library-wrap">
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow">Daily Life Utility Hub &middot; Android &amp; Windows PC</div>
+        <h1>Essential Applications</h1>
+        <p>
+          <strong>These include important applications needed in day-to-day life</strong> &mdash; a curated, dependable toolkit for <strong>Android</strong> smartphones and <strong>Windows PCs</strong>. From reading and annotating bulky study PDFs with <strong>Xodo PDF Reader</strong> and <strong>PdfCraft (ArtCraft)</strong> to scanning handwritten notes, syncing daily checklists, protecting passwords and 2FA codes, transferring files over Wi-Fi without cables, and maintaining deep study focus.
+        </p>
+      </div>
+
+      <div class="hero-stats" id="heroStats">
+        <a class="stat-tile" href="#essential-apps-directory" data-quick-plat="Android">
+          <div class="stat-num" id="statAndroid">15</div>
+          <div class="stat-lbl">Android Applications</div>
+        </a>
+        <a class="stat-tile" href="#essential-apps-directory" data-quick-plat="Windows PC">
+          <div class="stat-num" id="statWindows">15</div>
+          <div class="stat-lbl">Windows PC Applications</div>
+        </a>
+        <a class="stat-tile" href="#essential-apps-directory" data-quick-plat="ALL">
+          <div class="stat-num" id="statTotal">20</div>
+          <div class="stat-lbl">Total Curated Daily Tools</div>
+        </a>
+        <a class="stat-tile" href="#essential-apps-directory" data-quick-plat="ALL">
+          <div class="stat-num" id="statCategories">5</div>
+          <div class="stat-lbl">Everyday Utility Categories</div>
+        </a>
+      </div>
+    </section>
+
+    <section id="essential-apps-directory" class="essential-apps-section" aria-label="Essential Applications Directory">
+      <div class="apps-head">
+        <h2>Browse All Essential Applications</h2>
+        <div class="apps-summary-pills" id="essentialAppsSummary"></div>
+      </div>
+
+      <div class="apps-toolbar">
+        <div class="apps-platform-tabs" id="essentialAppsPlatformTabs" role="tablist" aria-label="Filter applications by platform">
+          <button type="button" class="apps-plat-btn active" data-platform="ALL">All Platforms</button>
+          <button type="button" class="apps-plat-btn" data-platform="Android">&#128241; Android</button>
+          <button type="button" class="apps-plat-btn" data-platform="Windows PC">&#128187; Windows PC</button>
+        </div>
+        <div class="apps-search-wrap">
+          <span aria-hidden="true">&#128269;</span>
+          <input type="search" id="essentialAppsSearch" placeholder="Search apps (e.g. Xodo, PdfCraft, scanner, password)..." aria-label="Search essential applications" />
+        </div>
+      </div>
+
+      <div class="apps-cat-row">
+        <div class="apps-cat-chips" id="essentialAppsCategoryChips"></div>
+        <span class="apps-count-label" id="essentialAppsCountLabel"></span>
+      </div>
+
+      <div class="apps-grid" id="essentialAppsGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    StudyQuotients &bull; Essential Applications for Day-to-Day Life (Android &amp; Windows PC) &bull; <a href="index.html">Back to Main Portal</a>
+  </footer>
+
+  <script>
+    const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    const savedTheme = localStorage.getItem("ob_theme") || localStorage.getItem("sq_site_theme") || "beige";
+    let curTheme = savedTheme === "dark" ? "night" : (savedTheme === "light" ? "beige" : savedTheme);
+    function applyTheme() {
+      document.body.setAttribute("data-theme", curTheme);
+      document.querySelectorAll("[data-theme-btn]").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-theme-btn") === curTheme);
+      });
+      try { localStorage.setItem("ob_theme", curTheme); } catch (e) {}
+    }
+    document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        curTheme = btn.getAttribute("data-theme-btn");
+        applyTheme();
+      });
+    });
+    applyTheme();
+
+    const ESSENTIAL_APPS = [
+      {
+        id: "xodo-pdf-reader",
+        name: "Xodo PDF Reader",
+        icon: "&#128213;",
+        tone: "linear-gradient(135deg, #1b365d, #2f5fa3)",
+        platforms: ["Android", "Windows PC"],
+        category: "PDF & Documents",
+        license: "Top Pick · Free / Freemium",
+        desc: "Top-rated cross-platform PDF viewer, annotator, and editor for reading heavy study books, highlighting key passages, filling forms, signing documents, and syncing smoothly across Android and Windows PC.",
+        tags: ["Top PDF Reader", "Highlight & Annotate", "Sign & Fill"],
+        links: [
+          { label: "Official Xodo Link", url: "https://xodo.com/", primary: true },
+          { label: "Android (Play Store)", url: "https://play.google.com/store/apps/details?id=com.xodo.pdf.reader", primary: false },
+          { label: "Windows (MS Store)", url: "https://www.microsoft.com/store/apps/9WZDNCRDFW6NS", primary: false }
+        ]
+      },
+      {
+        id: "pdfcraft-artcraft",
+        name: "PdfCraft (ArtCraft)",
+        icon: "&#128296;",
+        tone: "linear-gradient(135deg, #6e3512, #a85622)",
+        platforms: ["Windows PC"],
+        category: "PDF & Documents",
+        license: "Free & Open Source",
+        desc: "Modern native PDF reader, creator, and editor from the ArtCraft suite built from scratch in Rust. View, merge, split, edit text, run offline OCR, and encrypt PDFs with AES-256—with zero telemetry or accounts.",
+        tags: ["ArtCraft Suite", "Offline OCR", "Split & Merge"],
+        links: [
+          { label: "PdfCraft (ArtCraft)", url: "https://getartcraft.com/apps/pdfcraft", primary: true },
+          { label: "ArtCraft Suite", url: "https://getartcraft.com/", primary: false },
+          { label: "GitHub", url: "https://github.com/storytold/pdfcraft", primary: false }
+        ]
+      },
+      {
+        id: "microsoft-lens",
+        name: "Microsoft Lens",
+        icon: "&#128247;",
+        tone: "linear-gradient(135deg, #1f4e43, #2e7060)",
+        platforms: ["Android"],
+        category: "PDF & Documents",
+        license: "Free",
+        desc: "Pocket document and whiteboard scanner that trims borders, boosts contrast, and converts handwritten notes, receipts, and book pages into clean PDFs or Word files.",
+        tags: ["Document Scan", "OCR Text", "Notes to PDF"],
+        links: [
+          { label: "Android (Play Store)", url: "https://play.google.com/store/apps/details?id=com.microsoft.office.officelens", primary: true }
+        ]
+      },
+      {
+        id: "digilocker",
+        name: "DigiLocker",
+        icon: "&#128196;",
+        tone: "linear-gradient(135deg, #27548a, #3b76b8)",
+        platforms: ["Android"],
+        category: "PDF & Documents",
+        license: "Free (Govt. of India)",
+        desc: "Official digital document wallet for storing and instantly presenting verified Aadhaar, PAN, driving licence, vehicle RC, and academic mark sheets in everyday life.",
+        tags: ["Official IDs", "Paperless Travel", "Certificates"],
+        links: [
+          { label: "Android (Play Store)", url: "https://play.google.com/store/apps/details?id=com.digilocker.android", primary: true },
+          { label: "Official Portal", url: "https://www.digilocker.gov.in/", primary: false }
+        ]
+      },
+      {
+        id: "sumatrapdf",
+        name: "SumatraPDF",
+        icon: "&#128214;",
+        tone: "linear-gradient(135deg, #8a4b14, #bd6d24)",
+        platforms: ["Windows PC"],
+        category: "PDF & Documents",
+        license: "Free & Open Source",
+        desc: "Ultra-fast, lightweight PDF, ePub, MOBI, and DjVu reader for Windows PC. Opens 500+ page NCERTs and exam compendiums instantaneously without slowing down your computer.",
+        tags: ["Fast PDF Reader", "Lightweight", "Offline Study"],
+        links: [
+          { label: "Windows PC Download", url: "https://www.sumatrapdfreader.org/free-pdf-reader", primary: true }
+        ]
+      },
+      {
+        id: "pdfgear",
+        name: "PDFgear",
+        icon: "&#128462;",
+        tone: "linear-gradient(135deg, #5c2b16, #964927)",
+        platforms: ["Windows PC", "Android"],
+        category: "PDF & Documents",
+        license: "Free",
+        desc: "Everyday all-in-one PDF editor to merge, split, compress, annotate, fill forms, and convert documents between PDF and Word/images without forced watermarks.",
+        tags: ["Merge & Split PDF", "Form Filling", "Compress"],
+        links: [
+          { label: "Windows & Android", url: "https://www.pdfgear.com/", primary: true }
+        ]
+      },
+      {
+        id: "obsidian",
+        name: "Obsidian",
+        icon: "&#128221;",
+        tone: "linear-gradient(135deg, #322444, #5e4480)",
+        platforms: ["Android", "Windows PC"],
+        category: "Notes & Planning",
+        license: "Free for Personal Use",
+        desc: "Private, offline-first knowledge base and study notebook. Saves your daily notes, revision summaries, and book highlights as plain Markdown files you always own.",
+        tags: ["Knowledge Vault", "Offline Notes", "Linked Revision"],
+        links: [
+          { label: "Android & Windows", url: "https://obsidian.md/download", primary: true }
+        ]
+      },
+      {
+        id: "microsoft-todo",
+        name: "Microsoft To Do",
+        icon: "&#9989;",
+        tone: "linear-gradient(135deg, #1b4338, #2b6456)",
+        platforms: ["Android", "Windows PC"],
+        category: "Notes & Planning",
+        license: "Free",
+        desc: "Clean daily task planner featuring a focused 'My Day' view, recurring study/bill reminders, and subtasks synced automatically between your phone and Windows desktop.",
+        tags: ["Daily Checklist", "Reminders", "Cloud Sync"],
+        links: [
+          { label: "Web & Windows", url: "https://to-do.office.com/", primary: true },
+          { label: "Android (Play Store)", url: "https://play.google.com/store/apps/details?id=com.microsoft.todos", primary: false }
+        ]
+      },
+      {
+        id: "google-keep",
+        name: "Google Keep",
+        icon: "&#128161;",
+        tone: "linear-gradient(135deg, #8a5a14, #c5841d)",
+        platforms: ["Android"],
+        category: "Notes & Planning",
+        license: "Free",
+        desc: "Instant digital sticky notes for quick errands, voice memos, grocery checklists, and extracting editable text from photos on the go.",
+        tags: ["Quick Notes", "Voice Memos", "Checklists"],
+        links: [
+          { label: "Android (Play Store)", url: "https://play.google.com/store/apps/details?id=com.google.android.keep", primary: true }
+        ]
+      },
+      {
+        id: "powertoys",
+        name: "Microsoft PowerToys",
+        icon: "&#9881;",
+        tone: "linear-gradient(135deg, #253b4e, #3d6280)",
+        platforms: ["Windows PC"],
+        category: "Notes & Planning",
+        license: "Free & Open Source",
+        desc: "Essential Windows PC utility pack adding FancyZones split-screen layouts, Always on Top, Text Extractor (copy text from any image/video), and instant PowerToys Run search.",
+        tags: ["Split Screen", "Screen OCR", "Quick Launcher"],
+        links: [
+          { label: "Windows PC Install", url: "https://learn.microsoft.com/en-us/windows/powertoys/install", primary: true }
+        ]
+      },
+      {
+        id: "anki",
+        name: "Anki & AnkiDroid",
+        icon: "&#129504;",
+        tone: "linear-gradient(135deg, #1b365d, #2d5a99)",
+        platforms: ["Windows PC", "Android"],
+        category: "Study & Focus",
+        license: "Free & Open Source",
+        desc: "Spaced-repetition flashcard system used daily for retaining vocabulary, Constitutional articles, dates, formulas, and medical/exam facts with minimal review time.",
+        tags: ["Flashcards", "Spaced Repetition", "Active Recall"],
+        links: [
+          { label: "Windows PC (Anki)", url: "https://apps.ankiweb.net/", primary: true },
+          { label: "Android (AnkiDroid)", url: "https://play.google.com/store/apps/details?id=com.ichi2.anki", primary: false }
+        ]
+      },
+      {
+        id: "forest",
+        name: "Forest Focus Timer",
+        icon: "&#127793;",
+        tone: "linear-gradient(135deg, #22543d, #387c5b)",
+        platforms: ["Android"],
+        category: "Study & Focus",
+        license: "Freemium",
+        desc: "Distraction-free Pomodoro timer that helps break phone-checking habits during deep study or work blocks by growing a virtual tree while you stay focused.",
+        tags: ["Pomodoro Timer", "Beat Distraction", "Study Streaks"],
+        links: [
+          { label: "Android (Play Store)", url: "https://play.google.com/store/apps/details?id=cc.forestapp", primary: true }
+        ]
+      },
+      {
+        id: "bitwarden",
+        name: "Bitwarden",
+        icon: "&#128274;",
+        tone: "linear-gradient(135deg, #1b365d, #27548a)",
+        platforms: ["Android", "Windows PC"],
+        category: "Cloud & Security",
+        license: "Free & Open Source",
+        desc: "Encrypted password manager for creating strong unique passwords and auto-filling logins safely across banking, email, exam portals, Android apps, and Windows browsers.",
+        tags: ["Password Vault", "Auto-Fill", "Cross-Device Sync"],
+        links: [
+          { label: "Android & Windows", url: "https://bitwarden.com/download/", primary: true }
+        ]
+      },
+      {
+        id: "aegis-2fa",
+        name: "Aegis Authenticator",
+        icon: "&#128737;",
+        tone: "linear-gradient(135deg, #1f4e43, #357666)",
+        platforms: ["Android"],
+        category: "Cloud & Security",
+        license: "Free & Open Source",
+        desc: "Secure two-factor authentication (2FA) app for Android with encrypted local backups, keeping your Google, banking, and work accounts protected from unauthorized access.",
+        tags: ["2FA Codes", "Encrypted Backup", "Account Safety"],
+        links: [
+          { label: "Android (Play Store)", url: "https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis", primary: true },
+          { label: "Official Site", url: "https://getaegis.app/", primary: false }
+        ]
+      },
+      {
+        id: "google-drive",
+        name: "Google Drive",
+        icon: "&#9729;",
+        tone: "linear-gradient(135deg, #2b6456, #3d8774)",
+        platforms: ["Android", "Windows PC"],
+        category: "Cloud & Security",
+        license: "Free (15 GB)",
+        desc: "Automatic cloud backup and anywhere access for important IDs, study PDFs, spreadsheets, and personal folders synced cleanly between Android and Windows PC.",
+        tags: ["Cloud Backup", "File Sync", "Access Anywhere"],
+        links: [
+          { label: "Windows PC & Drive", url: "https://www.google.com/drive/download/", primary: true },
+          { label: "Android (Play Store)", url: "https://play.google.com/store/apps/details?id=com.google.android.apps.docs", primary: false }
+        ]
+      },
+      {
+        id: "localsend",
+        name: "LocalSend",
+        icon: "&#128225;",
+        tone: "linear-gradient(135deg, #1b4338, #357666)",
+        platforms: ["Android", "Windows PC"],
+        category: "System & Media",
+        license: "Free & Open Source",
+        desc: "AirDrop-style offline file sharing over local Wi-Fi between Android phones and Windows PCs. Send large PDFs, photos, and videos instantly with no cables or internet.",
+        tags: ["Wi-Fi Transfer", "No Cables", "Zero Size Limit"],
+        links: [
+          { label: "Android & Windows", url: "https://localsend.org/download", primary: true }
+        ]
+      },
+      {
+        id: "7zip",
+        name: "7-Zip",
+        icon: "&#128230;",
+        tone: "linear-gradient(135deg, #4b3d30, #745f4b)",
+        platforms: ["Windows PC"],
+        category: "System & Media",
+        license: "Free & Open Source",
+        desc: "Essential Windows archive tool to extract and compress .zip, .7z, and .rar bundles (including NCERT textbook ZIPs and study packs) with zero ads or trial nags.",
+        tags: ["Extract ZIP/RAR", "File Compression", "Zero Ads"],
+        links: [
+          { label: "Windows PC Download", url: "https://www.7-zip.org/", primary: true }
+        ]
+      },
+      {
+        id: "vlc",
+        name: "VLC Media Player",
+        icon: "&#9654;",
+        tone: "linear-gradient(135deg, #924b28, #c76934)",
+        platforms: ["Windows PC", "Android"],
+        category: "System & Media",
+        license: "Free & Open Source",
+        desc: "Dependable offline media player for recorded lectures, podcasts, and videos with 1.25x-2x playback speed, subtitle sync, and support for virtually every format.",
+        tags: ["Video & Audio", "1.5x/2x Speed", "Offline Lectures"],
+        links: [
+          { label: "Windows & Android", url: "https://www.videolan.org/vlc/", primary: true }
+        ]
+      },
+      {
+        id: "everything-search",
+        name: "Everything Search",
+        icon: "&#128269;",
+        tone: "linear-gradient(135deg, #253b4e, #486f91)",
+        platforms: ["Windows PC"],
+        category: "System & Media",
+        license: "Free",
+        desc: "Instant desktop filename search for Windows PC. Finds any downloaded PDF, note, or folder across your entire hard drive in milliseconds as you type.",
+        tags: ["Instant Search", "Find Any PDF", "Tiny RAM Use"],
+        links: [
+          { label: "Windows PC Download", url: "https://www.voidtools.com/", primary: true }
+        ]
+      },
+      {
+        id: "phone-link",
+        name: "Microsoft Phone Link",
+        icon: "&#128279;",
+        tone: "linear-gradient(135deg, #27548a, #4177b8)",
+        platforms: ["Windows PC", "Android"],
+        category: "System & Media",
+        license: "Free (Built into Windows)",
+        desc: "Connects your Android phone to your Windows PC so you can copy OTPs, reply to SMS/messages, view recent phone photos, and manage calls right from your desktop.",
+        tags: ["OTP on PC", "Phone Sync", "Calls & Photos"],
+        links: [
+          { label: "Windows & Android Guide", url: "https://www.microsoft.com/en-us/windows/sync-across-your-devices", primary: true }
+        ]
+      }
+    ];
+
+    const appState = { platform: "ALL", category: "ALL", query: "" };
+    const appCats = ["ALL", ...new Set(ESSENTIAL_APPS.map((a) => a.category))];
+
+    function updateSummary() {
+      const androidCount = ESSENTIAL_APPS.filter((a) => a.platforms.includes("Android")).length;
+      const winCount = ESSENTIAL_APPS.filter((a) => a.platforms.includes("Windows PC")).length;
+      const sA = document.getElementById("statAndroid");
+      const sW = document.getElementById("statWindows");
+      const sT = document.getElementById("statTotal");
+      const sC = document.getElementById("statCategories");
+      if (sA) sA.textContent = androidCount;
+      if (sW) sW.textContent = winCount;
+      if (sT) sT.textContent = ESSENTIAL_APPS.length;
+      if (sC) sC.textContent = appCats.length - 1;
+
+      const wrap = document.getElementById("essentialAppsSummary");
+      if (wrap) {
+        wrap.innerHTML =
+          `<span class="apps-stat-pill android">&#128241; ${androidCount} Android</span>` +
+          `<span class="apps-stat-pill windows">&#128187; ${winCount} Windows PC</span>` +
+          `<span class="apps-stat-pill">&#10003; ${ESSENTIAL_APPS.length} Essential Tools</span>`;
+      }
+    }
+
+    function renderAppCategoryChips() {
+      const wrap = document.getElementById("essentialAppsCategoryChips");
+      if (!wrap) return;
+      wrap.innerHTML = appCats.map((c) => {
+        const label = c === "ALL" ? "All Categories" : c;
+        const activeCls = appState.category === c ? " active" : "";
+        return `<button type="button" class="chip${activeCls}" data-app-cat="${esc(c)}">${esc(label)}</button>`;
+      }).join("");
+      wrap.querySelectorAll("[data-app-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          appState.category = btn.getAttribute("data-app-cat");
+          renderAppCategoryChips();
+          renderEssentialAppsGrid();
+        });
+      });
+    }
+
+    function renderEssentialAppsGrid() {
+      const grid = document.getElementById("essentialAppsGrid");
+      const countEl = document.getElementById("essentialAppsCountLabel");
+      if (!grid) return;
+
+      const q = appState.query.trim().toLowerCase();
+      const filtered = ESSENTIAL_APPS.filter((app) => {
+        const platOk = appState.platform === "ALL" || app.platforms.includes(appState.platform);
+        const catOk = appState.category === "ALL" || app.category === appState.category;
+        const hay = (app.name + " " + app.category + " " + app.platforms.join(" ") + " " + app.desc + " " + app.tags.join(" ") + " " + app.license).toLowerCase();
+        const qOk = !q || hay.includes(q);
+        return platOk && catOk && qOk;
+      });
+
+      if (countEl) {
+        countEl.textContent = `Showing ${filtered.length} of ${ESSENTIAL_APPS.length} essential applications`;
+      }
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-box">No matching applications found. Try switching platform tabs or clearing your search.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((app) => {
+        const platBadges = app.platforms.map((p) => {
+          const cls = p === "Android" ? "android" : "windows";
+          const icon = p === "Android" ? "&#128241;" : "&#128187;";
+          return `<span class="app-plat-tag ${cls}">${icon} ${esc(p)}</span>`;
+        }).join("");
+
+        const tagPills = app.tags.map((t) => `<span class="app-use-tag">${esc(t)}</span>`).join("");
+
+        const actionLinks = app.links.map((lk) => {
+          const cls = lk.primary ? "pill-btn primary" : "pill-btn warm";
+          return `<a class="${cls}" href="${esc(lk.url)}" target="_blank" rel="noopener noreferrer">${esc(lk.label)} &#8599;</a>`;
+        }).join("");
+
+        return `
+          <article class="app-card">
+            <div>
+              <div class="app-card-top">
+                <div class="app-icon" style="background:${app.tone};" aria-hidden="true">${app.icon}</div>
+                <div class="app-title-wrap">
+                  <h3 class="app-name">${esc(app.name)}</h3>
+                  <div class="app-cat-sub">${esc(app.category)}</div>
+                </div>
+              </div>
+              <div class="app-plat-badges">
+                ${platBadges}
+                <span class="app-plat-tag license">${esc(app.license)}</span>
+              </div>
+              <p class="app-desc" style="margin-top:10px;">${esc(app.desc)}</p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div class="app-use-tags">${tagPills}</div>
+              <div class="app-card-foot">${actionLinks}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function setPlatformFilter(plat) {
+      appState.platform = plat;
+      document.querySelectorAll("#essentialAppsPlatformTabs [data-platform]").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-platform") === plat);
+      });
+      renderEssentialAppsGrid();
+    }
+
+    document.querySelectorAll("#essentialAppsPlatformTabs [data-platform]").forEach((btn) => {
+      btn.addEventListener("click", () => setPlatformFilter(btn.getAttribute("data-platform")));
+    });
+    document.querySelectorAll("#heroStats [data-quick-plat]").forEach((tile) => {
+      tile.addEventListener("click", () => setPlatformFilter(tile.getAttribute("data-quick-plat")));
+    });
+
+    const searchInp = document.getElementById("essentialAppsSearch");
+    if (searchInp) {
+      searchInp.addEventListener("input", () => {
+        appState.query = searchInp.value || "";
+        renderEssentialAppsGrid();
+      });
+    }
+
+    updateSummary();
+    renderAppCategoryChips();
+    renderEssentialAppsGrid();
+  </script>
+  <script src="assets/auth.js" defer></script>
+</body>
+</html>
