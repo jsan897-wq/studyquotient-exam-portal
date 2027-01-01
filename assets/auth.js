@@ -14,6 +14,7 @@
 
   var LOCAL_ACCOUNTS_KEY = "sq_local_accounts_v1";
   var LOCAL_SESSION_KEY = "sq_local_session_v1";
+  var PROGRESS_KEY_PREFIX = "sq_user_progress_v1_";
 
   var state = {
     serverAvailable: false,
@@ -28,6 +29,211 @@
   };
 
   var initPromise = null;
+  var authListeners = [];
+  var syncTimer = null;
+
+  function notifyAuthListeners() {
+    var prog = getProgress();
+    authListeners.forEach(function (fn) {
+      try { fn(state.user, prog); } catch (e) {}
+    });
+  }
+
+  function currentProgressKey() {
+    return PROGRESS_KEY_PREFIX + (state.user && state.user.uid ? state.user.uid : "guest");
+  }
+
+  function emptyProgress() {
+    return { tests: {}, lastTestId: null, updatedAt: null };
+  }
+
+  function readProgressStore(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return emptyProgress();
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return emptyProgress();
+      if (!parsed.tests || typeof parsed.tests !== "object") parsed.tests = {};
+      return parsed;
+    } catch (e) {
+      return emptyProgress();
+    }
+  }
+
+  function writeProgressStore(key, prog) {
+    try {
+      localStorage.setItem(key, JSON.stringify(prog));
+    } catch (e) {}
+  }
+
+  function mergeProgressObjects(localProg, serverProg) {
+    var a = (localProg && localProg.tests) ? localProg : emptyProgress();
+    var b = (serverProg && serverProg.tests) ? serverProg : emptyProgress();
+    var merged = { tests: {}, lastTestId: null, updatedAt: a.updatedAt || b.updatedAt || null };
+    var keys = Object.keys(a.tests).concat(Object.keys(b.tests));
+    keys.forEach(function (k) {
+      var ta = a.tests[k];
+      var tb = b.tests[k];
+      if (ta && !tb) merged.tests[k] = ta;
+      else if (!ta && tb) merged.tests[k] = tb;
+      else if (ta && tb) {
+        var tsA = Date.parse(ta.updatedAt || 0) || 0;
+        var tsB = Date.parse(tb.updatedAt || 0) || 0;
+        merged.tests[k] = tsA >= tsB ? ta : tb;
+      }
+    });
+    var bestId = null;
+    var bestTs = -1;
+    Object.keys(merged.tests).forEach(function (k) {
+      var rec = merged.tests[k];
+      var ts = Date.parse((rec && (rec.lastAttempted && rec.lastAttempted.updatedAt || rec.updatedAt)) || 0) || 0;
+      if (ts >= bestTs) {
+        bestTs = ts;
+        bestId = k;
+      }
+    });
+    merged.lastTestId = bestId || a.lastTestId || b.lastTestId || null;
+    return merged;
+  }
+
+  function getProgress() {
+    var key = currentProgressKey();
+    var localProg = readProgressStore(key);
+    if (state.user && state.user.progress && typeof state.user.progress === "object") {
+      var merged = mergeProgressObjects(localProg, state.user.progress);
+      return merged;
+    }
+    return localProg;
+  }
+
+  function syncProgressToServer(prog, useBeacon) {
+    if (!state.serverAvailable || !state.user) return;
+    var payload = JSON.stringify({ progress: prog });
+    var url = apiUrl + "?action=sync_progress";
+    if (useBeacon && navigator.sendBeacon) {
+      try {
+        var blob = new Blob([payload], { type: "application/json" });
+        navigator.sendBeacon(url, blob);
+        return;
+      } catch (e) {}
+    }
+    try {
+      fetch(url, {
+        method: "POST",
+        credentials: "same-origin",
+        keepalive: true,
+        headers: { "Content-Type": "application/json" },
+        body: payload
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function saveTestProgress(testId, testRecord, options) {
+    if (!testId || !testRecord) return getProgress();
+    var opts = options || {};
+    var prog = getProgress();
+    var nowIso = new Date().toISOString();
+    var nextRec = Object.assign({}, testRecord, {
+      testId: testId,
+      updatedAt: testRecord.updatedAt || nowIso
+    });
+    prog.tests[testId] = nextRec;
+    prog.lastTestId = testId;
+    prog.updatedAt = nowIso;
+
+    var key = currentProgressKey();
+    writeProgressStore(key, prog);
+
+    if (state.user) {
+      state.user.progress = prog;
+      if (!state.serverAvailable) {
+        setLocalSession(state.user);
+        var list = getLocalAccounts();
+        var idx = list.findIndex(function (a) { return a.uid === state.user.uid; });
+        if (idx >= 0) {
+          list[idx].progress = prog;
+          saveLocalAccounts(list);
+        }
+      } else {
+        if (opts.immediate || opts.beacon) {
+          if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+          syncProgressToServer(prog, !!opts.beacon);
+        } else {
+          if (syncTimer) clearTimeout(syncTimer);
+          syncTimer = setTimeout(function () {
+            syncTimer = null;
+            syncProgressToServer(getProgress(), false);
+          }, 500);
+        }
+      }
+    }
+    notifyAuthListeners();
+    return prog;
+  }
+
+  function deleteTestProgress(testId) {
+    if (!testId) return getProgress();
+    var prog = getProgress();
+    if (prog.tests && prog.tests[testId]) {
+      delete prog.tests[testId];
+    }
+    var bestId = null;
+    var bestTs = -1;
+    Object.keys(prog.tests).forEach(function (k) {
+      var ts = Date.parse((prog.tests[k] && prog.tests[k].updatedAt) || 0) || 0;
+      if (ts >= bestTs) { bestTs = ts; bestId = k; }
+    });
+    prog.lastTestId = bestId;
+    prog.updatedAt = new Date().toISOString();
+    writeProgressStore(currentProgressKey(), prog);
+    if (state.user) {
+      state.user.progress = prog;
+      if (!state.serverAvailable) {
+        setLocalSession(state.user);
+        var list = getLocalAccounts();
+        var idx = list.findIndex(function (a) { return a.uid === state.user.uid; });
+        if (idx >= 0) {
+          list[idx].progress = prog;
+          saveLocalAccounts(list);
+        }
+      } else {
+        syncProgressToServer(prog, false);
+      }
+    }
+    notifyAuthListeners();
+    return prog;
+  }
+
+  function adoptGuestProgress() {
+    if (!state.user) return getProgress();
+    var guestKey = PROGRESS_KEY_PREFIX + "guest";
+    var guestProg = readProgressStore(guestKey);
+    var guestIds = Object.keys(guestProg.tests || {});
+    if (!guestIds.length) return getProgress();
+    var merged = mergeProgressObjects(getProgress(), guestProg);
+    writeProgressStore(currentProgressKey(), merged);
+    state.user.progress = merged;
+    if (!state.serverAvailable) {
+      setLocalSession(state.user);
+      var list = getLocalAccounts();
+      var idx = list.findIndex(function (a) { return a.uid === state.user.uid; });
+      if (idx >= 0) {
+        list[idx].progress = merged;
+        saveLocalAccounts(list);
+      }
+    } else {
+      syncProgressToServer(merged, false);
+    }
+    try { localStorage.removeItem(guestKey); } catch (e) {}
+    notifyAuthListeners();
+    return merged;
+  }
+
+  function buildSiteHref(relHref) {
+    if (!relHref) return siteBase ? (siteBase + "/index.html") : "index.html";
+    var clean = String(relHref).replace(/^\/+/, "");
+    return siteBase ? (siteBase + "/" + clean) : clean;
+  }
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -164,7 +370,13 @@
           state.serverAvailable = true;
           state.googleConfigured = !!r.data.googleConfigured && !!state.googleClientId;
           state.user = r.data.user || null;
+          if (state.user) {
+            var mergedSrv = mergeProgressObjects(readProgressStore(PROGRESS_KEY_PREFIX + state.user.uid), state.user.progress);
+            state.user.progress = mergedSrv;
+            writeProgressStore(PROGRESS_KEY_PREFIX + state.user.uid, mergedSrv);
+          }
           updateTriggers();
+          notifyAuthListeners();
           return;
         }
       } catch (e) {}
@@ -174,7 +386,13 @@
     state.googleConfigured = !!state.googleClientId;
     getLocalAccounts();
     state.user = getLocalSession();
+    if (state.user) {
+      var mergedLoc = mergeProgressObjects(readProgressStore(PROGRESS_KEY_PREFIX + state.user.uid), state.user.progress);
+      state.user.progress = mergedLoc;
+      writeProgressStore(PROGRESS_KEY_PREFIX + state.user.uid, mergedLoc);
+    }
     updateTriggers();
+    notifyAuthListeners();
   }
 
   function normalizePhone(raw) {
@@ -250,7 +468,14 @@
     backdrop.id = "sq-auth-backdrop";
     backdrop.className = "sq-hidden";
     backdrop.addEventListener("click", function (e) {
-      if (e.target === backdrop) closeModal();
+      if (e.target === backdrop || (e.target.closest && e.target.closest("#sq-auth-close-btn"))) {
+        closeModal();
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !backdrop.classList.contains("sq-hidden")) {
+        closeModal();
+      }
     });
     document.body.appendChild(backdrop);
     return backdrop;
@@ -285,6 +510,7 @@
           state.user = r.data.user;
           setLocalSession(state.user);
           updateTriggers();
+          notifyAuthListeners();
           state.notice = "Signed in with Google and saved to Hostinger server.";
           renderModal();
           return;
@@ -312,6 +538,7 @@
       phone: idx >= 0 ? (list[idx].phone || null) : null,
       avatarUrl: claims.picture || "",
       passHash: idx >= 0 ? (list[idx].passHash || undefined) : undefined,
+      progress: idx >= 0 ? (list[idx].progress || emptyProgress()) : emptyProgress(),
       createdAt: idx >= 0 ? list[idx].createdAt : new Date().toISOString(),
       lastLoginAt: new Date().toISOString()
     };
@@ -321,6 +548,7 @@
     state.user = userObj;
     setLocalSession(userObj);
     updateTriggers();
+    notifyAuthListeners();
     state.notice = "Signed in with Google (saved locally in this browser).";
     renderModal();
   }
@@ -381,6 +609,7 @@
         state.user = r.data.user;
         setLocalSession(state.user);
         updateTriggers();
+        notifyAuthListeners();
         state.notice = "Account saved on Hostinger server.";
         renderModal();
         return;
@@ -407,6 +636,7 @@
         phone: null,
         avatarUrl: "",
         passHash: passHash,
+        progress: emptyProgress(),
         createdAt: new Date().toISOString(),
         lastLoginAt: new Date().toISOString()
       };
@@ -415,6 +645,7 @@
       state.user = newUser;
       setLocalSession(newUser);
       updateTriggers();
+      notifyAuthListeners();
       state.notice = "Account created locally.";
       renderModal();
       return;
@@ -431,6 +662,7 @@
       state.user = existing;
       setLocalSession(existing);
       updateTriggers();
+      notifyAuthListeners();
       state.notice = "Signed in locally.";
       renderModal();
     }
@@ -464,6 +696,7 @@
         state.user = r.data.user;
         setLocalSession(state.user);
         updateTriggers();
+        notifyAuthListeners();
         state.notice = "Phone account saved on Hostinger server.";
         renderModal();
         return;
@@ -490,6 +723,7 @@
         phone: phone,
         avatarUrl: "",
         passHash: pinHash,
+        progress: emptyProgress(),
         createdAt: new Date().toISOString(),
         lastLoginAt: new Date().toISOString()
       };
@@ -498,6 +732,7 @@
       state.user = newUser;
       setLocalSession(newUser);
       updateTriggers();
+      notifyAuthListeners();
       state.notice = "Phone account created locally.";
       renderModal();
       return;
@@ -512,6 +747,7 @@
       state.user = existing;
       setLocalSession(existing);
       updateTriggers();
+      notifyAuthListeners();
       state.notice = "Signed in locally.";
       renderModal();
     }
@@ -524,8 +760,17 @@
     state.user = null;
     setLocalSession(null);
     updateTriggers();
+    notifyAuthListeners();
     state.notice = "Signed out.";
     renderModal();
+  }
+
+  function formatSecBrief(sec) {
+    var s = Math.max(0, Math.round(Number(sec) || 0));
+    if (s < 60) return s + "s";
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return m + "m " + String(r).padStart(2, "0") + "s";
   }
 
   function renderModal() {
@@ -542,6 +787,27 @@
     if (state.user) {
       var u = state.user;
       var contact = u.email || u.phone || "";
+      var prog = getProgress();
+      var savedTests = Object.values(prog.tests || {}).sort(function (a, b) {
+        return (Date.parse(b.updatedAt || 0) || 0) - (Date.parse(a.updatedAt || 0) || 0);
+      });
+      var lastRec = (prog.lastTestId && prog.tests && prog.tests[prog.lastTestId]) || savedTests[0] || null;
+      var resumeBoxHtml = "";
+      if (lastRec && lastRec.href) {
+        var lastQ = lastRec.lastAttempted || {};
+        var resumeHref = buildSiteHref(lastRec.href) + "?sq_resume=1";
+        resumeBoxHtml =
+          '<div class="sq-auth-resume-box">' +
+            '<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;opacity:0.78;">Saved Progress (' + savedTests.length + ' test' + (savedTests.length === 1 ? "" : "s") + ')</div>' +
+            '<div style="font-weight:700;font-size:13px;margin-top:4px;">' + esc(lastRec.title || lastRec.testId) + '</div>' +
+            '<div style="font-size:12px;opacity:0.86;margin-top:2px;">' +
+              esc((lastRec.completedCount || 0) + '/' + (lastRec.totalQuestions || '?') + ' completed') +
+              (lastRec.avgSecondsPerQ ? (' &bull; Avg ' + formatSecBrief(lastRec.avgSecondsPerQ) + '/Q') : '') +
+              (lastQ.qNum ? (' &bull; Bookmarked Q#' + lastQ.qNum) : '') +
+            '</div>' +
+            '<a class="sq-auth-primary" style="display:block;text-align:center;text-decoration:none;margin-top:8px;" href="' + esc(resumeHref) + '">Resume ' + (lastQ.qNum ? ('Question #' + esc(lastQ.qNum)) : 'Last Test') + ' &rarr;</a>' +
+          '</div>';
+      }
 
       bodyHtml =
         alertsHtml +
@@ -555,9 +821,13 @@
               '<div style="font-size:12px;opacity:0.8;">' + esc(contact) + "</div>" +
             "</div>" +
           "</div>" +
-          '<span class="sq-auth-status-pill">' + esc(u.provider.toUpperCase()) + "</span>" +
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">' +
+            '<span class="sq-auth-status-pill">' + esc(u.provider.toUpperCase()) + "</span>" +
+            '<span class="sq-auth-status-pill">ID: ' + esc(u.uid) + "</span>" +
+          "</div>" +
           '<div style="margin-top:8px;font-size:11.5px;opacity:0.8;">Storage: ' + esc(storageLabel) + "</div>" +
         "</div>" +
+        resumeBoxHtml +
         '<button type="button" class="sq-auth-secondary" id="sq-btn-logout">Sign Out</button>';
     } else {
       var tabsHtml =
@@ -665,6 +935,30 @@
     updateTriggers();
     initPromise = initState();
   }
+
+  window.SQAuth = {
+    ready: function () { return initPromise || Promise.resolve(); },
+    getUser: function () { return state.user; },
+    isServerAvailable: function () { return state.serverAvailable; },
+    openLogin: function (tab) {
+      if (tab) state.activeTab = tab;
+      openModal();
+    },
+    closeLogin: closeModal,
+    onAuthChange: function (fn) {
+      if (typeof fn !== "function") return function () {};
+      authListeners.push(fn);
+      return function () {
+        authListeners = authListeners.filter(function (f) { return f !== fn; });
+      };
+    },
+    getProgress: getProgress,
+    getGuestProgress: function () { return readProgressStore(PROGRESS_KEY_PREFIX + "guest"); },
+    saveTestProgress: saveTestProgress,
+    deleteTestProgress: deleteTestProgress,
+    adoptGuestProgress: adoptGuestProgress,
+    buildSiteHref: buildSiteHref
+  };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);

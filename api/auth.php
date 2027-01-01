@@ -482,12 +482,12 @@ try {
             json_response(400, ['ok' => false, 'error' => 'Invalid progress payload.']);
         }
         $encoded = json_encode($progress, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-        if (!is_string($encoded) || strlen($encoded) > 65536) {
+        if (!is_string($encoded) || strlen($encoded) > 2097152) {
             json_response(400, ['ok' => false, 'error' => 'Progress payload too large.']);
         }
         $upd = $pdo->prepare('UPDATE accounts SET progress_json = :p WHERE id = :id');
         $upd->execute([':p' => $encoded, ':id' => $currentUserRow['id']]);
-        json_response(200, ['ok' => true]);
+        json_response(200, ['ok' => true, 'updatedAt' => gmdate('c')]);
     }
 
     json_response(400, ['ok' => false, 'error' => 'Unknown action.']);

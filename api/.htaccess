@@ -1,0 +1,9 @@
+Options -Indexes
+
+<Files "submit_payment.php">
+    Require all granted
+</Files>
+
+<Files "auth_highlights.php">
+    Require all granted
+</Files>

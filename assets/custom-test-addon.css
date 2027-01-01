@@ -391,3 +391,236 @@ body.dark .sq-stat-tile {
   background: #0f172a;
   border-color: #334155;
 }
+
+/* StudyQuotients Live Question Timing, 10-Q Pace, Save & Bookmark Tracker Bar */
+#sq-tracker-bar {
+  position: sticky;
+  top: 0;
+  z-index: 9980;
+  background: #132238;
+  color: #f1f5f9;
+  border-bottom: 1px solid #2b3f5c;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  line-height: 1.35;
+  box-shadow: 0 3px 12px rgba(2, 6, 23, 0.25);
+}
+#sq-tracker-bar * { box-sizing: border-box; }
+.sq-trk-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 6px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sq-trk-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.sq-trk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: #e2e8f0;
+  font-weight: 600;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.sq-trk-pill strong {
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.sq-trk-pill.sq-trk-live {
+  background: rgba(14, 165, 233, 0.18);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #bae6fd;
+}
+.sq-trk-pill.sq-trk-milestone {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #a7f3d0;
+}
+.sq-trk-pill.sq-trk-bm-link {
+  cursor: pointer;
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+  transition: background 0.15s;
+}
+.sq-trk-pill.sq-trk-bm-link:hover {
+  background: rgba(245, 158, 11, 0.3);
+}
+.sq-trk-btn {
+  cursor: pointer;
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-family: inherit;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: #1e293b;
+  color: #f8fafc;
+  transition: background 0.15s, border-color 0.15s;
+}
+.sq-trk-btn:hover { background: #334155; }
+.sq-trk-btn-save {
+  background: #059669;
+  border-color: #10b981;
+  color: #ffffff;
+}
+.sq-trk-btn-save:hover { background: #047857; }
+.sq-trk-status {
+  font-size: 11px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+.sq-trk-status.ok { color: #6ee7b7; }
+
+/* Pace & 10-Q Milestone Drawer */
+#sq-pace-drawer {
+  display: none;
+  background: #0f172a;
+  border-top: 1px solid #2b3f5c;
+  padding: 12px 16px;
+}
+#sq-pace-drawer.open { display: block; }
+.sq-pace-drawer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 12px;
+}
+.sq-pace-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+.sq-pace-card h4 {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #38bdf8;
+}
+.sq-milestone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+.sq-milestone-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.55);
+  font-size: 11.5px;
+}
+.sq-qtime-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+.sq-qtime-chip {
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid #334155;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+.sq-qtime-chip:hover { border-color: #38bdf8; color: #ffffff; }
+
+/* Question Card Inline Badges (Time + Bookmark) */
+.sq-card-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+.sq-q-time-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+html.dark .sq-q-time-badge,
+body.dark .sq-q-time-badge {
+  background: rgba(14, 165, 233, 0.16);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.35);
+}
+.sq-q-bm-btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: inherit;
+  border: 1px solid #cbd5e1;
+  background: rgba(148, 163, 184, 0.14);
+  color: inherit;
+  transition: all 0.15s;
+}
+.sq-q-bm-btn:hover { border-color: #f59e0b; }
+.sq-q-bm-btn.active {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #f59e0b;
+}
+html.dark .sq-q-bm-btn.active,
+body.dark .sq-q-bm-btn.active {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fde68a;
+  border-color: #f59e0b;
+}
+
+.sq-resume-highlight {
+  outline: 3px solid #f59e0b !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.22) !important;
+  transition: box-shadow 0.3s ease;
+}
+.sq-resume-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}

@@ -271,3 +271,17 @@ body[data-theme="night"] .sq-auth-status-pill {
 .sq-auth-acc-row:last-child {
   border-bottom: 0;
 }
+
+.sq-auth-resume-box {
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: rgba(31, 78, 67, 0.09);
+  border: 1px solid rgba(31, 78, 67, 0.25);
+  margin-bottom: 12px;
+}
+
+html.dark .sq-auth-resume-box,
+body[data-theme="night"] .sq-auth-resume-box {
+  background: rgba(91, 184, 161, 0.12);
+  border-color: rgba(91, 184, 161, 0.32);
+}
