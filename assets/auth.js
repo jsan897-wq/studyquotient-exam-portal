@@ -796,6 +796,13 @@
       if (lastRec && lastRec.href) {
         var lastQ = lastRec.lastAttempted || {};
         var resumeHref = buildSiteHref(lastRec.href) + "?sq_resume=1";
+        var hasDual = Boolean(lastQ.loc && lastQ.loc.yearSection && lastQ.loc.topicSection);
+        var modalResumeBtns = hasDual
+          ? ('<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;">' +
+              '<a class="sq-auth-primary" style="display:block;text-align:center;text-decoration:none;font-size:12px;padding:8px 6px;" href="' + esc(resumeHref) + '&sq_mode=year">Year-Wise Q#' + esc(lastQ.qNum || 1) + ' &rarr;</a>' +
+              '<a class="sq-auth-primary" style="display:block;text-align:center;text-decoration:none;font-size:12px;padding:8px 6px;" href="' + esc(resumeHref) + '&sq_mode=topic">Topic-Wise Q#' + esc(lastQ.qNum || 1) + ' &rarr;</a>' +
+            '</div>')
+          : '<a class="sq-auth-primary" style="display:block;text-align:center;text-decoration:none;margin-top:8px;" href="' + esc(resumeHref) + '">Resume ' + (lastQ.qNum ? ('Question #' + esc(lastQ.qNum)) : 'Last Test') + ' &rarr;</a>';
         resumeBoxHtml =
           '<div class="sq-auth-resume-box">' +
             '<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;opacity:0.78;">Saved Progress (' + savedTests.length + ' test' + (savedTests.length === 1 ? "" : "s") + ')</div>' +
@@ -805,7 +812,8 @@
               (lastRec.avgSecondsPerQ ? (' &bull; Avg ' + formatSecBrief(lastRec.avgSecondsPerQ) + '/Q') : '') +
               (lastQ.qNum ? (' &bull; Bookmarked Q#' + lastQ.qNum) : '') +
             '</div>' +
-            '<a class="sq-auth-primary" style="display:block;text-align:center;text-decoration:none;margin-top:8px;" href="' + esc(resumeHref) + '">Resume ' + (lastQ.qNum ? ('Question #' + esc(lastQ.qNum)) : 'Last Test') + ' &rarr;</a>' +
+            (hasDual ? ('<div style="font-size:11px;opacity:0.8;margin-top:3px;">Year: ' + esc(lastQ.loc.yearSection) + ' &bull; Topic: ' + esc(lastQ.loc.topicSection) + '</div>') : '') +
+            modalResumeBtns +
           '</div>';
       }
 

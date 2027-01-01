@@ -91,6 +91,8 @@
           qNum: Number(q.qnum || q.number || (idx + 1)),
           section: q.topic ? `${q.section} — ${q.topic}` : (q.section || "General"),
           group: q.section || "General",
+          yearSection: q.section || "",
+          topicSection: q.topic || "",
           passage: q.passage || "",
           question: q.question || "",
           options: normalizeOptions(q.options),
@@ -1082,12 +1084,25 @@
 
     const found = findQuestionLookup(rawId);
     let qNum = found ? found.q.qNum : (parseInt(rawId, 10) || 1);
-    let section = found ? found.q.section : "";
+    let section = found ? (found.q.group || found.q.section) : "";
     if (!section) {
       const secEl = document.getElementById("activeSectionTitle");
       if (secEl) section = (secEl.textContent || "").trim();
     }
+    const bMode = getActiveBrowseMode();
     const loc = { section: section || undefined };
+    if (found && found.q.yearSection) loc.yearSection = found.q.yearSection;
+    if (found && found.q.topicSection) loc.topicSection = found.q.topicSection;
+    if (bMode) {
+      loc.browseMode = bMode;
+      if (bMode === "topic" && loc.topicSection) {
+        section = loc.topicSection;
+        loc.section = loc.topicSection;
+      } else if (bMode === "year" && loc.yearSection) {
+        section = loc.yearSection;
+        loc.section = loc.yearSection;
+      }
+    }
     if (typeof window.goToPage === "function" && found) {
       loc.page = Math.floor(found.idx / 50) + 1;
     }
@@ -1099,6 +1114,17 @@
       section: section,
       loc: loc
     };
+  }
+
+  function getActiveBrowseMode() {
+    if (typeof window.switchBrowseMode === "function") {
+      const tBtn = document.getElementById("modeBtnTopic");
+      if (tBtn && (tBtn.className.includes("text-sky-") || tBtn.className.includes("bg-white"))) {
+        return "topic";
+      }
+      return "year";
+    }
+    return null;
   }
 
   function getAllVisibleQuestionCards() {
@@ -1944,11 +1970,43 @@
       stFilter.value = "all";
       stFilter.dispatchEvent(new Event("change"));
     }
+    if (typeof window.setFilter === "function") {
+      try { window.setFilter("all"); } catch (e) {}
+    }
+    const tSearch = document.getElementById("topicSearchInput");
+    if (tSearch && tSearch.value) {
+      tSearch.value = "";
+      if (typeof window.onTopicFilterChange === "function") {
+        try { window.onTopicFilterChange(""); } catch (e) {}
+      }
+    }
+    const sInput = document.getElementById("searchInput");
+    if (sInput && sInput.value) {
+      sInput.value = "";
+      sInput.dispatchEvent(new Event("input"));
+    }
 
     const rawId = String(bm.qKey || "").replace(/^q:/, "");
-    const targetSec = (bm.loc && bm.loc.section) || bm.section || "";
+    const foundQ = findQuestionLookup(rawId);
+    const urlMode = new URLSearchParams(window.location.search).get("sq_mode");
+    const targetBrowseMode = (urlMode === "year" || urlMode === "topic")
+      ? urlMode
+      : ((bm.loc && bm.loc.browseMode) || null);
 
-    // Switch section in QUIZ_DATA / UPSC 24 Years templates
+    if (typeof window.switchBrowseMode === "function" && targetBrowseMode) {
+      try { window.switchBrowseMode(targetBrowseMode); } catch (e) {}
+    }
+
+    let targetSec = (bm.loc && bm.loc.section) || bm.section || "";
+    if (targetBrowseMode === "topic") {
+      targetSec = (bm.loc && bm.loc.topicSection) || (foundQ && foundQ.q.topicSection) || targetSec;
+    } else if (targetBrowseMode === "year") {
+      targetSec = (bm.loc && bm.loc.yearSection) || (foundQ && foundQ.q.yearSection) || (foundQ && foundQ.q.group) || targetSec;
+    } else if (foundQ && foundQ.q.group) {
+      targetSec = (bm.loc && bm.loc.section) || foundQ.q.group;
+    }
+
+    // Switch section in QUIZ_DATA / UPSC 24 Years / MPPSC / UPPSC templates
     if (targetSec) {
       if (typeof window.switchSection === "function") {
         try { window.switchSection(targetSec); } catch (e) {}
@@ -2027,13 +2085,18 @@
         if (!sqTracker.lastAttempted && sqTracker.activeQKey) {
           const found = findQuestionLookup(sqTracker.activeQKey.replace(/^q:/, ""));
           if (found) {
+            const bMode = getActiveBrowseMode();
+            const exitLoc = { section: found.q.group || found.q.section };
+            if (found.q.yearSection) exitLoc.yearSection = found.q.yearSection;
+            if (found.q.topicSection) exitLoc.topicSection = found.q.topicSection;
+            if (bMode) exitLoc.browseMode = bMode;
             sqTracker.lastAttempted = {
               mode: "normal",
               qKey: sqTracker.activeQKey,
               qNum: found.q.qNum,
-              section: found.q.section,
+              section: (bMode === "topic" && found.q.topicSection) ? found.q.topicSection : (found.q.yearSection || found.q.section),
               label: `Q#${found.q.qNum} • ${found.q.section}`,
-              loc: { section: found.q.section },
+              loc: exitLoc,
               updatedAt: new Date().toISOString()
             };
           }
